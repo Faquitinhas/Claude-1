@@ -4,6 +4,7 @@ import type {
   AnswerPayload,
   AnswerResult,
   NextPayload,
+  PracticeAnswerPayload,
   PracticeDay,
   PracticeSetPayload,
   ResultItem,
@@ -13,7 +14,7 @@ import type {
 } from '@/lib/api-types';
 import type { BankQuestion, DaySet } from '@/lib/bank-types';
 import { blendedShare, levelForShare, pointsToMeters } from '@/lib/levels';
-import { matchAnswer } from '@/lib/match';
+import { matchAnswer, type MatchResult } from '@/lib/match';
 import { normalize } from '@/lib/normalize';
 import { addDays, dayNumber, isDayKey, nextDayStartMs, todayKey, type DayKey } from '@/lib/time';
 import { answersById, compiledFor, getDaySet } from './days';
@@ -41,14 +42,43 @@ function toResult(row: AnswerRow, q: BankQuestion): AnswerResult {
   };
 }
 
-/** Evalúa una respuesta contra la pregunta y los datos del día. */
+/** Lo que manda el jugador en cada intento (ya saneado). */
+export interface AttemptOpts {
+  /** Se acabó la mecha en el cliente: es el último intento. */
+  final?: boolean;
+  /** Se pasa de la pregunta. */
+  pass?: boolean;
+}
+
+type Decision =
+  | { kind: 'accept'; match: Extract<MatchResult, { ok: true }> }
+  | { kind: 'retry'; match: MatchResult; suggestion: string | null }
+  | { kind: 'close'; match: MatchResult | null };
+
+/**
+ * Qué hacer con un intento:
+ * - exacta (o la misma palabra en plural / con una letra repetida) → se acepta;
+ * - parecida a una válida → «¿Quisiste decir…?» y sigue la pregunta;
+ * - no está en la lista → se avisa y sigue la pregunta;
+ * - con el tiempo cumplido (o si se pasa) ya no hay reintento: una parecida se
+ *   acepta sin preguntar y el resto vale 0.
+ */
+function decide(q: BankQuestion, text: string, timeUp: boolean, pass: boolean): Decision {
+  if (pass) return { kind: 'close', match: null };
+  if (!text) return timeUp ? { kind: 'close', match: null } : { kind: 'retry', match: { ok: false, reason: 'empty' }, suggestion: null };
+  const m = matchAnswer(compiledFor(q), text);
+  if (m.ok && (m.kind === 'exact' || m.variant || timeUp)) return { kind: 'accept', match: m };
+  if (timeUp) return { kind: 'close', match: m };
+  const suggestion = m.ok ? (answersById(q).get(m.answerId)?.text ?? null) : null;
+  return { kind: 'retry', match: m, suggestion };
+}
+
+/** Puntúa una respuesta aceptada con los datos del día. */
 async function evaluate(
   q: BankQuestion,
-  text: string,
+  m: Extract<MatchResult, { ok: true }>,
   getCounts: (answerId: string) => Promise<{ players: number; count: number }>,
 ) {
-  const m = matchAnswer(compiledFor(q), text);
-  if (!m.ok) return NO_OUTCOME;
   const answer = answersById(q).get(m.answerId)!;
   const { players, count } = await getCounts(m.answerId);
   const share = blendedShare({ count, players, popPct: answer.pop });
@@ -252,6 +282,7 @@ export async function submitAnswer(
   index: number,
   raw: unknown,
   now = new Date(),
+  opts: AttemptOpts = {},
 ): Promise<AnswerPayload> {
   if (!Number.isInteger(index) || index < 0) throw new HttpError(400, 'bad_index', 'Pregunta inválida.');
   const day = todayKey(now);
@@ -261,7 +292,7 @@ export async function submitAnswer(
   const play = await store.getPlay(playerId, day);
   if (!play) throw new HttpError(409, 'no_play', 'Todavía no empezaste la excavación de hoy.');
 
-  return store.withPlayLock(play.id, async (tx) => {
+  return store.withPlayLock(play.id, async (tx): Promise<AnswerPayload> => {
     const p = tx.play;
     const q = set.questions[index];
 
@@ -269,7 +300,7 @@ export async function submitAnswer(
       // Reintento (por ejemplo, se cortó la conexión): devolvemos lo que ya quedó guardado.
       const existing = await tx.getAnswer(index);
       if (!existing) throw new HttpError(409, 'wrong_question', 'Esa pregunta ya pasó.');
-      return { result: toResult(existing, q), score: p.score, finished: Boolean(p.finishedAt) };
+      return { type: 'result', result: toResult(existing, q), score: p.score, finished: Boolean(p.finishedAt) };
     }
     if (p.finishedAt) throw new HttpError(409, 'finished', 'Ya terminaste la excavación de hoy.');
     if (index !== p.currentIndex) throw new HttpError(409, 'wrong_question', 'Esa no es la pregunta actual.');
@@ -277,32 +308,39 @@ export async function submitAnswer(
 
     const elapsed = now.getTime() - p.servedAt.getTime();
     const late = elapsed > LIMIT_MS + RULES.graceMs;
+    const timeUp = late || Boolean(opts.final) || elapsed >= LIMIT_MS;
     const text = typeof raw === 'string' ? raw.slice(0, RULES.maxAnswerLength).trim() : '';
+    const pass = Boolean(opts.pass);
 
-    const outcome =
-      !late && text
-        ? await evaluate(q, text, (id) => tx.getCounts(index, id))
-        : NO_OUTCOME;
+    // Llegó después de la mecha (más el margen por la red): no se corrige.
+    const d: Decision = late ? { kind: 'close', match: null } : decide(q, text, timeUp, pass);
 
+    if (d.kind === 'retry') {
+      if (!d.match.ok && d.match.reason !== 'empty') await tx.noteRejected(index, normalize(text));
+      return { type: 'retry', raw: text, suggestion: d.suggestion, score: p.score };
+    }
+
+    const outcome = d.kind === 'accept' ? await evaluate(q, d.match, (id) => tx.getCounts(index, id)) : NO_OUTCOME;
     const score = p.score + outcome.points;
     const finished = index + 1 >= total;
     const row: AnswerRow = {
       qIndex: index,
-      rawAnswer: text,
+      rawAnswer: pass ? '' : text,
       answerId: outcome.answerId,
       level: outcome.level,
       points: outcome.points,
       rarity: outcome.share,
-      timedOut: late || !text,
+      // Pasar no es quedarse sin tiempo; cualquier otro cierre sin acierto, sí.
+      timedOut: d.kind === 'close' && !pass,
       fuzzy: outcome.fuzzy,
       servedAt: p.servedAt,
       answeredAt: now,
     };
     await tx.recordAnswer(
-      { ...row, normalized: !late && !outcome.answerId ? normalize(text) : '' },
+      { ...row, normalized: d.kind === 'close' && !late && !pass ? normalize(text) : '' },
       { currentIndex: index + 1, score, finished },
     );
-    return { result: { ...toResult(row, q), estimated: outcome.estimated }, score, finished };
+    return { type: 'result', result: { ...toResult(row, q), estimated: outcome.estimated }, score, finished };
   });
 }
 
@@ -352,7 +390,8 @@ export async function practiceAnswer(
   index: number,
   raw: unknown,
   now = new Date(),
-): Promise<ResultItem> {
+  opts: AttemptOpts = {},
+): Promise<PracticeAnswerPayload> {
   const d = assertPracticeDay(day, now);
   const { set } = await getDaySet(store, d);
   if (!Number.isInteger(index) || index < 0 || index >= set.questions.length) {
@@ -360,25 +399,31 @@ export async function practiceAnswer(
   }
   const q = set.questions[index];
   const text = typeof raw === 'string' ? raw.slice(0, RULES.maxAnswerLength).trim() : '';
+  const pass = Boolean(opts.pass);
+  // En práctica el reloj es del cliente: «final» dice que se acabó la mecha.
+  const decision = decide(q, text, Boolean(opts.final), pass);
+  if (decision.kind === 'retry') return { type: 'retry', raw: text, suggestion: decision.suggestion };
+
   const stats = await store.getDayStats(d);
   const players = stats.players.get(index) ?? 0;
-  const outcome = text
-    ? await evaluate(q, text, async (id) => ({ players, count: stats.counts.get(index)?.get(id) ?? 0 }))
-    : NO_OUTCOME;
+  const outcome =
+    decision.kind === 'accept'
+      ? await evaluate(q, decision.match, async (id) => ({ players, count: stats.counts.get(index)?.get(id) ?? 0 }))
+      : NO_OUTCOME;
   const ans = outcome.answerId ? answersById(q).get(outcome.answerId) : undefined;
   const base: AnswerResult = {
     index,
     prompt: q.prompt,
     category: q.category,
-    raw: text,
+    raw: pass ? '' : text,
     valid: Boolean(ans),
     answerText: ans?.text ?? null,
     level: outcome.level,
     points: outcome.points,
-    timedOut: !text,
+    timedOut: decision.kind === 'close' && !pass,
     share: outcome.share,
     fuzzy: outcome.fuzzy,
     estimated: outcome.estimated,
   };
-  return { ...base, ...reveal(q, index, stats, outcome.answerId, false) };
+  return { type: 'result', result: { ...base, ...reveal(q, index, stats, outcome.answerId, false) } };
 }

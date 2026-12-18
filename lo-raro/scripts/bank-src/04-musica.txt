@@ -227,6 +227,37 @@ Scandal
 Don't Try Suicide
 Bring Back That Leroy Brown
 In the Lap of the Gods
+A Winter's Tale
+Let Me Live
+You Don't Fool Me
+Back Chat
+Staying Power
+Calling All Girls
+Liar
+Brighton Rock
+Lily of the Valley
+It's Late
+Jealousy
+I'm in Love with My Car
+The Prophet's Song
+Bijou
+Rain Must Fall
+Ride the Wild Wind
+All God's People
+Pain Is So Close to Pleasure
+Don't Lose Your Head
+Tear It Up
+Is This the World We Created...? | Is This the World We Created
+Man on the Prowl
+Keep Passing the Open Windows
+Thank God It's Christmas
+Ogre Battle
+White Queen
+March of the Black Queen | The March of the Black Queen
+Doing All Right
+Great King Rat
+Father to Son
+Machines
 ~ Barcelona, The Great Pretender, Living on My Own, Mr. Bad Guy
 
 ? canciones-soda | Nombrá una canción de Soda Stereo | total=88
@@ -281,6 +312,19 @@ Superstar
 Ojo de la Tormenta
 X-Playo
 Claroscuro
+Planta
+Ángel eléctrico
+Afrodisíacos
+Jet-Set | Jet set
+Observándonos | Observándonos (satélites)
+El cuarto del jabón
+Secundario
+Día común-doble vida | Día común, Doble vida
+Fusión
+Langostas
+En el borde
+No existes
+Ecos
 ~ Crimen, Puente, Adiós, Lago en el Cielo, Bocanada, Fuerza Natural
 
 ? canciones-michael-jackson | Nombrá una canción de Michael Jackson (solo o con los Jackson 5) | total=90
@@ -344,6 +388,65 @@ Got to Be There
 Music and Me
 History
 This Is It
+Is It Scary
+Cry
+The Love You Save
+State of Shock
+Ease on Down the Road
+Baby Be Mine
+The Lady in My Life
+Keep the Faith
+Heaven Can Wait
+Behind the Mask
+Hollywood Tonight
+Threatened
+Invincible
+Smile
+Little Susie
+Morphine
+D.S.
+Tabloid Junkie
+2 Bad
+Money
+This Time Around
+Speechless
+Privacy
+Whatever Happens
+Breaking News
+Dancing Machine
+Never Can Say Goodbye
+Mama's Pearl
+Maybe Tomorrow
+Lookin' Through the Windows
+Who's Lovin' You
+Enjoy Yourself
+Show You the Way to Go
+Lovely One
+Torture
+Wanna Be Where You Are
+One Day in Your Life
+Farewell My Summer Love
+Girlfriend
+Burn This Disco Out
+Get on the Floor
+I Can't Help It
+It's the Falling in Love
+Why You Wanna Trip on Me
+Heartbreak Hotel
+Can't Let Her Get Away
+Streetwalker
+Fly Away
+Just Good Friends
+Cheater
+Monster
+A Place with No Name
+Slave to the Rhythm
+Do You Know Where Your Children Are
+Chicago
+Loving You
+Blue Gangsta
+(I Like) The Way You Love Me
+Much Too Soon
 ~ Imagine, Like a Prayer, Purple Rain
 
 ? canciones-charly | Nombrá una canción de Charly García (solista, Sui Generis o Serú Girán) | total=88
@@ -472,6 +575,29 @@ Two for the Price of One
 Little Things
 Just Like That
 Dum Dum Diddle
+I Wonder
+King Kong Song
+Watch Out
+My Love, My Life
+Arrival
+Me and I
+Soldiers
+The Visitors
+Like an Angel Passing Through My Room
+The Piper
+Crazy World
+Me and Bobby and Bobby's Brother
+Hey, Hey Helen
+Sitting in the Palmtree
+Man in the Middle
+Just a Notion
+When You Danced with Me
+Bumblebee
+No Doubt About It
+Keep an Eye on Dan
+I Can Be That Woman
+Ode to Freedom
+La reina del baile
 ~ Grease, YMCA, Stayin' Alive
 
 ? canciones-shakira | Nombrá una canción de Shakira | total=90
@@ -481,7 +607,7 @@ Whenever, Wherever | Whenever Wherever, Suerte
 La Tortura
 Ojos Así
 Estoy Aquí
-Pies Descalzos | Sueños Blancos
+Pies Descalzos | Sueños Blancos, Pies descalzos, sueños blancos
 Ciega, Sordomuda | Ciega Sordomuda
 Inevitable
 Antología
@@ -535,6 +661,36 @@ Magia
 Pienso en Ti
 Se Quiere, Se Mata
 Un Poco de Amor
+Trap
+Te dejo Madrid
+Give It Up to Me
+Spy
+Hey You
+Animal City
+Te espero sentada
+(Entre paréntesis) | Entre paréntesis
+Cómo, dónde y cuándo | Cómo dónde y cuándo
+Cohete
+Nassau
+Tiempo sin verte
+Me gusta
+Tutu
+Mi verdad
+Lo que más
+Años luz
+Gordita
+Fool
+Why Wait
+Men in This Town
+Je l'aime à mourir
+Devoción
+La pared
+Escondite inglés
+Sombra de ti
+Ciega
+Ready for the Good Times
+Comme moi
+Toneladas
 ~ Bailando, Despacito, Livin' la Vida Loca, Mi Gente
 
 ? instrumentos | Nombrá un instrumento musical | total=90
@@ -560,14 +716,14 @@ Trombón
 Violonchelo | Chelo, Cello
 Contrabajo
 Armónica
-Xilófono
+Xilófono | Xilofón
 Maracas
 Pandereta
 Platillos
 Triángulo
 Oboe
 Fagot
-Corno francés | Trompa
+Corno francés | Trompa, Corno
 Tuba
 Gaita
 Quena
@@ -600,7 +756,7 @@ Lira
 Laúd
 Cítara
 Redoblante
-Repique
+Repique | Tambor repique
 Guitarrón
 Requinto
 Cavaquinho
@@ -628,6 +784,62 @@ Piano de cola
 Celesta
 Tímpano | Timbales sinfónicos
 Berimbau
+Cuatro
+Glockenspiel
+Clavicordio
+Salterio
+Fliscorno
+Bugle
+Eufonio | Bombardino
+Saxo tenor
+Saxo alto
+Saxo barítono
+Saxo soprano
+Clarinete bajo
+Contrafagot
+Guitarra criolla | Guitarra española
+Guitarra acústica
+Bajo eléctrico
+Contrabajo eléctrico
+Tres cubano
+Bandurria
+Arpa paraguaya
+Vihuela
+Cuíca
+Surdo
+Agogó
+Cabasa
+Shekere
+Tambor piano
+Tambor chico
+Tambores de candombe | Candombe
+Tom
+Hi-hat
+Bombo de batería
+Acordeón a piano
+Concertina
+Órgano Hammond
+Piano vertical
+Pianola
+Caja de música
+Kazoo
+Serrucho musical
+Washboard | Tabla de lavar
+Sonajero
+Palo de lluvia
+Shakuhachi
+Taiko
+Bouzouki
+Dulcimer
+Hang | Hang drum
+Arpa de boca | Birimbao
+Charrasca
+Tiple
+Pinkillo
+Erke
+Caja chayera
+Chajchas
+Teponaztli
 
 ? generos-musicales | Nombrá un género musical | total=90
 Rock
@@ -715,6 +927,150 @@ Vals
 Joropo
 Huayno
 Cueca
+Canto popular
+Cumbia plancha
+Cumbia cheta
+Rock nacional
+Tropical
+EDM
+Bluegrass
+Rock alternativo
+Hard rock
+Glam rock
+Thrash metal
+Death metal
+Black metal
+Power metal
+Nu metal
+Post-rock
+Shoegaze
+Synth-pop
+New wave
+Post-punk
+Ambient
+Lounge
+Corridos tumbados
+Norteño
+Banda
+Champeta
+Bomba
+Son
+Trova
+Nueva trova
+Surf rock
+Big band
+Jazz fusión
+Smooth jazz
+J-pop
+City pop
+Bhangra
+Highlife
+Kuduro
+Dembow
+Moombahton
+Electrocumbia
+Música urbana
+Drill
+Grime
+UK garage
+Hyperpop
+Vaporwave
+Industrial
+Gótico
+Darkwave
+Música romántica
+Barroco
+Minimalismo
+Música experimental
+Noise
+Free jazz
+Acid jazz
+Funk carioca
+Tropicália
+Música andina
+Tonada
+Villancicos
+Soundtrack | Banda sonora
+Música infantil
+Música religiosa
+Música de cámara
+Sinfónica
+Zarzuela
+Opereta
+Musical
+Chanson
+Schlager
+Polka
+Klezmer
+Música árabe
+Raï
+Qawwali
+Música hindú
+Música carnatica
+Gamelan
+Enka
+Mandopop
+Cantopop
+C-pop
+Latin pop | Pop latino
+Pop rock
+Soft rock
+Arena rock
+Stoner rock
+Doom metal
+Metalcore
+Deathcore
+Screamo
+Pop punk
+Skate punk
+Ska punk
+Oi!
+Garage rock
+Krautrock
+Space rock
+Math rock
+Britpop
+Madchester
+Indie pop
+Dream pop
+Bedroom pop
+Electropop
+Dance pop
+Eurodance
+Italo disco
+Hi-NRG
+Freestyle
+Electro
+Breakbeat
+Big beat
+Trip hop
+Downtempo
+Jungle
+Hardstyle
+Gabber
+Psytrance
+Goa trance
+Minimal techno
+Deep house
+Tech house
+Progressive house
+Electro house
+Future bass
+Trap latino
+Reggaetón viejo
+Neoperreo
+RKT
+Guaracha
+Aleteo
+Cumbia santafesina
+Cumbia sonidera
+Cumbia peruana | Chicha
+Tecnocumbia
+Huaylas
+Saya
+Morenada
+Chamarrita
+World music | Música del mundo
 ~ Guitarra, Piano
 
 ? cumbia | Nombrá un cantante o un grupo de cumbia | total=88
@@ -861,6 +1217,117 @@ Conga
 Electro dance
 Salsa casino
 Gangnam Style
+Muñeira
+Sardana
+Perreo
+Zouk
+Forró
+Axé
+Chamamé
+Media caña
+Cielito
+Chotis
+Ranchera
+Marinera
+Danza de los viejitos
+Jarabe tapatío
+Son jarocho
+Gavota
+Bollywood
+Kathak
+Bharatanatyam
+Boogie-woogie
+Madison
+Locking
+Popping
+Waacking
+House
+Dancehall
+Contradanza
+Cuadrilla
+Danzón
+Son cubano
+Guaracha
+Pachanga
+Bomba
+Plena
+Batucada
+Murga
+Vals vienés
+Quickstep
+Sirtaki
+Schottis
+Vaneira
+Reggae
+Ska
+Jumpstyle
+Ballet clásico
+Danza moderna
+Danza de las cintas
+Danza del León
+Danza del dragón
+Danza de los diablos
+Diablada
+Caporales
+Morenada
+Tinku
+Saya
+Bailecito
+Huella
+Triunfo
+Remedio
+Firmeza
+Vidala
+Baguala
+Rasguido doble
+Polca paraguaya
+Galopa
+Guarania
+Charanga
+Bossa nova
+Tecktonik
+Danza de los siete velos
+Seguidillas
+Fandango
+Bulerías
+Soleá
+Alegrías
+Tanguillo
+Rumba flamenca
+Bachata sensual
+Rueda de casino
+Salsa en línea
+West coast swing
+Balboa
+Shag
+Jive
+Samba de gafieira
+Maxixe
+Carimbó
+Lundu
+Coco
+Xote
+Baião
+Ciranda
+Maracatu
+Bumba meu boi
+Danza de tijeras
+Mapalé
+Porro
+Currulao
+Bambuco
+Pasillo
+Sanjuanito
+Tondero
+Festejo
+Landó
+Zamacueca
+Sanjuanero
+Danza azteca
+Conchero
+Polka norteña
+Huapango
+Danza de los voladores | Voladores de Papantla
 
 ? compositores-clasicos | Nombrá un compositor de música clásica | total=88
 Wolfgang Amadeus Mozart | Mozart
@@ -1340,4 +1807,29 @@ La Mar Estaba Serena
 Los Cochinitos
 Un Barquito de Cáscara de Nuez
 El Payaso Plim Plim
+Había una vez un barco chiquitito | El barco chiquitito
+Las ruedas del autobús | Las ruedas del colectivo
+Canción del jacarandá | El jacarandá
+El brujito de Gulubú
+Tutú Marambá
+Canción de tomar el té
+A la nanita nana
+Duérmete niño
+La cucaracha
+Las mañanitas
+Bartolito
+La vaca Lola
+Si estás feliz | Si te sientes muy contento
+En la granja de mi tío | Old MacDonald, En la granja de Pepito
+Los esqueletos
+El baile del sapito
+El patito Juan
+Pollito pío
+Juan Paco Pedro de la Mar
+Una sardina
+La mané
+La pájara pinta
+Doña Ana no está aquí | Doña Ana
+Tengo una hormiguita en la patita
+Vamos a la cama
 ~ Despacito, La Cumparsita

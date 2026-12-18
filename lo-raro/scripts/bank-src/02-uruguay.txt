@@ -73,7 +73,7 @@ Punta Espinillo
 Santiago Vázquez
 Cerro Norte
 Marconi
-Borro
+Borro | Barrio Borro
 Cuarenta Semanas | 40 Semanas
 Arroyo Seco
 Bella Italia
@@ -89,6 +89,19 @@ Villa Dolores
 Barrio Reus | Reus
 Malvín Alto
 Pocitos Nuevo
+Nueva Savona
+Retiro
+Puerto Buceo
+Cordón Norte
+Jardines de Carrasco
+Colinas de Carrasco
+Las Instrucciones
+Plácido Ellauri
+Cruz de Carrasco
+Barrio Olímpico
+Barrio Peñarol Viejo
+Chacarita de los Padres
+Parque Posadas
 ~ Montevideo
 
 ? ciudades-uruguay | Nombrá una ciudad o un pueblo del interior de Uruguay (fuera de Montevideo) | total=90
@@ -142,7 +155,7 @@ Tala
 San Ramón
 Santa Rosa
 Toledo
-Joaquín Suárez
+Joaquín Suárez | Suárez
 Barros Blancos
 Guichón
 Tranqueras
@@ -208,6 +221,72 @@ Juanicó
 Parque del Plata
 Salinas
 Garzón | Pueblo Garzón
+José Ignacio
+Punta del Diablo
+Aguas Dulces
+Valizas | Barra de Valizas
+Cabo Polonio
+La Pedrera
+La Coronilla
+Tupambaé
+Villa Serrana
+Carmen
+Andresito
+Curtina
+Paso del Cerro
+Masoller
+Sequeira
+Javier de Viana
+Termas del Daymán | Daymán
+Termas del Arapey | Arapey
+Chapicuy
+Agraciada
+Egaña
+Risso
+Santa Catalina
+Riachuelo
+Rodríguez
+Puntas de Valdez
+Kiyú
+Solymar
+Shangrilá
+El Pinar
+Lagomar
+Neptunia
+Pinamar
+La Floresta
+Costa Azul
+San Luis
+Cuchilla Alta
+Las Toscas
+Sarandí de Navarro
+Lorenzo Geyres
+Piedra Sola
+Pueblo Centenario
+Baygorria
+Rincón del Bonete
+Palmar
+Chamberlain
+Peralta
+Pueblo Fernández
+Arévalo
+Plácido Rosas
+Mendizábal
+Zapicán
+Pirarajá
+Mataojo
+Las Flores
+Bella Vista
+Solís
+Gregorio Aznárez
+Estación Las Flores
+Playa Hermosa
+Punta Colorada
+Ocean Park
+Balneario Buenos Aires
+La Barra
+Manantiales
+El Tesoro
 ~ Montevideo
 
 ? balnearios-uruguay | Nombrá una playa o un balneario de Uruguay | total=90 | strip=Playa de los ;Playa ;Balneario ;La Playa | prefix=Playa
@@ -295,6 +374,29 @@ Barra de Maldonado
 Sauce de Portezuelo
 El Emir | Playa El Emir
 Playa Honda
+Balneario Argentino
+Santa Mónica
+La Juanita
+Punta Rubia
+Santa Isabel de la Pedrera
+Antoniópolis
+San Antonio
+Barra de Carrasco
+El Galeón
+Playa Pascual
+Playa Mulata
+Playa del Cerro
+Punta Gorda
+Playa Miramar
+Los Dedos | La Mano, Playa de los Dedos
+Las Delicias
+Punta Fría
+Ocean Park
+Laguna Garzón
+Balneario Jaureguiberry
+Balneario Iporá
+Rincón del Bonete
+La Esmeralda
 
 ? clubes-futbol-uruguay | Nombrá un club de fútbol uruguayo | total=92
 Peñarol | Club Atlético Peñarol, CA Peñarol, CURCC
@@ -343,6 +445,16 @@ Cooper
 Durazno
 Huracán | Huracán FC
 Lito
+Frontera Rivera
+Parque del Plata
+Deportivo Colonia
+Paysandú | Paysandú FC
+Dublin
+Artigas
+Wanderers de Artigas
+Nacional de Florida
+Bristol
+Olimpia
 
 ? jugadores-celeste | Nombrá un jugador de la selección uruguaya de fútbol (actual o histórico) | total=92
 Luis Suárez | Suárez, Lucho Suárez
@@ -552,6 +664,60 @@ Carlos Real de Azúa | Real de Azúa
 Inés Bortagaray
 Daniel Mella
 Gustavo Espinosa
+Emilio Frugoni
+Francisco Acuña de Figueroa
+Hiber Conteris
+Napoleón Baccino Ponce de León
+Milton Fornaro
+Henry Trujillo
+Juan Carlos Mondragón
+Jorge Majfud
+Mercedes Rosende
+Gabriel Peveroni
+Ramiro Sanchiz
+Pablo Casacuberta
+Felipe Polleri
+Gustavo Escanlar
+Wimpi
+Antonio Larreta | Taco Larreta
+Jorge Arbeleche
+Saúl Ibargoyen
+Alfredo Gravina
+Amanda Berenguer
+Selva Casal
+Humberto Megget
+Juan Cunha
+Enrique Estrázulas
+Daniel Chavarría
+Alicia Migdal
+Ercole Lissardi
+Benjamín Fernández y Medina
+Eduardo Espina
+Roberto Echavarren
+Ana Solari
+Hugo Achugar
+Matilde Bianchi
+Diego Fischer
+Ricardo Prieto
+Washington Lockhart
+Julio Ricci
+Raúl Montero Bustamante
+Nelson Marra
+Hugo Fontana
+Miguel Ángel Campodónico
+Rubén Loza Aguerrebere
+Carmen Posadas
+Mercedes Estramil
+Horacio Cavallo
+Martín Bentancor
+Sebastián Pedrozo
+Federico Ivanier
+Roy Berocay
+Helen Velando
+Magdalena Helguera
+Mónica Weiss
+Sergio López Suárez
+Lalo Barrubia
 
 ? bandas-uruguayas | Nombrá una banda o grupo musical de Uruguay | total=90
 No Te Va Gustar | NTVG
@@ -610,6 +776,10 @@ Plátano Macho
 Chala Madre
 La Dosis
 Toque de Queda
+Campo
+Sexteto Electrónico Moderno
+Ruidosa Inmundicia
+El Club de Tobi
 ~ Agapornis, Los Palmeras, Soda Stereo
 
 ? solistas-uruguayos | Nombrá un cantante o una cantante de Uruguay (solista) | total=88
@@ -663,6 +833,25 @@ Alberto Wolf
 Washington Carrasco
 Diego Presa
 Nicolás Ibarburu
+Florencia Núñez
+Ana Karina Rossi
+Mónica Navarro
+Eduardo Darnauchans | Darnauchans, Darno
+Aníbal Sampayo
+Osiris Rodríguez Castillos
+Santiago Chalar
+Carlos Benavides
+Pepe Guerra
+Braulio López
+Canario Luna | Washington Canario Luna
+Fata Delgado
+Alejandro Balbis
+Fer Vázquez
+Chacho Ramos
+Alberto Mastra
+Lágrima Ríos
+Nicolás Molina
+Fernando Santullo | Santullo
 
 ? carnaval-conjuntos | Nombrá un conjunto del Carnaval uruguayo (murga, parodistas, humoristas, lubolos o revista) | total=86
 Agarrate Catalina
@@ -715,6 +904,13 @@ Antimurga BCG | BCG
 Phonnyx
 La Milonga Nacional
 Los Mareados
+Dados Negros
+Nos Obstante Pecamos
+Los Gaby's | Gaby's
+La Soberana
+Las Cañas
+Mi Morena
+Zumbaé
 
 ? comida-uruguaya | Nombrá una comida bien uruguaya | total=90
 Asado
@@ -728,7 +924,7 @@ Empanadas | Empanada
 Milanesa napolitana | Napolitana
 Pascualina | Torta pascualina
 Chajá | Postre chajá
-Muzzarella | Muzza, Pizza muzzarella
+Muzzarella | Muzza, Pizza muzzarella, Pizza de muzzarella
 Dulce de leche
 Alfajor | Alfajores
 Ensalada rusa
@@ -775,6 +971,45 @@ Tostado | Sándwich caliente
 Chorizo
 Asado con cuero
 Faina de orilla
+Buñuelos
+Masini
+Medialunas
+Pan con grasa
+Torta de fiambre
+Pizza a la leña
+Revuelto Gramajo
+Chinchulines
+Molleja | Mollejas
+Riñón | Riñones
+Costillas
+Vacío
+Entraña
+Colita de cuadril
+Picaña
+Albóndigas
+Pollo al spiedo
+Croquetas
+Bombas de crema
+Isla flotante
+Flan con dulce de leche
+Budín de pan
+Rogel
+Bondiola al pan | Sándwich de bondiola
+Milanesa al pan
+Milanesa a caballo
+Canelones a la Rossini | Canelones
+Ravioles
+Polenta con tuco
+Dulce de membrillo
+Dulce de batata
+Bizcochos de grasa
+Cordero
+Tarta de jamón y queso
+Choto
+Tripa gorda
+Hamburguesa al pan
+Corvina
+Miniaturas
 ~ Mate
 
 ? palabras-uruguayas | Nombrá una palabra o expresión bien uruguaya | total=88
@@ -979,6 +1214,60 @@ Langosta
 Liebre
 Jabalí
 Ciervo axis
+Zorro gris
+Peludo
+Cuis
+Ciervo de los pantanos
+León marino
+Cascabel
+Rana criolla
+Ranita
+Coscoroba
+Carpintero
+Jote
+Gavilán
+Martineta
+Ostrero
+Garza mora
+Garcita blanca
+Federal
+Dragón
+Cardenal azul
+Músico
+Viudita
+Monterita
+Cabecita negra
+Junquero
+Leñatero
+Pato picazo
+Pato criollo
+Bandurria
+Cuervillo de cañada
+Tuquito
+Hurón menor
+Zorrino
+Vizcacha
+Puma
+Yaguareté
+Tortuga de río
+Morrocoyo
+Víbora de cristal
+Gecko
+Rana trepadora
+Sapito de Darwin
+Sapito de colores
+Sapo cururú
+Araña lobo
+Tarántula
+Escorpión
+Ciempiés
+Vinchuca
+Mosquito
+Avispa
+Abejorro
+Esperanza
+Tucura
+Chicharra
 
 ? pintores-uruguayos | Nombrá un pintor, escultor o artista plástico de Uruguay | total=85
 Joaquín Torres García | Torres García
@@ -1029,6 +1318,16 @@ Alfredo De Simone
 Vicente Martín
 Hugo Nantes
 Jorge Damiani
+Carmelo de Arzadun
+Milo Beretta
+Juan Manuel Ferrari
+Eduardo Yepes
+Cabrerita | Raúl Javiel Cabrera
+Águeda Dicancro
+José Pedro Costigliolo | Costigliolo
+María Freire
+Linda Kohen
+Lily Salvo
 
 ? proceres-uruguay | Nombrá un prócer o un personaje de la historia de Uruguay | total=88
 José Artigas | Artigas, José Gervasio Artigas
@@ -1081,6 +1380,28 @@ Timoteo Aparicio
 Lorenzo Latorre
 Máximo Santos
 Clotilde Luisi
+Francisco Antonio Maciel | Maciel
+Manuel Meléndez
+Atanasio Sierra
+Manuel Lavalleja
+Fray Benito Lamas
+José Ellauri
+Santiago Vázquez
+Lucas Obes
+José Enrique Rodó | Rodó
+Luis Batlle Berres
+Raúl Sendic
+Gabriel Terra
+Juan Idiarte Borda
+Julio Herrera y Obes
+María Eugenia Vaz Ferreira
+Carlos Vaz Ferreira
+Juan Zorrilla de San Martín | Zorrilla de San Martín
+Bernardina Fragoso
+Ana Monterroso
+Pedro Millán
+Juan Lindolfo Cuestas
+Basilio Muñoz
 
 ? lugares-montevideo | Nombrá un lugar emblemático de Montevideo | total=88
 Palacio Salvo | Salvo
@@ -1210,7 +1531,31 @@ Lago de Baygorria | Baygorria
 Embalse de Paso Severino | Paso Severino
 Río Santa Lucía Chico
 Río Tacuarembó Chico
-Arroyo Cuñapirú
+Arroyo Cuñapirú | Río Cuñapirú
+Arroyo Tres Árboles | Tres Árboles
+Río San Juan | San Juan
+Arroyo de las Vacas
+Arroyo Colla
+Arroyo Sarandí
+Arroyo Chuy
+Arroyo San Miguel
+Arroyo Corrales
+Arroyo Laureles
+Arroyo Itacumbú
+Río Yaguarí | Yaguarí
+Arroyo Caraguatá
+Arroyo Canelón Chico | Canelón Chico
+Arroyo Guaviyú | Guaviyú
+Arroyo Negro
+Arroyo Sauce
+Arroyo Don Esteban
+Arroyo Bequeló | Bequeló
+Arroyo Porongos | Porongos
+Arroyo Chamangá
+Arroyo Maciel
+Arroyo Timote
+Río Arapey Chico | Arapey Chico
+Laguna del Cisne
 
 ? carnaval-tipico | Nombrá algo típico del Carnaval uruguayo | total=86
 Murga | Murgas
@@ -1273,3 +1618,62 @@ Corso
 Mascarita | Mascaritas
 Carnaval de las Promesas
 Murga joven
+Tamboriles
+Escenario popular
+Despedida
+Bailarinas
+Abanderado
+Portaestandarte
+Estrella
+Medialuna
+Banderas
+Cuareim
+Ansina
+Vestuario
+Primer premio
+Liguilla
+Bombitas de agua | Bombitas
+Candomberos | Candombero
+Tamborileros | Tamborilero
+Tablado barrial
+Teatro de Verano Ramón Collazo
+Corso de barrio
+Escuelas de samba
+Carnaval de Artigas
+Choripán
+Chorizo al pan
+Tortas fritas
+Garrapiñada
+Agarrate Catalina
+Falta y Resto
+Diablos Verdes
+Los Saltimbanquis
+Momosapiens
+Zíngaros
+Sociedad Anónima
+C1080
+Yambo Kenia
+Antimurga BCG
+La Gran Muñeca
+Araca la Cana
+Curtidores de Hongos
+Contrafarsa
+Doña Bastarda
+Cayó la Cabra
+La Mojigata
+Queso Magro
+Asaltantes con Patente
+Reina de la Teja
+Momolandia
+Patos Cabreros
+Los Muchachos
+Bolsas de cotillón | Cotillón
+Antifaz
+Máscara
+Careta
+Pelucas | Peluca
+Purpurina | Brillantina
+Bailarín de candombe
+Desfile de escuelas de samba
+Baile de carnaval
+Corso infantil

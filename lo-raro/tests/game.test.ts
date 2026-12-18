@@ -18,6 +18,18 @@ import { enforceRateLimit } from '@/server/ratelimit';
 import { MemoryStore } from '@/server/store/memory';
 import { createSql, PostgresStore } from '@/server/store/postgres';
 import type { Store } from '@/server/store/types';
+import type { AnswerPayload, PracticeAnswerPayload } from '@/lib/api-types';
+
+/** El intento cerró la pregunta (no fue un «seguí probando»). */
+function closed<T extends AnswerPayload | PracticeAnswerPayload>(r: T): Extract<T, { type: 'result' }> {
+  if (r.type !== 'result') throw new Error(`se esperaba un resultado y vino: ${JSON.stringify(r)}`);
+  return r as Extract<T, { type: 'result' }>;
+}
+
+function retried<T extends AnswerPayload | PracticeAnswerPayload>(r: T): Extract<T, { type: 'retry' }> {
+  if (r.type !== 'retry') throw new Error(`se esperaba «seguí probando» y vino: ${JSON.stringify(r)}`);
+  return r as Extract<T, { type: 'retry' }>;
+}
 
 // 12:00 en Montevideo del día 1 (lanzamiento).
 const T0 = new Date('2026-12-18T15:00:00Z');
@@ -78,7 +90,9 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       const n = await nextQuestion(store, player, { now: new Date(t) });
       expect(n.type).toBe('question');
       t += 3000;
-      await submitAnswer(store, player, i, answers[i] ?? '', new Date(t));
+      const r = await submitAnswer(store, player, i, answers[i] ?? '', new Date(t));
+      // Si no la toma, se pasa (para no esperar la mecha).
+      if (r.type === 'retry') await submitAnswer(store, player, i, '', new Date(t), { pass: true });
       t += 1000;
     }
     return new Date(t);
@@ -108,28 +122,21 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       expect(again.type === 'question' && again.question.remainingMs).toBe(LIMIT - 10_000);
     });
 
-    it('puntúa una respuesta válida, tolera tipeo y rechaza una inválida', async () => {
+    it('puntúa una respuesta válida', async () => {
       await nextQuestion(store, pid('p1'), { now: T0 });
-      const a = await submitAnswer(store, pid('p1'), 0, 'oro', at(2000));
+      const a = closed(await submitAnswer(store, pid('p1'), 0, 'oro', at(2000)));
       expect(a.result.valid).toBe(true);
       expect(a.result.answerText).toBe('Oro');
       expect(a.result.points).toBeGreaterThan(0);
       expect(a.score).toBe(a.result.points);
-
-      await nextQuestion(store, pid('p1'), { now: at(3000) });
-      const b = await submitAnswer(store, pid('p1'), 1, 'una cerveza que no existe', at(5000));
-      expect(b.result.valid).toBe(false);
-      expect(b.result.points).toBe(0);
-      expect(b.result.level).toBe(0);
-      expect(b.score).toBe(a.score);
     });
 
     it('no acepta responder otra pregunta ni volver a puntuar una ya respondida', async () => {
       await nextQuestion(store, pid('p1'), { now: T0 });
       await expectHttp(submitAnswer(store, pid('p1'), 3, 'Oro', at(1000)), 409);
-      const first = await submitAnswer(store, pid('p1'), 0, 'Oro', at(1000));
+      const first = closed(await submitAnswer(store, pid('p1'), 0, 'Oro', at(1000)));
       // Reintento (se cortó internet): devuelve lo mismo, no suma dos veces.
-      const replay = await submitAnswer(store, pid('p1'), 0, 'Diamante', at(1500));
+      const replay = closed(await submitAnswer(store, pid('p1'), 0, 'Diamante', at(1500)));
       expect(replay.result.answerText).toBe('Oro');
       expect(replay.score).toBe(first.score);
       // No se puede responder sin pedir la pregunta.
@@ -138,14 +145,14 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
 
     it('una respuesta que llega tarde vale 0', async () => {
       await nextQuestion(store, pid('p1'), { now: T0 });
-      const late = await submitAnswer(store, pid('p1'), 0, 'Oro', at(LIMIT + RULES.graceMs + 1));
+      const late = closed(await submitAnswer(store, pid('p1'), 0, 'Oro', at(LIMIT + RULES.graceMs + 1)));
       expect(late.result.timedOut).toBe(true);
       expect(late.result.points).toBe(0);
     });
 
     it('dentro del margen de gracia todavía cuenta', async () => {
       await nextQuestion(store, pid('p1'), { now: T0 });
-      const r = await submitAnswer(store, pid('p1'), 0, 'Oro', at(LIMIT + RULES.graceMs - 100));
+      const r = closed(await submitAnswer(store, pid('p1'), 0, 'Oro', at(LIMIT + RULES.graceMs - 100)));
       expect(r.result.timedOut).toBe(false);
       expect(r.result.points).toBeGreaterThan(0);
     });
@@ -168,7 +175,7 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       const n = await nextQuestion(store, pid('p1'), { now: end });
       expect(n.type).toBe('finished');
       // Reenviar una respuesta ya guardada devuelve lo guardado: no se puede cambiar ni sumar.
-      const replay = await submitAnswer(store, pid('p1'), 0, 'Carbón', end);
+      const replay = closed(await submitAnswer(store, pid('p1'), 0, 'Carbón', end));
       expect(replay.result.answerText).toBe('Oro');
       expect(replay.score).toBe(today.score);
     });
@@ -185,7 +192,7 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       const estimated: boolean[] = [];
       for (let p = 0; p < 80; p++) {
         await nextQuestion(store, pid(`p${p}`), { now: T0 });
-        const r = await submitAnswer(store, pid(`p${p}`), 0, 'Oro', at(1000));
+        const r = closed(await submitAnswer(store, pid(`p${p}`), 0, 'Oro', at(1000)));
         if (first === null) first = r.result.points;
         last = r.result.points;
         estimated.push(Boolean(r.result.estimated));
@@ -195,7 +202,7 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       expect(estimated.slice(RARITY.priorWeight).some(Boolean)).toBe(false);
       // El que dice algo rarísimo sigue sacando lo máximo.
       await nextQuestion(store, pid('raro'), { now: T0 });
-      const rare = await submitAnswer(store, pid('raro'), 0, 'Brújula', at(1000));
+      const rare = closed(await submitAnswer(store, pid('raro'), 0, 'Brújula', at(1000)));
       expect(last).toBe(10); // Barro: todos dijeron lo mismo
       expect(first).toBeLessThanOrEqual(15);
       expect(rare.result.points).toBe(100);
@@ -221,6 +228,86 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
     });
   });
 
+  describe('reintentos', () => {
+    it('si no está en la lista, avisa y la pregunta sigue abierta', async () => {
+      await nextQuestion(store, pid('p1'), { now: T0 });
+      const miss = retried(await submitAnswer(store, pid('p1'), 0, 'una cosa que no existe', at(2000)));
+      expect(miss.suggestion).toBeNull();
+      expect(miss.raw).toBe('una cosa que no existe');
+      expect(miss.score).toBe(0);
+      // Sigue siendo la misma pregunta, con el mismo reloj.
+      const again = await nextQuestion(store, pid('p1'), { now: at(4000) });
+      expect(again.type === 'question' && again.question.index).toBe(0);
+      expect(again.type === 'question' && again.question.remainingMs).toBe(LIMIT - 4000);
+      // Y se puede acertar después.
+      const hit = closed(await submitAnswer(store, pid('p1'), 0, 'Oro', at(6000)));
+      expect(hit.result.answerText).toBe('Oro');
+      expect(hit.result.raw).toBe('Oro');
+      expect(hit.score).toBe(hit.result.points);
+      // El intento fallido queda anotado para el panel admin; el acierto cuenta una sola vez.
+      const stats = await store.getDayStats('2026-12-18');
+      expect(stats.players.get(0)).toBe(1);
+      expect((await store.getRejected('2026-12-18', 10)).map((r) => r.normalized)).toContain('una cosa que no existe');
+    });
+
+    it('si se parece a una válida, pregunta «¿Quisiste decir…?» sin gastar la pregunta', async () => {
+      await nextQuestion(store, pid('p1'), { now: T0 });
+      await submitAnswer(store, pid('p1'), 0, 'Oro', at(1000));
+      await nextQuestion(store, pid('p1'), { now: at(2000) });
+      const typo = retried(await submitAnswer(store, pid('p1'), 1, 'Plisen', at(3000)));
+      expect(typo.suggestion).toBe('Pilsen');
+      const yes = closed(await submitAnswer(store, pid('p1'), 1, typo.suggestion!, at(4000)));
+      expect(yes.result.answerText).toBe('Pilsen');
+      expect(yes.result.fuzzy).toBe(false);
+    });
+
+    it('plural o letra repetida: es la misma palabra, la toma sin preguntar', async () => {
+      await nextQuestion(store, pid('p1'), { now: T0 });
+      const r = closed(await submitAnswer(store, pid('p1'), 0, 'diamantes', at(1000)));
+      expect(r.result.answerText).toBe('Diamante');
+    });
+
+    it('cuando se acaba la mecha: la parecida vale, lo que no está en la lista no', async () => {
+      await nextQuestion(store, pid('a'), { now: T0 });
+      const typo = closed(await submitAnswer(store, pid('a'), 0, 'Diamnte', at(LIMIT), { final: true }));
+      expect(typo.result.answerText).toBe('Diamante');
+      expect(typo.result.fuzzy).toBe(true);
+
+      await nextQuestion(store, pid('b'), { now: T0 });
+      const miss = closed(await submitAnswer(store, pid('b'), 0, 'zzzz', at(LIMIT - 500), { final: true }));
+      expect(miss.result.points).toBe(0);
+      expect(miss.result.timedOut).toBe(true);
+      expect(miss.result.raw).toBe('zzzz');
+
+      // Aunque el cliente no avise, pasado el tiempo ya no hay reintento.
+      await nextQuestion(store, pid('c'), { now: T0 });
+      const late = closed(await submitAnswer(store, pid('c'), 0, 'zzzz', at(LIMIT + 1000)));
+      expect(late.result.timedOut).toBe(true);
+
+      await nextQuestion(store, pid('d'), { now: T0 });
+      const empty = closed(await submitAnswer(store, pid('d'), 0, '', at(LIMIT), { final: true }));
+      expect(empty.result.raw).toBe('');
+      expect(empty.result.timedOut).toBe(true);
+    });
+
+    it('pasar cierra la pregunta con 0 y no cuenta como «se te acabó el tiempo»', async () => {
+      await nextQuestion(store, pid('p1'), { now: T0 });
+      const r = closed(await submitAnswer(store, pid('p1'), 0, 'lo que sea', at(3000), { pass: true }));
+      expect(r.result.points).toBe(0);
+      expect(r.result.raw).toBe('');
+      expect(r.result.timedOut).toBe(false);
+      const n = await nextQuestion(store, pid('p1'), { now: at(4000) });
+      expect(n.type === 'question' && n.question.index).toBe(1);
+    });
+
+    it('un texto vacío antes de tiempo no gasta la pregunta', async () => {
+      await nextQuestion(store, pid('p1'), { now: T0 });
+      retried(await submitAnswer(store, pid('p1'), 0, '   ', at(1000)));
+      const n = await nextQuestion(store, pid('p1'), { now: at(2000) });
+      expect(n.type === 'question' && n.question.index).toBe(0);
+    });
+  });
+
   describe('modo práctica', () => {
     it('solo días anteriores', async () => {
       expect(practiceDays(T0)).toEqual([]);
@@ -236,10 +323,15 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       const set = await practiceSet(store, '2026-12-18', tomorrow);
       expect(set.questions).toHaveLength(7);
       expect(JSON.stringify(set)).not.toContain('"answers"');
-      const r = await practiceAnswer(store, '2026-12-18', 0, 'Oro', tomorrow);
+      const { result: r } = closed(await practiceAnswer(store, '2026-12-18', 0, 'Oro', tomorrow));
       expect(r.valid).toBe(true);
       expect(r.players).toBe(2); // el que jugó + vos
       expect(r.sameCount).toBe(2);
+      // Igual que en el juego: lo que no está avisa y lo parecido sugiere.
+      expect(retried(await practiceAnswer(store, '2026-12-18', 1, 'zzzz', tomorrow)).suggestion).toBeNull();
+      expect(retried(await practiceAnswer(store, '2026-12-18', 1, 'Plisen', tomorrow)).suggestion).toBe('Pilsen');
+      const fin = closed(await practiceAnswer(store, '2026-12-18', 1, 'zzzz', tomorrow, { final: true }));
+      expect(fin.result.points).toBe(0);
       // No guarda nada.
       const stats = await store.getDayStats('2026-12-18');
       expect(stats.players.get(0)).toBe(1);

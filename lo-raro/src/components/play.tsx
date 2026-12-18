@@ -6,6 +6,7 @@ import type { AnswerResult } from '@/lib/api-types';
 import { categoryEmoji } from '@/lib/categories';
 import { formatInt, formatShare } from '@/lib/format';
 import { levelById, pointsToMeters } from '@/lib/levels';
+import { sfx } from '@/lib/client/sound';
 import { normalize } from '@/lib/normalize';
 import { CoreStrip } from './bits';
 import { FuseTimer } from './FuseTimer';
@@ -38,7 +39,17 @@ export function QuestionHeading({
   );
 }
 
-/** Pregunta en juego: enunciado, mecha y campo de respuesta. */
+/** Qué devuelve un intento: seguir probando (con o sin sugerencia) o pregunta cerrada. */
+export type AttemptOutcome = { type: 'retry'; raw: string; suggestion: string | null } | { type: 'closed' };
+export type AttemptFn = (text: string, opts?: { final?: boolean; pass?: boolean }) => Promise<AttemptOutcome>;
+
+/**
+ * Pregunta en juego: enunciado, mecha y campo de respuesta.
+ *
+ * Se puede probar varias veces mientras dure la mecha: si lo escrito no está en
+ * la lista, se avisa; si se parece a una válida, se pregunta «¿Quisiste decir…?».
+ * Al apagarse la mecha se manda lo que haya escrito como último intento.
+ */
 export function QuestionView({
   index,
   total,
@@ -47,8 +58,7 @@ export function QuestionView({
   deadline,
   limitMs,
   levels,
-  busy,
-  onSubmit,
+  onAttempt,
 }: {
   index: number;
   total: number;
@@ -57,21 +67,80 @@ export function QuestionView({
   deadline: number;
   limitMs: number;
   levels: (number | null)[];
-  busy: boolean;
-  onSubmit: (text: string) => void;
+  onAttempt: AttemptFn;
 }) {
   const [text, setText] = useState('');
-  const [sent, setSent] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const [suggestion, setSuggestion] = useState<{ raw: string; text: string } | null>(null);
+  const [tries, setTries] = useState<string[]>([]);
+  const [lastMiss, setLastMiss] = useState<{ raw: string; n: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Refs para que el fin de la mecha vea el estado de ahora (no el del render).
+  const live = useRef({ text: '', pending: false, closing: false, expired: false });
 
   useEffect(() => {
     inputRef.current?.focus({ preventScroll: true });
+    sfx.question();
   }, []);
 
-  function send(value: string) {
-    if (sent) return;
-    setSent(true);
-    onSubmit(value);
+  function focusInput(select: boolean) {
+    const el = inputRef.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    if (select) el.select();
+  }
+
+  function close(value: string, opts: { final?: boolean; pass?: boolean }) {
+    if (live.current.closing) return;
+    live.current.closing = true;
+    setClosing(true);
+    setSuggestion(null);
+    void onAttempt(value, opts);
+  }
+
+  async function attempt(value: string) {
+    const v = value.trim();
+    if (!v || live.current.pending || live.current.closing) return;
+    live.current.pending = true;
+    setPending(true);
+    setSuggestion(null);
+    const r = await onAttempt(v);
+    live.current.pending = false;
+    setPending(false);
+    if (r.type === 'closed') {
+      live.current.closing = true;
+      setClosing(true);
+      return;
+    }
+    // Se apagó la mecha mientras esperábamos: va lo que haya como último intento.
+    if (live.current.expired) return close(live.current.text, { final: true });
+    if (r.suggestion) {
+      setSuggestion({ raw: r.raw, text: r.suggestion });
+      sfx.suggest();
+    } else {
+      setTries((t) => [...t.filter((x) => x.toLowerCase() !== r.raw.toLowerCase()), r.raw].slice(-8));
+      setLastMiss((m) => ({ raw: r.raw, n: (m?.n ?? 0) + 1 }));
+      sfx.miss();
+      focusInput(true);
+      // Sacudón de «no» (sin volver a montar el campo, así no se cierra el teclado).
+      inputRef.current?.animate(
+        [0, -7, 6, -4, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+        { duration: 380, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)' },
+      );
+    }
+  }
+
+  function rejectSuggestion() {
+    if (!suggestion) return;
+    setTries((t) => [...t.filter((x) => x !== suggestion.raw), suggestion.raw].slice(-8));
+    setSuggestion(null);
+    focusInput(true);
+  }
+
+  function onExpire() {
+    live.current.expired = true;
+    if (!live.current.pending) close(live.current.text, { final: true });
   }
 
   return (
@@ -84,14 +153,14 @@ export function QuestionView({
       </div>
 
       <div className="mt-5">
-        <FuseTimer deadline={deadline} limitMs={limitMs} stopped={sent} onExpire={() => send(text)} />
+        <FuseTimer deadline={deadline} limitMs={limitMs} stopped={closing} onExpire={onExpire} />
       </div>
 
       <form
         className="mt-5 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          if (text.trim()) send(text);
+          void attempt(text);
         }}
       >
         <label htmlFor="respuesta" className="sr-only">
@@ -102,18 +171,30 @@ export function QuestionView({
           id="respuesta"
           name="respuesta"
           value={text}
-          onChange={(e) => setText(e.target.value)}
-          disabled={sent}
+          onChange={(e) => {
+            setText(e.target.value);
+            live.current.text = e.target.value;
+          }}
+          disabled={closing}
           maxLength={RULES.maxAnswerLength}
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
           enterKeyHint="send"
           placeholder="Escribí algo raro…"
-          className="min-w-0 flex-1 rounded-2xl border-2 border-seam bg-black/45 px-4 py-3.5 text-xl font-semibold text-bone placeholder:text-ash focus:border-lamp focus:outline-none disabled:opacity-60"
+          aria-invalid={Boolean(lastMiss && lastMiss.raw === text.trim())}
+          aria-describedby="intento"
+          className={`min-w-0 flex-1 rounded-2xl border-2 bg-black/45 px-4 py-3.5 text-xl font-semibold text-bone placeholder:text-ash focus:outline-none disabled:opacity-60 ${
+            lastMiss && lastMiss.raw === text.trim() ? 'border-fuse/80 focus:border-fuse' : 'border-seam focus:border-lamp'
+          }`}
         />
-        <button type="submit" className="btn-lamp shrink-0 px-4" disabled={sent || busy || !text.trim()} aria-label="Cavar">
-          {sent ? (
+        <button
+          type="submit"
+          className="btn-lamp shrink-0 px-4"
+          disabled={closing || pending || !text.trim()}
+          aria-label="Cavar"
+        >
+          {pending || closing ? (
             <span className="inline-block animate-shake" aria-hidden="true">
               ⛏️
             </span>
@@ -125,9 +206,60 @@ export function QuestionView({
           )}
         </button>
       </form>
-      <p className="mt-3 text-center text-xs text-ash">
-        {sent ? 'Cavando…' : 'Cuanto menos gente la diga, más hondo bajás.'}
-      </p>
+
+      <div id="intento" className="mt-3 min-h-[1.5rem]" aria-live="polite">
+        {suggestion ? (
+          <div className="animate-pop rounded-2xl border border-lamp/50 bg-lamp/10 p-3">
+            <p className="text-bone">
+              ¿Quisiste decir <b className="text-lamp">«{suggestion.text}»</b>?
+            </p>
+            <div className="mt-2.5 flex gap-2">
+              <button
+                type="button"
+                className="btn-lamp flex-1 px-3 py-2 text-base"
+                onClick={() => void attempt(suggestion.text)}
+                disabled={pending || closing}
+              >
+                Sí, esa
+              </button>
+              <button type="button" className="btn-ghost flex-1 px-3 py-2" onClick={rejectSuggestion} disabled={closing}>
+                No, otra
+              </button>
+            </div>
+          </div>
+        ) : lastMiss ? (
+          <p className="text-sm font-semibold text-ember">
+            «{lastMiss.raw}» no está en la lista. Probá con otra.
+          </p>
+        ) : (
+          <p className="text-center text-xs text-ash">
+            {closing ? 'Cavando…' : 'Si no está en la lista, podés seguir probando hasta que se apague la mecha.'}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <p className="min-w-0 text-xs text-ash">
+          {tries.length > 0 && (
+            <>
+              <span className="mr-1">Ya probaste:</span>
+              {tries.map((t) => (
+                <span key={t} className="mr-1 inline-block rounded-md bg-black/40 px-1.5 py-0.5 text-dust line-through decoration-fuse/70">
+                  {t}
+                </span>
+              ))}
+            </>
+          )}
+        </p>
+        <button
+          type="button"
+          className="btn-ghost shrink-0 px-3 py-1.5 text-sm"
+          onClick={() => close('', { pass: true })}
+          disabled={closing || pending}
+        >
+          Pasar ⏭
+        </button>
+      </div>
     </section>
   );
 }
@@ -166,10 +298,13 @@ export function FeedbackCard({
     if (!sameWords(result.raw, result.answerText)) detail = `Escribiste «${result.raw}» y te la tomamos.`;
   } else if (result.timedOut && !result.raw) {
     headline = '¡Pum! Se apagó la mecha';
-    detail = 'No llegaste a mandar nada.';
+    detail = 'No llegaste a cavar nada en esta.';
   } else if (result.timedOut) {
-    headline = 'Llegó tarde';
-    detail = `«${result.raw}» llegó cuando la mecha ya había explotado.`;
+    headline = '¡Pum! Se apagó la mecha';
+    detail = `Lo último que escribiste, «${result.raw}», no sumó.`;
+  } else if (!result.raw) {
+    headline = 'Pasaste de largo';
+    detail = 'En esta no cavaste nada. A la próxima.';
   } else {
     headline = `«${result.raw}»`;
     detail = 'Esa no está en la lista de respuestas válidas.';
@@ -209,20 +344,23 @@ export function FeedbackCard({
 
       <p className="mt-4 break-words text-xl font-bold text-bone">{headline}</p>
       {detail && <p className="mt-1 text-sm text-dust">{detail}</p>}
-      <p className="mt-2 text-sm text-dust">
-        {result.valid && result.share !== null && result.estimated ? (
-          <>
-            Rareza estimada: <b className="text-bone">{approx(formatShare(result.share))}</b> (todavía jugó poca gente
-            hoy). {info.blurb}
-          </>
-        ) : result.valid && result.share !== null ? (
-          <>
-            Rareza: la dio el <b className="text-bone">{formatShare(result.share)}</b> de los mineros. {info.blurb}
-          </>
-        ) : (
-          info.blurb
-        )}
-      </p>
+      {/* Sin respuesta válida, el detalle de arriba ya explica qué pasó. */}
+      {result.valid && (
+        <p className="mt-2 text-sm text-dust">
+          {result.share !== null && result.estimated ? (
+            <>
+              Rareza estimada: <b className="text-bone">{approx(formatShare(result.share))}</b> (todavía jugó poca gente
+              hoy). {info.blurb}
+            </>
+          ) : result.share !== null ? (
+            <>
+              Rareza: la dio el <b className="text-bone">{formatShare(result.share)}</b> de los mineros. {info.blurb}
+            </>
+          ) : (
+            info.blurb
+          )}
+        </p>
+      )}
       {note && <p className="mt-2 text-xs text-ash">{note}</p>}
 
       <button ref={btnRef} type="button" className="btn-lamp mt-5 w-full" onClick={onNext} disabled={busy}>

@@ -118,7 +118,7 @@ Hans Topo | Hans Moleman, Juan Topo
 Lionel Hutz
 Gil
 Cletus
-Tony el Gordo | Fat Tony
+Tony el Gordo | Fat Tony, Gordo Tony
 Serpiente | Snake
 Kang y Kodos | Kang, Kodos
 Profesor Frink | Frink
@@ -153,6 +153,49 @@ Ruth Powers
 Agnes Skinner | Madre de Skinner
 Squeaky Voiced Teen | Adolescente de Voz Chillona
 Plopper | Spider-Cerdo, Cerdo Araña
+Brandine
+Lewis
+Hombre Abejorro
+Capitán McCallister | El capitán
+Cookie Kwan
+Lindsey Naegle
+Allison Taylor
+Lurleen Lumpkin
+Mindy Simmons
+Frank Grimes | Grimey
+Hank Scorpio
+Johnny Tightlips
+Sanjay
+Hombre Radioactivo
+Fallout Boy
+Poochie
+Roger Meyers Jr.
+Jacqueline Bouvier
+Hugo Simpson
+Señor Bergstrom
+Señorita Hoover | Elizabeth Hoover
+Chef Luigi | Luigi
+Akira
+Sideshow Mel | Mel
+Artie Ziff
+Larry Burns
+Señora Muntz
+Gabbo
+Ling
+Zia Simpson
+Amber
+Sr. Teeny
+Princesa Penélope
+Rich Texan | Texano rico
+Drederick Tatum
+Gavin
+Wiseguy
+Bleeding Gums Murphy | Encías Sangrantes Murphy
+Jebediah Springfield
+Mapple | Steve Mobbs
+Ms. Botz | Niñera Bandida
+Shary Bobbins
+Dr. Marvin Monroe
 ~ Peter Griffin, Stewie, Bob Esponja
 
 ? personajes-harry-potter | Nombrá un personaje de Harry Potter | total=92
@@ -808,6 +851,12 @@ Malicha
 Doña Nachita
 Doña Nieves
 El Chanfle
+Peterete
+Los Caquitos
+Los Chifladitos
+Vicente Chambón
+Racatán
+Pirata Alma Negra | Alma Negra
 ~ Chespirito, Roberto Gómez Bolaños, Carlos Villagrán, Ramón Valdés
 
 ? personajes-disney | Nombrá un personaje de una película animada de Disney (sin contar Pixar) | total=90
@@ -987,9 +1036,22 @@ Polari
 Fawful
 Bowletta
 Captain Toad | Capitán Toad
-Baby Mario
-Baby Luigi
+Baby Mario | Bebé Mario
+Baby Luigi | Bebé Luigi
 Rey Bob-omb | King Bob-omb
+Koopalings
+Magikoopa
+Whomp
+Bebé Peach | Baby Peach
+Mario de metal | Metal Mario
+Dry Bowser
+Pianta
+Shadow Mario | Mario Sombra
+Tatanga
+Wart
+King K. Rool
+Polterpup
+Lubba
 ~ Link, Zelda, Sonic, Pac-Man, Kirby, Pikachu
 
 ? cuentos-clasicos | Nombrá un cuento infantil clásico | total=88
@@ -1044,7 +1106,7 @@ El Paso del Yabebirí
 Los Cisnes Salvajes
 Barba Azul
 Piel de Asno
-El Zapatero y los Duendes
+El Zapatero y los Duendes | Los duendes y el zapatero
 Blancanieves y Rosarroja
 Las Doce Princesas Bailarinas | Los Doce Príncipes Bailarines
 La Sopa de Piedra
@@ -1058,6 +1120,53 @@ Heidi
 Juan sin Miedo
 El Enano Saltarín
 Los Siete Cuervos
+Blancanieves y Rosa Roja
+Los zapatos rojos
+La gallinita roja
+Los seis cisnes
+Las hadas
+Riquete el del copete
+El sastrecillo valiente
+El ruiseñor y la rosa
+El libro de la selva
+Garbancito
+Los viajes de Gulliver
+El cascanueces
+El hombre de jengibre | Hombre de jengibre
+El enano narizotas
+La olla mágica
+La pastora y el deshollinador
+El abeto
+La campesina lista
+Hans el erizo
+La mesa, el asno y el bastón
+Las tres plumas
+El agua de la vida
+El pájaro de oro
+Los tres pelos de oro del diablo
+El ganso de oro
+La serpiente blanca
+La bola de cristal
+Los cuentos de las mil y una noches | Las mil y una noches
+El sapo y la princesa
+Tío Tigre y Tío Conejo
+El burro flautista | El burrito y la flauta
+Ratoncito Pérez
+Cuento de la buena pipa
+La zorra y el cuervo
+El perro y su reflejo
+Los dos amigos y el oso
+El pescador y su mujer
+El viento en los sauces
+Winnie the Pooh
+Pippi Calzaslargas
+Nils Holgersson
+Bambi
+El conejo de terciopelo
+Donde viven los monstruos
+El grúfalo
+La oruga muy hambrienta
+Los tres bandidos
 ~ Harry Potter, Shrek, Frozen
 
 ? historietas | Nombrá una historieta o tira cómica (que no sea de superhéroes) | total=88
@@ -1265,7 +1374,7 @@ Zurg | Emperador Zurg
 Forky
 Gabby Gabby
 Duke Caboom
-Ducky
+Ducky | Ducky y Bunny
 Bunny
 Giggle McDimples
 Trixie
@@ -1289,7 +1398,7 @@ Twitch
 Stretch
 Hannah
 Combat Carl
-Cabeza de Bebé | Babyface
+Cabeza de Bebé | Babyface, Bebé araña
 Mono de los Platillos | Mono
 Señor Tiburón
 Monos de Barril | Barril de Monos
@@ -1298,6 +1407,15 @@ Mamá de Andy
 Harmony
 Benson
 Tour Guide Barbie
+Teléfono parlanchín | Chatter Telephone
+Señor Púas | Mr. Pricklepants
+Guisantes | Peas-in-a-Pod
+RC
+Rocky Gibraltar
+Buster
+Izzy Hawthorne
+Sox
+Mutantes
 ~ Nemo, Rayo McQueen, Sulley, Mike Wazowski, Wall-E
 
 ? actores-rioplatenses | Nombrá un actor o una actriz de Argentina o de Uruguay | total=90
@@ -1548,7 +1666,7 @@ Thundercats
 He-Man
 Transformers
 Las Tortugas Ninja | Tortugas Ninja
-Gárgolas
+Gárgolas | Gargoyles
 X-Men
 Batman: La Serie Animada
 Liga de la Justicia
@@ -1600,6 +1718,108 @@ El Show de Ren y Stimpy | Ren y Stimpy
 Clarence
 Over the Garden Wall
 Arcane
+Soy la Ardilla
+Danny Phantom
+La leyenda de Korra
+Bob el constructor
+Caillou
+Arthur
+Franklin
+Clifford
+La casa de Mickey Mouse
+Doctora Juguetes
+Escandalosos
+Los Cazafantasmas
+Garfield
+Betty Boop
+Los osos Gummi
+Chip y Dale
+Patoaventuras | DuckTales
+La pequeña Lulú
+El rey de la colina | King of the Hill
+American Dad
+Desencanto
+Castlevania
+Invencible | Invincible
+Hazbin Hotel
+El Chavo animado
+Hijitus
+Las aventuras de Tintín | Tintín
+Astérix
+Lucky Luke
+Carmen Sandiego
+Capitán Planeta
+Los Fruittis
+David el gnomo
+La abeja Maya
+Inuyasha
+Ranma ½ | Ranma
+Evangelion
+Kimetsu no Yaiba | Demon Slayer
+Jujutsu Kaisen
+My Hero Academia | Boku no Hero
+One Punch Man
+Bleach
+Fullmetal Alchemist
+Cowboy Bebop
+Detective Conan
+Shin Chan
+Astroboy
+Kimba
+Super Ratón
+Spider-Man
+Superamigos
+Batman del futuro
+Freakazoid
+Dragones: jinetes de Berk
+Aaahh!!! Monstruos
+La vida moderna de Rocko | Rocko
+Invasor Zim
+Mucha Lucha
+Las sombrías aventuras de Billy y Mandy | Billy y Mandy
+Samurai Jack
+El campamento de Lazlo
+Kick Buttowski
+Atomic Betty
+Totally Spies | Spies
+Código Lyoko
+W.I.T.C.H.
+Winx
+Recess | La pandilla
+Pepper Ann
+Lilo y Stitch
+Kuzco
+Hércules
+Timón y Pumba
+Aladdín
+Bonkers
+Darkwing Duck
+Goof Troop | La tropa Goofy
+The Owl House | La casa búho
+Amphibia
+Star vs. las fuerzas del mal
+Los Green en la gran ciudad
+Kipo
+Voltron
+She-Ra
+Bravestarr
+Halcones galácticos
+Visionarios
+COPS
+G.I. Joe
+M.A.S.K.
+Jem
+Mi pequeño pony
+Rainbow Brite
+Strawberry Shortcake | Frutillita
+Las Trillizas | Las tres mellizas
+Oggy y las cucarachas
+Larva
+Shaun el cordero
+Wallace y Gromit
+Pingu
+Los Moomin
+Barbapapá
 ~ Plaza Sésamo, Chiquititas, Los Power Rangers
 
 ? senor-anillos | Nombrá un personaje de El Señor de los Anillos o de El Hobbit | total=88
@@ -1704,19 +1924,19 @@ Gallo Claudio | Foghorn Leghorn
 Marvin el Marciano | Marvin
 Lola Bunny | Lola
 Abuelita | Granny
-Michigan J. Frog | La Rana Cantante
+Michigan J. Frog | La Rana Cantante, Rana Michigan
 Gossamer
-Henery Hawk | Pollito Henery
-Perro Barnyard | Barnyard Dawg
+Henery Hawk | Pollito Henery, Henery el halcón, Pollito halcón
+Perro Barnyard | Barnyard Dawg, Perro del corral
 Héctor | Héctor el Bulldog
 Marc Antony
 Pussyfoot
-Ralph Wolf
-Sam Sheepdog
+Ralph Wolf | Ralph el lobo
+Sam Sheepdog | Sam el perro ovejero, Perro ovejero
 Beaky Buzzard
 Cecil la Tortuga | Cecil
 Hubie y Bertie
-Charlie Dog
+Charlie Dog | Charlie el perro
 Slowpoke Rodríguez
 Bruja Hazel | Witch Hazel
 Pete Puma
@@ -1733,4 +1953,11 @@ Bosko
 Penelope Pussycat | Penélope
 Instant Martians
 Cool Cat
+Claude el gato | Claude Cat
+Melissa Duck
+Tasmania la diablesa | She-Devil
+Toro el toro
+Merlin el ratón mágico
+Baby Looney Tunes
+Tiny Toons | Buster Bunny, Babs Bunny, Plucky Duck
 ~ Mickey Mouse, Pato Donald, Tom, Jerry, Pájaro Loco, Pantera Rosa

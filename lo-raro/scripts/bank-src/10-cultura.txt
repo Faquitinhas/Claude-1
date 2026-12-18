@@ -441,6 +441,108 @@ Escocés
 Criollo haitiano
 Papiamento
 Guaraní jopara | Jopara
+Telugu
+Maratí
+Gujarati
+Azerí
+Birmano
+Laosiano | Lao
+Jemer | Camboyano
+Igbo
+Xhosa
+Malgache
+Wayuunaiki
+Charrúa
+Gaélico escocés
+Asturiano
+Aragonés
+Valenciano
+Luxemburgués
+Inuktitut
+Cherokee
+Navajo
+Hawaiano
+Maorí
+Samoano
+Tongano
+Fiyiano
+Groenlandés
+Feroés
+Sami
+Tártaro
+Checheno
+Uigur
+Dari
+Tayiko
+Turcomano
+Kirguís
+Cingalés
+Nepalí
+Malayalam
+Kannada
+Odia
+Asamés
+Sindi
+Cachemir
+Hmong
+Javanés
+Sundanés
+Cebuano
+Ilocano
+Wolof
+Fula
+Lingala
+Kinyarwanda
+Kirundi
+Shona
+Setsuana
+Sesoto
+Tigriña
+Oromo
+Bereber | Amazigh
+Egipcio antiguo
+Acadio
+Sumerio
+Hitita
+Etrusco
+Gótico
+Nórdico antiguo
+Inglés antiguo
+Bosnio
+Friulano
+Ladino | Judeoespañol
+Bable
+Extremeño
+Leonés
+Mirandés
+Aranés
+Silbo gomero
+Spanglish
+Créole
+Pidgin
+Tok Pisin
+Bislama
+Chamorro
+Rapanui
+Tehuelche
+Qom | Toba
+Wichí
+Mbyá
+Ese ejja
+Kichwa
+Zapoteco
+Mixteco
+Otomí
+Purépecha
+Tzotzil
+Tzeltal
+K'iche'
+Kaqchikel
+Garífuna
+Miskito
+Arahuaco
+Taíno
+Lenca
 ~ Klingon, Élfico, Braille, Lunfardo, Morse, Código Morse
 
 ? personajes-literarios | Nombrá un personaje de la literatura (de un libro) | total=90

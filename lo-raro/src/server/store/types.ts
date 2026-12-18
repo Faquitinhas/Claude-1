@@ -73,6 +73,8 @@ export interface PlayTx {
   getCounts(qIndex: number, answerId: string | null): Promise<{ players: number; count: number }>;
   getAnswer(qIndex: number): Promise<AnswerRow | null>;
   markServed(at: Date): Promise<void>;
+  /** Anota un intento que no está en la lista (para el panel admin). No toca la partida. */
+  noteRejected(qIndex: number, normalized: string): Promise<void>;
   /** Inserta la respuesta, suma contadores y avanza la partida. */
   recordAnswer(
     answer: NewAnswer,

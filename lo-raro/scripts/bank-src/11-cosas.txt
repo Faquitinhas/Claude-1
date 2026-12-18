@@ -114,7 +114,7 @@ Mazo | Maceta
 Gato | Gato hidráulico, Crique
 Motosierra
 Machete
-Atornillador | Atornillador eléctrico
+Atornillador | Atornillador eléctrico, Destornillador eléctrico
 Cepillo de carpintero | Garlopa
 Tester | Multímetro, Téster
 Plomada
@@ -145,6 +145,33 @@ Hidrolavadora
 Ingletadora
 Torno
 Lezna
+Pinza de punta
+Escalera
+Fratacho
+Balde
+Pistola de calor
+Router | Fresadora
+Llana dentada
+Pistola de pintar
+Rotomartillo
+Buscapolo
+Pelacables
+Crimpeadora
+Linterna
+Llave de cruz
+Cortafierro
+Cizalla
+Sierra de calar
+Granete
+Barreno
+Broca | Mecha
+Taladro percutor
+Escalera de mano
+Pala ancha
+Cavadora
+Horquilla
+Regadera
+Manguera
 
 ? transporte | Nombrá un medio de transporte | total=92
 Auto | Coche, Automóvil
@@ -209,6 +236,32 @@ Platillo volador | Ovni, Plato volador
 Monociclo
 Segway
 Tándem
+Carruaje
+Ascensor
+Escalera mecánica
+Uber
+Patrullero
+Camión de bomberos
+Grúa
+Casa rodante | Motorhome
+Minivan
+Combi
+Tren bala
+Monorriel
+Hidroavión
+Planeador
+Gabarra
+Remolcador
+Carguero
+Portaaviones
+Piragua
+Calesa
+Zorra
+Diligencia
+Jet privado
+Ómnibus de dos pisos
+Camión cisterna
+Carrito de golf
 
 ? profesiones | Nombrá una profesión u oficio | total=92 | arranque=plana
 Médico | Médica, Doctor, Doctora
@@ -312,6 +365,83 @@ Apicultor
 Leñador
 Detective
 Despachante
+Recepcionista
+Marinero
+Fiscal
+Investigador
+Intérprete
+Cirujano
+Pediatra
+Tapicero
+Pintor de obra
+Guardavidas | Salvavidas
+Cuidacoches
+Feriante
+Quiosquero
+Cardiólogo
+Ginecólogo
+Oftalmólogo
+Óptico
+Psicopedagogo
+Maestro de jardín | Maestra jardinera
+Profesor de educación física
+Entrenador | Director técnico
+Deportista
+Influencer
+Youtuber
+Streamer
+Community manager
+Publicista
+Gerente
+Empresario
+Administrativo
+Rematador
+Martillero
+Inmobiliario
+Corredor de bolsa
+Banquero
+Monja
+Pastor
+Rabino
+Político
+Diputado
+Senador
+Presidente
+Diplomático
+Embajador
+Bombero forestal
+Guardabosques
+Meteorólogo
+Paleontólogo
+Antropólogo
+Lechero
+Heladero
+Pastelero | Repostero
+Barman | Bartender
+Sommelier
+Carpintero naval
+Estibador
+Camionero
+Ferroviario | Maquinista
+Herrador
+Domador
+Esquilador
+Malabarista
+Locutor
+Conductor de televisión | Presentador
+Productor
+Director de cine
+Guionista
+Editor
+Ilustrador
+Dibujante
+Escultor
+Tatuador
+Maquillador
+Manicura
+Masajista
+Empleada doméstica
+Chef pastelero
 
 ? ropa | Nombrá una prenda de ropa | total=92
 Pantalón | Pantalones
@@ -382,6 +512,33 @@ Uniforme
 Capucha
 Bandana
 Polainas | Calentadores
+Polera | Cuello de tortuga
+Chaqueta de cuero | Campera de cuero
+Ruana
+Corsé
+Pasamontañas
+Orejeras
+Chaqué
+Sari
+Babero
+Ojotas
+Zapatillas
+Zapatos
+Botas
+Sandalias
+Mitones
+Pantalón cargo | Cargo
+Palazzo
+Capri
+Jumper
+Saco sport
+Campera inflable
+Polar
+Térmica | Camiseta térmica
+Bucanera
+Kaftán
+Tutú
+Leotardo | Malla de ballet
 
 ? muebles | Nombrá un mueble
 Silla
@@ -438,6 +595,27 @@ Recibidor
 Secreter
 Camilla
 Caballete
+Chaise longue
+Zapatero
+Archivero | Archivador
+Secretaire
+Poltrona
+Despensa
+Locker
+Mesa plegable
+Cama marinera
+Mesa de comedor
+Mesa extensible
+Silla de oficina | Silla giratoria
+Taquilla
+Cama nido
+Cama king | Cama matrimonial
+Cama de una plaza
+Banco de cocina
+Isla de cocina
+Coqueta
+Platero
+Trinchante
 
 ? electrodomesticos | Nombrá un electrodoméstico | total=90
 Heladera | Refrigerador, Nevera, Refrigeradora
@@ -497,6 +675,26 @@ Parrilla eléctrica
 Vaporera
 Lavasecarropas | Lavasecadora
 Frigobar | Minibar
+Equipo de audio
+Máquina de pasta
+Depiladora
+Cortadora de pelo
+Panel calefactor
+Hidrolavadora
+Cortadora de césped | Cortadora de pasto
+Pochoclera
+Máquina de helado
+Placa de inducción
+Grill eléctrico
+Cafetera de cápsulas | Nespresso
+Molinillo de café
+Cuchillo eléctrico
+Abrelatas eléctrico
+Selladora al vacío
+Deshidratador
+Manta eléctrica
+Vaporizador de ropa
+Olla a presión eléctrica | Olla programable
 
 ? playa | Nombrá algo para llevar a la playa | total=88 | arranque=plana
 Sombrilla | Parasol
@@ -525,7 +723,7 @@ Sándwiches | Sándwich, Sanguches, Refuerzos
 Fruta | Frutas
 Parlante | Parlante bluetooth
 Celular | Teléfono
-Bolso | Bolsa
+Bolso | Bolsa, Bolsa de playa
 Refresco | Refrescos, Gaseosa
 Cerveza
 Flotador | Salvavidas, Inflable
@@ -562,6 +760,40 @@ Botiquín
 Colchoneta | Colchoneta inflable
 Papas fritas | Papitas
 Abanico
+Moldes de arena
+Kayak
+Sombrero de paja
+Aloe vera
+Bebidas
+Mosquitero
+Mesa plegable
+Paravientos
+Sombrilla de playa
+Gazebo
+Viseras
+Remera
+Short
+Buzo
+Campera
+Gotero
+Toallitas húmedas
+Agua mineral
+Botella
+Vaso
+Banana
+Churros
+Garrapiñada
+Choclo
+Raqueta
+Pelota de vóley
+Red de vóley
+Mazo de cartas
+Arena
+Conchillas
+Equipo de mate
+Parrillita
+Bolsa de residuos
+Documento
 
 ? juegos-infancia | Nombrá un juego de la infancia (de patio, de calle o de recreo) | total=86
 Escondida | Escondidas, Escondite, A las escondidas
@@ -606,7 +838,7 @@ Figuritas
 Tapitas
 Tejo
 Ring raje | Tocar timbre y correr
-Guerra de agua | Bombitas de agua, Globitos de agua
+Guerra de agua | Bombitas de agua, Globitos de agua, Guerra de bombitas
 Batalla naval
 Mímica | Dígalo con mímica
 Pelota paleta | Frontón
@@ -618,6 +850,28 @@ Subibaja | Sube y baja
 Calesita
 Twister
 Rescate
+Mancha agachada
+Mancha televisión | Mancha tele
+La farolera
+Un, dos, tres, pollito inglés | Pollito inglés, Un dos tres
+Zancos
+Balero
+Taba
+Cuarto oscuro
+Verdad o consecuencia | La botella
+Jugar a la mamá | La mamá
+Alerta
+Antón Pirulero
+Las cuatro esquinas | Esquinitas
+Juegos de palmas | Chocolate, Marinero que se fue a la mar
+Aro | Hula hula, Ula ula
+Patineta | Monopatín
+Andar en bici | Bicicleta
+Arroz con leche
+Delegado
+Mancha pelota
+Caballito
+Carretilla | Carrera de carretillas
 
 ? juegos-mesa | Nombrá un juego de mesa (de tablero, fichas o dados; las cartas no cuentan) | total=86
 Ajedrez
@@ -667,6 +921,31 @@ Senku | Solitario chino
 Stratego
 Mancala
 Shogi
+Othello | Reversi
+Azul
+Splendor
+Sorry
+Trouble
+Halma
+Senet
+Xiangqi | Ajedrez chino
+Scattergories | Basta
+Carrera de mente
+Cubilete
+Perudo | Dudo
+Hex
+Molino
+Gomoku | Pente
+Kerplunk
+Hipopótamos hambrientos | Hungry Hippos
+Lince
+Heroquest
+Terraforming Mars
+Wingspan
+Gloomhaven
+Hotel
+Gran Banco
+El Gran DT
 ~ Uno, Truco, Póker, Chinchón
 
 ? juegos-cartas | Nombrá un juego de cartas | total=86
@@ -706,6 +985,29 @@ Baccarat
 Whist
 Carta alta | Carta más alta
 Cuarenta
+Pumba
+FreeCell
+Pife
+Continental
+Monte
+Hearthstone
+Dobble
+Sushi Go
+Jungle Speed
+Presidente
+Cribbage
+Julepe
+Casita robada | Robar el montón
+Pocha
+Uno Flip
+Siete
+Rey de copas
+Chinchón con comodín
+Truco gallo
+Clabé
+Belote
+Solitario Klondike | Klondike
+Pasiansa
 ~ Generala, Ajedrez, Bingo
 
 ? colores | Nombrá un color | total=95 | arranque=plana
@@ -770,6 +1072,36 @@ Habano
 Topo | Gris topo
 Siena
 Ultramar | Azul ultramar
+Verde limón
+Azul eléctrico
+Azul francia
+Azul cielo
+Cerúleo
+Rubí
+Cereza
+Nude
+Avellana
+Caramelo
+Miel
+Berenjena
+Rosa chicle | Rosa fuerte
+Rosa viejo
+Menta
+Jade
+Pistacho
+Topacio
+Zafiro
+Amatista
+Grafito
+Plomo
+Humo
+Antracita
+Tierra
+Teja
+Durazno
+Damasco
+Albaricoque
+Fluor | Flúo
 
 ? marcas-autos | Nombrá una marca de autos | total=92 | arranque=plana
 Toyota
@@ -841,6 +1173,133 @@ Acura
 Buick
 Lincoln
 Saab
+Cupra
+GMC
+Pontiac
+Oldsmobile
+Plymouth
+DeLorean
+Genesis
+BAIC
+Foton
+Dongfeng
+Jetour
+Omoda
+GAC
+Leapmotor
+Nio
+Xpeng
+Zeekr
+Lynk & Co
+Polestar
+Lucid
+Rivian
+Fisker
+Morgan
+TVR
+SsangYong | KGM
+Tata
+Mahindra
+Proton
+Trabant
+Wartburg
+Moskvitch
+GAZ
+UAZ
+Datsun
+Iveco
+Scania
+Simca
+Talbot
+IKA
+Rambler
+Studebaker
+Packard
+Hudson
+Nash
+AMC
+Willys
+Abarth
+Alpine
+DS
+Vauxhall
+Holden
+Hispano-Suiza
+Pegaso
+Zastava
+Yugo
+Tatra
+Maybach
+Bristol
+Spyker
+Rimac
+Hongqi
+Wuling
+Brilliance
+Zotye
+Soueast
+Haima
+Karry
+Hafei
+Exeed
+Tank
+Ora
+Voyah
+Aito
+Li Auto
+Renault Samsung
+Vinfast
+Togg
+Maruti Suzuki | Maruti
+Perodua
+Austin
+Morris
+Triumph
+Rover
+MG Rover
+Hillman
+Sunbeam
+Riley
+Wolseley
+Humber
+Borgward
+NSU
+Auto Union
+DKW
+Horch
+Glas
+Gumpert
+Wiesmann
+Artega
+Matra
+Panhard
+Facel Vega
+Venturi
+Autobianchi
+Innocenti
+De Tomaso
+Iso
+Bizzarrini
+Cizeta
+Vector
+Saleen
+Shelby
+SSC
+Hennessey
+Mercury
+Edsel
+DeSoto
+Duesenberg
+Cord
+Auburn
+Pierce-Arrow
+Tucker
+Checker
+Excalibur
+Eagle
+Geo
+Saturn
+Scion
 ~ Ferrero, Fiar
 
 ? marcas-deportivas | Nombrá una marca de ropa o calzado deportivo | total=90
@@ -903,6 +1362,21 @@ Signia
 Kalenji
 Quechua
 Admiral
+On | On Running
+Sergio Tacchini
+Decathlon
+Kipsta
+Givova
+Jako
+Uhlsport
+Castore
+Gola
+Karhu
+Athix
+Russell Athletic
+Starter
+Prince
+Venum
 
 ? redes-sociales | Nombrá una red social o una app de celular (con nombre propio) | total=92
 WhatsApp | Wasap, Guasap, Wpp
@@ -981,6 +1455,102 @@ Taringa
 Vine
 Flickr
 Vimeo
+Google Meet | Meet
+Happn
+Grindr
+SoundCloud
+Orkut
+Quora
+Mastodon
+KakaoTalk
+Viber
+Wattpad
+Goodreads
+Letterboxd
+Bolt
+Truecaller
+Google Drive
+Notion
+Slack
+Copilot
+Among Us
+Subway Surfers
+Angry Birds
+Preguntados
+Roblox
+Minecraft
+Habbo
+Second Life
+Disney+ | Disney Plus
+HBO Max | Max
+Prime Video | Amazon Prime
+Apple Music
+YouTube Music
+Kindle
+Audible
+Safari
+Firefox
+Edge
+Opera
+Brave
+Google Fotos
+iCloud
+OneDrive
+Hotmail
+Yahoo
+Uber Eats
+Glovo
+Deliveroo
+Cornershop
+Rappi Turbo
+Wallapop
+Vinted
+eBay
+Etsy
+Shopify
+PayPal
+Venmo
+Revolut
+Nubank
+Prex
+Midinero
+OCA
+Brou | App del BROU
+Santander
+Itaú
+Zelle
+Cash App
+Bizum
+Steam
+Epic Games
+PlayStation App
+Xbox App
+Nintendo Switch Online
+Genshin Impact
+Call of Duty Mobile
+PUBG
+Fall Guys
+Wordle
+Sudoku
+Ajedrez.com | Chess.com
+Lichess
+Tetris
+Flappy Bird
+Temple Run
+Fruit Ninja
+Plants vs. Zombies | Plantas contra zombis
+Hay Day
+FarmVille
+Pou
+Talking Tom
+Mi Talking Tom
+Duolingo ABC
+Kahoot
+Quizlet
+Classroom | Google Classroom
+Moodle
+Crea | Plataforma CREA
+Ceibal
 
 ? marcas-celulares | Nombrá una marca de celulares | total=92
 Samsung
@@ -1023,6 +1593,15 @@ Positivo
 CAT | Caterpillar
 Fairphone
 Sharp
+Doogee
+Ulefone
+Cubot
+Essential
+Vertu
+Wiko
+Sagem
+BenQ
+Multilaser
 ~ Samsonite, Apel
 
 ? marcas-ropa | Nombrá una marca de ropa o de moda (deportivas también valen) | total=88
@@ -1088,6 +1667,128 @@ Rapsodia
 Kosiuko
 Ay Not Dead
 Óscar de la Renta
+Old Navy
+Hollister
+Abercrombie | Abercrombie & Fitch
+American Eagle
+Coach
+Kate Spade
+Quiksilver
+Billabong
+Rip Curl
+The North Face
+Columbia
+Patagonia
+Timberland
+Dr. Martens
+Crocs
+Hering
+Renner
+Ayres
+Cuesta Blanca
+Mimo & Co | Mimo
+Cheeky
+Wanama
+Bensimon
+Legacy
+Prüne
+Akiabara
+Las Pepas
+47 Street
+Paula Cahen D'Anvers
+Tascani
+Bross
+Taverniti
+Rever Pass
+Jazmín Chebar
+Complot
+Vitamina
+Ona Saez
+Rusty
+Manos del Uruguay
+Lolita
+Narciso Rodríguez
+Marc Jacobs
+Tory Burch
+Max Mara
+Loewe
+Celine
+Bottega Veneta
+Miu Miu
+Alexander McQueen
+Vivienne Westwood
+Lanvin
+Chloé
+Missoni
+Roberto Cavalli
+Salvatore Ferragamo | Ferragamo
+Tom Ford
+Diane von Furstenberg
+Donna Karan | DKNY
+Vera Wang
+Pepe Jeans
+Tommy Jeans
+Superdry
+Jack & Jones
+Only
+Vero Moda
+C&A
+Marks & Spencer
+Topshop
+Asos
+Urban Outfitters
+Free People
+Anthropologie
+J.Crew
+Banana Republic
+Brooks Brothers
+Nautica
+Gant
+Fred Perry
+Ben Sherman
+Barbour
+Hackett
+Scalpers
+El Ganso
+Springfield
+Cortefiel
+Oysho
+Women'secret
+Intimissimi
+Calzedonia
+Tezenis
+La Perla
+Triumph
+Hanes
+Fruit of the Loom
+Champion
+Carhartt
+Dickies
+Stüssy
+Bape | A Bathing Ape
+Palace
+Kith
+Fear of God
+Yeezy
+Ed Hardy
+Von Dutch
+Juicy Couture
+Aéropostale
+Gymshark
+Lululemon
+Skims
+Fashion Nova
+Sfera
+Lefties
+Kiabi
+Promod
+Naf Naf
+Camaïeu
+Petit Bateau
+Carter's
+OshKosh
+Gymboree
+Little Akiabara
 
 ? utiles-escolares | Nombrá un útil escolar | total=90 | arranque=plana
 Lápiz | Lápiz negro
@@ -1117,8 +1818,8 @@ Plastilina
 Agenda
 Túnica | Guardapolvo
 Moña
-Libro | Libros
-Pincel
+Libro | Libros, Libro de texto, Manual
+Pincel | Pinceles
 Ceibalita | Ceibal
 Diccionario
 Abrochadora | Engrapadora, Grapadora
@@ -1139,10 +1840,21 @@ Etiquetas
 Mapa | Mapas
 Globo terráqueo
 Bibliorato
-Folios | Folio
+Folios | Folio, Sobre de nylon
 Post-it | Notas adhesivas
 Minas
 Pendrive
+Delantal
+Ojalillos
+Goma eva
+Microfibras | Microfibra
+Cartabón
+Papel de calcar | Papel manteca
+Papel afiche
+Libreta | Libreta de comunicaciones
+Papel cuadriculado
+Hojas de colores
+Cuaderno de clase
 
 ? fechas-festivas | Nombrá una fecha festiva o un feriado (de acá o del mundo) | total=90 | arranque=plana
 Navidad | 25 de diciembre
@@ -1200,6 +1912,30 @@ Día de la Tierra
 Fiesta de 15 | Cumpleaños de 15, Quinceañera
 Vendimia | Fiesta de la Vendimia
 Mardi Gras
+Yom Kipur
+Rosh Hashaná
+Pésaj | Pascua judía
+Holi
+San Fermín | Sanfermines
+4 de julio | Día de la Independencia de Estados Unidos
+14 de julio | Toma de la Bastilla
+Fiesta de la Cerveza
+Día del Libro
+Miércoles de Ceniza
+Epifanía
+La Candelaria
+Día de la Bandera
+25 de mayo | Revolución de Mayo
+9 de julio
+Día de San Jorge | San Jorge
+Hanami
+Songkran
+Inti Raymi
+Fiestas patrias
+Fiesta de San Cono | San Cono
+Día de San Valentín
+Día del Medio Ambiente
+Día del Orgullo | Orgullo
 
 ? bano | Nombrá algo que hay en un baño | total=90 | arranque=plana
 Inodoro | Wáter, Water, Taza, Retrete, Excusado
@@ -1259,6 +1995,26 @@ Jabonera
 Portarrollos | Portarrollo
 Vanitory | Mueble de baño
 Repisa | Estante
+Protector solar
+Ventana
+Balde
+Dispensador de jabón
+Vaso
+Tapón
+Tapa del inodoro
+Bomba de baño
+Pañales
+Gel de ducha
+Esponja vegetal | Loofah
+Piedra pómez
+Talco
+Gel para el pelo
+Lavandina
+Desinfectante
+Calefactor
+Tijera
+Navaja
+Cepillo eléctrico
 
 ? utensilios-cocina | Nombrá un utensilio de cocina | total=90 | arranque=plana
 Cuchillo | Cuchilla
@@ -1325,6 +2081,38 @@ Flanera
 Paellera
 Plancha
 Parrilla
+Cafetera
+Termo
+Hielera
+Film | Papel film
+Papel aluminio
+Cuchillo de chef
+Hachuela
+Tijera de cocina
+Chapa
+Manga pastelera | Manga
+Picos de manga
+Cortapastas
+Pala de pizza
+Pizzera
+Tamiz
+Brochette | Brochetas, Pinchos
+Termómetro de cocina
+Temporizador
+Servilletero
+Cubiertos
+Lechera
+Quesera
+Vaporera
+Fondue
+Rallador de queso
+Descorazonador
+Moledor de pimienta | Molinillo
+Prensa ajos | Pisa ajos
+Jarrito
+Ollita
+Fuente para horno
+Cucharas medidoras
 
 ? calzado | Nombrá un tipo de calzado | total=92 | arranque=plana
 Championes | Champión, Champions, Tenis, Sneakers, Deportivas
@@ -1347,13 +2135,13 @@ Chatitas | Bailarinas, Balerinas
 Náuticos | Náutico
 Plataformas | Plataforma
 Botas de lluvia | Botas de goma, Galochas
-Botas texanas | Botas vaqueras, Botas de cowboy
+Botas texanas | Botas vaqueras, Botas de cowboy, Bota tejana
 Patines | Patín
 Botas de nieve | Apreski
 Escarpines | Escarpín
 Abarcas
 Babuchas
-Zapatillas de ballet | Puntas, Zapatillas de punta
+Zapatillas de ballet | Puntas, Zapatillas de punta, Media punta
 Patas de rana | Aletas
 Zapatos de seguridad | Botas de seguridad, Calzado de seguridad
 Botas de montar | Botas de equitación
@@ -1362,6 +2150,26 @@ Oxford | Zapatos Oxford
 Panchas
 Guillerminas | Merceditas
 Tamangos
+Bota de montaña | Botas de montaña, Bota de trekking
+Zapatilla de running | Zapatillas de running, Zapatilla de correr
+Zapatilla de básquet | Zapatillas de básquet
+Zapato de tap | Zapatos de tap
+Derby | Zapato Derby
+Patuco | Patucos
+Espadrilla | Espadrillas
+Cuña | Cuñas, Zapato de cuña
+Taco aguja
+Bota militar | Borceguí militar, Botas militares
+Gladiadora | Gladiadoras, Sandalia gladiadora, Sandalia romana
+Zapato de charol | Charol
+Zapatilla de lona | Championes de lona
+Zapatilla de skate | Zapatillas de skate
+Bota de caña alta | Botas largas, Bucanera, Bucaneras
+Abotinado | Zapato abotinado
+Sandalia de taco | Sandalias de taco
+Plantilla
+Zapatilla de fútbol sala | Championes de futsal
+Clog | Clogs
 
 ? aparatos-electronicos | Nombrá un aparato electrónico | total=92 | arranque=plana
 Celular | Teléfono celular, Móvil, Smartphone, Teléfono
@@ -1423,6 +2231,22 @@ Robot
 Termómetro digital
 Balanza digital
 Blu-ray | Bluray
+Equipo de audio
+Videocámara
+Amplificador
+Teclado eléctrico
+Sintetizador
+Linterna
+Reloj digital
+Alarma
+Timbre
+Decodificador
+Teléfono inalámbrico
+Calculadora científica
+Tarjeta gráfica
+Placa madre
+Robot aspiradora
+Casco de realidad virtual | Lentes de realidad virtual
 
 ? golosinas | Nombrá una golosina | total=90 | arranque=plana
 Chocolate | Chocolatín, Barra de chocolate
@@ -1474,6 +2298,35 @@ Ticholo
 Mielcitas
 Bocaditos | Bocadito
 Turrón de maní
+Mentos
+Milka
+Billiken
+Mogul
+Cabsha
+Tita
+Rhodesia
+Jorgito
+Palitos de la selva
+Media hora
+Flynn Paff
+Pico dulce
+Sapito
+Bananita | Bananita Dolca
+Lengüitas
+Jelly beans
+Caramelos de leche | Caramelo de leche
+Pastillas de menta | Caramelos de menta
+Chicle globo | Chicle de globo
+Nugatón
+Alfajor de maicena
+Barra de cereal | Barrita de cereal
+Bombón helado
+Butter toffees
+PEZ | Pez
+Gomitas ácidas
+Chocolate blanco
+Chocolate con almendras
+Caramelos masticables | Masticables
 
 ? juguetes | Nombrá un juguete | total=90 | arranque=plana
 Pelota
@@ -1495,7 +2348,7 @@ Barrilete | Cometa
 Pistola de agua
 Tren | Trencito, Tren eléctrico, Tren de juguete
 Dinosaurio | Dinosaurios
-Plastilina | Play-Doh, Masa, Masita
+Plastilina | Play-Doh, Masa, Masita, Plastilina Play-Doh
 Bloques | Cubos, Bloques de madera
 Soldaditos | Soldadito, Soldaditos de plomo
 Títere | Títeres, Marioneta, Marionetas
@@ -1525,7 +2378,7 @@ Triciclo
 Balero
 Señor Cara de Papa | Mr. Potato, Señor Papa
 Slinky | Resorte
-Pizarra mágica
+Pizarra mágica | Etch A Sketch
 Polly Pocket
 My Little Pony | Pony
 He-Man
@@ -1538,3 +2391,51 @@ Tambor
 Xilofón | Xilófono
 Nenuco | Bebote
 Drone
+Baldecito y palita | Balde y pala
+Pista de autos
+Dinosaurio de juguete
+Pianito
+Guitarrita
+Silbato
+Matraca
+Frisbee | Disco volador
+Game Boy
+Consola
+Pop it
+Cuerda | Soga
+Elástico
+Zancos
+Arco y flecha
+Espada de juguete
+Escudo
+Disfraz
+Telescopio de juguete
+Microscopio de juguete
+Juego de química
+Mecano
+Encastre
+Torre de anillos
+Ladrillitos
+Dominó
+Cartas
+Muñeca bebé
+Cochecito de muñeca
+Mamadera de juguete
+Lavarropas de juguete
+Beyblade
+Tazos
+Figuritas
+Álbum de figuritas
+Pogo saltarín
+Andador
+Bratz
+Cabbage Patch | Repollito
+Baby Born
+Pinypon
+Tortugas Ninja
+Power Rangers
+Simón | Simon
+Bop It
+Magic Pizarra
+Pizarra
+Peonza

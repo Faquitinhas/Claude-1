@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { sfx } from '@/lib/client/sound';
 
 /**
  * Reloj de la pregunta: una mecha de dinamita que se va consumiendo y los
- * segundos bien grandes. Con 5 segundos o menos se pone roja y tiembla.
+ * segundos bien grandes. Con 5 segundos o menos se pone roja, tiembla y hace tic.
  *
  * `deadline` está en la escala de performance.now() (no depende del reloj del
  * teléfono). El servidor igual controla el tiempo de verdad.
@@ -37,6 +38,8 @@ export function FuseTimer({
       if (sparkRef.current) sparkRef.current.style.left = `${frac * 100}%`;
       const s = Math.ceil(remaining / 1000);
       if (s !== lastShown) {
+        // Tic en cada segundo del último tramo (no al montar, que ya arranca en 25).
+        if (lastShown !== -1 && s <= 5 && s > 0) sfx.tick(s);
         lastShown = s;
         setSeconds(s);
       }

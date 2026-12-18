@@ -4,10 +4,14 @@ Trivia diaria con temática de mina: **7 preguntas abiertas por día, 25 segundo
 Cualquier respuesta correcta suma, pero **cuanta menos gente haya dicho lo mismo, más hondo cavás**.
 Cada punto son 10 metros. El máximo es 700 puntos: 7.000 metros, el centro de la Tierra.
 
+Si lo que escribís no está en la lista, te avisa y **podés seguir probando** hasta que se apague la mecha. Si le
+erraste por poco, pregunta **«¿Quisiste decir…?»**. Y tiene sonido, que se apaga con el parlante del encabezado.
+
 - Una excavación por día y por persona. Todos juegan las mismas preguntas, que cambian a las 00:00 de Montevideo.
 - Sin login: un id anónimo firmado, guardado en una cookie y en `localStorage`.
 - La validación y el puntaje se calculan **siempre en el servidor**. Las respuestas válidas nunca viajan al navegador antes de jugar.
-- Extras: racha de días seguidos, modo práctica con días anteriores y un panel `/admin` para cargar preguntas.
+- Extras: racha de días seguidos, modo práctica con días anteriores, efectos de sonido (sintetizados con Web Audio,
+  sin archivos) y un panel `/admin` para cargar preguntas.
 
 > El nombre es provisorio. Se cambia en un solo lugar: `GAME.name` en [`src/config.ts`](src/config.ts).
 
@@ -236,13 +240,30 @@ nombres en otro idioma). Lo que escribe el jugador se compara así (ver [`src/li
 5. **Cualquier cosa no cuenta.** Lo que no está en la lista vale 0, y la tolerancia es para errores de tipeo, no para
    cambiar de palabra (ver [`src/lib/known-words.ts`](src/lib/known-words.ts)):
    - una **palabra real distinta** no se «corrige» hacia una respuesta: «perro» no es «Cerro» mal escrito, «tierra»
-     no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~15.000 respuestas
+     no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~18.800 respuestas
      del banco o en una lista de palabras comunes, muletillas y nombres. Sí se aceptan el plural o singular
      («tijeras» → Tijera) y la letra doble («pero» → Perro);
    - si una palabra de la respuesta coincide tal cual, el error en la otra se perdona («puerro vallarta» → Puerto
      Vallarta);
    - partir en más palabras no es un error de tipeo («me rindo» no es «Merino»);
    - los alias que son pura palabra de relleno («la», «un») no valen solos.
+
+### Qué pasa con cada intento
+
+La pregunta no se cierra con la primera respuesta. El servidor decide en cada intento
+([`src/server/game.ts`](src/server/game.ts), función `decide`):
+
+| Lo que mandaste | Con la mecha prendida | Cuando se apaga |
+| --- | --- | --- |
+| Coincidencia exacta, plural o letra doble | Vale y cavás | Vale |
+| Error de tipeo (1 o 2 letras) | No cierra: contesta «¿Quisiste decir «X»?» y el jugador confirma o sigue | Vale sin preguntar |
+| Algo que no está en la lista | No cierra: «no está en la lista, probá con otra» | 0 |
+| Vacío | No cierra | 0 |
+| «Pasar» | 0 y sigue | — |
+
+Los intentos fallidos no restan y quedan anotados como **rechazados** en las estadísticas del admin. La sugerencia
+solo muestra la respuesta a la que ya te habías acercado escribiendo, nunca otras de la lista. El límite de pedidos
+(`RATE_LIMITS.answer`) da para unos 90 intentos por minuto.
 
 Los tests de [`tests/bank.test.ts`](tests/bank.test.ts) comprueban, para las 210 preguntas, que cada respuesta y cada
 alias se reconocen como sí mismos, que ningún señuelo se acepta, que el texto sin sentido («asdf», «no sé», «jajaja»,
@@ -253,7 +274,7 @@ de los errores de tipeo comunes se siguen aceptando.
 
 ## 7. El banco de preguntas
 
-- **30 días × 7 preguntas = 210 preguntas** y unas 14.900 respuestas válidas (mínimo 30 por pregunta).
+- **30 días × 7 preguntas = 210 preguntas** y unas 18.800 respuestas válidas (mínimo 30 por pregunta).
 - 11 categorías: Geografía, Uruguay, Deportes, Música, Cine y TV, Comida, Naturaleza, Ciencia, Historia, Cultura y
   Cosas. Nunca se repite categoría en un mismo día.
 - **El banco se repite en ciclo**: el día 31 vuelve el set 1. Los días cargados desde el admin tienen prioridad.
@@ -323,7 +344,8 @@ No se pueden editar días pasados, ni el día de hoy si alguien ya empezó a jug
 ## 9. Seguridad y anti-trampa
 
 - **Las respuestas válidas nunca salen del servidor** antes de que termines. El cliente recibe solo el enunciado.
-  Los resultados, con las respuestas reveladas, se piden recién al terminar los 7.
+  Los resultados, con las respuestas reveladas, se piden recién al terminar los 7. La única excepción es el
+  «¿Quisiste decir…?», que muestra la respuesta a la que ya estabas a una o dos letras de distancia.
 - **El reloj lo lleva el servidor**: al pedir la pregunta se guarda `served_at`. Una respuesta que llega después de
   25 s más 3 s de margen por la red vale 0. Si cerrás la pestaña, la mecha sigue corriendo.
 - **Una partida por jugador y por día**: lo garantiza la base (`unique (player_id, day)`). Reenviar una respuesta
@@ -362,6 +384,7 @@ lo-raro/
 │   ├── components/            UI: escena de la mina, mecha, tarjetas, resultados, admin
 │   ├── data/bank/             Banco generado (30 sets JSON)
 │   ├── lib/                   Lógica pura: normalize, match, levels, time, share, streak
+│   │   └── client/sound.ts    Efectos de sonido (Web Audio) y el interruptor que se guarda en localStorage
 │   └── server/                Solo servidor: game, days, admin, player, ratelimit, store/(memory|postgres)
 └── tests/                     Vitest
 ```

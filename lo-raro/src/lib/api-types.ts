@@ -88,12 +88,16 @@ export type NextPayload =
   | { type: 'expired'; result: AnswerResult; score: number; finished: boolean; player?: string }
   | { type: 'finished'; score: number; player?: string };
 
-export interface AnswerPayload {
-  result: AnswerResult;
-  score: number;
-  finished: boolean;
-  player?: string;
-}
+/**
+ * Respuesta a un intento:
+ * - `result`: la pregunta se cerró (respuesta aceptada, se pasó, o se acabó el tiempo).
+ * - `retry`: no se aceptó todavía y podés seguir probando mientras dure la mecha.
+ *   `suggestion` viene cuando lo escrito se parece a una respuesta válida
+ *   («¿Quisiste decir…?»); si es null, no está en la lista.
+ */
+export type AnswerPayload =
+  | { type: 'result'; result: AnswerResult; score: number; finished: boolean; player?: string }
+  | { type: 'retry'; raw: string; suggestion: string | null; score: number; player?: string };
 
 export interface PracticeDay {
   day: string;
@@ -106,8 +110,18 @@ export interface PracticeSetPayload {
   questions: { index: number; prompt: string; category: string }[];
 }
 
-export interface PracticeAnswerPayload {
-  result: ResultItem;
+export type PracticeAnswerPayload =
+  | { type: 'result'; result: ResultItem }
+  | { type: 'retry'; raw: string; suggestion: string | null };
+
+/** Lo que manda el cliente con cada intento. */
+export interface AttemptBody {
+  index: number;
+  answer: string;
+  /** Se acabó la mecha: es el último intento (una aproximada se acepta sin preguntar). */
+  final?: boolean;
+  /** Se pasa de la pregunta (0 puntos). */
+  pass?: boolean;
 }
 
 export interface ApiError {

@@ -12,6 +12,7 @@ import type {
   TodayPayload,
 } from '@/lib/api-types';
 import { api, ApiError } from '@/lib/client/api';
+import { resultSound, sfx } from '@/lib/client/sound';
 import { formatInt } from '@/lib/format';
 import { pointsToMeters } from '@/lib/levels';
 import { liveStreak, loadStreak, recordPlayed, saveStreak } from '@/lib/streak';
@@ -19,11 +20,16 @@ import { formatDayLong } from '@/lib/time';
 import { CountUp } from './bits';
 import { LevelLegend } from './LevelLegend';
 import { MineScene } from './MineScene';
-import { FeedbackCard, QuestionView } from './play';
+import { FeedbackCard, QuestionView, type AttemptOutcome } from './play';
 import { ResultsView } from './ResultsView';
 import { SiteHeader } from './SiteHeader';
 
-type Retry = { kind: 'today' } | { kind: 'next' } | { kind: 'answer'; index: number; text: string } | { kind: 'results' };
+type AttemptOpts = { final?: boolean; pass?: boolean };
+type Retry =
+  | { kind: 'today' }
+  | { kind: 'next' }
+  | { kind: 'answer'; index: number; text: string; opts: AttemptOpts }
+  | { kind: 'results' };
 
 type View =
   | { kind: 'loading' }
@@ -104,7 +110,9 @@ export function GameApp() {
   async function finish() {
     setBusy(true);
     try {
-      showResults(await api<ResultsPayload>('/api/play/results'));
+      const res = await api<ResultsPayload>('/api/play/results');
+      showResults(res);
+      sfx.fanfare(res.score);
     } catch (err) {
       fail(err, { kind: 'results' });
     } finally {
@@ -121,6 +129,7 @@ export function GameApp() {
         setView({ kind: 'question', q: r.question, deadline: performance.now() + r.question.remainingMs });
       } else if (r.type === 'expired') {
         setLevels((l) => l.map((v, i) => (i === r.result.index ? 0 : v)));
+        sfx.boom();
         setView({ kind: 'feedback', result: r.result, finished: r.finished });
       } else {
         await finish();
@@ -132,19 +141,20 @@ export function GameApp() {
     }
   }
 
-  async function submit(index: number, text: string) {
-    setBusy(true);
+  /** Un intento: si no se acepta, la pregunta sigue (lo maneja QuestionView). */
+  async function attempt(index: number, text: string, opts: AttemptOpts = {}): Promise<AttemptOutcome> {
     try {
-      const r = await api<AnswerPayload>('/api/play/answer', { method: 'POST', body: { index, answer: text } });
+      const r = await api<AnswerPayload>('/api/play/answer', { method: 'POST', body: { index, answer: text, ...opts } });
       setScore(r.score);
+      if (r.type === 'retry') return r;
       setLevels((l) => l.map((v, i) => (i === index ? r.result.level : v)));
       dig(r.result.points);
+      resultSound(r.result);
       setView({ kind: 'feedback', result: r.result, finished: r.finished });
     } catch (err) {
-      fail(err, { kind: 'answer', index, text });
-    } finally {
-      setBusy(false);
+      fail(err, { kind: 'answer', index, text, opts });
     }
+    return { type: 'closed' };
   }
 
   function retry(r: Retry) {
@@ -152,7 +162,8 @@ export function GameApp() {
     if (r.kind === 'today') void loadToday();
     else if (r.kind === 'next') void next();
     else if (r.kind === 'results') void finish();
-    else void submit(r.index, r.text);
+    // Si el intento no cerraba la pregunta, se vuelve a ella con el tiempo que le quede.
+    else void attempt(r.index, r.text, r.opts).then((o) => (o.type === 'retry' ? next() : undefined));
   }
 
   const onToday = useEffectEvent((t: TodayPayload) => applyToday(t));
@@ -268,8 +279,7 @@ export function GameApp() {
             deadline={view.deadline}
             limitMs={view.q.timeLimitMs}
             levels={levels}
-            busy={busy}
-            onSubmit={(text) => void submit(view.q.index, text)}
+            onAttempt={(text, opts) => attempt(view.q.index, text, opts)}
           />
         )}
 

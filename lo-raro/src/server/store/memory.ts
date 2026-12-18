@@ -98,6 +98,9 @@ export class MemoryStore implements Store {
           play.servedAt = at;
           this.touch(playId);
         },
+        noteRejected: async (q, normalized) => {
+          if (normalized) bump(this.rejected, `${play.day}|${q}`, normalized);
+        },
         recordAnswer: async (answer: NewAnswer, next) => {
           let m = this.answers.get(playId);
           if (!m) this.answers.set(playId, (m = new Map()));

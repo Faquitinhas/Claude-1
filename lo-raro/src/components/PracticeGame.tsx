@@ -5,11 +5,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GAME, RULES } from '@/config';
 import type { PracticeAnswerPayload, PracticeDay, PracticeSetPayload, ResultItem } from '@/lib/api-types';
 import { api } from '@/lib/client/api';
+import { resultSound, sfx } from '@/lib/client/sound';
 import { pointsToMeters } from '@/lib/levels';
 import { formatDayLong, formatDayShort } from '@/lib/time';
 import { CountUp } from './bits';
 import { MineScene } from './MineScene';
-import { FeedbackCard, QuestionView } from './play';
+import { FeedbackCard, QuestionView, type AttemptOutcome } from './play';
 import { ResultsView } from './ResultsView';
 import { SiteHeader } from './SiteHeader';
 
@@ -28,7 +29,6 @@ export function PracticeGame({ day }: { day: string }) {
   const [set, setSet] = useState<PracticeSetPayload | null>(null);
   const [view, setView] = useState<View>({ kind: 'loading' });
   const [items, setItems] = useState<ResultItem[]>([]);
-  const [busy, setBusy] = useState(false);
   const [digging, setDigging] = useState(false);
   const digTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -48,26 +48,27 @@ export function PracticeGame({ day }: { day: string }) {
     setView({ kind: 'question', index, deadline: performance.now() + LIMIT_MS });
   }, []);
 
-  const submit = useCallback(
-    async (index: number, text: string) => {
-      setBusy(true);
+  const attempt = useCallback(
+    async (index: number, text: string, opts: { final?: boolean; pass?: boolean } = {}): Promise<AttemptOutcome> => {
       try {
-        const { result } = await api<PracticeAnswerPayload>(`/api/practice/${encodeURIComponent(day)}`, {
+        const r = await api<PracticeAnswerPayload>(`/api/practice/${encodeURIComponent(day)}`, {
           method: 'POST',
-          body: { index, answer: text },
+          body: { index, answer: text, ...opts },
         });
+        if (r.type === 'retry') return r;
+        const { result } = r;
         setItems((prev) => [...prev.filter((p) => p.index !== index), result].sort((a, b) => a.index - b.index));
         if (result.points > 0) {
           setDigging(true);
           if (digTimer.current) clearTimeout(digTimer.current);
           digTimer.current = setTimeout(() => setDigging(false), 1700);
         }
+        resultSound(result);
         setView({ kind: 'feedback', result });
       } catch (err) {
         setView({ kind: 'error', message: (err as Error).message });
-      } finally {
-        setBusy(false);
       }
+      return { type: 'closed' };
     },
     [day],
   );
@@ -139,8 +140,7 @@ export function PracticeGame({ day }: { day: string }) {
             deadline={view.deadline}
             limitMs={LIMIT_MS}
             levels={levels}
-            busy={busy}
-            onSubmit={(text) => void submit(view.index, text)}
+            onAttempt={(text, opts) => attempt(view.index, text, opts)}
           />
         )}
 
@@ -152,6 +152,7 @@ export function PracticeGame({ day }: { day: string }) {
             onNext={() => {
               if (view.result.index + 1 >= total) {
                 setView({ kind: 'results' });
+                sfx.fanfare(score);
                 window.scrollTo({ top: 0 });
               } else ask(view.result.index + 1);
             }}

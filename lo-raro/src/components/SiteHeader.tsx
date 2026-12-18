@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Logo } from './Logo';
+import { SoundToggle } from './SoundToggle';
 
 /** Barra de arriba. `right` permite poner el contador de metros durante el juego. */
 export function SiteHeader({ right, compact = false }: { right?: ReactNode; compact?: boolean }) {
@@ -10,16 +11,19 @@ export function SiteHeader({ right, compact = false }: { right?: ReactNode; comp
         <Link href="/" className="shrink-0 rounded-lg" aria-label="Inicio">
           <Logo size={compact ? 'sm' : 'md'} />
         </Link>
-        {right ?? (
-          <nav className="flex items-center gap-0.5 text-sm font-semibold whitespace-nowrap">
-            <Link href="/como-se-juega" className="rounded-lg px-2.5 py-2 text-dust hover:text-bone">
-              Reglas
-            </Link>
-            <Link href="/practica" className="rounded-lg px-2.5 py-2 text-dust hover:text-bone">
-              Práctica
-            </Link>
-          </nav>
-        )}
+        <div className="flex items-center gap-1">
+          {right ?? (
+            <nav className="flex items-center gap-0.5 text-sm font-semibold whitespace-nowrap">
+              <Link href="/como-se-juega" className="rounded-lg px-2 py-2 text-dust hover:text-bone">
+                Reglas
+              </Link>
+              <Link href="/practica" className="rounded-lg px-2 py-2 text-dust hover:text-bone">
+                Práctica
+              </Link>
+            </nav>
+          )}
+          <SoundToggle />
+        </div>
       </div>
     </header>
   );

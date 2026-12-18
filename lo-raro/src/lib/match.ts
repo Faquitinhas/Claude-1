@@ -50,7 +50,17 @@ export interface CompiledQuestion {
 }
 
 export type MatchResult =
-  | { ok: true; answerId: string; kind: 'exact' | 'fuzzy'; distance: number }
+  | {
+      ok: true;
+      answerId: string;
+      kind: 'exact' | 'fuzzy';
+      distance: number;
+      /**
+       * Aproximada, pero solo por plural o letra repetida ("minas" → Mina,
+       * "guittarra" → Guitarra): es la misma palabra, no hace falta preguntar.
+       */
+      variant?: boolean;
+    }
   | { ok: false; reason: 'empty' | 'nomatch' | 'ambiguous' | 'decoy' };
 
 export function toleranceFor(length: number): number {
@@ -222,7 +232,7 @@ export function matchAnswer(compiled: CompiledQuestion, raw: string): MatchResul
   if (inputs.length === 0) return { ok: false, reason: 'nomatch' };
 
   const MAX = 2;
-  const bestByOwner = new Map<string, { d: number; ok: boolean }>();
+  const bestByOwner = new Map<string, { d: number; ok: boolean; variant: boolean }>();
   for (const input of inputs) {
     const inputDigits = digitsOf(input.key);
     for (const e of compiled.fuzzy) {
@@ -231,9 +241,12 @@ export function matchAnswer(compiled: CompiledQuestion, raw: string): MatchResul
       if (d > MAX) continue;
       if (d > 0 && !looksLikeTypo(input.words, e.words, compiled.known)) continue;
       const accepted = d <= e.tolerance;
+      const variant =
+        input.words.length === e.words.length &&
+        input.words.every((w, i) => w === e.words[i] || isSameWordVariant(w, e.words[i]));
       const prev = bestByOwner.get(e.owner);
-      if (!prev || d < prev.d || (d === prev.d && accepted && !prev.ok)) {
-        bestByOwner.set(e.owner, { d, ok: accepted });
+      if (!prev || d < prev.d || (d === prev.d && ((accepted && !prev.ok) || (variant && !prev.variant)))) {
+        bestByOwner.set(e.owner, { d, ok: accepted, variant });
       }
     }
   }
@@ -245,5 +258,5 @@ export function matchAnswer(compiled: CompiledQuestion, raw: string): MatchResul
   if (runnerUp && runnerUp[1].d <= best.d) return { ok: false, reason: 'ambiguous' };
   if (bestOwner === DECOY) return { ok: false, reason: 'decoy' };
   if (!best.ok) return { ok: false, reason: 'nomatch' };
-  return { ok: true, answerId: bestOwner, kind: 'fuzzy', distance: best.d };
+  return { ok: true, answerId: bestOwner, kind: 'fuzzy', distance: best.d, variant: best.variant };
 }

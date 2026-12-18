@@ -285,7 +285,31 @@
         {"id":"dia-de-la-tierra","text":"Día de la Tierra","pop":0.02},
         {"id":"fiesta-de-15","text":"Fiesta de 15","aliases":["Cumpleaños de 15","Quinceañera"],"pop":0.02},
         {"id":"vendimia","text":"Vendimia","aliases":["Fiesta de la Vendimia"],"pop":0.02},
-        {"id":"mardi-gras","text":"Mardi Gras","pop":0.02}
+        {"id":"mardi-gras","text":"Mardi Gras","pop":0.02},
+        {"id":"yom-kipur","text":"Yom Kipur","pop":0.02},
+        {"id":"rosh-hashana","text":"Rosh Hashaná","pop":0.02},
+        {"id":"pesaj","text":"Pésaj","aliases":["Pascua judía"],"pop":0.02},
+        {"id":"holi","text":"Holi","pop":0.02},
+        {"id":"san-fermin","text":"San Fermín","aliases":["Sanfermines"],"pop":0.02},
+        {"id":"4-de-julio","text":"4 de julio","aliases":["Día de la Independencia de Estados Unidos"],"pop":0.02},
+        {"id":"14-de-julio","text":"14 de julio","aliases":["Toma de la Bastilla"],"pop":0.02},
+        {"id":"fiesta-de-la-cerveza","text":"Fiesta de la Cerveza","pop":0.02},
+        {"id":"dia-del-libro","text":"Día del Libro","pop":0.02},
+        {"id":"miercoles-de-ceniza","text":"Miércoles de Ceniza","pop":0.02},
+        {"id":"epifania","text":"Epifanía","pop":0.02},
+        {"id":"la-candelaria","text":"La Candelaria","pop":0.02},
+        {"id":"dia-de-la-bandera","text":"Día de la Bandera","pop":0.02},
+        {"id":"25-de-mayo","text":"25 de mayo","aliases":["Revolución de Mayo"],"pop":0.02},
+        {"id":"9-de-julio","text":"9 de julio","pop":0.02},
+        {"id":"dia-de-san-jorge","text":"Día de San Jorge","aliases":["San Jorge"],"pop":0.02},
+        {"id":"hanami","text":"Hanami","pop":0.02},
+        {"id":"songkran","text":"Songkran","pop":0.02},
+        {"id":"inti-raymi","text":"Inti Raymi","pop":0.02},
+        {"id":"fiestas-patrias","text":"Fiestas patrias","pop":0.02},
+        {"id":"fiesta-de-san-cono","text":"Fiesta de San Cono","aliases":["San Cono"],"pop":0.02},
+        {"id":"dia-de-san-valentin","text":"Día de San Valentín","pop":0.02},
+        {"id":"dia-del-medio-ambiente","text":"Día del Medio Ambiente","pop":0.02},
+        {"id":"dia-del-orgullo","text":"Día del Orgullo","aliases":["Orgullo"],"pop":0.02}
       ]
     },
     {
@@ -503,7 +527,9 @@
         {"id":"holando","text":"Holando","aliases":["Holstein"],"pop":0.02},
         {"id":"criollo","text":"Criollo","aliases":["Caballo criollo"],"pop":0.02},
         {"id":"percheron","text":"Percherón","pop":0.02},
-        {"id":"gallina-ponedora","text":"Gallina ponedora","pop":0.02}
+        {"id":"gallina-ponedora","text":"Gallina ponedora","pop":0.02},
+        {"id":"potro","text":"Potro","pop":0.02},
+        {"id":"borrego","text":"Borrego","pop":0.02}
       ],
       "decoys": ["León","Tigre","Elefante","Jirafa"]
     }

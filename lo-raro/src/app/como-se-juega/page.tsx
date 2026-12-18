@@ -67,7 +67,7 @@ export default function HowToPage() {
                   <span className="font-display text-[11px] leading-tight text-dust sm:text-[13px]">Pozo seco</span>
                 </span>
               </td>
-              <td className="px-2.5 py-2.5 text-dust sm:px-3">no vale o tarde</td>
+              <td className="px-2.5 py-2.5 text-dust sm:px-3">pasaste o se apagó la mecha</td>
               <td className="px-2.5 py-2.5 text-right font-semibold text-bone tabular sm:px-3">0</td>
             </tr>
           </tbody>
@@ -102,18 +102,42 @@ export default function HowToPage() {
         aunque seas el primero del día, cada respuesta ya tiene su nivel.
       </p>
 
+      <H2>Mientras cavás</H2>
+      <ul className="list-disc space-y-2 pl-5 text-dust marker:text-lamp">
+        <li>
+          Si escribís algo que no está en la lista, te avisamos y <b className="text-bone">podés seguir probando</b>{' '}
+          todas las veces que quieras hasta que se apague la mecha. Lo que probaste no te resta nada.
+        </li>
+        <li>
+          Si le erraste por una letra o dos, te preguntamos <b className="text-bone">«¿Quisiste decir…?»</b>. Si era
+          esa, la confirmás y cavás; si no, seguís probando con otra.
+        </li>
+        <li>
+          Si se apaga la mecha, se manda lo que tengas escrito. Ahí un error de tipeo sí vale sin preguntar; si lo que
+          quedó no está en la lista, esa pregunta queda en 0.
+        </li>
+        <li>
+          ¿No se te ocurre nada? Con <b className="text-bone">Pasar ⏭</b> vas a la siguiente (y te llevás 0 en esa).
+        </li>
+        <li>
+          El juego tiene sonido. Se apaga y se prende con el parlante de arriba a la derecha, y se acuerda de tu
+          elección.
+        </li>
+      </ul>
+
       <H2>¿Qué respuestas valen?</H2>
       <ul className="list-disc space-y-2 pl-5 text-dust marker:text-lamp">
         <li>Cada pregunta tiene una lista cerrada de respuestas válidas (con sinónimos y nombres alternativos).</li>
         <li>No importan las mayúsculas, los tildes ni los espacios de más: «sudafrica» es «Sudáfrica».</li>
         <li>
-          Se perdonan errores de tipeo chicos (una letra en palabras medianas, dos en las largas), siempre que no se
-          confunda con otra respuesta. «Burkna Faso» pasa; «Austria» no es «Australia».
+          Los errores de tipeo chicos (una letra en palabras medianas, dos en las largas) se reconocen, siempre que no
+          se confundan con otra respuesta: «Burkna Faso» te pregunta si quisiste decir Burkina Faso; «Austria» no es
+          «Australia». Plurales y letras dobles se aceptan directo.
         </li>
         <li>Los números tienen que estar bien: «Apolo 13» no es «Apolo 11».</li>
         <li>
-          Cualquier cosa no cuenta: lo que no está en la lista vale 0. Y escribir otra palabra que existe no es un error
-          de tipeo: «perro» no es «Cerro», ni «tierra» es «Sierra». Plurales y letras dobles sí se perdonan.
+          Cualquier cosa no cuenta: lo que no está en la lista no suma. Y escribir otra palabra que existe no es un
+          error de tipeo: «perro» no es «Cerro», ni «tierra» es «Sierra».
         </li>
         <li>Todo se corrige en el servidor y las respuestas válidas nunca llegan a tu navegador antes de jugar.</li>
       </ul>

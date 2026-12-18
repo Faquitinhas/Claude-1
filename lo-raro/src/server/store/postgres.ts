@@ -193,6 +193,13 @@ export class PostgresStore implements Store {
         markServed: async (at) => {
           await sql`update plays set served_at = ${at} where id = ${playId}`;
         },
+        noteRejected: async (q, normalized) => {
+          if (!normalized) return;
+          await sql`
+            insert into rejected_answers (day, q_index, normalized, count)
+            values (${play.day}::date, ${q}, ${normalized.slice(0, 80)}, 1)
+            on conflict (day, q_index, normalized) do update set count = rejected_answers.count + 1`;
+        },
         recordAnswer: async (a: NewAnswer, next) => {
           const ins = await sql`
             insert into play_answers

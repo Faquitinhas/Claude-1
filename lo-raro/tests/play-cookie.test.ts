@@ -91,7 +91,7 @@ describe('partida que salta entre instancias', () => {
   it('sigue donde quedó aunque cada llamada caiga en un servidor distinto', async () => {
     let cookie: string | undefined;
     let t = T0.getTime();
-    const answers = ['Cuarzo', 'zzzz', 'Pilsen'];
+    const answers = ['Cuarzo', 'zzzz', 'Waka Waka'];
     for (let i = 0; i < answers.length; i++) {
       // Cada pregunta y cada respuesta, en una instancia nueva (memoria vacía).
       const a = new MemoryStore();
@@ -101,8 +101,11 @@ describe('partida que salta entre instancias', () => {
       cookie = served.cookie;
       t += 3000;
       const b = new MemoryStore();
-      const answered = await call(b, cookie, new Date(t), () => submitAnswer(b, PLAYER, i, answers[i], new Date(t)));
-      expect(answered.data.result.index).toBe(i);
+      // «zzzz» no está en la lista: se manda como último intento para cerrar la pregunta.
+      const answered = await call(b, cookie, new Date(t), () =>
+        submitAnswer(b, PLAYER, i, answers[i], new Date(t), { final: answers[i] === 'zzzz' }),
+      );
+      expect(answered.data.type === 'result' && answered.data.result.index).toBe(i);
       cookie = answered.cookie;
       t += 1000;
     }
@@ -119,12 +122,12 @@ describe('partida que salta entre instancias', () => {
     const s1 = await call(store, undefined, new Date(t), () => nextQuestion(store, PLAYER, { now: new Date(t) }));
     const before = s1.cookie;
     t += 3000;
-    await call(store, before, new Date(t), () => submitAnswer(store, PLAYER, 0, 'zzzz', new Date(t)));
+    await call(store, before, new Date(t), () => submitAnswer(store, PLAYER, 0, 'zzzz', new Date(t), { final: true }));
     // Con la cookie de antes de responder, la pregunta 0 ya está respondida.
     t += 1000;
     const again = await call(store, before, new Date(t), () => submitAnswer(store, PLAYER, 0, 'Cuarzo', new Date(t)));
-    expect(again.data.result.level).toBe(0);
-    expect(again.data.result.raw).toBe('zzzz');
+    expect(again.data.type === 'result' && again.data.result.level).toBe(0);
+    expect(again.data.type === 'result' && again.data.result.raw).toBe('zzzz');
     const n = await call(store, before, new Date(t), () => nextQuestion(store, PLAYER, { now: new Date(t) }));
     expect(n.data.type === 'question' && n.data.question.index).toBe(1);
   });

@@ -1235,6 +1235,31 @@ Mar de Escocia
 Mar de Labrador
 Mar Menor
 Mar Chiquita
+Mar Céltico
+Mar de Hoces | Pasaje de Drake
+Mar de Salish
+Mar de las Hébridas
+Mar de Wadden
+Mar de Bismarck
+Mar de Salomón
+Mar de Molucas
+Mar de Flores
+Mar de Savu
+Mar de Bali
+Mar de Halmahera
+Mar Interior de Seto | Mar de Seto
+Mar de Irminger
+Mar de Pechora
+Mar de Wandel
+Mar de Chile
+Mar Austral
+Mar de Lincoln
+Mar de Dumont d'Urville
+Mar de la Cooperación
+Mar de Davis
+Mar de Mawson
+Mar de Riiser-Larsen
+Mar del Cosmonauta
 ~ Mar del Plata, Mar de Ajó
 
 ? montanas | Nombrá una montaña, un volcán o una cordillera | total=88 | strip=Cordillera de los ;Cordillera del ;Cordillera ;Cerro ;Monte ;Volcán ;Nevado ;Montañas ;Montes ;Sierra de ;Sierras de ;Macizo ;Pico de ;Pico | prefix=Cerro ;Monte ;Volcán

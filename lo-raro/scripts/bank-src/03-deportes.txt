@@ -61,6 +61,29 @@ Brown de Adrogué
 Agropecuario
 Racing de Córdoba
 Unión de Sunchales
+Tiro Federal
+Atlético Rafaela | Rafaela
+Estudiantes de Buenos Aires
+Almirante Brown
+Deportivo Español
+Defensores de Belgrano
+Comunicaciones
+Mitre | Mitre de Santiago del Estero
+Juventud Antoniana
+Alvarado
+Villa Dálmine
+Flandria
+Sacachispas
+Midland
+Deportivo Merlo
+Güemes
+Douglas Haig
+Crucero del Norte
+Boca Unidos
+Santamarina
+Deportivo Maipú
+Colegiales
+Laferrere
 ~ Peñarol, Nacional, Defensor
 
 ? clubes-brasil | Nombrá un club de fútbol de Brasil | total=90
@@ -97,7 +120,7 @@ Portuguesa
 Figueirense
 Avaí
 Criciúma
-Paraná Clube
+Paraná Clube | Paraná
 Remo
 Paysandu
 Mirassol
@@ -105,11 +128,28 @@ Atlético Goianiense
 Vila Nova
 CRB
 CSA
-Botafogo de Ribeirão Preto
+Botafogo de Ribeirão Preto | Botafogo-SP
 Ituano
 Novorizontino
 América de Natal
 ABC
+Brasil de Pelotas
+Joinville
+Londrina
+Operário | Operário Ferroviário
+Sampaio Corrêa
+Bangu
+Madureira
+America | America-RJ
+São Caetano
+Santo André
+XV de Piracicaba
+Tombense
+Volta Redonda
+Confiança
+Treze
+Campinense
+Ypiranga
 
 ? clubes-espana | Nombrá un club de fútbol de España | total=90
 Real Madrid | Madrid
@@ -160,6 +200,21 @@ Real Murcia | Murcia
 Compostela
 Castellón
 Mirandés
+Extremadura
+Lleida
+Sabadell
+Cartagena
+Ponferradina
+Lugo
+Alcorcón
+Fuenlabrada
+Andorra
+Eldense
+Racing de Ferrol
+Real Unión
+Nàstic | Gimnàstic de Tarragona
+Badajoz
+Amorebieta
 ~ Real
 
 ? clubes-italia | Nombrá un club de fútbol de Italia | total=90
@@ -210,6 +265,20 @@ Avellino
 Foggia
 Padova
 Sudtirol
+Triestina
+Novara
+Crotone
+Benevento
+Carpi
+Pro Vercelli
+Reggiana
+Cittadella
+Catanzaro
+Cosenza
+Spal
+Treviso
+Messina
+Arezzo
 ~ Milano
 
 ? clubes-inglaterra | Nombrá un club del fútbol inglés | total=90
@@ -263,6 +332,35 @@ Preston North End | Preston
 Blackpool
 Bristol City
 Plymouth Argyle | Plymouth
+Huddersfield | Huddersfield Town
+Wimbledon | AFC Wimbledon
+Bristol Rovers
+Oldham | Oldham Athletic
+Barnsley
+Rotherham | Rotherham United
+Wycombe | Wycombe Wanderers
+Peterborough | Peterborough United
+Notts County
+Port Vale
+Stockport | Stockport County
+Leyton Orient
+Cambridge United
+Oxford United
+MK Dons | Milton Keynes Dons
+Crewe | Crewe Alexandra
+Tranmere | Tranmere Rovers
+Doncaster | Doncaster Rovers
+Bradford | Bradford City
+Grimsby | Grimsby Town
+Carlisle | Carlisle United
+Swindon | Swindon Town
+Gillingham
+Northampton | Northampton Town
+Exeter | Exeter City
+Accrington Stanley
+Mansfield | Mansfield Town
+Lincoln City
+Salford City
 ~ Manchester, Sheffield
 
 ? clubes-alemania-francia | Nombrá un club de fútbol de Alemania o de Francia | total=90
@@ -284,7 +382,7 @@ Nantes
 Stuttgart | VfB Stuttgart
 Eintracht Frankfurt | Frankfurt, Eintracht
 RB Leipzig | Leipzig
-Wolfsburg
+Wolfsburg | Wolfsburgo
 Colonia | Köln, FC Köln
 Hertha Berlín | Hertha
 Union Berlín | Union Berlin
@@ -308,7 +406,7 @@ Fortuna Düsseldorf | Düsseldorf
 Heidenheim
 1860 Múnich | 1860 Munich
 Darmstadt
-Dynamo Dresden | Dresden
+Dynamo Dresden | Dresden, Dinamo Dresde
 Holstein Kiel | Kiel
 Sochaux
 Brest
@@ -321,6 +419,26 @@ Bastia
 Guingamp
 Nancy
 Caen
+Arminia Bielefeld | Bielefeld
+Paderborn
+Greuther Fürth
+Karlsruhe
+Hansa Rostock
+Energie Cottbus
+Duisburgo | MSV Duisburg
+Eintracht Braunschweig
+Troyes
+Ajaccio
+Dijon
+Nîmes
+Clermont
+Valenciennes
+Sedan
+Red Star
+Grenoble
+Amiens
+Le Mans
+Paris FC
 ~ Borussia
 
 ? clubes-sudamerica | Nombrá un club de fútbol de Sudamérica que NO sea de Uruguay, Argentina ni Brasil | total=90
@@ -377,6 +495,43 @@ Sport Boys
 Coquimbo Unido
 Deportes Iquique
 Rangers de Talca
+Always Ready
+Mineros de Guayana
+Zamora
+Deportivo La Guaira
+Cobresal
+Deportes Concepción
+Unión La Calera
+Universidad de Concepción
+Deportes Antofagasta
+Deportivo Cuenca
+Macará
+Delfín
+Mushuc Runa
+Universidad Católica de Quito
+Técnico Universitario
+Universidad San Martín
+Juan Aurich
+Deportivo Municipal
+Alianza Atlético
+Deportes Quindío
+Atlético Bucaramanga | Bucaramanga
+Envigado
+Cúcuta | Cúcuta Deportivo
+Águilas Doradas
+La Equidad
+Unión Magdalena
+12 de Octubre
+Sportivo Ameliano
+Tacuary
+Rubio Ñu
+General Díaz
+Royal Pari
+Nacional Potosí
+Real Potosí
+San José de Oruro
+Aurora
+Guabirá
 ~ Peñarol, Nacional, Boca, River, Flamengo
 
 ? jugadores-argentina | Nombrá un jugador de la selección argentina de fútbol (actual o histórico) | total=92
@@ -981,13 +1136,40 @@ Pelota vasca
 Short track | Patinaje de velocidad en pista corta
 Flag football
 Squash
-Mountain bike
+Mountain bike | Ciclismo de montaña
 Natación en aguas abiertas
 Combinada nórdica
 Esquí acrobático
 Marcha atlética
 Decatlón
 Salto con garrocha
+Trampolín
+Ciclismo de pista
+Salto en largo
+Salto en alto
+Lanzamiento de jabalina | Jabalina
+Lanzamiento de disco | Disco
+Lanzamiento de bala | Bala
+Lanzamiento de martillo | Martillo
+Heptatlón
+100 metros
+Carrera de vallas | Vallas
+Relevos | Posta
+Maratón acuático | Aguas abiertas
+Críquet
+Motonáutica
+Croquet
+Rugby 15
+Lucha olímpica
+Kitesurf | Kiteboarding
+Windsurf
+Slalom
+Tiro al plato | Tiro al vuelo
+Gimnasia en trampolín
+Ciclismo de ruta
+Ciclismo BMX freestyle | BMX freestyle
+Escalada en roca
+Esquí de montaña
 ~ Ajedrez, Pádel, Fórmula 1
 
 ? deportes-con-pelota | Nombrá un deporte que se juegue con pelota | total=88
@@ -1036,6 +1218,17 @@ Kickball
 Rugby league
 Cestoball
 Calcio storico
+Pelota paleta
+Bolos
+Pelota mano
+Rugby 7 | Seven, Rugby seven
+Fútbol 7
+Beach tennis | Tenis de playa
+Teqball
+Spikeball | Roundnet
+Newcom
+Básquet 3x3 | 3x3
+Polo acuático
 ~ Bádminton, Hockey sobre hielo, Curling, Ajedrez
 
 ? balon-de-oro | Nombrá a alguien que haya ganado el Balón de Oro (masculino o femenino) | total=90
@@ -1327,4 +1520,99 @@ Tiki-taka
 Catenaccio
 Achique
 Patadón | Pelotazo
+Centro
+Media vuelta
+Lateral derecho
+Lateral izquierdo
+Punto penal
+Medialuna
+Estadio
+Canilleras
+Titular
+Victoria
+Derrota
+Ascenso
+Marca | Marcación
+Marca personal
+Barrera
+Elástica
+Garra charrúa | Garra
+Cuadro
+Patada
+Planchazo
+Codazo
+Gol de oro
+Medio tiempo | Entretiempo
+Descuento | Minutos de descuento, Tiempo agregado
+Pitazo
+Bandera
+Bombo
+Fichaje
+Pase libre
+Cláusula
+Libro de pases
+Juveniles | Formativas
+Primera división
+Segunda división
+Fecha
+Tabla
+Puntos
+Diferencia de gol
+Goleador
+Pichichi
+Botín de oro
+Balón de oro
+Copa América
+Libertadores | Copa Libertadores
+Sudamericana | Copa Sudamericana
+Champions | Champions League
+Eliminatorias
+Repechaje
+Mano de Dios
+Maracanazo
+Picado
+Fútbol 5
+Baby fútbol
+Golpe de cabeza
+Rechazo
+Despeje
+Estirada
+Achique del arquero
+Salida
+Chanfle
+Comba
+Efecto
+Folha seca | Hoja seca
+Toque
+Cerrojo
+Línea de cuatro
+Línea de tres
+Doble cinco
+Falso nueve
+Marcador central
+Defensa central
+Lateral volante
+Medio
+Interior
+Media punta
+Segunda punta
+Wing derecho
+Wing izquierdo
+Hinchada visitante
+Visitante
+Local
+Localía
+Muro
+Cierre
+Cobertura
+Anticipo
+Quite
+Recuperación
+Pérdida
+Posesión
+Gol de visitante
+Ley del ex
+Gol fantasma
+Gol de vestuario
+Gol agónico
 ~ Touchdown, Home run, Set, Canasta, Triple

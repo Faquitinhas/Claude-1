@@ -194,11 +194,11 @@ export const RATE_LIMITS = {
   /** Pedir pregunta / ver estado. */
   play: { limit: 90, windowSec: 60 },
   /** Mandar respuestas. */
-  answer: { limit: 30, windowSec: 60 },
+  answer: { limit: 90, windowSec: 60 },
   /** Partidas nuevas por IP (para frenar a quien borra cookies). */
   newPlayPerIp: { limit: 25, windowSec: 60 * 60 },
   /** Modo práctica. */
-  practice: { limit: 60, windowSec: 60 },
+  practice: { limit: 150, windowSec: 60 },
   /** Intentos de login del admin. */
   adminLogin: { limit: 6, windowSec: 15 * 60 },
   /** Resto del panel admin. */

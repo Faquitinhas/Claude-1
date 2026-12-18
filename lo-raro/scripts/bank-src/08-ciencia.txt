@@ -157,7 +157,7 @@ Pubis
 Atlas
 Axis
 Maxilar | Maxilar superior
-Frontal
+Frontal | Hueso frontal
 Parietal
 Occipital
 Temporal
@@ -183,6 +183,14 @@ Cornete
 Sesamoideo
 Falangeta
 Falangina
+Vértebras cervicales | Cervicales
+Vértebras dorsales | Dorsales, Torácicas
+Vértebras lumbares | Lumbares
+Cóccix
+Manubrio
+Apófisis xifoides | Xifoides
+Costillas flotantes
+Hueso hioides
 ~ Bíceps, Cartílago, Tendón, Músculo, Diente
 
 ? partes-cuerpo | Nombrá una parte del cuerpo humano | total=88
@@ -284,6 +292,35 @@ Nervio
 Tendón
 Cartílago
 Cutícula
+Muela
+Oído
+Dedo del pie
+Ingle
+Córnea
+Úvula | Campanilla
+Esternón
+Omóplato
+Rótula
+Talón de Aquiles
+Anular
+Dedo gordo
+Patilla
+Bigote
+Barba
+Lunar
+Peca | Pecas
+Tetilla | Pezón
+Seno | Teta
+Pene
+Vagina
+Próstata
+Testículo
+Glándula
+Pómulo
+Fosas nasales
+Entrecejo
+Papada
+Hoyuelo
 ~ Alma, Corazón de melón
 
 ? sistema-solar | Nombrá un planeta, una luna u otro cuerpo del sistema solar | total=90
@@ -620,6 +657,40 @@ Francio
 Rubidio
 Talio
 Antimonio
+Circonio | Zirconio
+Cerio
+Europio
+Gadolinio
+Samario
+Disprosio
+Terbio
+Erbio
+Iterbio
+Lutecio
+Holmio
+Tulio
+Praseodimio
+Prometio
+Actinio
+Protactinio
+Neptunio
+Americio
+Curio
+Germanio
+Polonio
+Tecnecio
+Oro rojo
+Nicrom
+Metal de Wood
+Galinstán
+Alnico
+Inconel
+Stellite
+Oro de 18 quilates
+Bronce de campana
+Vellón
+Similor
+Tumbaga
 ~ Plástico, Madera, Vidrio, Diamante, Kryptonita
 
 ? figuras | Nombrá una figura geométrica (plana o con volumen) | total=88
@@ -681,6 +752,24 @@ Hexaedro
 Pentagrama
 Rectángulo áureo
 Cruz
+Corazón
+Flecha
+Hélice
+Hiperboloide
+Paraboloide
+Antiprisma
+Poliedro
+Casquete esférico
+Tronco de pirámide
+Teseracto | Hipercubo
+Cinta de Möbius | Banda de Möbius
+Botella de Klein
+Hexagrama
+Lúnula
+Cuboide
+Prisma triangular
+Prisma hexagonal
+Pirámide cuadrangular
 ~ Línea, Punto, Ángulo, Recta, Segmento
 
 ? unidades | Nombrá una unidad de medida | total=88
@@ -1107,6 +1196,70 @@ Carbon
 Visual Basic .NET | VB.NET
 Arduino
 XML
+PureScript
+D
+RPG
+PL/SQL
+Transact-SQL | T-SQL
+Haxe
+Hack
+V
+Brainfuck
+Whitespace
+LOLCODE
+Malbolge
+Chapel
+Eiffel
+Modula-2
+Oberon
+Tcl
+AWK
+CoffeeScript
+ReScript
+ReasonML
+Gleam
+Odin
+Wolfram | Mathematica
+SAS
+Stata
+Q#
+ActionScript
+ColdFusion
+Clipper
+dBase
+FoxPro
+Euphoria
+Io
+J
+K
+Raku | Perl 6
+Processing
+VBA
+Turbo Pascal
+GW-BASIC
+WebAssembly | Wasm
+CUDA
+OpenCL
+GLSL
+HLSL
+Batch
+Ladder
+Scratch Jr
+Blockly
+Alice
+Squeak
+Pharo
+Self
+Newspeak
+Factor
+Joy
+Befunge
+Piet
+Ook!
+Chef
+Shakespeare
+Rockstar
+Emojicode
 ~ Word, Excel, Linux, Windows, Photoshop
 
 ? ciencias | Nombrá una ciencia o una rama de la ciencia | total=88
@@ -1260,6 +1413,49 @@ Manguito rotador
 Músculo liso
 Cardíaco
 Glúteo menor
+Subescapular
+Flexores del antebrazo
+Extensores del antebrazo
+Palmar largo
+Ilíaco
+Vasto lateral
+Vasto medial
+Vasto intermedio
+Flexor de los dedos
+Extensor de los dedos
+Multífidos
+Cuadrado lumbar
+Transverso del abdomen
+Piso pélvico | Suelo pélvico
+Músculo estriado
+Músculo cardíaco
+Pectoral mayor
+Dorsal mayor
+Oblicuo externo
+Oblicuo interno
+Iliopsoas
+Pectíneo
+Aductor mayor
+Aductor largo
+Flexor del pulgar
+Oponente del pulgar
+Lumbricales
+Interóseos
+Risorio
+Prócer
+Nasal
+Occipital
+Pterigoideo
+Estapedio
+Ciliar
+Recto superior
+Cremáster
+Ancóneo
+Tibial posterior
+Flexor del dedo gordo
+Extensor del dedo gordo
+Plantar
+Abductor del meñique
 ~ Hueso, Tendón, Ligamento, Fémur
 
 ? gases | Nombrá un gas | total=88
@@ -1312,6 +1508,15 @@ Arsina
 Fosfina
 Silano
 Diborano
+Tritio
+Gas pimienta
+Gas noble
+Gas de efecto invernadero
+Hidrógeno verde
+Butadieno
+Cloruro de metilo
+Formaldehído
+Vapor de mercurio
 ~ Agua, Petróleo, Nafta, Gasoil, Humo
 
 ? enfermedades | Nombrá una enfermedad | total=90
@@ -1384,7 +1589,7 @@ Hipertiroidismo
 Gota
 Cálculos renales | Piedras en el riñón
 Infarto
-ACV | Accidente cerebrovascular
+ACV | Accidente cerebrovascular, Derrame cerebral
 Arritmia
 Insuficiencia renal
 Fibrosis quística
@@ -1417,6 +1622,71 @@ Hemorroides
 Varices
 Glaucoma
 Cataratas
+Pancreatitis
+Linfoma
+Ansiedad
+Bipolaridad | Trastorno bipolar
+Anorexia
+Bulimia
+Obesidad
+Alergia
+Miopía
+Laringitis
+Insuficiencia cardíaca
+Trombosis
+Infección urinaria
+Hongos | Micosis
+Candidiasis
+Leptospirosis
+Daltonismo
+Escoliosis
+Hernia
+Hernia de disco
+Ciática
+Tendinitis
+Bursitis
+Insomnio
+Apnea del sueño
+Narcolepsia
+Fibromialgia
+Endometriosis
+Ovario poliquístico
+Fiebre tifoidea | Tifus
+Sepsis
+Gangrena
+Vitiligo
+Rosácea
+Urticaria
+Eczema
+Hepatitis A
+Hepatitis B
+Hepatitis C
+Gripe porcina | Gripe A
+SARS
+MERS
+Bronquiolitis
+Enfisema
+EPOC
+Fibrosis pulmonar
+Cáncer de pulmón
+Cáncer de mama
+Melanoma
+Tumor
+Hipoglucemia
+Colesterol alto | Colesterol
+Hígado graso
+Reflujo
+Colon irritable
+Enfermedad de Crohn | Crohn
+Diverticulitis
+Lumbalgia | Lumbago
+Varicocele
+Estrabismo
+Orzuelo
+Caries
+Gingivitis
+Periodontitis
+Verruga
 ~ Fiebre, Tos, Dolor de cabeza, Estrés, Vacuna
 
 ? clima | Nombrá un fenómeno del tiempo o del clima | total=88
@@ -1486,7 +1756,7 @@ Garúa
 Sereno
 Calor
 Frío
-Humedad
+Humedad | Calor húmedo
 Sol
 Nublado
 Corriente en chorro
@@ -1496,4 +1766,57 @@ Galerna
 Siroco
 Mistral
 Föhn
+Viento norte
+Viento sur
+Crecida
+Soleado
+Cielo despejado
+Cirros
+Cúmulos
+Estratos
+Arco iris doble
+Halo solar
+Tormenta de polvo
+Frente cálido
+Ciclón bomba
+Alta presión
+Reventón
+Turbonada
+Chubasco
+Cellisca
+Hielo negro
+Veranito
+Bochorno
+Efecto invernadero
+Cambio climático
+Calentamiento global
+Deshielo
+Escarcha blanca
+Cencellada
+Graupel
+Fata morgana | Espejismo
+Parhelio
+Corona solar
+Virga
+Nubes mammatus
+Pared de nubes
+Ojo del huracán
+Ráfaga de viento
+Viento de cola
+Viento cruzado
+Tramontana
+Levante
+Poniente
+Bora
+Foehn
+Chinook
+Harmattan
+Simún
+Bise
+Puelche
+Surazo
+Minuano
+Brisa marina
+Brisa de tierra
+Rocío matinal
 ~ Terremoto, Volcán, Tsunami, Maremoto, Eclipse
