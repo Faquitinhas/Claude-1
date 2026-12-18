@@ -7,6 +7,9 @@
  */
 const TOKEN_KEY = 'loraro:player:v1';
 const PLAYER_HEADER = 'x-lr-player';
+/** Pase del modo ilimitado (prueba / pago), firmado por el servidor. */
+const PASS_KEY = 'loraro:pass:v1';
+const PASS_HEADER = 'x-lr-pro';
 
 export class ApiError extends Error {
   constructor(
@@ -18,17 +21,17 @@ export class ApiError extends Error {
   }
 }
 
-function readToken(): string | null {
+function read(key: string): string | null {
   try {
-    return window.localStorage.getItem(TOKEN_KEY);
+    return window.localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-function writeToken(token: string): void {
+function write(key: string, value: string): void {
   try {
-    if (readToken() !== token) window.localStorage.setItem(TOKEN_KEY, token);
+    if (read(key) !== value) window.localStorage.setItem(key, value);
   } catch {
     /* modo privado: alcanza con la cookie */
   }
@@ -37,8 +40,10 @@ function writeToken(token: string): void {
 export async function api<T>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
   const headers: Record<string, string> = { accept: 'application/json' };
   if (opts.body !== undefined) headers['content-type'] = 'application/json';
-  const token = readToken();
+  const token = read(TOKEN_KEY);
   if (token) headers[PLAYER_HEADER] = token;
+  const pass = read(PASS_KEY);
+  if (pass) headers[PASS_HEADER] = pass;
 
   let res: Response;
   try {
@@ -53,10 +58,13 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
     throw new ApiError(0, 'network', 'Se cortó la conexión con la mina. Revisá internet y probá de nuevo.');
   }
 
-  const data = (await res.json().catch(() => null)) as (T & { player?: string; error?: string; message?: string }) | null;
+  const data = (await res.json().catch(() => null)) as
+    | (T & { player?: string; proPass?: string | null; error?: string; message?: string })
+    | null;
   if (!res.ok || !data) {
     throw new ApiError(res.status, data?.error ?? 'error', data?.message ?? 'Algo se trancó. Probá de nuevo.');
   }
-  if (typeof data.player === 'string') writeToken(data.player);
+  if (typeof data.player === 'string') write(TOKEN_KEY, data.player);
+  if (typeof data.proPass === 'string') write(PASS_KEY, data.proPass);
   return data;
 }

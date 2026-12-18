@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { GAME, LEVELS, MAX_DEPTH, MAX_SCORE, RARITY, RULES } from '@/config';
+import { GAME, LEVELS, MAX_DEPTH, MAX_SCORE, RARITY, RULES, UNLIMITED } from '@/config';
 import { LevelIcon } from '@/components/LevelIcon';
 import { levelRange } from '@/components/LevelLegend';
 import { PageShell } from '@/components/PageShell';
@@ -153,12 +153,24 @@ export default function HowToPage() {
         <li>Tu racha de días seguidos se guarda en este dispositivo.</li>
       </ul>
 
+      <H2>Modo ilimitado</H2>
+      <p className="text-dust leading-relaxed">
+        Si una excavación por día te queda corta, en el <b className="text-bone">modo ilimitado</b> jugás todas las
+        partidas que quieras: {RULES.questionsPerDay} preguntas al azar de todo el archivo (nunca las del día), con las
+        mismas reglas. La rareza es la estimada y no cuenta para la racha. Se prueba gratis{' '}
+        {UNLIMITED.trialHours / 24} días, sin tarjeta, y después se desbloquea para siempre con un pago único de US${' '}
+        {UNLIMITED.priceUsd.replace(/\.00$/, '')} por PayPal.
+      </p>
+
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/" className="btn-lamp">
           Ir a cavar ⛏️
         </Link>
         <Link href="/practica" className="btn-ghost">
           Practicar con días anteriores
+        </Link>
+        <Link href="/ilimitado" className="btn-ghost">
+          ∞ Modo ilimitado
         </Link>
       </div>
     </PageShell>

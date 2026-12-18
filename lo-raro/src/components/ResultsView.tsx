@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { GAME, MAX_DEPTH, MAX_SCORE, RARITY } from '@/config';
+import { GAME, MAX_DEPTH, MAX_SCORE, RARITY, UNLIMITED } from '@/config';
 import type { DaySummary, ResultItem } from '@/lib/api-types';
 import { categoryEmoji } from '@/lib/categories';
 import { formatInt, formatShare } from '@/lib/format';
@@ -23,6 +23,7 @@ export function ResultsView({
   practice = false,
   nextDayAt,
   streak,
+  unlimited,
 }: {
   day: string;
   dayNumber: number;
@@ -32,10 +33,20 @@ export function ResultsView({
   practice?: boolean;
   nextDayAt?: number;
   streak?: { current: number; best: number } | null;
+  /** Partida del modo ilimitado: número de partida y récord personal (metros). */
+  unlimited?: { round: number; best: number };
 }) {
   const depth = pointsToMeters(score);
   const levels = items.map((i) => i.level);
-  const shareText = buildShareText({ dayNumber, score, levels, streak: streak?.current, practice });
+  const shareText = buildShareText({
+    dayNumber,
+    score,
+    levels,
+    streak: streak?.current,
+    practice,
+    unlimitedRound: unlimited?.round,
+  });
+  const daily = !practice && !unlimited;
   const others = summary ? summary.finished - 1 : 0;
   const beat = summary && others > 0 ? Math.round((summary.below / others) * 100) : null;
 
@@ -43,8 +54,14 @@ export function ResultsView({
     <div className="space-y-5">
       <section className="panel animate-rise overflow-hidden rounded-3xl p-5 text-center sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-dust">
-          {GAME.roundLabel} #{dayNumber}
-          {practice ? ' · práctica' : ''} · {formatDayLong(day)}
+          {unlimited ? (
+            <>Modo ilimitado · partida #{unlimited.round}</>
+          ) : (
+            <>
+              {GAME.roundLabel} #{dayNumber}
+              {practice ? ' · práctica' : ''} · {formatDayLong(day)}
+            </>
+          )}
         </p>
         <p className="mt-3 text-sm font-semibold text-dust">Bajaste</p>
         <p className="font-display text-6xl leading-none text-lamp emboss sm:text-7xl">
@@ -57,6 +74,13 @@ export function ResultsView({
         <p className="mt-3 inline-block rounded-full border border-lamp/40 bg-lamp/10 px-4 py-1.5 font-display text-base text-lamp">
           {depthTitle(depth)}
         </p>
+        {unlimited && (
+          <p className="mt-3 text-sm font-semibold text-bone">
+            {depth > 0 && depth >= unlimited.best
+              ? '🏆 ¡Récord personal!'
+              : `Tu récord: ${formatInt(unlimited.best)} m`}
+          </p>
+        )}
 
         <div className="mt-5">
           <CoreStrip levels={levels} total={items.length} size="lg" />
@@ -78,7 +102,7 @@ export function ResultsView({
           <ShareButton text={shareText} />
         </div>
 
-        {!practice && (
+        {daily && (
           <div className="mt-2 grid grid-cols-2 gap-3 text-left">
             <div className="rounded-2xl border border-seam bg-black/30 p-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-dust">Próxima excavación</p>
@@ -98,12 +122,32 @@ export function ResultsView({
             En la práctica no se guarda nada ni cuenta para la racha. Los porcentajes son los del día original.
           </p>
         )}
+        {unlimited && (
+          <p className="mt-2 text-xs text-ash">
+            En el modo ilimitado la rareza es la estimada y no cuenta para la racha ni para el juego del día.
+          </p>
+        )}
       </section>
+
+      {daily && (
+        <Link
+          href="/ilimitado"
+          className="panel group block rounded-3xl border border-amatista/40 p-5 text-left transition hover:border-amatista/80"
+        >
+          <p className="chip border border-amatista/40 bg-amatista/10 text-[#dcc4ff]">∞ Modo ilimitado</p>
+          <p className="mt-2 font-display text-xl text-bone">¿Te quedaste con ganas de cavar?</p>
+          <p className="mt-1 text-sm text-dust">
+            Jugá todas las partidas que quieras con preguntas de todo el archivo. Probalo {UNLIMITED.trialHours / 24}{' '}
+            días gratis.
+          </p>
+          <p className="mt-3 font-semibold text-lamp group-hover:underline">Probar el modo ilimitado →</p>
+        </Link>
+      )}
 
       <h2 className="px-1 font-display text-xl text-bone">Pregunta por pregunta</h2>
       <ol className="space-y-3">
         {items.map((item) => (
-          <ResultCard key={item.index} item={item} />
+          <ResultCard key={item.index} item={item} unlimited={Boolean(unlimited)} />
         ))}
       </ol>
 
@@ -119,7 +163,7 @@ export function ResultsView({
   );
 }
 
-function ResultCard({ item }: { item: ResultItem }) {
+function ResultCard({ item, unlimited }: { item: ResultItem; unlimited: boolean }) {
   const info = levelById(item.level);
   // Con menos de K jugadores, la rareza sale más de la estimación previa que de los datos.
   const fewPlayers = item.players < RARITY.priorWeight;
@@ -175,7 +219,7 @@ function ResultCard({ item }: { item: ResultItem }) {
         )}
         {item.mostGiven && (item.players > 1 || item.mostGiven.text !== item.answerText) && (
           <div>
-            <dt className="inline">La más dada: </dt>
+            <dt className="inline">{unlimited ? 'La más común: ' : 'La más dada: '}</dt>
             <dd className="inline text-bone">
               {item.mostGiven.text} <span className="text-dust">({formatShare(item.mostGiven.share)})</span>
             </dd>
@@ -195,7 +239,7 @@ function ResultCard({ item }: { item: ResultItem }) {
         )}
         {item.unfound.length > 0 && (
           <div>
-            <dt className="inline">Nadie dijo todavía: </dt>
+            <dt className="inline">{unlimited ? 'Otras rarísimas: ' : 'Nadie dijo todavía: '}</dt>
             <dd className="inline italic text-bone/85">{item.unfound.join(', ')}</dd>
           </div>
         )}

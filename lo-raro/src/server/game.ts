@@ -397,14 +397,27 @@ export async function practiceAnswer(
   if (!Number.isInteger(index) || index < 0 || index >= set.questions.length) {
     throw new HttpError(400, 'bad_index', 'Pregunta inválida.');
   }
-  const q = set.questions[index];
+  return freeAnswer(set.questions[index], index, raw, opts, () => store.getDayStats(d));
+}
+
+/**
+ * Corrige un intento sin partida guardada (práctica y modo ilimitado): el reloj es
+ * del cliente («final» dice que se acabó la mecha) y no se guarda nada.
+ * `loadStats` da los conteos con los que se calcula la rareza.
+ */
+export async function freeAnswer(
+  q: BankQuestion,
+  index: number,
+  raw: unknown,
+  opts: AttemptOpts,
+  loadStats: () => Promise<DayStats>,
+): Promise<PracticeAnswerPayload> {
   const text = typeof raw === 'string' ? raw.slice(0, RULES.maxAnswerLength).trim() : '';
   const pass = Boolean(opts.pass);
-  // En práctica el reloj es del cliente: «final» dice que se acabó la mecha.
   const decision = decide(q, text, Boolean(opts.final), pass);
   if (decision.kind === 'retry') return { type: 'retry', raw: text, suggestion: decision.suggestion };
 
-  const stats = await store.getDayStats(d);
+  const stats = await loadStats();
   const players = stats.players.get(index) ?? 0;
   const outcome =
     decision.kind === 'accept'

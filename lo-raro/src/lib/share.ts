@@ -8,19 +8,25 @@ export interface ShareInput {
   levels: number[];
   streak?: number;
   practice?: boolean;
+  /** Partida del modo ilimitado (número de partida). */
+  unlimitedRound?: number;
 }
 
 /** Texto para compartir, sin spoilers (solo emojis por nivel). */
-export function buildShareText({ dayNumber, score, levels, streak, practice }: ShareInput): string {
+export function buildShareText({ dayNumber, score, levels, streak, practice, unlimitedRound }: ShareInput): string {
   const meters = pointsToMeters(score);
   const squares = levels.map((l) => levelById(l).emoji).join('');
   const host = GAME.siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const title =
+    unlimitedRound !== undefined
+      ? `${GAME.name} · modo ilimitado, partida ${unlimitedRound} ⛏️`
+      : `${GAME.name} #${dayNumber}${practice ? ' (práctica)' : ''} ⛏️`;
   const lines = [
-    `${GAME.name} #${dayNumber}${practice ? ' (práctica)' : ''} ⛏️`,
+    title,
     `Bajé ${formatInt(meters)} m de ${formatInt(MAX_DEPTH)} (${score}/${MAX_SCORE})`,
     squares,
   ];
-  if (streak && streak > 1 && !practice) lines.push(`🔥 ${streak} días seguidos`);
+  if (streak && streak > 1 && !practice && unlimitedRound === undefined) lines.push(`🔥 ${streak} días seguidos`);
   lines.push(host);
   return lines.join('\n');
 }

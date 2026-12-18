@@ -316,7 +316,11 @@ export class PostgresStore implements Store {
       returning count`;
     if (Math.random() < 0.01) {
       // Limpieza ocasional de ventanas viejas.
-      this.sql`delete from rate_limits where window_start < now() - interval '1 day'`.catch(() => {});
+      // Las ventanas largas (claves «long:», de hasta 30 días) se guardan más tiempo.
+      this.sql`
+        delete from rate_limits
+        where (window_start < now() - interval '1 day' and key not like 'long:%')
+           or window_start < now() - interval '40 days'`.catch(() => {});
     }
     return Number(r.count);
   }

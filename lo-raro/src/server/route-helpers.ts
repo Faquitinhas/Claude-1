@@ -5,6 +5,7 @@ import { requireAdmin } from './admin';
 import { clientIp, errorResponse, json } from './http';
 import { PlayCookieSync } from './play-cookie';
 import { attachPlayer, resolvePlayer, type Player } from './player';
+import { attachPass, resolveAccess, signPass, type Access, type Pass } from './pro';
 import { enforceRateLimit } from './ratelimit';
 import { hashIp } from './secret';
 import { getStore, storeMode, type Store } from './store';
@@ -41,6 +42,39 @@ export async function playerRoute<T extends object>(
     const data = await fn({ store, player, ipHash });
     const res = attachPlayer(json({ ...data, player: player.token }), player);
     sync?.save(res);
+    return res;
+  } catch (err) {
+    return errorResponse(err);
+  }
+}
+
+export interface ProCtx extends PlayerCtx {
+  access: Access;
+}
+
+/**
+ * Ruta del modo ilimitado: jugador + pase de acceso. Si `fn` devuelve un pase nuevo
+ * (empezó la prueba, pagó, recuperó la compra), se firma y se guarda en la cookie;
+ * el pase también va en el JSON para que el cliente lo guarde en localStorage.
+ */
+export async function proRoute<T extends object>(
+  req: NextRequest,
+  bucket: Bucket,
+  fn: (ctx: ProCtx) => Promise<{ body: T; pass?: Pass }>,
+): Promise<NextResponse> {
+  await connection();
+  try {
+    const store = getStore();
+    const player = resolvePlayer(req);
+    const ipHash = hashIp(clientIp(req));
+    const rule = RATE_LIMITS[bucket];
+    await enforceRateLimit(store, `${bucket}:p:${player.id}`, rule);
+    await enforceRateLimit(store, `${bucket}:ip:${ipHash}`, { limit: rule.limit * 5, windowSec: rule.windowSec });
+    const access = resolveAccess(req);
+    const out = await fn({ store, player, ipHash, access });
+    const token = out.pass ? signPass(out.pass) : access.token;
+    const res = attachPlayer(json({ ...out.body, player: player.token, proPass: token }), player);
+    if (out.pass || access.setCookie) attachPass(res, token);
     return res;
   } catch (err) {
     return errorResponse(err);

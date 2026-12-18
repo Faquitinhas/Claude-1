@@ -12,6 +12,8 @@ erraste por poco, pregunta **«¿Quisiste decir…?»**. Y tiene sonido, que se 
 - La validación y el puntaje se calculan **siempre en el servidor**. Las respuestas válidas nunca viajan al navegador antes de jugar.
 - Extras: racha de días seguidos, modo práctica con días anteriores, efectos de sonido (sintetizados con Web Audio,
   sin archivos) y un panel `/admin` para cargar preguntas.
+- **Modo ilimitado** (`/ilimitado`): partidas sin límite con preguntas al azar de todo el banco. Se prueba gratis 2 días
+  y se desbloquea para siempre con un **pago único de US$ 2 por PayPal** (sección 9).
 
 > El nombre es provisorio. Se cambia en un solo lugar: `GAME.name` en [`src/config.ts`](src/config.ts).
 
@@ -27,8 +29,9 @@ erraste por poco, pregunta **«¿Quisiste decir…?»**. Y tiene sonido, que se 
 6. [Cómo se validan las respuestas](#6-cómo-se-validan-las-respuestas)
 7. [El banco de preguntas](#7-el-banco-de-preguntas)
 8. [Panel admin](#8-panel-admin)
-9. [Seguridad y anti-trampa](#9-seguridad-y-anti-trampa)
-10. [Estructura del proyecto](#10-estructura-del-proyecto)
+9. [Modo ilimitado y pagos con PayPal](#9-modo-ilimitado-y-pagos-con-paypal)
+10. [Seguridad y anti-trampa](#10-seguridad-y-anti-trampa)
+11. [Estructura del proyecto](#11-estructura-del-proyecto)
 
 ---
 
@@ -133,11 +136,14 @@ Hay un ejemplo en [`.env.example`](.env.example).
 | Variable | ¿Obligatoria? | Para qué |
 | --- | --- | --- |
 | `DATABASE_URL` | Sí, en producción | Conexión a Postgres (Neon, o Supabase con el pooler en el puerto 6543). Si no está, se usa `POSTGRES_URL`. Los parámetros que Postgres no entiende (`channel_binding`, `supa`, …) se sacan solos. |
-| `APP_SECRET` | Sí, en producción | Firma el id anónimo del jugador y la sesión del admin, y hashea las IPs. Mínimo 16 caracteres al azar: `openssl rand -base64 32`. **Si la cambiás, todos los jugadores pasan a ser jugadores nuevos.** |
+| `APP_SECRET` | Sí, en producción | Firma el id anónimo del jugador y la sesión del admin, y hashea las IPs. Mínimo 16 caracteres al azar: `openssl rand -base64 32`. **Si la cambiás, todos los jugadores pasan a ser jugadores nuevos y los pases del modo ilimitado dejan de valer** (quien pagó lo recupera con su número de transacción). |
 | `ADMIN_PASSWORD` | No | Contraseña de `/admin` (mínimo 8 caracteres). Sin ella, el panel está apagado. |
 | `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública, por ejemplo `https://lo-raro.vercel.app`. Sale en el texto para compartir y en las imágenes para redes. |
 | `DATABASE_POOL_MAX` | No | Conexiones por instancia (por defecto 5). |
 | `DATABASE_AUTO_SCHEMA` | No | `0` apaga la creación automática de tablas (ver la sección 2). |
+| `PAYPAL_CLIENT_ID` | Para cobrar | Client ID de la app de PayPal (ver la sección 9). Sin esta y la siguiente, no aparece el botón de pagar. |
+| `PAYPAL_CLIENT_SECRET` | Para cobrar | Secret de la app de PayPal. Marcala como *Sensitive* en Vercel. |
+| `PAYPAL_ENV` | No | `live` (cobra de verdad; es lo que se usa en producción si no ponés nada) o `sandbox` (pruebas). En desarrollo, `fake` usa un PayPal de mentira. |
 | `ALLOW_MEMORY_STORE` | No | Solo para pruebas: `1` deja correr el build de producción con todo en memoria (sin cookie de partida) y sin `APP_SECRET`. **No usar en Vercel.** |
 
 ---
@@ -341,7 +347,56 @@ No se pueden editar días pasados, ni el día de hoy si alguien ya empezó a jug
 
 ---
 
-## 9. Seguridad y anti-trampa
+## 9. Modo ilimitado y pagos con PayPal
+
+En `/ilimitado` se juega todo lo que uno quiera: cada partida son 7 preguntas al azar de todo el banco, una por
+categoría, con las mismas reglas (mecha, reintentos, «¿Quisiste decir…?», niveles). Nunca salen las preguntas del día,
+así nadie ve antes sus respuestas, y se evitan las que el jugador vio hace poco. Como no hay «gente del día» con quien
+compararse, la rareza es la **estimada** (la del arranque en frío). No cuenta para la racha ni para el juego diario. El
+récord y la cantidad de partidas se guardan en el navegador.
+
+**Acceso** (precio, horas de prueba y preguntas por partida en `UNLIMITED`, [`src/config.ts`](src/config.ts)):
+
+- **Prueba gratis de 48 horas** con un botón, sin tarjeta ni datos. Una por navegador, y como mucho 3 por IP cada 30
+  días (`RATE_LIMITS.trialPerIp`).
+- **Pago único de US$ 2** con PayPal (cuenta PayPal o tarjeta). Desbloquea para siempre.
+- El acceso es un **pase firmado** por el servidor ([`src/server/pro.ts`](src/server/pro.ts)) que se guarda en una
+  cookie y en `localStorage`. Nadie puede fabricarse uno pago ni correr la fecha de la prueba.
+- **Recuperar la compra** en otro celular o compu: con el **número de transacción** de PayPal (sale en pantalla al
+  pagar y en el mail de PayPal). El servidor se lo pregunta a PayPal antes de desbloquear. Un mismo pago desbloquea
+  hasta 6 navegadores cada 30 días (`RATE_LIMITS.unlockPerPayment`).
+
+**Cómo se cobra** ([`src/server/paypal.ts`](src/server/paypal.ts), API REST de órdenes v2, sin SDK ni scripts de
+PayPal en la página):
+
+1. «Desbloquear» crea una orden de US$ 2 en el servidor y manda al jugador a PayPal.
+2. PayPal lo devuelve a `/ilimitado?pago=ok&token=<orden>`. Recién ahí el servidor **cobra** la orden y desbloquea,
+   solo si PayPal responde `COMPLETED` por US$ 2. Si el jugador cierra la pestaña antes de volver, la orden queda sin
+   cobrar: nunca se cobra sin desbloquear. Reintentar no cobra dos veces (`PayPal-Request-Id` fijo por orden).
+3. Si PayPal deja el pago «en revisión», no se desbloquea todavía. Cuando se acredita, el jugador desbloquea con su
+   número de transacción.
+
+### Conectar tu cuenta de PayPal (una sola vez)
+
+Sin estas claves la prueba gratis funciona igual, pero en vez del botón de pagar dice «se habilitan muy pronto».
+
+1. Necesitás una cuenta **PayPal Business** (se crea gratis en paypal.com, o se convierte la personal).
+2. Entrá a [developer.paypal.com](https://developer.paypal.com) con esa cuenta → **Apps & Credentials** → pestaña
+   **Live** → **Create App** (tipo *Merchant*). Copiá el **Client ID** y el **Secret**.
+3. En Vercel: proyecto → **Settings → Environment Variables**, agregá `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`
+   (marcala como *Sensitive*) y `PAYPAL_ENV` = `live`, para Production.
+4. **Redeploy** del último deploy (Deployments → ⋯ → Redeploy) para que tome las variables.
+
+Para probar sin plata de verdad: usá las claves de la pestaña **Sandbox**, `PAYPAL_ENV=sandbox`, y pagá con una de las
+cuentas de prueba que te da PayPal (Testing Tools → Sandbox Accounts). En tu compu, `PAYPAL_ENV=fake npm run dev` usa
+un PayPal de mentira que no necesita claves; en producción esa opción no existe.
+
+> Ojo con `APP_SECRET`: si la cambiás, los pases dejan de valer y quien pagó tiene que recuperar la compra con su
+> número de transacción (se hace en un minuto, pero mejor no cambiarla).
+
+---
+
+## 10. Seguridad y anti-trampa
 
 - **Las respuestas válidas nunca salen del servidor** antes de que termines. El cliente recibe solo el enunciado.
   Los resultados, con las respuestas reveladas, se piden recién al terminar los 7. La única excepción es el
@@ -358,13 +413,17 @@ No se pueden editar días pasados, ni el día de hoy si alguien ya empezó a jug
   limita las partidas nuevas por IP por hora, contra quien borra las cookies para jugar de nuevo. Los límites están en
   `RATE_LIMITS` (`src/config.ts`).
 - Las IPs se guardan **hasheadas**, nunca en claro.
+- **Modo ilimitado**: el pase de acceso y cada partida van firmados con HMAC; las preguntas de la partida no se pueden
+  cambiar y la partida vence a las 2 horas. Las claves de PayPal viven solo en el servidor y el desbloqueo depende de
+  lo que responde la API de PayPal, nunca de lo que diga el navegador.
 
 Una limitación honesta: sin login, alguien que borre cookies y `localStorage`, o cambie de navegador, puede volver a
-jugar. El límite por IP lo hace molesto, pero no imposible.
+jugar el día o pedir otra prueba gratis. El límite por IP lo hace molesto, pero no imposible. Lo pago, en cambio, no
+se puede falsificar.
 
 ---
 
-## 10. Estructura del proyecto
+## 11. Estructura del proyecto
 
 ```text
 lo-raro/
@@ -379,13 +438,15 @@ lo-raro/
 │   │   ├── page.tsx           Juego del día
 │   │   ├── como-se-juega/     Reglas y tabla de umbrales
 │   │   ├── practica/          Modo práctica (lista y [day])
+│   │   ├── ilimitado/         Modo ilimitado (prueba, pago, partidas)
 │   │   ├── admin/             Panel admin
-│   │   └── api/               today · play/next · play/answer · play/results · practice · admin/*
+│   │   └── api/               today · play/* · practice · ilimitado · pro/* (acceso y PayPal) · admin/*
 │   ├── components/            UI: escena de la mina, mecha, tarjetas, resultados, admin
 │   ├── data/bank/             Banco generado (30 sets JSON)
 │   ├── lib/                   Lógica pura: normalize, match, levels, time, share, streak
 │   │   └── client/sound.ts    Efectos de sonido (Web Audio) y el interruptor que se guarda en localStorage
-│   └── server/                Solo servidor: game, days, admin, player, ratelimit, store/(memory|postgres)
+│   └── server/                Solo servidor: game, days, admin, player, ratelimit, store/(memory|postgres),
+│                              pro (acceso), paypal (cobros), unlimited (partidas al azar)
 └── tests/                     Vitest
 ```
 

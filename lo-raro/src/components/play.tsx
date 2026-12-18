@@ -278,12 +278,15 @@ export function FeedbackCard({
   onNext,
   busy = false,
   note,
+  estimateNote = '(todavía jugó poca gente hoy)',
 }: {
   result: AnswerResult;
   nextLabel: string;
   onNext: () => void;
   busy?: boolean;
   note?: string;
+  /** Por qué la rareza es estimada (va entre paréntesis después del porcentaje). */
+  estimateNote?: string;
 }) {
   const info = levelById(result.level);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -349,8 +352,8 @@ export function FeedbackCard({
         <p className="mt-2 text-sm text-dust">
           {result.share !== null && result.estimated ? (
             <>
-              Rareza estimada: <b className="text-bone">{approx(formatShare(result.share))}</b> (todavía jugó poca gente
-              hoy). {info.blurb}
+              Rareza estimada: <b className="text-bone">{approx(formatShare(result.share))}</b> {estimateNote}.{' '}
+              {info.blurb}
             </>
           ) : result.share !== null ? (
             <>

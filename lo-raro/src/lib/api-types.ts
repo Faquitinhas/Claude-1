@@ -128,3 +128,36 @@ export interface ApiError {
   error: string;
   message: string;
 }
+
+/* ───────────────────────── modo ilimitado ───────────────────────── */
+
+/** Estado del acceso al modo ilimitado. */
+export interface AccessPayload {
+  /** none: nunca probó · trial: prueba vigente · trial_over: se terminó · paid: desbloqueado. */
+  state: 'none' | 'trial' | 'trial_over' | 'paid';
+  /** Fin de la prueba (ms), si la empezó y no pagó. */
+  trialEndsAt: number | null;
+  /** Número de transacción de PayPal (sirve para recuperar la compra en otro navegador). */
+  code: string | null;
+  priceUsd: string;
+  trialHours: number;
+  /** Los pagos están configurados en el servidor. */
+  paypal: boolean;
+  /** Pase firmado para guardar en localStorage (viene en todas las respuestas del modo ilimitado). */
+  proPass?: string | null;
+}
+
+export interface CheckoutPayload {
+  /** A dónde mandar al jugador para pagar en PayPal. */
+  approveUrl: string;
+}
+
+/** Una partida ilimitada: el token firmado viaja con cada respuesta. */
+export interface UnlimitedRoundPayload {
+  round: string;
+  questions: { index: number; id: string; prompt: string; category: string }[];
+}
+
+export interface UnlimitedAttemptBody extends AttemptBody {
+  round: string;
+}

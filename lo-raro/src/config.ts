@@ -199,10 +199,36 @@ export const RATE_LIMITS = {
   newPlayPerIp: { limit: 25, windowSec: 60 * 60 },
   /** Modo práctica. */
   practice: { limit: 150, windowSec: 60 },
+  /** Modo ilimitado: partidas nuevas y respuestas. */
+  unlimited: { limit: 150, windowSec: 60 },
+  /** Estado del acceso, prueba, pago y recuperar compra. */
+  pro: { limit: 30, windowSec: 60 },
+  /** Pruebas gratis nuevas por IP (contra quien borra todo para volver a probar). */
+  trialPerIp: { limit: 3, windowSec: 30 * 24 * 60 * 60 },
+  /** Veces que un mismo pago de PayPal puede desbloquear un navegador (celular, compu, tablet…). */
+  unlockPerPayment: { limit: 6, windowSec: 30 * 24 * 60 * 60 },
   /** Intentos de login del admin. */
   adminLogin: { limit: 6, windowSec: 15 * 60 },
   /** Resto del panel admin. */
   admin: { limit: 120, windowSec: 60 },
+} as const;
+
+/**
+ * MODO ILIMITADO (pago)
+ *
+ * Partidas sin límite con preguntas al azar de todo el banco. Se prueba gratis
+ * unas horas y después se desbloquea para siempre con un pago único por PayPal.
+ * Las claves de PayPal van en variables de entorno (ver README), nunca acá.
+ */
+export const UNLIMITED = {
+  /** Precio del desbloqueo (dólares, con dos decimales). */
+  priceUsd: '2.00',
+  /** Duración de la prueba gratis. */
+  trialHours: 48,
+  /** Preguntas por partida (cada una de una categoría distinta). */
+  questionsPerRound: 7,
+  /** Cuánto dura una partida ilimitada antes de vencer (por si quedó abierta). */
+  roundTtlMinutes: 120,
 } as const;
 
 export const MAX_SCORE = RULES.questionsPerDay * LEVELS[LEVELS.length - 1].points;

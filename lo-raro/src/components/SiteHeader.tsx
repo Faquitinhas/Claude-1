@@ -20,6 +20,14 @@ export function SiteHeader({ right, compact = false }: { right?: ReactNode; comp
               <Link href="/practica" className="rounded-lg px-2 py-2 text-dust hover:text-bone">
                 Práctica
               </Link>
+              <Link
+                href="/ilimitado"
+                aria-label="Modo ilimitado"
+                className="rounded-lg px-2 py-2 text-[#dcc4ff] hover:text-bone"
+              >
+                <span aria-hidden="true">∞</span>
+                <span className="hidden sm:inline"> Ilimitado</span>
+              </Link>
             </nav>
           )}
           <SoundToggle />
