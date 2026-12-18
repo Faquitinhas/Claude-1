@@ -84,15 +84,28 @@ export interface Access {
   setCookie: boolean;
 }
 
-export function resolveAccess(req: NextRequest): Access {
+/**
+ * Pase de este navegador (cookie + localStorage). Con sesión iniciada se le suma
+ * el pase guardado en la cuenta (`stored`), así la compra sigue a la cuenta.
+ */
+export function resolveAccess(req: NextRequest, stored?: Pass | null): Access {
   const cookie = req.cookies.get(PRO_COOKIE)?.value ?? null;
   const header = req.headers.get(PRO_HEADER);
   const fromCookie = verifyPass(cookie);
   const fromHeader = verifyPass(header);
-  if (!fromCookie && !fromHeader) return { pass: {}, token: null, setCookie: false };
-  const pass = mergePasses(fromCookie, fromHeader);
+  const fromAccount = stored && !isEmptyPass(stored) ? stored : null;
+  if (!fromCookie && !fromHeader && !fromAccount) return { pass: {}, token: null, setCookie: false };
+  const pass = mergePasses(mergePasses(fromCookie, fromHeader), fromAccount);
   const token = signPass(pass);
   return { pass, token, setCookie: token !== cookie };
+}
+
+export function isEmptyPass(p: Pass): boolean {
+  return p.ts === undefined && p.tx === undefined && p.pa === undefined;
+}
+
+export function samePass(a: Pass, b: Pass): boolean {
+  return a.ts === b.ts && a.tx === b.tx && a.pa === b.pa;
 }
 
 export type AccessState = AccessPayload['state'];
@@ -132,6 +145,12 @@ export function accessPayload(pass: Pass, opts: { paypal: boolean; now?: number 
     trialHours: UNLIMITED.trialHours,
     paypal: opts.paypal,
   };
+}
+
+/** Saca el pase de este navegador (al cerrar la sesión: la compra queda en la cuenta). */
+export function clearPass(res: NextResponse): NextResponse {
+  res.cookies.set(PRO_COOKIE, '', { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 0 });
+  return res;
 }
 
 export function attachPass(res: NextResponse, token: string | null): NextResponse {

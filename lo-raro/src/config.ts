@@ -207,6 +207,18 @@ export const RATE_LIMITS = {
   trialPerIp: { limit: 3, windowSec: 30 * 24 * 60 * 60 },
   /** Veces que un mismo pago de PayPal puede desbloquear un navegador (celular, compu, tablet…). */
   unlockPerPayment: { limit: 6, windowSec: 30 * 24 * 60 * 60 },
+  /** Ver rankings. */
+  ranking: { limit: 120, windowSec: 60 },
+  /** Cuenta: ver la sesión, salir, cambiar contraseña, código nuevo, borrar. */
+  account: { limit: 30, windowSec: 60 },
+  /** Cuentas nuevas por IP. */
+  signup: { limit: 8, windowSec: 60 * 60 },
+  /** Intentos de entrar por IP y por nombre de usuario (frena a quien prueba contraseñas). */
+  login: { limit: 30, windowSec: 15 * 60 },
+  loginPerName: { limit: 10, windowSec: 15 * 60 },
+  /** Recuperar la cuenta con el código, por IP y por nombre. */
+  recover: { limit: 10, windowSec: 60 * 60 },
+  recoverPerName: { limit: 5, windowSec: 60 * 60 },
   /** Intentos de login del admin. */
   adminLogin: { limit: 6, windowSec: 15 * 60 },
   /** Resto del panel admin. */
@@ -229,6 +241,12 @@ export const UNLIMITED = {
   questionsPerRound: 7,
   /** Cuánto dura una partida ilimitada antes de vencer (por si quedó abierta). */
   roundTtlMinutes: 120,
+} as const;
+
+/** RANKINGS (necesitan cuentas, y las cuentas necesitan base de datos). */
+export const RANKING = {
+  /** Cuántas filas se muestran en cada ranking (tu puesto se muestra aparte si quedás afuera). */
+  size: 50,
 } as const;
 
 export const MAX_SCORE = RULES.questionsPerDay * LEVELS[LEVELS.length - 1].points;

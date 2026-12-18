@@ -8,7 +8,9 @@ Si lo que escribís no está en la lista, te avisa y **podés seguir probando** 
 erraste por poco, pregunta **«¿Quisiste decir…?»**. Y tiene sonido, que se apaga con el parlante del encabezado.
 
 - Una excavación por día y por persona. Todos juegan las mismas preguntas, que cambian a las 00:00 de Montevideo.
-- Sin login: un id anónimo firmado, guardado en una cookie y en `localStorage`.
+- Se juega sin login: un id anónimo firmado, guardado en una cookie y en `localStorage`.
+- **Cuentas y rankings** (`/cuenta`, `/ranking`): cuenta opcional con nombre y contraseña (sin mail) para aparecer en
+  los rankings del día, de la semana, histórico y de rachas (sección 10). Necesitan base de datos.
 - La validación y el puntaje se calculan **siempre en el servidor**. Las respuestas válidas nunca viajan al navegador antes de jugar.
 - Extras: racha de días seguidos, modo práctica con días anteriores, efectos de sonido (sintetizados con Web Audio,
   sin archivos) y un panel `/admin` para cargar preguntas.
@@ -30,8 +32,9 @@ erraste por poco, pregunta **«¿Quisiste decir…?»**. Y tiene sonido, que se 
 7. [El banco de preguntas](#7-el-banco-de-preguntas)
 8. [Panel admin](#8-panel-admin)
 9. [Modo ilimitado y pagos con PayPal](#9-modo-ilimitado-y-pagos-con-paypal)
-10. [Seguridad y anti-trampa](#10-seguridad-y-anti-trampa)
-11. [Estructura del proyecto](#11-estructura-del-proyecto)
+10. [Cuentas y rankings](#10-cuentas-y-rankings)
+11. [Seguridad y anti-trampa](#11-seguridad-y-anti-trampa)
+12. [Estructura del proyecto](#12-estructura-del-proyecto)
 
 ---
 
@@ -94,8 +97,9 @@ Si publicás sin base, el juego funciona en **modo sin base**:
 - Aunque Vercel reinicie o cambie de servidor en medio de la partida, el jugador sigue donde estaba.
 - La **rareza** usa la estimación de arranque (sección 5) más lo que ve cada servidor mientras está prendido: no se
   cuenta entre todos. Por eso los resultados dicen «Rareza estimada».
-- Lo que no se puede: guardar días desde el panel admin (se perderían) y que las estadísticas sean de todos los
-  jugadores. Para eso, conectá una base: el cambio es automático, sin tocar código.
+- Lo que no se puede: **cuentas y rankings** (no hay dónde guardarlos: se muestran como «muy pronto»), guardar días
+  desde el panel admin (se perderían) y que las estadísticas sean de todos los jugadores. Para eso, conectá una base:
+  el cambio es automático, sin tocar código.
 
 ### Opción A (la más corta): Neon desde Vercel
 
@@ -135,8 +139,8 @@ Hay un ejemplo en [`.env.example`](.env.example).
 
 | Variable | ¿Obligatoria? | Para qué |
 | --- | --- | --- |
-| `DATABASE_URL` | Sí, en producción | Conexión a Postgres (Neon, o Supabase con el pooler en el puerto 6543). Si no está, se usa `POSTGRES_URL`. Los parámetros que Postgres no entiende (`channel_binding`, `supa`, …) se sacan solos. |
-| `APP_SECRET` | Sí, en producción | Firma el id anónimo del jugador y la sesión del admin, y hashea las IPs. Mínimo 16 caracteres al azar: `openssl rand -base64 32`. **Si la cambiás, todos los jugadores pasan a ser jugadores nuevos y los pases del modo ilimitado dejan de valer** (quien pagó lo recupera con su número de transacción). |
+| `DATABASE_URL` | Sí, en producción | Conexión a Postgres. Sin base no hay cuentas ni rankings (Neon, o Supabase con el pooler en el puerto 6543). Si no está, se usa `POSTGRES_URL`. Los parámetros que Postgres no entiende (`channel_binding`, `supa`, …) se sacan solos. |
+| `APP_SECRET` | Sí, en producción | Firma el id anónimo del jugador, las sesiones (de las cuentas y del admin) y hashea las IPs. Mínimo 16 caracteres al azar: `openssl rand -base64 32`. **Si la cambiás, todos los jugadores pasan a ser jugadores nuevos, se cierran todas las sesiones (las cuentas siguen: se vuelve a entrar) y los pases del modo ilimitado dejan de valer** (quien pagó lo recupera con su número de transacción o entrando a su cuenta). |
 | `ADMIN_PASSWORD` | No | Contraseña de `/admin` (mínimo 8 caracteres). Sin ella, el panel está apagado. |
 | `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública, por ejemplo `https://lo-raro.vercel.app`. Sale en el texto para compartir y en las imágenes para redes. |
 | `DATABASE_POOL_MAX` | No | Conexiones por instancia (por defecto 5). |
@@ -342,6 +346,8 @@ En `/admin`, con la contraseña de `ADMIN_PASSWORD`:
   por pregunta (se recomiendan 30 o más).
 - **Estadísticas**: las respuestas más dadas y las **rechazadas** más comunes, para descubrir respuestas correctas que
   faltaban en la lista.
+- **Cuentas**: buscar cuentas por nombre y **ocultarlas** de los rankings (nombres feos, puntajes sospechosos). Una
+  cuenta oculta sigue jugando, pero no aparece en ningún ranking.
 
 No se pueden editar días pasados, ni el día de hoy si alguien ya empezó a jugar, porque se romperían los puntajes.
 
@@ -396,7 +402,41 @@ un PayPal de mentira que no necesita claves; en producción esa opción no exist
 
 ---
 
-## 10. Seguridad y anti-trampa
+## 10. Cuentas y rankings
+
+Jugar no pide cuenta. La cuenta es opcional y sirve para dos cosas: **aparecer en los rankings** y **jugar desde
+varios dispositivos** (las partidas y el modo ilimitado siguen a la cuenta). **Necesita base de datos**: sin base, la
+página de cuenta y el ranking dicen «muy pronto» y el juego anda igual.
+
+**La cuenta** (`/cuenta`):
+
+- Solo **nombre de minero** (3 a 16 letras, números, `_`, `.` o `-`) y **contraseña** (8 o más caracteres). Sin mail.
+  El nombre no se repite sin importar mayúsculas ni tildes («Pérez» y «perez» son el mismo). Se rechazan nombres
+  reservados («admin», el nombre del juego…) e insultos, también disfrazados con números (`p3l0tud0`). La lista está
+  en [`src/lib/account-rules.ts`](src/lib/account-rules.ts).
+- Al crearla se muestra **una sola vez** un **código de recuperación** (`ABCD-EFGH-JKMN`). Con el nombre y ese código
+  se pone una contraseña nueva. Desde la cuenta se puede sacar un código nuevo, cambiar la contraseña, salir y
+  borrar la cuenta.
+- Si jugaste sin cuenta y después la creás o entrás, **las partidas de ese navegador pasan a la cuenta**, salvo los
+  días que la cuenta ya había jugado (así nadie puede elegir la mejor de dos partidas del mismo día).
+- El modo ilimitado (prueba o pago) también se guarda en la cuenta: entrás en otro celular y ya lo tenés. Al salir,
+  se va de ese navegador y queda en la cuenta.
+
+**Los rankings** (`/ranking`), solo con partidas terminadas del juego del día (la práctica y el ilimitado no suman):
+
+| Ranking | Qué cuenta | Desempate |
+|---|---|---|
+| Del día | Metros de la excavación de hoy (o de ayer) | Terminó antes |
+| De la semana | Suma de lunes a domingo (hora de Montevideo) | Mejor día |
+| Histórico | Suma de todos los días | Mejor día |
+| Rachas | Días seguidos terminando la excavación; sigue viva si jugaste hoy o ayer | Mejor racha, días jugados |
+
+Se muestran los primeros 50 (`RANKING.size` en `src/config.ts`) y, si no entrás, tu puesto aparte. Los empates
+comparten puesto. Al terminar la excavación, los resultados muestran tu puesto del día o te invitan a crear la cuenta.
+
+---
+
+## 11. Seguridad y anti-trampa
 
 - **Las respuestas válidas nunca salen del servidor** antes de que termines. El cliente recibe solo el enunciado.
   Los resultados, con las respuestas reveladas, se piden recién al terminar los 7. La única excepción es el
@@ -416,14 +456,20 @@ un PayPal de mentira que no necesita claves; en producción esa opción no exist
 - **Modo ilimitado**: el pase de acceso y cada partida van firmados con HMAC; las preguntas de la partida no se pueden
   cambiar y la partida vence a las 2 horas. Las claves de PayPal viven solo en el servidor y el desbloqueo depende de
   lo que responde la API de PayPal, nunca de lo que diga el navegador.
+- **Cuentas**: la contraseña y el código de recuperación se guardan con **scrypt** (nunca en claro). La sesión es una
+  cookie `httpOnly` firmada que se valida contra la base en cada pedido; cambiar la contraseña o recuperar la cuenta
+  cierra las sesiones de los otros dispositivos. El id de la cuenta nunca viaja en el código anónimo del navegador.
+  Hay límites de intentos por IP y por nombre de usuario (contra quien prueba contraseñas) y el login tarda lo mismo
+  exista o no el usuario.
 
-Una limitación honesta: sin login, alguien que borre cookies y `localStorage`, o cambie de navegador, puede volver a
-jugar el día o pedir otra prueba gratis. El límite por IP lo hace molesto, pero no imposible. Lo pago, en cambio, no
-se puede falsificar.
+Una limitación honesta: jugar no pide cuenta, así que alguien que borre cookies y `localStorage`, o abra una ventana
+de incógnito, puede volver a jugar el día (por ejemplo, para ver las respuestas antes de jugar con su cuenta) o pedir
+otra prueba gratis. El límite por IP lo hace molesto, pero no imposible; para el ranking, el capataz puede ocultar
+cuentas sospechosas. Lo pago, en cambio, no se puede falsificar.
 
 ---
 
-## 11. Estructura del proyecto
+## 12. Estructura del proyecto
 
 ```text
 lo-raro/
@@ -439,14 +485,17 @@ lo-raro/
 │   │   ├── como-se-juega/     Reglas y tabla de umbrales
 │   │   ├── practica/          Modo práctica (lista y [day])
 │   │   ├── ilimitado/         Modo ilimitado (prueba, pago, partidas)
+│   │   ├── cuenta/            Entrar, crear cuenta, recuperar, cambiar contraseña
+│   │   ├── ranking/           Rankings del día, semana, histórico y rachas
 │   │   ├── admin/             Panel admin
-│   │   └── api/               today · play/* · practice · ilimitado · pro/* (acceso y PayPal) · admin/*
+│   │   └── api/               today · play/* · practice · ilimitado · pro/* (acceso y PayPal) · cuenta/* · ranking · admin/*
 │   ├── components/            UI: escena de la mina, mecha, tarjetas, resultados, admin
 │   ├── data/bank/             Banco generado (30 sets JSON)
 │   ├── lib/                   Lógica pura: normalize, match, levels, time, share, streak
 │   │   └── client/sound.ts    Efectos de sonido (Web Audio) y el interruptor que se guarda en localStorage
 │   └── server/                Solo servidor: game, days, admin, player, ratelimit, store/(memory|postgres),
-│                              pro (acceso), paypal (cobros), unlimited (partidas al azar)
+│                              pro (acceso), paypal (cobros), unlimited (partidas al azar),
+│                              accounts (contraseñas y sesión), account-service, ranking
 └── tests/                     Vitest
 ```
 

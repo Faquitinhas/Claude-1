@@ -85,6 +85,24 @@ create table if not exists rate_limits (
   primary key (key, window_start)
 );
 
+-- Cuentas de jugador (usuario y contraseña). Sirven para los rankings y para
+-- jugar desde varios dispositivos. Las partidas de una cuenta se guardan en
+-- plays con player_id = accounts.id.
+create table if not exists accounts (
+  id               uuid        primary key,
+  username         text        not null,               -- como lo escribió
+  username_key     text        not null unique,        -- en minúsculas y sin tildes (no se repite)
+  password_hash    text        not null,               -- scrypt
+  recovery_hash    text        not null,               -- scrypt del código de recuperación
+  session_version  integer     not null default 1,     -- subirlo cierra todas las sesiones
+  pass_ts          bigint,                             -- modo ilimitado: inicio de la prueba (ms)
+  pass_tx          text,                               -- modo ilimitado: transacción de PayPal
+  pass_pa          bigint,                             -- modo ilimitado: cuándo pagó (ms)
+  hidden           boolean     not null default false, -- oculta del ranking (moderación)
+  created_ip_hash  text,
+  created_at       timestamptz not null default now()
+);
+
 -- Supabase expone el esquema \`public\` por su API REST con la clave anónima.
 -- Activamos RLS sin políticas para que NADIE pueda leer estas tablas por esa vía
 -- (la app se conecta directo a Postgres con DATABASE_URL, que no pasa por RLS).
@@ -95,6 +113,7 @@ alter table answer_counts    enable row level security;
 alter table rejected_answers enable row level security;
 alter table custom_days      enable row level security;
 alter table rate_limits      enable row level security;
+alter table accounts         enable row level security;
 `;
 
 /** Tablas que crea el esquema: si falta alguna, se aplica. */
@@ -106,4 +125,5 @@ export const SCHEMA_TABLES = [
   'rejected_answers',
   'custom_days',
   'rate_limits',
+  'accounts',
 ];

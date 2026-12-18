@@ -72,6 +72,12 @@ export function diffDays(a: DayKey, b: DayKey): number {
   return Math.round((keyToUtcMs(b) - keyToUtcMs(a)) / DAY_MS);
 }
 
+/** Lunes de la semana de `key` (las semanas van de lunes a domingo). */
+export function weekStart(key: DayKey): DayKey {
+  const dow = new Date(keyToUtcMs(key)).getUTCDay(); // 0 = domingo
+  return addDays(key, -((dow + 6) % 7));
+}
+
 /** Número de excavación: el día de lanzamiento es el #1. */
 export function dayNumber(key: DayKey): number {
   return diffDays(RULES.launchDate, key) + 1;

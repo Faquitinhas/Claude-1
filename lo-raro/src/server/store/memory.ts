@@ -1,14 +1,21 @@
 import type { DaySet } from '@/lib/bank-types';
 import type { DayKey } from '@/lib/time';
+import { finishRanking, streaksOf, type RankCandidate } from './ranking-order';
 import type {
+  AccountListRow,
+  AccountPatch,
+  AccountRow,
   AnswerRow,
   DayStats,
+  NewAccount,
   NewAnswer,
   PlayCounts,
   PlayRow,
   PlaySnapshot,
   PlayTx,
   RejectedRow,
+  RankingQuery,
+  RankingResult,
   ScoreSummary,
   Store,
 } from './types';
@@ -35,6 +42,8 @@ export class MemoryStore implements Store {
   private limits = new Map<string, number>();
   private locks = new Map<string, Promise<unknown>>();
   private revs = new Map<string, number>(); // playId → cambios
+  private accounts = new Map<string, AccountRow>(); // id → cuenta
+  private accountKeys = new Map<string, string>(); // username_key → id
 
   private touch(playId: string) {
     this.revs.set(playId, (this.revs.get(playId) ?? 0) + 1);
@@ -231,6 +240,122 @@ export class MemoryStore implements Store {
         .forEach(([normalized, count]) => rows.push({ qIndex: Number(q), normalized, count }));
     }
     return rows.sort((a, b) => a.qIndex - b.qIndex || b.count - a.count);
+  }
+
+  /* ───────────── cuentas ───────────── */
+
+  async createAccount(a: NewAccount): Promise<boolean> {
+    if (this.accountKeys.has(a.usernameKey) || this.accounts.has(a.id)) return false;
+    this.accounts.set(a.id, {
+      id: a.id,
+      username: a.username,
+      usernameKey: a.usernameKey,
+      passwordHash: a.passwordHash,
+      recoveryHash: a.recoveryHash,
+      sessionVersion: 1,
+      pass: { ...a.pass },
+      hidden: false,
+      createdAt: new Date(),
+    });
+    this.accountKeys.set(a.usernameKey, a.id);
+    return true;
+  }
+
+  async getAccount(id: string): Promise<AccountRow | null> {
+    const a = this.accounts.get(id);
+    return a ? clone(a) : null;
+  }
+
+  async findAccount(usernameKey: string): Promise<AccountRow | null> {
+    const id = this.accountKeys.get(usernameKey);
+    return id ? this.getAccount(id) : null;
+  }
+
+  async updateAccount(id: string, patch: AccountPatch): Promise<AccountRow | null> {
+    const a = this.accounts.get(id);
+    if (!a) return null;
+    if (patch.passwordHash !== undefined) a.passwordHash = patch.passwordHash;
+    if (patch.recoveryHash !== undefined) a.recoveryHash = patch.recoveryHash;
+    if (patch.bumpSession) a.sessionVersion++;
+    if (patch.pass !== undefined) a.pass = { ...patch.pass };
+    if (patch.hidden !== undefined) a.hidden = patch.hidden;
+    return clone(a);
+  }
+
+  async deleteAccount(id: string): Promise<void> {
+    const a = this.accounts.get(id);
+    if (!a) return;
+    this.accounts.delete(id);
+    this.accountKeys.delete(a.usernameKey);
+  }
+
+  async adoptPlays(fromPlayerId: string, accountId: string): Promise<number> {
+    if (fromPlayerId === accountId) return 0;
+    let moved = 0;
+    for (const [id, p] of this.plays) {
+      if (p.playerId !== fromPlayerId) continue;
+      const target = `${accountId}|${p.day}`;
+      if (this.playIndex.has(target)) continue;
+      this.playIndex.delete(`${fromPlayerId}|${p.day}`);
+      p.playerId = accountId;
+      this.playIndex.set(target, id);
+      this.touch(id);
+      moved++;
+    }
+    return moved;
+  }
+
+  async getRanking(q: RankingQuery): Promise<RankingResult> {
+    const byAccount = new Map<string, PlayRow[]>();
+    for (const p of this.plays.values()) {
+      const a = this.accounts.get(p.playerId);
+      if (!a || a.hidden || !p.finishedAt) continue;
+      let list = byAccount.get(a.id);
+      if (!list) byAccount.set(a.id, (list = []));
+      list.push(p);
+    }
+    const candidates: RankCandidate[] = [];
+    for (const [id, plays] of byAccount) {
+      const a = this.accounts.get(id)!;
+      const base = { accountId: id, username: a.username, usernameKey: a.usernameKey, firstDone: 0 };
+      if (q.kind === 'rachas') {
+        const s = streaksOf(
+          plays.map((p) => p.day),
+          q.to,
+        );
+        if (s.current > 0) candidates.push({ ...base, value: s.current, best: s.best, days: s.total });
+        continue;
+      }
+      const inRange = plays.filter((p) => p.day >= q.from && p.day <= q.to);
+      if (!inRange.length) continue;
+      candidates.push({
+        ...base,
+        value: inRange.reduce((t, p) => t + p.score, 0),
+        days: inRange.length,
+        best: Math.max(...inRange.map((p) => p.score)),
+        firstDone: Math.min(...inRange.map((p) => p.finishedAt!.getTime())),
+      });
+    }
+    return finishRanking(q.kind, candidates, q.limit, q.me);
+  }
+
+  async listAccounts(search: string, limit: number): Promise<AccountListRow[]> {
+    const rows: AccountListRow[] = [];
+    for (const a of this.accounts.values()) {
+      if (!a.usernameKey.startsWith(search)) continue;
+      const plays = [...this.plays.values()].filter((p) => p.playerId === a.id && p.finishedAt);
+      rows.push({
+        id: a.id,
+        username: a.username,
+        createdAt: a.createdAt,
+        hidden: a.hidden,
+        paid: Boolean(a.pass.tx),
+        plays: plays.length,
+        totalScore: plays.reduce((t, p) => t + p.score, 0),
+        lastDay: plays.reduce<string | null>((m, p) => (m && m > p.day ? m : p.day), null),
+      });
+    }
+    return rows.sort((x, y) => y.createdAt.getTime() - x.createdAt.getTime()).slice(0, limit);
   }
 
   async hitRateLimit(key: string, windowSec: number, now: Date): Promise<number> {

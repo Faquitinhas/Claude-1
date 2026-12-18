@@ -12,6 +12,7 @@ import { buildShareText } from '@/lib/share';
 import { formatDayLong } from '@/lib/time';
 import { CoreStrip, Countdown, CountUp, LevelChip } from './bits';
 import { LevelIcon } from './LevelIcon';
+import { RankTeaser } from './RankTeaser';
 import { ShareButton } from './ShareButton';
 
 export function ResultsView({
@@ -117,6 +118,7 @@ export function ResultsView({
             </div>
           </div>
         )}
+        {daily && <RankTeaser />}
         {practice && (
           <p className="mt-2 text-xs text-ash">
             En la práctica no se guarda nada ni cuenta para la racha. Los porcentajes son los del día original.

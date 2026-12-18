@@ -65,6 +65,91 @@ export interface RejectedRow {
   count: number;
 }
 
+/* ───────────────────────── cuentas y rankings ───────────────────────── */
+
+/** Pase del modo ilimitado guardado en la cuenta (mismos campos que el de la cookie). */
+export interface StoredPass {
+  ts?: number;
+  tx?: string;
+  pa?: number;
+}
+
+export interface AccountRow {
+  /** También es el id de jugador de sus partidas (plays.player_id). */
+  id: string;
+  username: string;
+  usernameKey: string;
+  passwordHash: string;
+  recoveryHash: string;
+  sessionVersion: number;
+  pass: StoredPass;
+  hidden: boolean;
+  createdAt: Date;
+}
+
+export interface NewAccount {
+  id: string;
+  username: string;
+  usernameKey: string;
+  passwordHash: string;
+  recoveryHash: string;
+  pass: StoredPass;
+  ipHash: string | null;
+}
+
+export interface AccountPatch {
+  passwordHash?: string;
+  recoveryHash?: string;
+  /** Sube session_version: se cierran las sesiones abiertas en otros dispositivos. */
+  bumpSession?: boolean;
+  pass?: StoredPass;
+  hidden?: boolean;
+}
+
+/** Fila del panel admin. */
+export interface AccountListRow {
+  id: string;
+  username: string;
+  createdAt: Date;
+  hidden: boolean;
+  paid: boolean;
+  plays: number;
+  totalScore: number;
+  lastDay: DayKey | null;
+}
+
+export type RankingKind = 'dia' | 'semana' | 'historico' | 'rachas';
+
+export interface RankingQuery {
+  kind: RankingKind;
+  /** Rango de días (inclusive). En «rachas» se usa solo `to` (hoy). */
+  from: DayKey;
+  to: DayKey;
+  limit: number;
+  /** Cuenta que consulta: si no entra en el top, se devuelve aparte. */
+  me: string | null;
+}
+
+export interface RankingEntry {
+  /** Puesto (los empates comparten puesto). */
+  rank: number;
+  accountId: string;
+  username: string;
+  /** Puntaje del día · suma del rango · racha vigente. */
+  value: number;
+  /** Días jugados en el rango (en rachas: días jugados en total). */
+  days: number;
+  /** Mejor puntaje de un día · mejor racha. */
+  best: number;
+}
+
+export interface RankingResult {
+  rows: RankingEntry[];
+  me: RankingEntry | null;
+  /** Cuántas cuentas hay en este ranking. */
+  total: number;
+}
+
 /** Operaciones dentro de una transacción con la partida bloqueada. */
 export interface PlayTx {
   /** La partida, leída con bloqueo (SELECT … FOR UPDATE). */
@@ -101,6 +186,23 @@ export interface Store {
   deleteCustomDay(day: DayKey): Promise<void>;
   countPlays(from: DayKey, to: DayKey): Promise<Map<DayKey, PlayCounts>>;
   getRejected(day: DayKey, limitPerQuestion: number): Promise<RejectedRow[]>;
+
+  // Cuentas
+  /** Crea la cuenta. Devuelve false si el nombre ya está tomado. */
+  createAccount(account: NewAccount): Promise<boolean>;
+  getAccount(id: string): Promise<AccountRow | null>;
+  findAccount(usernameKey: string): Promise<AccountRow | null>;
+  /** Aplica los cambios y devuelve la cuenta actualizada (null si no existe). */
+  updateAccount(id: string, patch: AccountPatch): Promise<AccountRow | null>;
+  deleteAccount(id: string): Promise<void>;
+  /**
+   * Pasa a la cuenta las partidas de un jugador anónimo, salvo las de los días que
+   * la cuenta ya jugó. Devuelve cuántas pasó.
+   */
+  adoptPlays(fromPlayerId: string, accountId: string): Promise<number>;
+  getRanking(query: RankingQuery): Promise<RankingResult>;
+  /** Panel admin: cuentas cuyo nombre empieza con `search` (vacío = las últimas). */
+  listAccounts(search: string, limit: number): Promise<AccountListRow[]>;
 
   /** Suma 1 al contador de la ventana y devuelve el valor nuevo. */
   hitRateLimit(key: string, windowSec: number, now: Date): Promise<number>;

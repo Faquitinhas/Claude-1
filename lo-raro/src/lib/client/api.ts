@@ -31,7 +31,9 @@ function read(key: string): string | null {
 
 function write(key: string, value: string): void {
   try {
-    if (read(key) !== value) window.localStorage.setItem(key, value);
+    // Vacío = borrar (así el servidor saca el pase al cerrar la sesión).
+    if (value === '') window.localStorage.removeItem(key);
+    else if (read(key) !== value) window.localStorage.setItem(key, value);
   } catch {
     /* modo privado: alcanza con la cookie */
   }

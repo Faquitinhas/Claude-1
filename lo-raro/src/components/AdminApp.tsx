@@ -140,7 +140,7 @@ const emptyDraft = (): DraftQuestion[] =>
 
 /* ───────────── componente ───────────── */
 
-type Mode = { kind: 'list' } | { kind: 'edit'; day: string } | { kind: 'stats'; day: string };
+type Mode = { kind: 'list' } | { kind: 'edit'; day: string } | { kind: 'stats'; day: string } | { kind: 'accounts' };
 
 export function AdminApp() {
   const [auth, setAuth] = useState<'checking' | 'disabled' | 'out' | 'in'>('checking');
@@ -215,7 +215,12 @@ export function AdminApp() {
     <div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-2xl text-bone">Panel del capataz</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {mode.kind === 'list' && (
+            <button type="button" className="btn-ghost" onClick={() => setMode({ kind: 'accounts' })}>
+              Cuentas
+            </button>
+          )}
           {mode.kind !== 'list' && (
             <button type="button" className="btn-ghost" onClick={() => setMode({ kind: 'list' })}>
               ← Calendario
@@ -229,6 +234,7 @@ export function AdminApp() {
       {mode.kind === 'list' && <ScheduleList onEdit={(day) => setMode({ kind: 'edit', day })} onStats={(day) => setMode({ kind: 'stats', day })} />}
       {mode.kind === 'edit' && <DayEditor key={mode.day} day={mode.day} onDone={() => setMode({ kind: 'list' })} />}
       {mode.kind === 'stats' && <StatsView key={mode.day} day={mode.day} />}
+      {mode.kind === 'accounts' && <AccountsView />}
     </div>
   );
 }
@@ -542,6 +548,112 @@ function StatsView({ day }: { day: string }) {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+interface AdminAccount {
+  id: string;
+  username: string;
+  createdAt: number;
+  hidden: boolean;
+  paid: boolean;
+  plays: number;
+  totalScore: number;
+  lastDay: string | null;
+}
+
+/** Moderación: buscar cuentas y ocultarlas del ranking (nombres feos, trampas). */
+function AccountsView() {
+  const [query, setQuery] = useState('');
+  const [data, setData] = useState<{ enabled: boolean; accounts: AdminAccount[] } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      api<{ enabled: boolean; accounts: AdminAccount[] }>(`/api/admin/cuentas?q=${encodeURIComponent(query)}`)
+        .then((d) => {
+          setData(d);
+          setError(null);
+        })
+        .catch((err: Error) => setError(err.message));
+    }, 250);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  async function toggle(a: AdminAccount) {
+    setBusy(a.id);
+    try {
+      const r = await api<{ hidden: boolean }>('/api/admin/cuentas', { method: 'POST', body: { id: a.id, hidden: !a.hidden } });
+      setData((d) => d && { ...d, accounts: d.accounts.map((x) => (x.id === a.id ? { ...x, hidden: r.hidden } : x)) });
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <h2 className="font-display text-xl text-lamp">Cuentas</h2>
+      <p className="text-sm text-dust">
+        Las cuentas ocultas siguen jugando, pero no aparecen en ningún ranking. Sirve para nombres feos o puntajes
+        sospechosos.
+      </p>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Buscar por nombre…"
+        aria-label="Buscar cuenta por nombre"
+        className="w-full rounded-xl border-2 border-seam bg-black/40 px-3 py-2.5 text-bone focus:border-lamp focus:outline-none"
+      />
+      {error && <p className="text-sm text-fuse">{error}</p>}
+      {!data && !error && <p className="text-dust">Cargando cuentas…</p>}
+      {data && !data.enabled && <p className="text-dust">Las cuentas necesitan base de datos (ver README).</p>}
+      {data?.enabled && data.accounts.length === 0 && <p className="text-dust">No hay cuentas con ese nombre.</p>}
+      {data?.enabled && data.accounts.length > 0 && (
+        <div className="overflow-x-auto rounded-2xl border border-seam">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead className="bg-black/40 text-xs uppercase tracking-wider text-dust">
+              <tr>
+                <th className="px-3 py-2">Nombre</th>
+                <th className="px-3 py-2">Creada</th>
+                <th className="px-3 py-2 text-right">Partidas</th>
+                <th className="px-3 py-2 text-right">Puntos</th>
+                <th className="px-3 py-2">Última</th>
+                <th className="px-3 py-2" />
+              </tr>
+            </thead>
+            <tbody>
+              {data.accounts.map((a) => (
+                <tr key={a.id} className="border-t border-seam/60">
+                  <td className="px-3 py-2 font-semibold text-bone">
+                    {a.username}
+                    {a.paid && <span className="ml-1.5 text-xs text-[#dcc4ff]">∞</span>}
+                    {a.hidden && <span className="ml-1.5 text-xs text-fuse">oculta</span>}
+                  </td>
+                  <td className="px-3 py-2 text-dust">{new Date(a.createdAt).toLocaleDateString('es-UY')}</td>
+                  <td className="px-3 py-2 text-right text-dust tabular">{a.plays}</td>
+                  <td className="px-3 py-2 text-right text-dust tabular">{a.totalScore}</td>
+                  <td className="px-3 py-2 text-dust">{a.lastDay ? formatDayShort(a.lastDay) : '—'}</td>
+                  <td className="px-3 py-2 text-right">
+                    <button
+                      type="button"
+                      className="btn-ghost px-3 py-1 text-xs"
+                      disabled={busy === a.id}
+                      onClick={() => toggle(a)}
+                    >
+                      {a.hidden ? 'Mostrar' : 'Ocultar'}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

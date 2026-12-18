@@ -1,14 +1,21 @@
 import postgres from 'postgres';
 import type { DaySet } from '@/lib/bank-types';
 import type { DayKey } from '@/lib/time';
+import { SQL_ORDER } from './ranking-order';
 import type {
+  AccountListRow,
+  AccountPatch,
+  AccountRow,
   AnswerRow,
   DayStats,
+  NewAccount,
   NewAnswer,
   PlayCounts,
   PlayRow,
   PlayTx,
   RejectedRow,
+  RankingQuery,
+  RankingResult,
   ScoreSummary,
   Store,
 } from './types';
@@ -39,6 +46,43 @@ interface AnswerDb {
   served_at: Date;
   answered_at: Date;
 }
+
+interface AccountDb {
+  id: string;
+  username: string;
+  username_key: string;
+  password_hash: string;
+  recovery_hash: string;
+  session_version: number;
+  pass_ts: string | number | null;
+  pass_tx: string | null;
+  pass_pa: string | number | null;
+  hidden: boolean;
+  created_at: Date;
+}
+
+const ACCOUNT_COLUMNS =
+  'id::text as id, username, username_key, password_hash, recovery_hash, session_version, pass_ts, pass_tx, pass_pa, hidden, created_at';
+
+function toAccount(r: AccountDb): AccountRow {
+  const pass: AccountRow['pass'] = {};
+  if (r.pass_ts !== null) pass.ts = Number(r.pass_ts);
+  if (r.pass_tx !== null) pass.tx = r.pass_tx;
+  if (r.pass_pa !== null) pass.pa = Number(r.pass_pa);
+  return {
+    id: r.id,
+    username: r.username,
+    usernameKey: r.username_key,
+    passwordHash: r.password_hash,
+    recoveryHash: r.recovery_hash,
+    sessionVersion: Number(r.session_version),
+    pass,
+    hidden: r.hidden,
+    createdAt: r.created_at,
+  };
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 const PLAY_COLUMNS = 'id, player_id, day::text as day, current_index, served_at, score, started_at, finished_at';
 
@@ -306,6 +350,204 @@ export class PostgresStore implements Store {
       ) t where rn <= ${limitPerQuestion}
       order by q_index, count desc`;
     return rows.map((r) => ({ qIndex: Number(r.q_index), normalized: r.normalized, count: Number(r.count) }));
+  }
+
+  /* ───────────── cuentas ───────────── */
+
+  async createAccount(a: NewAccount): Promise<boolean> {
+    const rows = await this.sql.unsafe(
+      `insert into accounts
+         (id, username, username_key, password_hash, recovery_hash, pass_ts, pass_tx, pass_pa, created_ip_hash)
+       values ($1::uuid, $2, $3, $4, $5, $6::bigint, $7, $8::bigint, $9)
+       on conflict do nothing
+       returning id`,
+      [
+        a.id,
+        a.username,
+        a.usernameKey,
+        a.passwordHash,
+        a.recoveryHash,
+        a.pass.ts ?? null,
+        a.pass.tx ?? null,
+        a.pass.pa ?? null,
+        a.ipHash,
+      ],
+    );
+    return rows.length > 0;
+  }
+
+  async getAccount(id: string): Promise<AccountRow | null> {
+    if (!UUID_RE.test(id)) return null;
+    const rows = await this.sql.unsafe<AccountDb[]>(
+      `select ${ACCOUNT_COLUMNS} from accounts where id = $1::uuid`,
+      [id],
+    );
+    return rows[0] ? toAccount(rows[0]) : null;
+  }
+
+  async findAccount(usernameKey: string): Promise<AccountRow | null> {
+    const rows = await this.sql.unsafe<AccountDb[]>(
+      `select ${ACCOUNT_COLUMNS} from accounts where username_key = $1`,
+      [usernameKey],
+    );
+    return rows[0] ? toAccount(rows[0]) : null;
+  }
+
+  async updateAccount(id: string, patch: AccountPatch): Promise<AccountRow | null> {
+    if (!UUID_RE.test(id)) return null;
+    const hasPass = patch.pass !== undefined;
+    const rows = await this.sql.unsafe<AccountDb[]>(
+      `update accounts set
+         password_hash   = coalesce($2, password_hash),
+         recovery_hash   = coalesce($3, recovery_hash),
+         session_version = session_version + $4::int,
+         pass_ts = case when $5::boolean then $6::bigint else pass_ts end,
+         pass_tx = case when $5::boolean then $7::text else pass_tx end,
+         pass_pa = case when $5::boolean then $8::bigint else pass_pa end,
+         hidden  = coalesce($9::boolean, hidden)
+       where id = $1::uuid
+       returning ${ACCOUNT_COLUMNS}`,
+      [
+        id,
+        patch.passwordHash ?? null,
+        patch.recoveryHash ?? null,
+        patch.bumpSession ? 1 : 0,
+        hasPass,
+        patch.pass?.ts ?? null,
+        patch.pass?.tx ?? null,
+        patch.pass?.pa ?? null,
+        patch.hidden ?? null,
+      ],
+    );
+    return rows[0] ? toAccount(rows[0]) : null;
+  }
+
+  async deleteAccount(id: string): Promise<void> {
+    if (!UUID_RE.test(id)) return;
+    await this.sql.unsafe('delete from accounts where id = $1::uuid', [id]);
+  }
+
+  async adoptPlays(fromPlayerId: string, accountId: string): Promise<number> {
+    if (fromPlayerId === accountId || !UUID_RE.test(fromPlayerId) || !UUID_RE.test(accountId)) return 0;
+    try {
+      const rows = await this.sql.unsafe(
+        `update plays set player_id = $2::uuid
+         where player_id = $1::uuid
+           and day not in (select day from plays where player_id = $2::uuid)
+         returning id`,
+        [fromPlayerId, accountId],
+      );
+      return rows.length;
+    } catch (err) {
+      // Carrera rarísima: la cuenta empezó la partida de ese día justo ahora. No pasa nada.
+      if ((err as { code?: string }).code === '23505') return 0;
+      throw err;
+    }
+  }
+
+  async getRanking(q: RankingQuery): Promise<RankingResult> {
+    const me = q.me && UUID_RE.test(q.me) ? q.me : null;
+    let agg: string;
+    let params: (string | number | null)[];
+    if (q.kind === 'rachas') {
+      // Islas de días seguidos: día − número de fila es constante dentro de cada racha.
+      agg = `
+        with d as (
+          select p.player_id as id, p.day from plays p join accounts a on a.id = p.player_id
+          where p.finished_at is not null and not a.hidden and p.day <= $1::date
+        ), g as (
+          select id, day, day - (row_number() over (partition by id order by day))::int as grp from d
+        ), islands as (
+          select id, count(*)::int as len, max(day) as last from g group by id, grp
+        ), agg as (
+          select i.id, a.username, a.username_key,
+                 coalesce(max(i.len) filter (where i.last >= $1::date - 1), 0)::int as value,
+                 sum(i.len)::int as days,
+                 max(i.len)::int as best,
+                 null::timestamptz as first_done
+          from islands i join accounts a on a.id = i.id
+          group by i.id, a.username, a.username_key
+          having coalesce(max(i.len) filter (where i.last >= $1::date - 1), 0) > 0
+        )`;
+      params = [q.to, q.limit, me];
+    } else {
+      agg = `
+        with agg as (
+          select a.id, a.username, a.username_key,
+                 sum(p.score)::int as value, count(*)::int as days, max(p.score)::int as best,
+                 min(p.finished_at) as first_done
+          from plays p join accounts a on a.id = p.player_id
+          where p.finished_at is not null and not a.hidden and p.day between $1::date and $4::date
+          group by a.id, a.username, a.username_key
+        )`;
+      params = [q.from, q.limit, me, q.to];
+    }
+    const rows = await this.sql.unsafe<
+      { id: string; username: string; value: number; days: number; best: number; rank: number; pos: number; total: number }[]
+    >(
+      `${agg}, ranked as (
+         select agg.*,
+                rank() over (order by value desc)::int as rank,
+                row_number() over (order by ${SQL_ORDER[q.kind]})::int as pos,
+                count(*) over ()::int as total
+         from agg
+       )
+       select id::text as id, username, value, days, best, rank, pos, total from ranked
+       where pos <= $2 or id = $3::uuid
+       order by pos`,
+      params,
+    );
+    const entry = (r: (typeof rows)[number]) => ({
+      rank: Number(r.rank),
+      accountId: r.id,
+      username: r.username,
+      value: Number(r.value),
+      days: Number(r.days),
+      best: Number(r.best),
+    });
+    const mine = me ? rows.find((r) => r.id === me) : undefined;
+    return {
+      rows: rows.filter((r) => Number(r.pos) <= q.limit).map(entry),
+      me: mine ? entry(mine) : null,
+      total: rows[0] ? Number(rows[0].total) : 0,
+    };
+  }
+
+  async listAccounts(search: string, limit: number): Promise<AccountListRow[]> {
+    const rows = await this.sql.unsafe<
+      {
+        id: string;
+        username: string;
+        created_at: Date;
+        hidden: boolean;
+        paid: boolean;
+        plays: number;
+        total: number;
+        last_day: string | null;
+      }[]
+    >(
+      `select a.id::text as id, a.username, a.created_at, a.hidden, (a.pass_tx is not null) as paid,
+              count(p.id)::int as plays,
+              coalesce(sum(p.score), 0)::int as total,
+              max(p.day)::text as last_day
+       from accounts a
+       left join plays p on p.player_id = a.id and p.finished_at is not null
+       where left(a.username_key, length($1)) = $1
+       group by a.id
+       order by a.created_at desc
+       limit $2`,
+      [search, limit],
+    );
+    return rows.map((r) => ({
+      id: r.id,
+      username: r.username,
+      createdAt: r.created_at,
+      hidden: r.hidden,
+      paid: r.paid,
+      plays: Number(r.plays),
+      totalScore: Number(r.total),
+      lastDay: r.last_day,
+    }));
   }
 
   async hitRateLimit(key: string, windowSec: number, now: Date): Promise<number> {

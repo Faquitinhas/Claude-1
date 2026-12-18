@@ -149,8 +149,33 @@ export default function HowToPage() {
         <li>
           El reloj lo lleva el servidor: si cerrás la pestaña con una pregunta abierta, la mecha sigue corriendo.
         </li>
-        <li>No hay cuentas ni login: te identificamos con un código anónimo guardado en tu navegador.</li>
-        <li>Tu racha de días seguidos se guarda en este dispositivo.</li>
+        <li>
+          No hace falta cuenta para jugar: sin cuenta te identificamos con un código anónimo guardado en tu navegador.
+        </li>
+        <li>La racha de la pantalla de resultados se guarda en este dispositivo; la del ranking, en tu cuenta.</li>
+      </ul>
+
+      <H2>Cuentas y rankings</H2>
+      <ul className="list-disc space-y-2 pl-5 text-dust marker:text-lamp">
+        <li>
+          Con una <b className="text-bone">cuenta</b> (solo nombre de minero y contraseña, sin mail) entrás en los
+          rankings y jugás desde cualquier celular o compu.
+        </li>
+        <li>
+          Hay cuatro rankings: <b className="text-bone">del día</b> (metros de la excavación de hoy),{' '}
+          <b className="text-bone">de la semana</b> (suma de lunes a domingo), <b className="text-bone">histórico</b>{' '}
+          (todos los metros desde el primer día) y <b className="text-bone">rachas</b> (días seguidos terminando la
+          excavación; sigue viva si jugaste hoy o ayer).
+        </li>
+        <li>
+          Si jugaste sin cuenta y después la creás (o entrás), esas partidas pasan a tu cuenta, salvo los días que la
+          cuenta ya había jugado. Solo cuenta la excavación del día: la práctica y el modo ilimitado no suman.
+        </li>
+        <li>
+          Al crear la cuenta te damos un <b className="text-bone">código de recuperación</b>. Guardalo: es la única forma
+          de entrar si te olvidás la contraseña.
+        </li>
+        <li>Los nombres feos o los puntajes tramposos se ocultan del ranking.</li>
       </ul>
 
       <H2>Modo ilimitado</H2>
@@ -171,6 +196,9 @@ export default function HowToPage() {
         </Link>
         <Link href="/ilimitado" className="btn-ghost">
           ∞ Modo ilimitado
+        </Link>
+        <Link href="/ranking" className="btn-ghost">
+          🏆 Ranking
         </Link>
       </div>
     </PageShell>

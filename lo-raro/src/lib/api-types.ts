@@ -161,3 +161,60 @@ export interface UnlimitedRoundPayload {
 export interface UnlimitedAttemptBody extends AttemptBody {
   round: string;
 }
+
+/* ───────────────────────── cuentas y rankings ───────────────────────── */
+
+export interface AccountInfo {
+  username: string;
+  /** Oculta del ranking por moderación. */
+  hidden: boolean;
+  createdAt: number;
+}
+
+/** Estado de la sesión (GET /api/cuenta). */
+export interface MePayload {
+  /** Hay base de datos: las cuentas funcionan. */
+  enabled: boolean;
+  account: AccountInfo | null;
+}
+
+/** Respuesta de entrar, crear cuenta, recuperar y cambiar la contraseña. */
+export interface AuthPayload {
+  account: AccountInfo | null;
+  /** Código de recuperación nuevo: se muestra una sola vez. */
+  recoveryCode?: string;
+  /** Partidas anónimas de este navegador que pasaron a la cuenta. */
+  adopted?: number;
+  proPass?: string | null;
+}
+
+export type RankingKind = 'dia' | 'semana' | 'historico' | 'rachas';
+
+export interface RankingRow {
+  rank: number;
+  username: string;
+  /** dia: puntos del día · semana/historico: suma de puntos · rachas: días seguidos. */
+  value: number;
+  /** Días jugados (en el rango; en rachas, en total). */
+  days: number;
+  /** Mejor día (puntos) · mejor racha (días). */
+  best: number;
+  me: boolean;
+}
+
+export interface RankingPayload {
+  enabled: boolean;
+  kind: RankingKind;
+  /** Rango de días que cubre (inclusive). */
+  from: string | null;
+  to: string | null;
+  /** Número de excavación (solo en «dia»). */
+  dayNumber: number | null;
+  /** Hoy (para saber si el ranking del día está en curso). */
+  today: string;
+  total: number;
+  rows: RankingRow[];
+  /** Tu fila (esté o no en el top), o null si no tenés cuenta o no jugaste. */
+  me: RankingRow | null;
+  account: AccountInfo | null;
+}
