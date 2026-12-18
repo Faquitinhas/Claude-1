@@ -7,7 +7,7 @@ import { addDays, dayNumber, isDayKey, todayKey, type DayKey } from '@/lib/time'
 import { bankIndexFor, bankSet, bankSize, getDaySet, invalidateDay } from './days';
 import { HttpError } from './http';
 import { hmac, safeEqual } from './secret';
-import type { Store } from './store';
+import { storeMode, type Store } from './store';
 
 /**
  * Panel admin: contraseña en ADMIN_PASSWORD. Al loguearse se guarda una cookie
@@ -143,6 +143,13 @@ export function sanitizeSet(input: unknown, day: DayKey): DaySet {
 
 export async function saveCustomDay(store: Store, day: unknown, input: unknown, now = new Date()) {
   if (!isDayKey(day)) throw new HttpError(400, 'bad_day', 'Fecha inválida.');
+  if (storeMode() === 'cookie') {
+    throw new HttpError(
+      503,
+      'no_database',
+      'Sin base de datos no se pueden guardar días: se perderían al reiniciar el servidor. Conectá una base (README, sección 2).',
+    );
+  }
   await assertEditable(store, day, now);
   const set = sanitizeSet(input, day);
   const errors = validateDaySet(set, { questionsPerDay: RULES.questionsPerDay, minAnswers: 10 });

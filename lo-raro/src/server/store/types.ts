@@ -25,6 +25,16 @@ export interface AnswerRow {
   answeredAt: Date;
 }
 
+/**
+ * La partida de un jugador tal como viaja en la cookie (modo sin base): todo lo
+ * de PlayRow menos el id (cada instancia pone el suyo) y con sus respuestas.
+ * `rev` sube con cada cambio, para saber cuál copia es la más nueva.
+ */
+export interface PlaySnapshot extends Omit<PlayRow, 'id'> {
+  answers: AnswerRow[];
+  rev: number;
+}
+
 export interface NewAnswer extends AnswerRow {
   /** Texto normalizado (para guardar las rechazadas). */
   normalized: string;

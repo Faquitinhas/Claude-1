@@ -6,6 +6,7 @@ import type {
   NewAnswer,
   PlayCounts,
   PlayRow,
+  PlaySnapshot,
   PlayTx,
   RejectedRow,
   ScoreSummary,
@@ -14,7 +15,11 @@ import type {
 
 /**
  * Almacenamiento en memoria: para desarrollo local sin base de datos y para tests.
- * Se pierde al reiniciar el servidor. NO usar en producción.
+ * Se pierde al reiniciar el servidor.
+ *
+ * En producción sin base (modo «sin base», ver play-cookie.ts) también se usa,
+ * pero la partida de cada jugador viaja además en una cookie cifrada:
+ * exportPlay/importPlay la sacan y la vuelven a cargar.
  */
 export class MemoryStore implements Store {
   readonly kind = 'memory' as const;
@@ -29,6 +34,11 @@ export class MemoryStore implements Store {
   private custom = new Map<DayKey, { set: DaySet; updatedAt: Date }>();
   private limits = new Map<string, number>();
   private locks = new Map<string, Promise<unknown>>();
+  private revs = new Map<string, number>(); // playId → cambios
+
+  private touch(playId: string) {
+    this.revs.set(playId, (this.revs.get(playId) ?? 0) + 1);
+  }
 
   async getPlay(playerId: string, day: DayKey): Promise<PlayRow | null> {
     const id = this.playIndex.get(`${playerId}|${day}`);
@@ -52,6 +62,7 @@ export class MemoryStore implements Store {
     };
     this.plays.set(id, row);
     this.playIndex.set(key, id);
+    this.touch(id);
     return clone(row);
   }
 
@@ -85,6 +96,7 @@ export class MemoryStore implements Store {
         },
         markServed: async (at) => {
           play.servedAt = at;
+          this.touch(playId);
         },
         recordAnswer: async (answer: NewAnswer, next) => {
           let m = this.answers.get(playId);
@@ -100,6 +112,7 @@ export class MemoryStore implements Store {
           play.score = next.score;
           play.servedAt = null;
           play.finishedAt = next.finished ? new Date() : null;
+          this.touch(playId);
         },
       };
       return await fn(tx);
@@ -107,6 +120,42 @@ export class MemoryStore implements Store {
       release();
       if (this.locks.get(playId) === chain) this.locks.delete(playId);
     }
+  }
+
+  /** Copia de la partida de un jugador, para guardarla en la cookie. */
+  exportPlay(playerId: string, day: DayKey): PlaySnapshot | null {
+    const id = this.playIndex.get(`${playerId}|${day}`);
+    const play = id ? this.plays.get(id) : undefined;
+    if (!id || !play) return null;
+    const answers = [...(this.answers.get(id)?.values() ?? [])].sort((a, b) => a.qIndex - b.qIndex);
+    const snap: PlaySnapshot & { id?: string } = clone({ ...play, answers, rev: this.revs.get(id) ?? 0 });
+    delete snap.id;
+    return snap;
+  }
+
+  /**
+   * Carga una partida que vino en la cookie, si acá no está o la de acá es más
+   * vieja. No toca los contadores del día (esas respuestas ya se contaron donde se
+   * dieron). Devuelve true si la cargó.
+   */
+  importPlay(snap: PlaySnapshot): boolean {
+    const key = `${snap.playerId}|${snap.day}`;
+    const existing = this.playIndex.get(key);
+    if (existing && (this.revs.get(existing) ?? 0) >= snap.rev) return false;
+    const id = existing ?? String(++this.seq);
+    const { answers, rev, ...fields } = clone(snap);
+    const row: PlayRow = { id, ...fields };
+    // Si ya estaba, se actualiza en el lugar (por si otra llamada la tiene abierta).
+    const current = this.plays.get(id);
+    if (current) Object.assign(current, row);
+    else this.plays.set(id, row);
+    this.playIndex.set(key, id);
+    let m = this.answers.get(id);
+    if (!m) this.answers.set(id, (m = new Map()));
+    m.clear();
+    for (const a of answers) m.set(a.qIndex, a);
+    this.revs.set(id, rev);
+    return true;
   }
 
   async getDayStats(day: DayKey): Promise<DayStats> {

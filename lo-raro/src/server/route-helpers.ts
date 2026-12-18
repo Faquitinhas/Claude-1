@@ -3,10 +3,12 @@ import { connection, type NextRequest, type NextResponse } from 'next/server';
 import { RATE_LIMITS } from '@/config';
 import { requireAdmin } from './admin';
 import { clientIp, errorResponse, json } from './http';
+import { PlayCookieSync } from './play-cookie';
 import { attachPlayer, resolvePlayer, type Player } from './player';
 import { enforceRateLimit } from './ratelimit';
 import { hashIp } from './secret';
-import { getStore, type Store } from './store';
+import { getStore, storeMode, type Store } from './store';
+import { MemoryStore } from './store/memory';
 
 type Bucket = keyof typeof RATE_LIMITS;
 
@@ -32,8 +34,14 @@ export async function playerRoute<T extends object>(
     await enforceRateLimit(store, `${bucket}:p:${player.id}`, rule);
     // Por IP somos más generosos (casas, oficinas y liceos comparten IP).
     await enforceRateLimit(store, `${bucket}:ip:${ipHash}`, { limit: rule.limit * 5, windowSec: rule.windowSec });
+    // Sin base: la partida del jugador viene y vuelve en una cookie cifrada.
+    const sync =
+      storeMode() === 'cookie' && store instanceof MemoryStore ? new PlayCookieSync(store, player.id) : null;
+    sync?.restore(req);
     const data = await fn({ store, player, ipHash });
-    return attachPlayer(json({ ...data, player: player.token }), player);
+    const res = attachPlayer(json({ ...data, player: player.token }), player);
+    sync?.save(res);
+    return res;
   } catch (err) {
     return errorResponse(err);
   }

@@ -78,6 +78,18 @@ No hace falta correr SQL a mano.
 La app lee la conexión de `DATABASE_URL` y, si no está, de `POSTGRES_URL`. Así funciona directo con lo que inyectan
 las integraciones de Vercel.
 
+### Sin base: el juego igual anda
+
+Si publicás sin base, el juego funciona en **modo sin base**:
+
+- La partida de cada jugador viaja en una **cookie cifrada** (AES-256-GCM con una clave sacada de `APP_SECRET`). El
+  jugador no la puede leer ni tocar: si la modifica, se descarta. El servidor sigue validando y puntuando todo.
+- Aunque Vercel reinicie o cambie de servidor en medio de la partida, el jugador sigue donde estaba.
+- La **rareza** usa la estimación de arranque (sección 5) más lo que ve cada servidor mientras está prendido: no se
+  cuenta entre todos. Por eso los resultados dicen «Rareza estimada».
+- Lo que no se puede: guardar días desde el panel admin (se perderían) y que las estadísticas sean de todos los
+  jugadores. Para eso, conectá una base: el cambio es automático, sin tocar código.
+
 ### Opción A (la más corta): Neon desde Vercel
 
 1. En el proyecto de Vercel andá a **Storage → Create Database → Neon** (Serverless Postgres).
@@ -122,7 +134,7 @@ Hay un ejemplo en [`.env.example`](.env.example).
 | `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública, por ejemplo `https://lo-raro.vercel.app`. Sale en el texto para compartir y en las imágenes para redes. |
 | `DATABASE_POOL_MAX` | No | Conexiones por instancia (por defecto 5). |
 | `DATABASE_AUTO_SCHEMA` | No | `0` apaga la creación automática de tablas (ver la sección 2). |
-| `ALLOW_MEMORY_STORE` | No | Solo para pruebas: `1` deja correr el build de producción sin base (con memoria). **No usar en Vercel.** |
+| `ALLOW_MEMORY_STORE` | No | Solo para pruebas: `1` deja correr el build de producción con todo en memoria (sin cookie de partida) y sin `APP_SECRET`. **No usar en Vercel.** |
 
 ---
 
@@ -136,8 +148,8 @@ Hay un ejemplo en [`.env.example`](.env.example).
 4. En **Environment Variables** cargá `APP_SECRET`, `ADMIN_PASSWORD` y `NEXT_PUBLIC_SITE_URL` (ver la sección 3).
    Si usás Supabase a mano, también `DATABASE_URL`.
 5. Tocá **Deploy**.
-6. **Conectá la base**: **Storage → Create Database → Neon** (sección 2, opción A) y después **Redeploy**. Hasta que
-   haya base, la página carga pero el juego responde «Se nos derrumbó un túnel».
+6. **Conectá la base**: **Storage → Create Database → Neon** (sección 2, opción A) y después **Redeploy**. Sin base el
+   juego igual anda, en modo sin base (sección 2), con la rareza estimada.
 7. Recomendado: en **Settings → Functions → Function Region** elegí **São Paulo (gru1)**, la misma zona que la base.
    Cada respuesta va a tardar menos.
 8. Probalo: jugá una partida, entrá a `/admin` con tu contraseña y mirá que el calendario muestre la partida.
@@ -316,6 +328,9 @@ No se pueden editar días pasados, ni el día de hoy si alguien ya empezó a jug
   25 s más 3 s de margen por la red vale 0. Si cerrás la pestaña, la mecha sigue corriendo.
 - **Una partida por jugador y por día**: lo garantiza la base (`unique (player_id, day)`). Reenviar una respuesta
   devuelve lo ya guardado: no se puede cambiar ni sumar dos veces.
+- **En modo sin base** (sección 2) eso mismo lo cuida la cookie cifrada más la memoria del servidor: si alguien
+  reenvía una cookie vieja para volver a responder, gana la copia más nueva. El único hueco es que justo le toque un
+  servidor recién prendido; con base de datos no hay hueco.
 - **Id anónimo firmado con HMAC**: nadie puede inventarse el id de otro jugador.
 - **Rate limiting** por jugador y por IP, guardado en la base para que funcione entre instancias serverless. También
   limita las partidas nuevas por IP por hora, contra quien borra las cookies para jugar de nuevo. Los límites están en

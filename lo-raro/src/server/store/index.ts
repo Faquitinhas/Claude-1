@@ -14,12 +14,21 @@ export function databaseUrl(): string | undefined {
 }
 
 /**
- * Devuelve el almacenamiento:
- * - Con DATABASE_URL (o POSTGRES_URL) → Postgres. Las tablas se crean solas la
+ * - `postgres`: hay DATABASE_URL (o POSTGRES_URL). Las tablas se crean solas la
  *   primera vez (DATABASE_AUTO_SCHEMA=0 lo apaga).
- * - Sin base en desarrollo → memoria (se borra al reiniciar).
- * - Sin base en producción → error, salvo ALLOW_MEMORY_STORE=1 (solo para pruebas).
+ * - `memory`: desarrollo sin base, o ALLOW_MEMORY_STORE=1 (pruebas). Se borra al reiniciar.
+ * - `cookie`: producción sin base. La partida de cada jugador viaja en una cookie
+ *   cifrada (ver play-cookie.ts) y la rareza se cuenta solo en cada instancia.
  */
+export type StoreMode = 'postgres' | 'memory' | 'cookie';
+
+export function storeMode(): StoreMode {
+  if (databaseUrl()) return 'postgres';
+  if (process.env.NODE_ENV !== 'production' || process.env.ALLOW_MEMORY_STORE === '1') return 'memory';
+  return 'cookie';
+}
+
+/** Devuelve el almacenamiento (Postgres o memoria, ver storeMode). */
 export function getStore(): Store {
   if (store) return store;
   const url = databaseUrl();
@@ -27,10 +36,8 @@ export function getStore(): Store {
     const g = globalThis as unknown as { __loRaroPg?: Store };
     g.__loRaroPg ??= createPostgresStore(url);
     store = g.__loRaroPg;
-  } else if (process.env.NODE_ENV !== 'production' || process.env.ALLOW_MEMORY_STORE === '1') {
-    store = getMemoryStore();
   } else {
-    throw new Error('Falta la variable de entorno DATABASE_URL (o conectá una base en Vercel → Storage).');
+    store = getMemoryStore();
   }
   return store;
 }
