@@ -1,0 +1,1540 @@
+# Cosas de todos los días (y de la mina)
+== Cosas
+
+? mina | Nombrá algo que te podés encontrar en una mina | total=90 | day=1
+Oro
+Carbón | Carbon
+Diamante | Diamantes
+Pico | Picota, Piqueta
+Casco | Casco con linterna
+Minero | Mineros
+Plata
+Pala
+Linterna
+Piedra | Piedras
+Vagoneta | Vagón, Carro minero, Carretilla minera
+Dinamita
+Roca | Rocas
+Cobre
+Murciélago | Murciélagos
+Hierro
+Rieles | Riel, Vías
+Túnel | Túneles
+Lámpara | Lámpara de minero, Farol
+Esmeralda | Esmeraldas
+Rubí | Rubíes
+Cristal | Cristales
+Agua
+Amatista | Amatistas
+Cuarzo
+Gas | Grisú
+Martillo
+Ágata | Ágatas
+Carretilla
+Mineral | Minerales
+Zafiro | Zafiros
+Pepita | Pepita de oro
+Barro
+Polvo
+Ascensor | Jaula, Montacargas
+Esqueleto | Huesos
+Rata | Ratas
+Canario
+Estalactita | Estalactitas, Estalagmita
+Fósil | Fósiles
+Plomo
+Estaño
+Uranio
+Sal
+Taladro | Perforadora
+Cuerda | Soga
+Escalera
+Pozo
+Gema | Gemas, Piedra preciosa
+Topo
+Enanos | Enano, Los siete enanitos
+Mecha
+Detonador | Explosivos
+Mapa
+Araña | Arañas
+Azufre
+Petróleo
+Mármol
+Granito
+Litio
+Zinc
+Níquel
+Ópalo
+Jade
+Turquesa
+Yeso
+Talco
+Mica
+Viga | Puntal, Vigas
+Galería
+Brújula
+
+? herramientas | Nombrá una herramienta
+Martillo
+Destornillador | Desarmador
+Pinza | Pinzas
+Serrucho
+Taladro
+Llave inglesa | Llave francesa, Llave ajustable
+Alicate | Alicates
+Sierra | Arco de sierra, Segueta
+Pala
+Tenaza | Tenazas
+Cinta métrica | Metro, Cinta de medir, Huincha
+Lija | Papel de lija
+Nivel | Nivel de burbuja
+Pico
+Rastrillo
+Hacha
+Tijera | Tijeras
+Trincheta | Cutter, Cúter
+Amoladora | Amoladora angular, Esmeriladora
+Lima
+Escuadra
+Formón
+Cincel
+Carretilla
+Llave | Llave fija, Llave de boca
+Maza | Marrón, Comba
+Azada | Azadón
+Soldadora | Soldador
+Pistola de silicona
+Caladora | Sierra caladora
+Llave Allen | Allen, Llave hexagonal
+Llave de tubo | Tubo
+Engrapadora | Abrochadora, Grapadora, Engrampadora
+Morsa | Tornillo de banco
+Sargento | Prensa
+Mazo | Maceta
+Gato | Gato hidráulico, Crique
+Motosierra
+Machete
+Atornillador | Atornillador eléctrico
+Cepillo de carpintero | Garlopa
+Tester | Multímetro, Téster
+Plomada
+Cuchara de albañil | Cuchara, Paleta de albañil
+Llana
+Barreta
+Pata de cabra | Palanca
+Punzón
+Escofina
+Gubia
+Berbiquí
+Hoz
+Guadaña
+Tijera de podar
+Bordeadora | Desmalezadora
+Cortadora de césped | Cortadora de pasto, Cortapasto
+Sierra circular
+Lijadora
+Rodillo
+Pincel
+Brocha
+Espátula
+Remachadora
+Llave Stillson | Stillson, Llave de caño
+Pinza pico de loro | Pico de loro
+Compresor
+Hidrolavadora
+Ingletadora
+Torno
+Lezna
+
+? transporte | Nombrá un medio de transporte | total=92
+Auto | Coche, Automóvil
+Ómnibus | Bondi, Colectivo, Bus, Autobús, Micro, Guagua
+Avión
+Bicicleta | Bici
+Moto | Motocicleta
+Tren | Ferrocarril
+Barco | Buque, Navío
+Taxi
+Camión
+Helicóptero
+Metro | Subte, Subterráneo
+Monopatín | Monopatín eléctrico
+Tranvía
+Lancha
+Velero
+Cohete
+Globo aerostático | Globo
+Submarino
+Caballo
+Patineta | Skate
+Yate
+Crucero | Transatlántico
+Ferry | Buquebús, Ferri
+Camioneta | Pick up, Pickup
+Bote | Bote a remo
+Kayak
+Canoa
+Moto de agua | Jet ski
+Patines | Patín, Rollers
+Carreta | Carro, Carro de caballos
+Avioneta
+Teleférico
+Cuatriciclo | Cuatri
+Trineo
+Camello
+Burro
+Elefante
+Zepelín | Dirigible
+Tractor
+Ambulancia
+Nave espacial | Transbordador espacial
+Aerosilla
+Funicular
+Trolebús | Trolley
+Motoneta | Scooter, Vespa
+Balsa | Jangada
+Parapente
+Ala delta
+Paracaídas
+Mula
+Triciclo
+Limusina
+Furgón | Furgoneta
+Remise | Remís
+Sulky
+Góndola
+Tuk tuk | Mototaxi, Rickshaw
+Hovercraft | Aerodeslizador
+Platillo volador | Ovni, Plato volador
+Monociclo
+Segway
+Tándem
+
+? profesiones | Nombrá una profesión u oficio | total=92 | s=1.1
+Médico | Médica, Doctor, Doctora
+Maestro | Maestra
+Abogado | Abogada
+Profesor | Profesora, Docente
+Enfermero | Enfermera
+Policía
+Bombero | Bombera
+Ingeniero | Ingeniera
+Arquitecto | Arquitecta
+Carpintero | Carpintera
+Albañil
+Contador | Contadora
+Electricista
+Cocinero | Cocinera, Chef
+Odontólogo | Odontóloga, Dentista
+Veterinario | Veterinaria
+Psicólogo | Psicóloga
+Sanitario | Plomero, Fontanero
+Mecánico | Mecánica
+Panadero | Panadera
+Carnicero | Carnicera
+Peluquero | Peluquera
+Periodista
+Piloto | Aviador
+Programador | Programadora, Desarrollador
+Escribano | Escribana, Notario
+Militar | Milico, Soldado
+Chofer | Chófer, Conductor
+Taxista
+Agricultor | Granjero, Chacarero, Productor rural
+Pescador | Pescadora
+Minero | Minera
+Actor | Actriz
+Músico | Música
+Cantante
+Pintor | Pintora
+Escritor | Escritora
+Fotógrafo | Fotógrafa
+Diseñador | Diseñadora
+Azafata | Azafato, Auxiliar de vuelo
+Futbolista | Jugador de fútbol
+Bailarín | Bailarina
+Farmacéutico | Farmacéutica, Químico farmacéutico
+Juez | Jueza
+Cartero | Cartera
+Jardinero | Jardinera
+Herrero
+Zapatero
+Costurera | Costurero, Modista, Sastre
+Mozo | Moza, Camarero, Mesero
+Cajero | Cajera
+Vendedor | Vendedora
+Secretario | Secretaria
+Barrendero | Barrendera
+Recolector de residuos | Basurero, Recolector
+Economista
+Astronauta
+Científico | Científica
+Biólogo | Bióloga
+Químico | Química
+Físico
+Matemático | Matemática
+Historiador | Historiadora
+Psiquiatra
+Nutricionista
+Fisioterapeuta | Kinesiólogo, Fisio
+Fonoaudiólogo | Fonoaudióloga
+Partera | Partero, Obstetra
+Traductor | Traductora
+Guía turístico | Guía
+Guardia de seguridad | Sereno, Vigilante, Guardia
+Portero | Portera
+Niñera | Babysitter
+Bibliotecario | Bibliotecaria
+Barbero
+Repartidor | Delivery, Cadete
+Cerrajero
+Gasista
+Vidriero
+Tornero
+Soldador
+Relojero
+Joyero
+Florista
+Tambero
+Peón | Peón rural
+Verdulero
+Almacenero
+Cura | Sacerdote
+Arqueólogo | Arqueóloga
+Geólogo | Geóloga
+Astrónomo
+Filósofo
+Sociólogo | Socióloga
+Payaso
+Mago
+Árbitro
+Apicultor
+Leñador
+Detective
+Despachante
+
+? ropa | Nombrá una prenda de ropa | total=92
+Pantalón | Pantalones
+Remera | Camiseta, Playera
+Camisa
+Buzo | Sudadera, Canguro, Hoodie
+Campera | Chaqueta, Chamarra
+Pollera | Falda
+Vestido
+Medias | Media, Calcetines, Soquetes
+Short | Shorts, Pantalón corto
+Jean | Jeans, Vaquero, Vaqueros
+Calzoncillo | Calzoncillos, Bóxer, Slip
+Bombacha | Bombachas, Calzón, Bragas
+Corpiño | Sostén, Sujetador, Brasier
+Saco | Blazer, Americana
+Pulóver | Sweater, Suéter, Jersey, Pullover
+Bufanda
+Gorro | Gorro de lana
+Guantes | Guante
+Chaleco
+Malla | Traje de baño, Bañador
+Musculosa
+Bermuda | Bermudas
+Calza | Calzas, Leggings
+Pijama | Piyama
+Tapado | Sobretodo, Abrigo
+Gorra | Jockey, Cachucha
+Sombrero
+Corbata
+Cinturón | Cinto
+Traje
+Blusa
+Bikini
+Piloto | Impermeable, Capa de lluvia
+Bata | Salida de baño
+Poncho
+Chomba | Polo, Camisa polo
+Jogging | Joggin, Pantalón deportivo, Deportivo
+Rompevientos | Cortaviento
+Parka
+Boina
+Pañuelo
+Chal | Pashmina, Echarpe
+Cárdigan | Cardigan
+Enterito | Mameluco, Jumpsuit
+Jardinero | Overol, Peto
+Camisón
+Túnica | Guardapolvo
+Top
+Body
+Tanga
+Medias de nylon | Pantimedias, Panty, Medias finas
+Smoking | Esmoquin, Frac
+Moño | Pajarita, Corbata de moño
+Enagua
+Kimono
+Capa
+Delantal
+Chupín
+Bombacha de campo
+Faja
+Ligas | Portaligas
+Kilt | Falda escocesa
+Toga
+Sotana
+Uniforme
+Capucha
+Bandana
+Polainas | Calentadores
+
+? muebles | Nombrá un mueble
+Silla
+Mesa
+Cama
+Sillón | Butaca
+Ropero | Armario, Guardarropa, Clóset
+Sofá | Sofa, Living
+Escritorio
+Estante | Estantería, Anaquel
+Mesa de luz | Mesita de luz, Mesa de noche, Mesita de noche
+Biblioteca | Librero
+Cómoda
+Placard
+Banco
+Banqueta | Taburete, Banquito
+Cajonera
+Aparador
+Repisa
+Vitrina | Cristalero, Cristalera
+Perchero
+Puff | Puf
+Mesa ratona | Mesa de centro, Mesita ratona
+Rack | Mueble de TV, Mueble de la tele
+Cucheta | Camarote, Litera, Cama cucheta
+Sofá cama
+Hamaca | Hamaca paraguaya
+Reposera | Tumbona, Camastro
+Cuna
+Mecedora | Silla mecedora
+Baúl | Arcón
+Zapatera | Botinero
+Alacena
+Bajo mesada | Bajomesada
+Tocador | Peinadora
+Modular
+Futón
+Diván
+Biombo
+Colchón
+Somier | Sommier, Base de cama
+Cabecera | Respaldo
+Silla alta | Trona, Silla de comer
+Corralito | Corral
+Escabel | Reposapiés, Apoyapiés
+Atril
+Mostrador
+Barra
+Galán de noche
+Esquinero
+Chifonier | Chiffonier
+Consola
+Recibidor
+Secreter
+Camilla
+Caballete
+
+? electrodomesticos | Nombrá un electrodoméstico | total=90
+Heladera | Refrigerador, Nevera, Refrigeradora
+Lavarropas | Lavadora, Lavarropa, Máquina de lavar
+Microondas | Micro, Horno microondas
+Licuadora
+Tostadora
+Plancha
+Aspiradora
+Televisor | Tele, Televisión, TV
+Horno | Horno a gas
+Cocina | Cocina a gas
+Aire acondicionado | Aire, Split
+Ventilador | Ventilador de techo
+Estufa | Calefactor
+Termofón | Calefón, Termotanque, Calentador de agua
+Secarropas | Secadora, Centrifugadora
+Lavavajillas | Lavaplatos, Lavavajilla
+Freezer | Congelador
+Batidora
+Cafetera | Máquina de café, Cafetera eléctrica
+Jarra eléctrica | Caldera eléctrica, Pava eléctrica, Hervidor
+Secador de pelo | Secador, Secapelo
+Freidora de aire | Air fryer, Airfryer
+Sandwichera
+Minipimer | Mixer, Batidora de mano
+Multiprocesadora | Procesadora
+Exprimidor | Exprimidora
+Horno eléctrico
+Planchita | Planchita de pelo, Alisadora
+Afeitadora | Máquina de afeitar, Rasuradora
+Caloventor | Termoventilador
+Freidora
+Juguera | Extractor de jugo
+Waflera
+Campana | Extractor, Campana extractora
+Anafe | Anafe eléctrico
+Radiador | Estufa de aceite
+Equipo de música | Minicomponente
+Radio
+Arrocera
+Olla eléctrica
+Panificadora | Máquina de pan
+Yogurtera
+Lustradora | Enceradora
+Robot aspirador | Aspiradora robot, Roomba
+Máquina de coser
+Dispensador de agua | Dispensador
+Picadora de carne | Picadora
+Batidora planetaria | Batidora de pie
+Rizador | Buclera
+Purificador de aire | Purificador
+Deshumidificador
+Humidificador
+Cortadora de fiambre
+Parrilla eléctrica
+Vaporera
+Lavasecarropas | Lavasecadora
+Frigobar | Minibar
+
+? playa | Nombrá algo para llevar a la playa | total=88 | s=1.1
+Sombrilla | Parasol
+Toalla | Toallón
+Protector solar | Protector, Bloqueador, Pantalla solar, Crema solar, Filtro solar
+Mate
+Termo
+Lentes de sol | Lentes, Anteojos de sol, Gafas de sol, Lentes oscuros
+Malla | Traje de baño
+Reposera | Silla de playa, Silla
+Agua | Botella de agua
+Pelota
+Gorro
+Paletas | Paleta, Paletas de playa
+Conservadora | Heladerita, Cooler
+Bizcochos
+Sombrero
+Gorra
+Balde | Baldecito
+Pala | Palita
+Ojotas | Ojota, Hawaianas, Havaianas
+Libro
+Lona | Manta, Esterilla
+Bronceador | Aceite bronceador
+Sándwiches | Sándwich, Sanguches, Refuerzos
+Fruta | Frutas
+Parlante | Parlante bluetooth
+Celular | Teléfono
+Bolso | Bolsa
+Refresco | Refrescos, Gaseosa
+Cerveza
+Flotador | Salvavidas, Inflable
+Galletitas
+Mochila
+Cámara | Cámara de fotos
+Repelente
+Tabla de surf | Tabla, Surf
+Radio
+Chancletas | Chancleta
+Bikini
+Hielo
+Barrilete | Cometa
+Naipes | Cartas, Baraja
+Rastrillo
+Tejo
+Frisbee | Disco volador
+Antiparras | Gafas de natación
+Snorkel
+Patas de rana | Aletas
+Bodyboard | Barrenador
+Toldo
+Carpa
+Pareo
+Salida de baño
+Revista | Diario
+Auriculares
+Sandía
+Helado
+Caña de pescar | Caña
+Plata | Dinero, Billetera
+Llaves
+Botiquín
+Colchoneta | Colchoneta inflable
+Papas fritas | Papitas
+Abanico
+
+? juegos-infancia | Nombrá un juego de la infancia (de patio, de calle o de recreo) | total=86
+Escondida | Escondidas, Escondite, A las escondidas
+Mancha | Pilla pilla, Tocadita, Pega
+Rayuela
+Saltar la cuerda | Cuerda, Soga, Saltar la soga
+Bolitas | Bolita, Canicas
+Policías y ladrones | Policía y ladrón, Ladrón y policía, Ladrones y policías
+Fútbol | Picadito
+Trompo
+Elástico | Jugar al elástico
+Yo-yo | Yoyo
+Gallito ciego | Gallina ciega
+Payana | Payanas, Cinco marías
+Huevo podrido
+Teléfono descompuesto | Teléfono roto
+Veo veo
+Piedra, papel o tijera | Piedra papel tijera
+Ta te ti | Tateti, Tatetí, Tres en raya
+Simón dice
+Ronda
+Estatuas | Estatua, Las estatuas
+La silla | Sillas, Juego de las sillas, Sillas musicales
+Quemado | Quemados, Balón prisionero
+Hamaca | Hamacas, Columpio
+Tutti frutti | Basta, Stop
+Ahorcado
+Barrilete | Cometa
+Mancha congelada | Congelados, Mancha hielo
+Cinchada | Tirar la cuerda
+Rango | Rango y mida, Pídola
+Carrera de embolsados | Embolsados, Carrera de bolsas
+Martín pescador
+Juan pirulero | Don pirulero
+Juguemos en el bosque | Lobo está, El lobo
+Muñecas | Muñeca
+Autitos
+Casita | Jugar a la casita, Mamá y papá
+Maestra | Escuelita, Jugar a la maestra
+Doctor | Jugar al doctor
+Figuritas
+Tapitas
+Tejo
+Ring raje | Tocar timbre y correr
+Guerra de agua | Bombitas de agua, Globitos de agua
+Batalla naval
+Mímica | Dígalo con mímica
+Pelota paleta | Frontón
+Mancha venenosa
+Esconder la prenda | La prenda
+Frío o caliente
+Tobogán
+Subibaja | Sube y baja
+Calesita
+Twister
+Rescate
+
+? juegos-mesa | Nombrá un juego de mesa (de tablero, fichas o dados; las cartas no cuentan) | total=86
+Ajedrez
+Monopoly | Monopolio
+Ludo | Parchís, Parqués
+Damas
+TEG
+Dominó
+Scrabble | Palabras cruzadas
+Generala | Yahtzee
+Jenga
+Clue | Cluedo
+Batalla naval
+Estanciero
+Pictionary
+Burako
+Damas chinas
+Oca | Juego de la oca
+Serpientes y escaleras | Escaleras y serpientes, Escaleras y toboganes
+Twister
+Lotería | Lotería familiar
+Bingo
+Backgammon | Chaquete, Tablas
+Cuatro en línea | 4 en línea, Conecta 4, Cuatro en raya
+Rummikub
+Adivina quién | Quién es quién
+Catan | Colonos de Catán
+Risk
+Trivial | Trivial pursuit
+Ta te ti | Tateti, Tres en raya
+Tabú | Taboo
+Operando | Operación
+Rompecabezas | Puzzle
+Dados
+Mastermind
+Juego de la vida | Life
+Cranium
+Dixit
+Carcassonne | Carcasone
+Mahjong
+Go
+Ticket to ride
+Pandemic
+Dobble | Spot it
+Codenames | Código secreto
+Senku | Solitario chino
+Stratego
+Mancala
+Shogi
+~ Uno, Truco, Póker, Chinchón
+
+? juegos-cartas | Nombrá un juego de cartas | total=86 | s=1.35
+Truco
+Uno
+Póker | Poker, Texas hold'em
+Chinchón
+Solitario | Spider
+Escoba | Escoba de 15
+Conga
+Canasta
+Blackjack | Veintiuno, 21
+Brisca
+Tute | Tute cabrero
+Burro
+Mentiroso | Mentira
+Siete y medio
+Carioca
+Bridge
+Guerra | Guerrita, Batalla
+Memotest | Memoria
+Corazones
+Rummy | Gin rummy
+Mus
+Loba
+Chancho va
+Pokémon | Cartas Pokémon
+Magic | Magic the Gathering
+Yu-Gi-Oh | Yugioh
+Culo sucio | La mona
+Pesca | Pescar
+Telefunken
+Pinacle | Pinochle
+Exploding kittens
+Virus
+Baccarat
+Whist
+Carta alta | Carta más alta
+Cuarenta
+~ Generala, Ajedrez, Bingo
+
+? colores | Nombrá un color | total=95 | s=1.15
+Rojo
+Azul
+Verde
+Amarillo
+Negro
+Blanco
+Violeta
+Rosado | Rosa
+Naranja | Anaranjado
+Celeste | Azul claro
+Gris
+Marrón | Café, Castaño
+Morado | Púrpura
+Fucsia
+Turquesa
+Lila
+Beige
+Bordó | Bordeaux, Burdeos
+Dorado | Oro
+Plateado | Plata
+Magenta
+Verde agua | Aguamarina
+Salmón
+Ocre
+Índigo | Añil
+Cian | Cyan
+Lavanda
+Crema
+Coral
+Mostaza
+Azul marino | Marino
+Terracota
+Verde oliva | Oliva, Verde militar
+Granate
+Caqui | Kaki, Khaki
+Carmesí | Carmín
+Escarlata
+Ámbar
+Esmeralda | Verde esmeralda
+Marfil
+Hueso | Blanco hueso
+Chocolate
+Ladrillo
+Vino | Color vino
+Champagne | Champaña
+Cobre
+Bronce
+Perla | Gris perla
+Sepia
+Bermellón
+Malva
+Ciruela
+Petróleo | Azul petróleo
+Cobalto | Azul cobalto
+Lima | Verde lima
+Verde manzana
+Arena
+Habano
+Topo | Gris topo
+Siena
+Ultramar | Azul ultramar
+
+? marcas-autos | Nombrá una marca de autos | total=92 | s=1.15
+Toyota
+Ford
+Chevrolet | Chevy
+Volkswagen | VW, Volks
+Fiat
+Renault
+Peugeot
+Ferrari
+BMW
+Mercedes-Benz | Mercedes, Mercedes Benz
+Audi
+Honda
+Nissan
+Hyundai
+Kia
+Citroën
+Suzuki
+Tesla
+Porsche
+Lamborghini
+Mitsubishi
+Jeep
+Chery
+BYD
+Mazda
+Volvo
+Subaru
+Dodge
+Land Rover | Range Rover
+Mini
+Jaguar
+Seat
+Alfa Romeo
+Lada
+Maserati
+Bugatti
+Rolls-Royce | Rolls Royce
+Aston Martin
+McLaren
+Bentley
+Skoda
+Geely
+Great Wall
+JAC
+Haval
+MG
+Changan
+Opel
+Lexus
+Cadillac
+Chrysler
+Ram
+Daewoo
+Dacia
+Smart
+Lifan
+DFSK
+Isuzu
+Daihatsu
+Hummer
+Lancia
+Lotus
+Pagani
+Koenigsegg
+Infiniti
+Acura
+Buick
+Lincoln
+Saab
+~ Ferrero, Fiar
+
+? marcas-deportivas | Nombrá una marca de ropa o calzado deportivo | total=90 | s=1.4
+Nike
+Adidas
+Puma
+Reebok
+Under Armour | Under Armor
+Fila
+Topper
+Umbro
+New Balance
+Converse
+Vans
+Asics
+Kappa
+Le Coq Sportif | Le Coq
+Lotto
+Diadora
+Mizuno
+Champion
+Jordan | Air Jordan
+Penalty
+Joma
+Lacoste
+Wilson
+The North Face | North Face
+Columbia
+Head
+Salomon
+Skechers
+Olympikus
+Hummel
+Kelme
+Ellesse
+Quiksilver
+Billabong
+Rip Curl
+Speedo
+Oakley
+Montagne
+Everlast
+Saucony
+Brooks
+Hoka
+Babolat
+Yonex
+Spalding
+Macron
+Erreà | Errea
+Mitre
+Arena
+Lululemon
+Gymshark
+Patagonia
+Merrell
+Dunlop
+Rainha
+Signia
+Kalenji
+Quechua
+Admiral
+
+? redes-sociales | Nombrá una red social o una app de celular (con nombre propio) | total=92 | s=1.3
+WhatsApp | Wasap, Guasap, Wpp
+Instagram | Insta, IG
+Facebook | Face, FB
+TikTok | Tik Tok
+YouTube | YT
+Twitter | X
+Spotify
+Netflix
+Snapchat
+Telegram
+Uber
+Google Maps | Maps
+Gmail
+Messenger | Facebook Messenger
+LinkedIn
+Pinterest
+Mercado Libre | MercadoLibre
+PedidosYa | Pedidos Ya
+Discord
+Twitch
+Tinder
+Threads
+ChatGPT
+Waze
+Duolingo
+Zoom
+Google
+Chrome
+Amazon
+Reddit
+Shazam
+Candy Crush
+Pokémon Go
+CapCut
+Canva
+Rappi
+Mercado Pago
+Shein
+Temu
+AliExpress
+Airbnb
+Booking
+Microsoft Teams | Teams
+Skype
+Signal
+BeReal
+Clash Royale
+Clash of Clans
+Fortnite
+Free Fire
+Kick
+Tumblr
+Fotolog
+MSN | MSN Messenger, Windows Live Messenger
+Badoo
+Bumble
+Cabify
+Didi
+Strava
+Deezer
+Dropbox
+Outlook
+Wikipedia
+Bluesky
+Kwai
+WeChat
+Line
+Clubhouse
+Gemini
+Claude
+Myspace
+Hi5
+Taringa
+Vine
+Flickr
+Vimeo
+
+? marcas-celulares | Nombrá una marca de celulares | total=92 | s=1.45
+Samsung
+Apple | iPhone
+Motorola | Moto
+Xiaomi
+Huawei
+Nokia
+LG
+Sony
+BlackBerry
+Alcatel
+Oppo
+Google | Pixel, Google Pixel
+Honor
+Realme
+OnePlus
+Redmi
+Lenovo
+Vivo
+Sony Ericsson | Ericsson
+Asus
+ZTE
+HTC
+Siemens
+TCL
+Poco
+Infinix
+Tecno
+Nothing
+Philips
+Microsoft | Lumia, Windows Phone
+Panasonic
+Kyocera
+Meizu
+Palm
+BLU
+Hisense
+Positivo
+CAT | Caterpillar
+Fairphone
+Sharp
+~ Samsonite, Apel
+
+? marcas-ropa | Nombrá una marca de ropa o de moda (deportivas también valen) | total=88
+Nike
+Adidas
+Zara
+Gucci
+Puma
+Louis Vuitton
+Chanel | Coco Chanel
+Prada
+Levi's | Levis
+Lacoste
+Dior | Christian Dior
+Versace
+H&M
+Tommy Hilfiger | Tommy
+Calvin Klein | CK
+Armani | Giorgio Armani, Emporio Armani
+Ralph Lauren | Polo Ralph Lauren
+Dolce & Gabbana | Dolce Gabbana
+Balenciaga
+Shein
+Carolina Herrera
+Reebok
+Guess
+Benetton | United Colors of Benetton
+Diesel
+Hugo Boss | Boss
+Burberry
+Fendi
+Hermès
+Yves Saint Laurent | YSL, Saint Laurent
+Michael Kors
+Victoria's Secret
+Mango
+Pull & Bear | Pull and Bear
+Bershka
+Valentino
+Givenchy
+Moschino
+Kevingston
+Gap
+Forever 21
+Uniqlo
+Primark
+Stradivarius
+Massimo Dutti
+Desigual
+Wrangler
+Lee
+Paco Rabanne
+Jean Paul Gaultier
+Kenzo
+Balmain
+Off-White
+Supreme
+Stone Island
+Moncler
+Converse
+Vans
+Rapsodia
+Kosiuko
+Ay Not Dead
+Óscar de la Renta
+
+? utiles-escolares | Nombrá un útil escolar | total=90 | s=1.15
+Lápiz | Lápiz negro
+Goma | Goma de borrar
+Cuaderno | Cuadernola, Cuadernos
+Regla
+Lapicera | Birome, Bolígrafo, Lapicero
+Tijera | Tijeras
+Sacapuntas | Tajador, Afilalápices
+Cartuchera | Estuche, Canopla
+Mochila
+Pegamento | Plasticola, Voligoma, Adhesivo, Pegamento en barra, Goma de pegar
+Lápices de colores | Lápices de color, Colores
+Compás
+Marcadores | Marcador, Fibras, Fibra, Fibrones
+Escuadra
+Transportador
+Calculadora
+Crayolas | Crayones, Ceritas, Lápices de cera
+Corrector | Liquid paper
+Resaltador | Resaltadores, Destacador
+Carpeta
+Hojas | Hoja, Papel
+Cinta adhesiva | Cinta scotch, Cinta, Scotch, Durex
+Témperas | Témpera
+Plastilina
+Agenda
+Túnica | Guardapolvo
+Moña
+Libro | Libros
+Pincel
+Ceibalita | Ceibal
+Diccionario
+Abrochadora | Engrapadora, Grapadora
+Clips | Clip
+Cartulina
+Perforadora
+Portaminas | Lápiz mecánico
+Papel glasé | Glasé
+Papel crepé | Crepé
+Tiza | Tizas
+Pizarrón | Pizarra
+Borrador
+Vianda | Lonchera
+Acuarelas
+Block | Block de dibujo
+Forro | Forros, Papel contact
+Etiquetas
+Mapa | Mapas
+Globo terráqueo
+Bibliorato
+Folios | Folio
+Post-it | Notas adhesivas
+Minas
+Pendrive
+
+? fechas-festivas | Nombrá una fecha festiva o un feriado (de acá o del mundo) | total=90 | s=1.15
+Navidad | 25 de diciembre
+Año Nuevo | 1 de enero, Primero de enero
+Carnaval
+Semana de Turismo | Turismo, Semana Santa
+Día de la Madre
+Día del Padre
+Día del Niño
+Cumpleaños | Cumple
+Pascua | Pascuas, Domingo de Pascua
+Reyes | Día de Reyes, Reyes Magos, 6 de enero
+Halloween | Noche de brujas
+San Valentín | Día de los Enamorados
+Fin de año | Nochevieja, 31 de diciembre
+Nochebuena | 24 de diciembre
+Día de la Independencia | Independencia, 25 de agosto
+Día del Trabajador | Día de los Trabajadores, Primero de mayo, 1 de mayo
+Jura de la Constitución | 18 de julio, Día de la Constitución
+Noche de la Nostalgia | Nostalgia, Día de la Nostalgia, 24 de agosto
+Día del Amigo | 20 de julio
+Día de los Abuelos | Día del Abuelo
+Desfile de Llamadas | Llamadas
+Día de la Mujer | 8 de marzo
+Día del Patrimonio | Patrimonio
+Desembarco de los 33 | Desembarco de los Treinta y Tres, 19 de abril
+Batalla de Las Piedras | 18 de mayo
+Natalicio de Artigas | Día de Artigas, 19 de junio
+Día de la Raza | 12 de octubre, Día de la Diversidad Cultural, Descubrimiento de América
+Día de la Familia
+Día de las Playas | Día de la Playa
+Difuntos | Día de los Difuntos, Día de los Muertos, 2 de noviembre
+Día del Maestro
+Día del Estudiante
+Día de la Primavera | Primavera
+Semana Criolla
+Patria Gaucha | Fiesta de la Patria Gaucha
+Aniversario
+Viernes Santo
+Jueves Santo
+Domingo de Ramos | Ramos
+Todos los Santos | Día de Todos los Santos
+Inmaculada Concepción
+Acción de Gracias | Día de Acción de Gracias, Thanksgiving
+Año Nuevo Chino
+San Patricio | Día de San Patricio, Saint Patrick
+Noche de San Juan | San Juan
+Hanukkah | Janucá
+Ramadán
+Oktoberfest
+Diwali
+Corpus Christi
+Día de la Tradición
+Día de la Tierra
+Fiesta de 15 | Cumpleaños de 15, Quinceañera
+Vendimia | Fiesta de la Vendimia
+Mardi Gras
+
+? bano | Nombrá algo que hay en un baño | total=90 | s=1.15
+Inodoro | Wáter, Water, Taza, Retrete, Excusado
+Ducha | Regadera
+Lavatorio | Lavamanos, Lavabo, Pileta
+Espejo
+Papel higiénico | Papel, Papel de baño
+Jabón | Jaboncito, Jabón líquido
+Toalla | Toallas
+Bidet | Bidé
+Bañera | Tina, Bañadera
+Champú | Shampoo, Shampú
+Cepillo de dientes | Cepillo
+Pasta de dientes | Dentífrico, Crema dental, Pasta dental
+Cortina | Cortina de baño
+Canilla | Grifo, Llave de agua
+Alfombra | Felpudo, Alfombrita
+Botiquín
+Toallero
+Acondicionador | Enjuague
+Desodorante
+Peine
+Secador de pelo | Secador
+Perfume | Colonia
+Crema | Crema de manos, Crema humectante
+Hisopos | Hisopo, Cotonetes
+Maquinita de afeitar | Máquina de afeitar, Afeitadora, Gillette
+Papelera | Cesto, Tacho, Cesto de basura, Tacho de basura, Papelero
+Sopapa | Destapacaños
+Escobilla | Escobilla del inodoro
+Algodón
+Hilo dental
+Enjuague bucal | Listerine
+Espuma de afeitar | Crema de afeitar
+Esponja
+Cepillo de pelo
+Azulejos | Azulejo, Cerámica, Baldosas
+Rejilla | Desagüe, Resumidero
+Termofón | Calefón, Termotanque
+Extractor
+Cisterna | Mochila, Depósito
+Bata | Salida de baño
+Gorro de baño | Gorro de ducha
+Sales de baño
+Balanza
+Pinza de depilar | Pinza
+Cortaúñas | Alicate
+Lima de uñas | Lima
+Maquillaje
+Toallitas húmedas | Toallitas
+Toallas femeninas | Toallitas femeninas, Tampones, Toallas higiénicas
+Patito de goma | Patito
+Revista | Revistas, Diario
+Aromatizante | Desodorante de ambiente
+Mampara
+Jabonera
+Portarrollos | Portarrollo
+Vanitory | Mueble de baño
+Repisa | Estante
+
+? utensilios-cocina | Nombrá un utensilio de cocina | total=90 | s=1.15
+Cuchillo | Cuchilla
+Tenedor
+Cuchara | Cuchara de madera
+Olla | Cacerola
+Sartén | Paila
+Cucharón | Cazo
+Espátula
+Colador | Coladera
+Rallador | Ralladora
+Abrelatas
+Plato
+Vaso
+Tabla de picar | Tabla, Tabla de cortar
+Batidor | Batidor de mano, Varillas
+Palo de amasar | Rodillo, Uslero
+Sacacorchos | Tirabuzón
+Pinza | Pinzas, Pinza de cocina
+Taza
+Pelapapas | Pelador
+Tijera
+Fuente
+Bowl | Bol, Ensaladera
+Jarra
+Pava | Caldera, Tetera
+Cucharita | Cucharita de té
+Embudo
+Mortero | Almirez
+Asadera | Bandeja de horno
+Tupper | Táper, Tuper, Hermético
+Pisapapas | Pisa papas
+Exprimidor
+Olla a presión | Olla presión
+Molde | Molde de torta
+Escurridor | Escurreplatos
+Repasador | Trapo de cocina
+Manopla | Agarradera
+Wok
+Mate
+Bombilla
+Salero
+Pimentero
+Destapador | Abrebotellas
+Taza medidora | Medidor, Jarra medidora
+Balanza | Balanza de cocina
+Espumadera
+Tapa
+Bandeja
+Delantal
+Aceitera
+Azucarera
+Panera
+Cascanueces
+Termómetro
+Pincel de cocina | Pincel, Brocha
+Afilador | Chaira
+Palillos | Palitos chinos
+Mandolina
+Cortapizzas
+Budinera
+Tartera
+Flanera
+Paellera
+Plancha
+Parrilla
+
+? calzado | Nombrá un tipo de calzado | total=92 | s=1.2
+Championes | Champión, Champions, Tenis, Sneakers, Deportivas
+Zapatos | Zapato
+Botas | Bota
+Sandalias | Sandalia
+Ojotas | Ojota, Hawaianas, Havaianas
+Zapatillas | Zapatilla
+Chancletas | Chancleta, Chinelas
+Pantuflas | Pantufla
+Zapatos de taco | Tacos, Tacones, Tacos altos, Stilettos
+Botines | Botín, Botines de fútbol, Zapatos de fútbol
+Alpargatas | Alpargata
+Crocs
+Mocasines | Mocasín
+Borceguíes | Borcegos, Borceguí, Borcego
+Botinetas | Botitas
+Zuecos | Zueco, Suecos
+Chatitas | Bailarinas, Balerinas
+Náuticos | Náutico
+Plataformas | Plataforma
+Botas de lluvia | Botas de goma, Galochas
+Botas texanas | Botas vaqueras, Botas de cowboy
+Patines | Patín
+Botas de nieve | Apreski
+Escarpines | Escarpín
+Abarcas
+Babuchas
+Zapatillas de ballet | Puntas, Zapatillas de punta
+Patas de rana | Aletas
+Zapatos de seguridad | Botas de seguridad, Calzado de seguridad
+Botas de montar | Botas de equitación
+Mules
+Oxford | Zapatos Oxford
+Panchas
+Guillerminas | Merceditas
+Tamangos
+
+? aparatos-electronicos | Nombrá un aparato electrónico | total=92 | s=1.15
+Celular | Teléfono celular, Móvil, Smartphone, Teléfono
+Computadora | Compu, PC, Ordenador, Computador
+Televisor | Tele, Televisión, TV, Smart TV
+Tablet | Tableta, iPad
+Notebook | Laptop, Portátil
+Radio
+Auriculares | Audífonos, Cascos, Headphones
+Cámara de fotos | Cámara, Cámara digital
+Consola | Consola de videojuegos, Videojuego
+PlayStation | Play, Play Station, PS5, PS4
+Parlante | Altavoz, Parlante bluetooth
+Impresora
+Control remoto | Control, Mando
+Reloj inteligente | Smartwatch
+Calculadora
+Mouse | Ratón
+Teclado
+Monitor | Pantalla
+Xbox
+Nintendo | Nintendo Switch, Switch, Wii
+Router | Módem, Modem
+Pendrive | Memoria USB, USB
+Microondas
+Proyector
+Disco duro | Disco externo, Disco rígido
+Drone | Dron
+Escáner | Scanner
+GPS
+MP3 | Reproductor de MP3
+Teléfono fijo | Teléfono de línea
+Equipo de música | Minicomponente
+DVD | Reproductor de DVD
+Videocasetera | VHS, Videograbadora
+Walkman
+Discman
+iPod
+Game Boy | Gameboy
+Kindle | Lector de libros electrónicos, E-reader
+Parlante inteligente | Alexa, Google Home
+Micrófono
+Webcam | Cámara web
+Tocadiscos | Bandeja
+Cargador
+Batería externa | Power bank, Powerbank
+Fax
+Grabadora
+Walkie-talkie | Walkie talkie, Handy
+Ceibalita | Ceibal
+Joystick
+Chromecast
+Beeper | Pager
+Tamagotchi
+Reloj despertador | Despertador, Radio reloj
+Fotocopiadora
+Cámara de seguridad
+Robot
+Termómetro digital
+Balanza digital
+Blu-ray | Bluray
+
+? golosinas | Nombrá una golosina | total=90 | s=1.2
+Chocolate | Chocolatín, Barra de chocolate
+Alfajor | Alfajores
+Chicle | Chicles, Goma de mascar
+Caramelos | Caramelo
+Chupetín | Chupetines
+Gomitas | Gomita, Ositos de goma
+Bombón | Bombones
+Turrón
+Kinder | Kinder Sorpresa, Huevo Kinder, Kinder Bueno
+M&M | M&Ms
+Malvavisco | Malvaviscos, Marshmallow
+Algodón de azúcar | Algodón
+Garrapiñada | Maní garrapiñado
+Pastillas | Pastilla, Mentitas
+Bon o Bon | Bonobon
+Rocklets
+Halls
+Tic Tac
+Snickers
+Ferrero Rocher | Ferrero
+KitKat | Kit Kat
+Toblerone
+Sugus
+Chupa Chups
+Mantecol
+Twix
+Confites | Grageas
+Huevo de Pascua
+Maní con chocolate
+Obleas | Oblea
+Nucita
+Beldent
+Topline
+Bubbaloo
+Pororó | Pochoclo, Palomitas
+Manzana acaramelada | Manzanita acaramelada
+Mars
+Milky Way
+Cubanitos | Cubanito
+Merengue | Merengues
+Trufas | Trufa
+Mazapán
+Regaliz
+Bazooka
+Pirulín
+Ticholo
+Mielcitas
+Bocaditos | Bocadito
+Turrón de maní
+
+? juguetes | Nombrá un juguete | total=90 | s=1.15
+Pelota
+Muñeca | Muñecas
+Autito | Autitos, Auto de juguete, Carrito
+Peluche | Peluches
+Barbie
+Lego | Legos
+Oso de peluche | Osito, Osito de peluche
+Yo-yo | Yoyo
+Trompo
+Rompecabezas | Puzzle
+Bicicleta | Bici
+Cubo Rubik | Cubo de Rubik, Rubik, Cubo mágico
+Robot
+Muñeco | Muñecos, Muñeco de acción, Figura de acción
+Patineta | Skate
+Barrilete | Cometa
+Pistola de agua
+Tren | Trencito, Tren eléctrico, Tren de juguete
+Dinosaurio | Dinosaurios
+Plastilina | Play-Doh, Masa, Masita
+Bloques | Cubos, Bloques de madera
+Soldaditos | Soldadito, Soldaditos de plomo
+Títere | Títeres, Marioneta, Marionetas
+Burbujas | Pompas de jabón
+Monopatín
+Patines
+Hot Wheels
+Auto a control remoto | Auto a radiocontrol, Auto teledirigido
+Caballito de madera | Caballito, Caballo mecedor
+Max Steel
+Ken
+Rasti
+Playmobil
+Transformers
+Nerf
+Furby
+Tamagotchi
+Spinner | Fidget spinner
+Slime
+Bolitas | Canicas
+Pelota saltarina | Pelotita saltarina
+Sonajero
+Cocinita
+Juego de té | Tacitas
+Casita de muñecas
+Triciclo
+Balero
+Señor Cara de Papa | Mr. Potato, Señor Papa
+Slinky | Resorte
+Pizarra mágica
+Polly Pocket
+My Little Pony | Pony
+He-Man
+G.I. Joe | GI Joe
+Matrioshka | Mamushka
+Ula ula | Hula hula, Hula hoop
+Calidoscopio | Caleidoscopio
+Espada
+Tambor
+Xilofón | Xilófono
+Nenuco | Bebote
+Drone

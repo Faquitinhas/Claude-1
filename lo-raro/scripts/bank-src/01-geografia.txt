@@ -1,0 +1,1701 @@
+# Geografía — respuestas ordenadas de la más común a la más rara
+== Geografía
+
+? paises-africa | Nombrá un país de África | total=88
+Egipto
+Sudáfrica | Sudafrica, Sud África, África del Sur, RSA, South Africa
+Nigeria
+Marruecos | Morocco
+Kenia | Kenya
+Camerún | Cameroon
+Senegal
+Ghana
+Argelia | Algeria
+Etiopía | Ethiopia
+Túnez | Tunisia
+Angola
+Costa de Marfil | Côte d'Ivoire, Ivory Coast
+Madagascar
+Mozambique
+Libia | Libya
+Sudán
+Somalia
+Tanzania
+República Democrática del Congo | RDC, RD Congo, Congo Kinsasa, Congo Kinshasa, Zaire
+Congo | República del Congo, Congo Brazzaville
+Zimbabue | Zimbabwe
+Uganda
+Ruanda | Rwanda
+Zambia
+Malí | Mali
+Namibia
+Botsuana | Botswana
+Níger
+Chad
+Burkina Faso
+Liberia
+Sierra Leona | Sierra Leone
+Guinea
+Guinea Ecuatorial | Equatorial Guinea
+Guinea-Bisáu | Guinea Bissau, Guinea Bisau
+Gabón
+Benín
+Togo
+Gambia
+Mauritania
+Eritrea
+Yibuti | Djibouti, Djibuti
+Sudán del Sur | South Sudan
+Malaui | Malawi
+Lesoto | Lesotho
+Esuatini | Eswatini, Suazilandia, Swazilandia
+Burundi
+República Centroafricana | Centroáfrica, República Centro Africana
+Cabo Verde
+Santo Tomé y Príncipe | Santo Tomé, São Tomé y Príncipe, Sao Tome
+Comoras | Comores, Islas Comoras
+Seychelles
+Mauricio | Isla Mauricio, Mauritius
+
+? paises-europa | Nombrá un país de Europa | total=90
+España
+Francia
+Italia
+Alemania
+Portugal
+Inglaterra | England
+Grecia
+Suiza
+Países Bajos | Holanda, Netherlands
+Bélgica
+Suecia
+Noruega
+Rusia
+Reino Unido | UK, Gran Bretaña, United Kingdom
+Irlanda
+Polonia
+Austria
+Dinamarca
+Finlandia
+Croacia
+Ucrania
+Escocia
+Hungría
+Rumania | Rumanía
+República Checa | Chequia
+Turquía
+Serbia
+Islandia
+Bulgaria
+Gales
+Eslovaquia
+Eslovenia
+Luxemburgo
+Mónaco
+Andorra
+San Marino
+Ciudad del Vaticano | Vaticano, Santa Sede
+Malta
+Albania
+Estonia
+Letonia
+Lituania
+Bielorrusia | Belarús
+Moldavia | Moldova
+Bosnia y Herzegovina | Bosnia, Bosnia Herzegovina
+Montenegro
+Macedonia del Norte | Macedonia
+Kosovo
+Liechtenstein
+Chipre
+Irlanda del Norte
+Georgia
+Armenia
+Azerbaiyán
+Kazajistán | Kazajstán
+~ Australia
+
+? paises-asia | Nombrá un país de Asia | total=88
+China
+Japón
+India
+Corea del Sur | Corea, Korea
+Tailandia
+Vietnam
+Israel
+Filipinas
+Indonesia
+Rusia
+Arabia Saudita | Arabia Saudí, Arabia
+Irán
+Irak | Iraq
+Turquía
+Corea del Norte
+Pakistán
+Afganistán
+Catar | Qatar
+Emiratos Árabes Unidos | Emiratos, EAU
+Siria
+Líbano
+Jordania
+Malasia
+Singapur
+Mongolia
+Nepal
+Camboya
+Birmania | Myanmar
+Bangladés | Bangladesh
+Sri Lanka
+Kuwait
+Taiwán
+Laos
+Omán
+Yemen
+Baréin | Bahrein, Bahrain
+Maldivas
+Bután
+Kazajistán | Kazajstán
+Uzbekistán
+Turkmenistán
+Kirguistán | Kirguizistán
+Tayikistán
+Palestina
+Timor Oriental | Timor Leste
+Brunéi
+Georgia
+Armenia
+Azerbaiyán
+Chipre
+
+? paises-america | Nombrá un país de América (del Norte, Central, del Sur o del Caribe) | total=90
+Argentina
+Brasil
+Estados Unidos | EEUU, EE UU, USA, United States, Norteamérica
+Uruguay
+México
+Chile
+Colombia
+Perú
+Canadá
+Paraguay
+Bolivia
+Venezuela
+Ecuador
+Cuba
+Costa Rica
+Panamá
+Honduras
+Guatemala
+Nicaragua
+El Salvador
+República Dominicana | Dominicana
+Jamaica
+Haití
+Puerto Rico
+Bahamas
+Belice
+Surinam | Suriname
+Guyana
+Barbados
+Trinidad y Tobago | Trinidad
+Granada
+Dominica
+Santa Lucía
+San Vicente y las Granadinas | San Vicente
+Antigua y Barbuda | Antigua
+San Cristóbal y Nieves | Saint Kitts y Nevis, Saint Kitts
+
+? sin-salida-al-mar | Nombrá un país que no tenga salida al mar | total=80
+Bolivia
+Paraguay
+Suiza
+Austria
+Hungría
+República Checa | Chequia
+Mongolia
+Afganistán
+Nepal
+Luxemburgo
+Eslovaquia
+Andorra
+Liechtenstein
+San Marino
+Ciudad del Vaticano | Vaticano
+Serbia
+Kazajistán | Kazajstán
+Bielorrusia | Belarús
+Etiopía
+Uganda
+Chad
+Malí | Mali
+Níger
+Burkina Faso
+Zimbabue | Zimbabwe
+Zambia
+Ruanda | Rwanda
+Laos
+Bután
+Uzbekistán
+Armenia
+Macedonia del Norte | Macedonia
+Moldavia | Moldova
+Kosovo
+Botsuana | Botswana
+Lesoto | Lesotho
+Esuatini | Eswatini, Suazilandia
+Burundi
+Malaui | Malawi
+Sudán del Sur
+República Centroafricana
+Turkmenistán
+Kirguistán | Kirguizistán
+Tayikistán
+Azerbaiyán
+
+? paises-varias-palabras | Nombrá un país cuyo nombre en español tenga más de una palabra | total=86
+Estados Unidos | EE UU
+Costa Rica
+Reino Unido
+El Salvador
+Nueva Zelanda
+Arabia Saudita | Arabia Saudí
+Corea del Sur
+República Dominicana
+Corea del Norte
+Puerto Rico
+Sri Lanka
+Países Bajos
+Costa de Marfil
+Emiratos Árabes Unidos
+República Checa
+Burkina Faso
+Sierra Leona
+Cabo Verde
+Trinidad y Tobago
+Ciudad del Vaticano
+San Marino
+Bosnia y Herzegovina
+Guinea Ecuatorial
+Sudán del Sur
+Papúa Nueva Guinea
+Irlanda del Norte
+Santa Lucía
+Antigua y Barbuda
+República Democrática del Congo
+República Centroafricana
+Macedonia del Norte
+Timor Oriental
+Islas Salomón
+Islas Marshall
+Guinea-Bisáu | Guinea Bissau
+San Vicente y las Granadinas
+San Cristóbal y Nieves
+Santo Tomé y Príncipe
+
+? paises-vocal | Nombrá un país que empiece con vocal | total=90
+Argentina
+Uruguay
+Alemania
+España
+Estados Unidos | EEUU, EE UU, USA
+Italia
+Inglaterra
+Australia
+Ecuador
+Egipto
+India
+Irlanda
+Austria
+Israel
+Irán
+Irak | Iraq
+Indonesia
+El Salvador
+Islandia
+Ucrania
+Angola
+Afganistán
+Albania
+Argelia
+Arabia Saudita | Arabia Saudí
+Escocia
+Estonia
+Eslovaquia
+Eslovenia
+Etiopía
+Armenia
+Andorra
+Uganda
+Uzbekistán
+Emiratos Árabes Unidos
+Azerbaiyán
+Eritrea
+Omán
+Irlanda del Norte
+Esuatini | Eswatini
+Antigua y Barbuda
+Islas Salomón
+Islas Marshall
+
+? capitales-europa | Nombrá una capital de un país de Europa | total=88
+París
+Madrid
+Roma
+Londres
+Berlín
+Lisboa
+Atenas
+Ámsterdam
+Bruselas
+Viena
+Moscú
+Praga
+Budapest
+Estocolmo
+Dublín
+Varsovia
+Oslo
+Copenhague
+Helsinki
+Berna
+Kiev | Kyiv
+Bucarest
+Sofía
+Belgrado
+Zagreb
+Edimburgo
+Luxemburgo
+Mónaco
+Reikiavik | Reykjavik
+Andorra la Vieja | Andorra la Vella
+San Marino
+Ciudad del Vaticano | Vaticano
+Bratislava
+Liubliana | Ljubljana
+Tallin | Tallinn
+Riga
+Vilna | Vilnius
+Minsk
+Chisináu | Chisinau, Kishinev
+La Valeta | Valletta
+Tirana
+Sarajevo
+Skopie | Skopje
+Podgorica
+Pristina
+Vaduz
+Nicosia
+Cardiff
+Belfast
+Tiflis | Tbilisi
+Ereván
+Bakú
+
+? capitales-america | Nombrá una capital de un país de América | total=88
+Buenos Aires
+Montevideo
+Brasilia
+Santiago | Santiago de Chile
+Lima
+Bogotá
+Caracas
+Asunción
+Ciudad de México | CDMX, México DF, DF, Distrito Federal
+La Paz
+Quito
+Washington | Washington DC
+La Habana | Habana
+Ottawa
+Sucre
+Panamá | Ciudad de Panamá
+San José
+Santo Domingo
+Managua
+Tegucigalpa
+San Salvador
+Ciudad de Guatemala | Guatemala
+Kingston
+Puerto Príncipe
+San Juan
+Belmopán
+Georgetown
+Paramaribo
+Nasáu | Nassau
+Bridgetown
+Puerto España | Port of Spain
+Saint George's
+Roseau
+Castries
+Kingstown
+Basseterre
+Saint John's
+
+? capitales-africa | Nombrá una capital de un país de África | total=75
+El Cairo | Cairo
+Nairobi
+Pretoria
+Rabat
+Ciudad del Cabo
+Dakar
+Argel
+Túnez
+Trípoli
+Adís Abeba | Addis Abeba, Addis Ababa
+Luanda
+Accra
+Jartum
+Kinsasa | Kinshasa
+Abuya | Abuja
+Maputo
+Antananarivo
+Harare
+Mogadiscio
+Kampala
+Kigali
+Lusaka
+Yaundé | Yaoundé
+Bamako
+Dodoma
+Windhoek
+Gaborone
+Bloemfontein
+Brazzaville
+Monrovia
+Freetown
+Yamena | N'Djamena
+Niamey
+Uagadugú | Ouagadougou
+Conakri
+Bisáu | Bissau
+Malabo
+Libreville
+Porto Novo
+Lomé
+Banjul
+Nuakchot | Nouakchott
+Asmara
+Yibuti | Djibouti
+Yuba | Juba
+Lilongüe | Lilongwe
+Maseru
+Mbabane
+Lobamba
+Gitega
+Bangui
+Praia
+Santo Tomé
+Moroni
+Victoria
+Port Louis
+Yamusukro | Yamoussoukro
+
+? capitales-asia | Nombrá una capital de un país de Asia | total=85
+Tokio
+Pekín | Beijing
+Seúl
+Nueva Delhi | Delhi
+Bangkok
+Moscú
+Jerusalén
+Teherán
+Bagdad
+Manila
+Ankara
+Riad | Riyadh
+Hanói
+Yakarta
+Kabul
+Doha
+Damasco
+Beirut
+Abu Dabi | Abu Dhabi
+Singapur
+Kuala Lumpur
+Islamabad
+Pionyang | Pyongyang
+Taipéi
+Katmandú
+Amán
+Kuwait | Ciudad de Kuwait
+Daca | Dhaka
+Nom Pen | Phnom Penh
+Ulán Bator | Ulaanbaatar
+Colombo
+Malé
+Mascate
+Saná
+Manama
+Vientián | Vientiane
+Naipyidó | Naypyidaw
+Timbu | Thimphu
+Astaná
+Taskent
+Asjabad
+Biskek
+Dusambé
+Dili
+Bandar Seri Begawan
+Sri Jayawardenapura Kotte | Kotte
+Tiflis | Tbilisi
+Ereván
+Bakú
+Nicosia
+
+? estados-eeuu | Nombrá un estado de Estados Unidos | total=92
+California
+Texas
+Florida
+Nueva York | New York
+Alaska
+Hawái | Hawaii
+Washington
+Nevada
+Arizona
+Colorado
+Illinois
+Georgia
+Luisiana | Louisiana
+Míchigan
+Ohio
+Massachusetts
+Nueva Jersey | New Jersey
+Pensilvania | Pennsylvania
+Virginia
+Utah
+Oregón
+Kansas
+Kentucky
+Tennessee
+Carolina del Norte
+Carolina del Sur
+Nuevo México | New Mexico
+Oklahoma
+Misisipi | Mississippi
+Misuri | Missouri
+Alabama
+Minnesota
+Wisconsin
+Indiana
+Montana
+Dakota del Norte
+Dakota del Sur
+Virginia Occidental | West Virginia
+Arkansas
+Iowa
+Wyoming
+Idaho
+Nebraska
+Maine
+Vermont
+Connecticut
+Nuevo Hampshire | New Hampshire
+Rhode Island
+Delaware
+Maryland
+
+? ciudades-argentina | Nombrá una ciudad de Argentina | total=90
+Buenos Aires
+Córdoba
+Rosario
+Mendoza
+Mar del Plata
+La Plata
+Salta
+Bariloche | San Carlos de Bariloche
+Tucumán | San Miguel de Tucumán
+Ushuaia
+Santa Fe
+Neuquén
+Bahía Blanca
+Gualeguaychú
+Concordia
+Corrientes
+Posadas
+Paraná
+San Juan
+Jujuy | San Salvador de Jujuy
+Puerto Iguazú | Iguazú
+Resistencia
+Colón
+Santiago del Estero
+San Luis
+Villa Carlos Paz | Carlos Paz
+Tandil
+El Calafate
+Puerto Madryn
+Pinamar
+Villa Gesell
+Necochea
+Río Gallegos
+Comodoro Rivadavia
+Formosa
+La Rioja
+Catamarca | San Fernando del Valle de Catamarca
+Santa Rosa
+Viedma
+Rawson
+Trelew
+Concepción del Uruguay
+Paso de los Libres
+Río Cuarto
+San Martín de los Andes
+Quilmes
+Avellaneda
+Lanús
+Lomas de Zamora
+Tigre
+San Isidro
+Morón
+Pilar
+Luján
+San Nicolás
+Pergamino
+Junín
+Olavarría
+Azul
+Tres Arroyos
+Rafaela
+Venado Tuerto
+Reconquista
+Goya
+Villa María
+San Rafael
+Godoy Cruz
+Esquel
+El Bolsón
+Caleta Olivia
+Río Grande
+Villa La Angostura
+Cafayate
+Humahuaca
+Tilcara
+Purmamarca
+Malargüe
+Chilecito
+Oberá
+Eldorado
+Tartagal
+General Roca
+Cipolletti
+Zapala
+Villa Mercedes
+Campana
+Zárate
+San Bernardo
+Mar de Ajó
+Chascomús
+Federación
+
+? ciudades-brasil | Nombrá una ciudad de Brasil | total=90
+Río de Janeiro | Rio de Janeiro, Rio
+San Pablo | São Paulo, Sao Paulo
+Brasilia
+Florianópolis | Floripa
+Porto Alegre | Puerto Alegre
+Salvador | Salvador de Bahía
+Búzios | Buzios, Armação dos Búzios
+Camboriú | Balneário Camboriú
+Belo Horizonte
+Recife
+Fortaleza
+Curitiba
+Manaos | Manaus
+Foz de Iguazú | Foz do Iguaçu, Foz do Iguacu
+Natal
+Santana do Livramento | Livramento, Santana
+Chuí | Chui, Chuy
+Pelotas
+Santos
+Maceió
+Belém
+João Pessoa
+Gramado
+Rio Grande
+Jaguarão
+Uruguaiana
+Bagé
+Torres
+Canela
+Caxias do Sul
+Aracaju
+Goiânia
+Campinas
+Vitória
+Niterói
+São Luís
+Teresina
+Cuiabá
+Campo Grande
+Porto Velho
+Rio Branco
+Macapá
+Boa Vista
+Palmas
+Petrópolis
+Paraty
+Angra dos Reis
+Ouro Preto
+Guarulhos
+Ribeirão Preto
+Sorocaba
+São José dos Campos
+Londrina
+Maringá
+Joinville
+Blumenau
+Itajaí
+Bombinhas
+Garopaba
+Imbituba
+Porto Seguro
+Ilhéus
+Jericoacoara
+Arraial do Cabo
+Cabo Frio
+Juiz de Fora
+Uberlândia
+Olinda
+Santa Maria
+Passo Fundo
+Chapecó
+Osasco
+Santo André
+Feira de Santana
+Campina Grande
+Caruaru
+Petrolina
+Mossoró
+
+? ciudades-espana | Nombrá una ciudad de España | total=90
+Madrid
+Barcelona
+Sevilla
+Valencia
+Bilbao
+Málaga
+Granada
+Zaragoza
+Santiago de Compostela
+Salamanca
+Toledo
+San Sebastián | Donostia
+Córdoba
+Cádiz
+Palma de Mallorca | Palma
+Alicante
+Murcia
+Valladolid
+Vigo
+La Coruña | A Coruña, Coruña
+Ibiza
+Marbella
+Benidorm
+Oviedo
+Gijón
+Santander
+Pamplona
+Burgos
+León
+Segovia
+Ávila
+Logroño
+Cuenca
+Teruel
+Huesca
+Lérida | Lleida
+Tarragona
+Gerona | Girona
+Castellón
+Albacete
+Almería
+Jaén
+Huelva
+Badajoz
+Cáceres
+Mérida
+Ciudad Real
+Guadalajara
+Soria
+Palencia
+Zamora
+Orense | Ourense
+Lugo
+Pontevedra
+Vitoria | Vitoria-Gasteiz
+Las Palmas | Las Palmas de Gran Canaria
+Santa Cruz de Tenerife
+Jerez | Jerez de la Frontera
+Elche
+Cartagena
+Ceuta
+Melilla
+Algeciras
+Ronda
+Sitges
+Torremolinos
+Getafe
+Alcalá de Henares
+Móstoles
+Leganés
+Badalona
+Sabadell
+Terrassa
+Hospitalet | L'Hospitalet de Llobregat
+Mataró
+Reus
+Figueres
+Mahón
+Ferrol
+Avilés
+Talavera de la Reina
+Aranjuez
+Villarreal | Vila-real
+Eibar
+
+? ciudades-italia | Nombrá una ciudad de Italia | total=90
+Roma
+Venecia | Venezia
+Milán | Milano
+Florencia | Firenze
+Nápoles | Napoli
+Turín | Torino
+Pisa
+Verona
+Bolonia | Bologna
+Génova | Genova
+Palermo
+Siena
+Bari
+Catania
+Trieste
+Parma
+Módena
+Padua | Padova
+Bérgamo
+Brescia
+Como
+Sorrento
+Amalfi
+Positano
+Capri
+Cagliari
+Mesina | Messina
+Lecce
+Perugia
+Asís | Assisi
+Rímini
+Ravena | Ravenna
+Ferrara
+Udine
+Trento
+Bolzano
+Ancona
+Pescara
+Salerno
+Reggio Calabria
+Taranto
+Brindisi
+Foggia
+Siracusa
+Agrigento
+Trapani
+Cremona
+Mantua | Mantova
+Pavía
+Lucca
+Livorno
+Arezzo
+Pompeya | Pompei
+Monza
+Vicenza
+Treviso
+San Remo | Sanremo
+Portofino
+Cortina d'Ampezzo | Cortina
+Matera
+Orvieto
+Viterbo
+Caserta
+Cosenza
+Catanzaro
+Sassari
+Olbia
+Aosta
+Novara
+Alessandria
+Asti
+Cuneo
+Piacenza
+Reggio Emilia
+La Spezia
+Tívoli
+Empoli
+Benevento
+Avellino
+Frosinone
+
+? ciudades-francia | Nombrá una ciudad de Francia | total=88
+París
+Marsella | Marseille
+Lyon | Lyón
+Niza | Nice
+Burdeos | Bordeaux
+Toulouse | Tolosa
+Lille
+Estrasburgo | Strasbourg
+Cannes
+Nantes
+Montpellier
+Versalles | Versailles
+Saint-Tropez
+Lourdes
+Rennes
+Reims
+Le Havre
+Saint-Étienne
+Tolón | Toulon
+Grenoble
+Dijon
+Angers
+Nimes | Nîmes
+Aviñón | Avignon
+Arlés | Arles
+Aix-en-Provence
+Brest
+Tours
+Orleans | Orléans
+Limoges
+Clermont-Ferrand
+Amiens
+Metz
+Nancy
+Perpiñán | Perpignan
+Biarritz
+Bayona | Bayonne
+Chamonix
+Antibes
+Calais
+Dunkerque
+Ruan | Rouen
+Caen
+Cherburgo | Cherbourg
+Saint-Malo
+Mont-Saint-Michel | Monte Saint-Michel
+La Rochelle
+Poitiers
+Pau
+Carcasona | Carcassonne
+Narbona | Narbonne
+Béziers
+Ajaccio
+Bastia
+Annecy
+Chambéry
+Mulhouse
+Colmar
+Besanzón | Besançon
+Troyes
+Le Mans
+Lorient
+Quimper
+Vannes
+Saint-Nazaire
+Cognac
+Chartres
+Fontainebleau
+Saint-Denis
+Nanterre
+Auxerre
+Lens
+Sochaux
+Vichy
+~ Mónaco, Montecarlo
+
+? ciudades-eeuu | Nombrá una ciudad de Estados Unidos | total=90
+Nueva York | New York, NY
+Los Ángeles | LA
+Miami
+Las Vegas
+Chicago
+San Francisco
+Washington | Washington DC
+Boston
+Orlando
+Houston
+Seattle
+Dallas
+Filadelfia | Philadelphia
+Atlanta
+Nueva Orleans | New Orleans
+Detroit
+San Diego
+Denver
+Hollywood
+Phoenix
+Austin
+San Antonio
+Honolulu
+Portland
+Mineápolis | Minneapolis
+Nashville
+Memphis
+Baltimore
+Pittsburgh
+Cleveland
+Cincinnati
+San Luis | Saint Louis, St Louis
+Kansas City
+Milwaukee
+Indianápolis | Indianapolis
+Columbus
+Charlotte
+Salt Lake City
+Sacramento
+San José
+Oakland
+Tampa
+Jacksonville
+Fort Lauderdale
+Cayo Hueso | Key West
+Anchorage
+Albuquerque
+Tucson
+El Paso
+Fort Worth
+Oklahoma City
+Omaha
+Louisville
+Richmond
+Raleigh
+Búfalo | Buffalo
+Hartford
+Providence
+Newark
+Atlantic City
+Palm Beach
+Santa Mónica
+Malibú
+Beverly Hills
+Pasadena
+Long Beach
+Anaheim
+Fresno
+Reno
+Boise
+Albany
+Cambridge
+Princeton
+Aspen
+Savannah
+Charleston
+Birmingham
+Little Rock
+Des Moines
+Madison
+Daytona Beach
+Tallahassee
+Springfield
+Dayton
+Santa Fe
+
+? ciudades-alemania | Nombrá una ciudad de Alemania | total=88
+Berlín
+Múnich | Munich, München
+Hamburgo | Hamburg
+Fráncfort | Frankfurt
+Colonia | Köln
+Dortmund
+Stuttgart
+Düsseldorf
+Leipzig
+Bremen
+Dresde | Dresden
+Hannover
+Núremberg | Nuremberg, Nürnberg
+Bonn
+Heidelberg
+Wolfsburgo | Wolfsburg
+Leverkusen
+Gelsenkirchen
+Essen
+Bochum
+Duisburgo | Duisburg
+Mönchengladbach
+Kaiserslautern
+Friburgo | Freiburg
+Augsburgo | Augsburg
+Ratisbona | Regensburg
+Maguncia | Mainz
+Wiesbaden
+Kiel
+Lübeck
+Rostock
+Potsdam
+Magdeburgo | Magdeburg
+Erfurt
+Weimar
+Jena
+Chemnitz
+Halle
+Aquisgrán | Aachen
+Tréveris | Trier
+Coblenza | Koblenz
+Karlsruhe
+Mannheim
+Ulm
+Bielefeld
+Münster
+Osnabrück
+Brunswick | Braunschweig
+Gotinga | Göttingen
+Kassel
+Darmstadt
+Wurzburgo | Würzburg
+Bamberg
+Bayreuth
+Passau
+Baden-Baden
+Garmisch-Partenkirchen
+Heidenheim
+Paderborn
+Oldemburgo | Oldenburg
+Wuppertal
+Solingen
+Krefeld
+Oberhausen
+Saarbrücken
+Fürth
+Ingolstadt
+Constanza | Konstanz
+Lindau
+Rothenburg
+
+? oceanos-mares | Nombrá un océano o un mar | total=88 | strip=Mar de ;Mar del ;Mar ;Océano ;Oceano
+Océano Atlántico
+Océano Pacífico | Mar del Sur
+Océano Índico
+Mar Mediterráneo
+Mar Caribe | Mar de las Antillas
+Mar Muerto
+Mar Rojo
+Mar Negro
+Océano Ártico | Glacial Ártico
+Océano Antártico | Océano Austral, Glacial Antártico
+Mar Caspio
+Mar Argentino
+Mar Báltico
+Mar del Norte
+Mar Adriático
+Mar Egeo
+Mar Cantábrico
+Mar de Japón
+Mar Jónico
+Mar Tirreno
+Mar Arábigo | Mar de Arabia
+Mar de China Meridional
+Mar de China Oriental
+Mar Amarillo
+Mar de Bering
+Mar de Liguria
+Mar de Alborán
+Mar de Aral
+Mar de Galilea
+Mar de Cortés | Golfo de California
+Mar de Grau
+Mar Blanco
+Mar de Barents
+Mar de Noruega
+Mar de Groenlandia
+Mar de Ojotsk
+Mar de Kara
+Mar de Láptev
+Mar de Siberia Oriental
+Mar de Chukotka
+Mar de Beaufort
+Mar de Weddell
+Mar de Ross
+Mar de Amundsen
+Mar de Bellingshausen
+Mar de Tasmania
+Mar del Coral
+Mar de Arafura
+Mar de Timor
+Mar de Java
+Mar de Célebes
+Mar de Banda
+Mar de Filipinas
+Mar de Joló | Mar de Sulu
+Mar de Andamán
+Mar de Mármara
+Mar de Azov
+Mar de Irlanda
+Mar Celta
+Mar de los Sargazos
+Mar de Escocia
+Mar de Labrador
+Mar Menor
+Mar Chiquita
+~ Mar del Plata, Mar de Ajó
+
+? montanas | Nombrá una montaña, un volcán o una cordillera | total=88 | strip=Cordillera de los ;Cordillera del ;Cordillera ;Cerro ;Monte ;Volcán ;Nevado ;Montañas ;Montes ;Sierra de ;Sierras de ;Macizo ;Pico de ;Pico | prefix=Cerro ;Monte ;Volcán
+Everest | Monte Everest
+Aconcagua | Cerro Aconcagua
+Cordillera de los Andes | Andes, Los Andes
+Himalaya | Himalayas, Cordillera del Himalaya
+Alpes | Los Alpes
+Kilimanjaro
+Mont Blanc | Montblanc, Monte Blanco
+Monte Fuji | Fuji, Fujiyama
+Pan de Azúcar | Cerro Pan de Azúcar, Pão de Açúcar
+K2
+Pirineos | Los Pirineos
+Montañas Rocosas | Rocosas, Rocallosas
+Vesubio
+Etna
+Olimpo | Monte Olimpo
+Cerro Catedral
+Cervino | Matterhorn
+Fitz Roy | Chaltén, Cerro Chaltén
+Cerro de Montevideo | El Cerro
+Corcovado
+Chimborazo
+Cotopaxi
+Huascarán
+Ojos del Salado
+Cerro Torre
+Lanín
+Tronador
+Villarrica
+Osorno
+Illimani
+Popocatépetl | Popo
+Iztaccíhuatl
+Pico de Orizaba | Citlaltépetl
+Mauna Kea
+Mauna Loa
+Kilauea
+Denali | McKinley
+Elbrus
+Ararat
+Sinaí | Monte Sinaí
+Kangchenjunga
+Lhotse
+Makalu
+Annapurna
+Nanga Parbat
+Monte Rosa
+Teide
+Mulhacén
+Aneto
+Montserrat
+Aoraki | Monte Cook
+Macizo Vinson | Vinson
+Kosciuszko
+Monte Rushmore | Rushmore
+Monte Santa Helena | Santa Helena
+Krakatoa
+Pinatubo
+Stromboli
+Eyjafjallajökull
+Hekla
+Llaima
+Calbuco
+Uritorco
+Cerro de los Siete Colores
+Cerro Arequita | Arequita
+Cerro Batoví | Batoví
+Cerro del Toro
+Cerro San Antonio
+Sierra de las Ánimas
+Sierras de Córdoba | Sierras Grandes
+Sierra de la Ventana
+Sierra Nevada
+Sierra Madre
+Montes Urales | Urales
+Apeninos
+Cárpatos
+Atlas | Cordillera del Atlas
+Apalaches
+Cáucaso
+Balcanes
+Dolomitas
+Hindu Kush
+Karakórum
+Tian Shan
+Pamir
+Zagros
+Monte Kenia
+Ruwenzori
+Drakensberg
+Montaña de la Mesa | Table Mountain
+Uluru | Ayers Rock
+Monte Athos
+Mont Ventoux
+Eiger
+Jungfrau
+Zugspitze
+Ben Nevis
+Tupungato
+Mercedario
+Llullaillaco
+Licancabur
+Misti
+Sajama
+Parinacota
+Nevado del Ruiz
+Pico Bolívar
+Roraima | Monte Roraima
+Pico da Neblina
+
+? lagos | Nombrá un lago o una laguna | total=86 | strip=Lago de ;Lago ;Laguna de los ;Laguna de ;Laguna del ;Laguna ;Loch ;Lagoa dos ;Lagoa
+Lago Titicaca
+Lago Victoria
+Laguna del Sauce
+Laguna Merín | Laguna Mirim, Lagoa Mirim
+Lago Ness | Loch Ness
+Lago Nahuel Huapi
+Lago Superior
+Lago Michigan
+Lago Baikal
+Lago de Como
+Lago de Garda
+Lago Tanganica
+Mar Muerto
+Laguna de Rocha
+Laguna Garzón
+Laguna de Castillos
+Laguna José Ignacio
+Laguna Negra
+Laguna del Diario
+Lago de Rincón del Bonete | Rincón del Bonete
+Lago de Salto Grande | Salto Grande
+Laguna de los Patos | Lagoa dos Patos
+Lago Hurón
+Lago Erie
+Lago Ontario
+Lago Malaui | Lago Niasa, Lago Malawi
+Lago Ladoga
+Lago Onega
+Lago Mayor | Lago Maggiore
+Lago Lemán | Lago de Ginebra
+Lago de Constanza
+Lago Argentino
+Lago Viedma
+Lago General Carrera
+Lago Llanquihue
+Lago de Maracaibo
+Lago de Nicaragua | Cocibolca
+Lago Chad
+Mar de Aral
+Mar Caspio
+Lago Balaton
+Lago Bled
+Lago Tahoe
+Gran Lago Salado | Salt Lake
+Mar de Galilea | Lago Tiberíades, Lago Kinneret
+Lago Volta
+Lago Kivu
+Lago Turkana
+Lago Eyre
+Lago Taupo
+Lago Atitlán
+Lago de Lugano
+Lago de Zúrich
+Lago de Lucerna | Lago de los Cuatro Cantones
+Lago de Annecy
+Lago del Parque Rodó
+Lago Puelo
+Lago Traful
+Lago Mascardi
+Lago Gutiérrez
+Lago Fagnano
+Laguna Mar Chiquita | Mar Chiquita
+Laguna de Chascomús
+Lago San Roque
+Lago Todos los Santos
+Lago Ranco
+Lago Villarrica
+Lago Poopó
+Laguna Colorada
+Lago Tana
+Lago Nasser
+Loch Lomond
+Lago Winnipeg
+Gran Lago del Oso
+Gran Lago del Esclavo
+Lago Louise
+Lago de Chapala
+Lago de Pátzcuaro
+Lago Toba
+Lago Biwa
+Lago Vänern
+Lago Vättern
+Lago Ohrid
+Lago Peipus
+Lago Trasimeno
+Lago de Iseo
+
+? rios | Nombrá un río (de cualquier lugar del mundo) | total=88 | strip=Río de la ;Río ;Rio ;Arroyo | prefix=Río ;Rio
+Amazonas
+Nilo
+Río de la Plata | La Plata
+Paraná
+Uruguay
+Río Negro
+Santa Lucía
+Misisipi | Mississippi
+Danubio
+Támesis | Thames
+Sena | Seine
+Rin | Rhin, Rhein
+Orinoco
+Paraguay
+Volga
+Ganges
+Yangtsé | Yangtze, Río Azul
+Río Amarillo | Huang He
+Río Bravo | Río Grande
+Colorado
+Iguazú
+Arroyo Miguelete | Miguelete
+Arroyo Pantanoso | Pantanoso
+Arroyo Carrasco
+Yí
+Cuareim | Quaraí
+Tacuarembó
+Cebollatí
+Queguay
+Daymán
+Arapey
+Olimar
+San Salvador
+Yaguarón | Jaguarão
+Tacuarí
+San José
+Rosario
+Arroyo Solís Grande
+Arroyo Pando
+Misuri | Missouri
+Hudson
+San Lorenzo
+Yukón
+Mackenzie
+Magdalena
+Cauca
+Pilcomayo
+Bermejo
+Salado
+Madeira
+São Francisco | San Francisco
+Tocantins
+Xingú
+Tapajós
+Ucayali
+Marañón
+Putumayo
+Purús
+Biobío
+Maule
+Loa
+Mapocho
+Rímac
+Tajo | Tejo
+Ebro
+Duero | Douro
+Guadalquivir
+Guadiana
+Miño
+Po
+Tíber | Tevere
+Arno
+Ródano | Rhône
+Loira | Loire
+Garona
+Elba
+Óder | Oder
+Vístula
+Dniéper
+Don
+Ural
+Obi
+Yeniséi
+Lena
+Amur
+Mekong
+Irawadi | Irrawaddy
+Brahmaputra
+Indo
+Éufrates
+Tigris
+Jordán
+Congo
+Níger
+Zambeze
+Limpopo
+Orange
+Senegal
+Volta
+Okavango
+Murray
+Darling
+Neva
+Moldava | Moltava, Vltava
+Mosela
+Meno
+Escalda
+Mosa
+Liffey
+Gualeguay
+Gualeguaychú
+Luján
+Riachuelo | Matanza, Matanza-Riachuelo
+Limay
+Neuquén
+Chubut
+Santa Cruz
+Atuel
+Carcarañá
+
+? ciudades-mexico | Nombrá una ciudad de México | total=88
+Ciudad de México | CDMX, México DF, DF, Distrito Federal
+Cancún
+Guadalajara
+Monterrey
+Acapulco
+Tijuana
+Puebla
+Oaxaca
+Mérida
+Playa del Carmen
+Tulum
+Puerto Vallarta
+Los Cabos | Cabo San Lucas
+Veracruz
+León
+Querétaro
+San Luis Potosí
+Aguascalientes
+Zacatecas
+Guanajuato
+Morelia
+Toluca
+Cuernavaca
+Chihuahua
+Ciudad Juárez | Juárez
+Hermosillo
+Culiacán
+Mazatlán
+La Paz
+Mexicali
+Ensenada
+Saltillo
+Torreón
+Durango
+Tampico
+Villahermosa
+Campeche
+Chetumal
+Tuxtla Gutiérrez
+San Cristóbal de las Casas
+Tepic
+Colima
+Pachuca
+Tlaxcala
+Taxco
+Cozumel
+Isla Mujeres
+Valladolid
+Puerto Escondido
+Huatulco
+Zihuatanejo
+Ixtapa
+Nuevo Laredo
+Reynosa
+Matamoros
+Ecatepec
+Nezahualcóyotl
+Tlalnepantla
+Naucalpan
+Xalapa | Jalapa
+Córdoba
+Orizaba
+Celaya
+Irapuato
+Uruapan
+Tlaquepaque
+Zapopan
+Tequila
+San Miguel de Allende
+Teotihuacán
+
+? ciudades-chile | Nombrá una ciudad de Chile | total=88
+Santiago | Santiago de Chile
+Valparaíso
+Viña del Mar | Viña
+Concepción
+La Serena
+Antofagasta
+Iquique
+Arica
+Puerto Montt
+Punta Arenas
+Temuco
+Valdivia
+Coquimbo
+Rancagua
+San Pedro de Atacama
+Pucón
+Talca
+Chillán
+Osorno
+Calama
+Copiapó
+Puerto Natales
+Puerto Varas
+Castro
+Coyhaique
+Los Ángeles
+Curicó
+Quilpué
+Villa Alemana
+San Antonio
+Ovalle
+Vallenar
+Talcahuano
+Puente Alto
+Maipú
+La Florida
+Las Condes
+Providencia
+Ñuñoa
+Vitacura
+Lo Barnechea
+Pichilemu
+Algarrobo
+Zapallar
+Reñaca
+Concón | Con Con
+Quintero
+Los Andes
+San Felipe
+Linares
+Angol
+Lota
+Coronel
+Tomé
+Ancud
+Chaitén
+Puerto Aysén
+Puerto Williams
+Porvenir
+Tocopilla
+Mejillones
+Taltal
+Chañaral
+Caldera
+Isla de Pascua | Hanga Roa, Rapa Nui
+Frutillar
+Villarrica
+Melipilla
+San Bernardo
+Peñalolén

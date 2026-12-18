@@ -1,0 +1,1275 @@
+# Uruguay — respuestas ordenadas de la más común a la más rara
+== Uruguay
+
+? barrios-montevideo | Nombrá un barrio de Montevideo | total=92
+Pocitos
+Carrasco
+Centro
+Ciudad Vieja
+Cordón
+Malvín
+Buceo
+Punta Carretas
+Parque Rodó
+Prado
+Cerro | Villa del Cerro
+La Teja
+Unión
+Tres Cruces
+Palermo
+Barrio Sur
+La Blanqueada
+Parque Batlle
+Punta Gorda
+Aguada
+Goes
+Jacinto Vera
+La Comercial
+Villa Muñoz
+Reducto
+Brazo Oriental
+Atahualpa
+Capurro
+Bella Vista
+Belvedere
+Paso Molino
+Nuevo París
+Sayago
+Peñarol
+Colón
+Lezica
+Conciliación
+Casavalle
+Piedras Blancas
+Manga
+Maroñas
+Flor de Maroñas
+Ituzaingó
+Castro | Castro Pérez Castellanos
+Pérez Castellanos
+Villa Española
+Mercado Modelo
+Bolívar
+Larrañaga
+Cerrito | Cerrito de la Victoria
+Las Acacias
+Aires Puros
+Casabó
+Pajas Blancas
+La Paloma | Tomkinson
+Tres Ombúes
+Pueblo Victoria | Victoria
+Paso de la Arena
+Melilla
+Punta de Rieles
+Bañados de Carrasco
+Malvín Norte
+Las Canteras
+Carrasco Norte
+Villa García
+Jardines del Hipódromo
+Toledo Chico
+Punta Espinillo
+Santiago Vázquez
+Cerro Norte
+Marconi
+Borro
+Cuarenta Semanas | 40 Semanas
+Arroyo Seco
+Bella Italia
+Rincón del Cerro
+La Tablada
+La Figurita
+Abayubá
+Lavalleja
+Paso de las Duranas
+Puerto del Buceo | Puertito del Buceo
+Villa Biarritz
+Villa Dolores
+Barrio Reus | Reus
+Malvín Alto
+Pocitos Nuevo
+~ Montevideo
+
+? ciudades-uruguay | Nombrá una ciudad o un pueblo del interior de Uruguay (fuera de Montevideo) | total=90
+Salto
+Paysandú
+Punta del Este
+Maldonado
+Colonia del Sacramento | Colonia
+Rivera
+Tacuarembó
+Las Piedras
+Melo
+Mercedes
+Artigas
+Minas
+San José de Mayo | San José
+Durazno
+Florida
+Treinta y Tres | 33
+Rocha
+Fray Bentos
+Trinidad
+Canelones
+Pando
+Ciudad de la Costa
+Piriápolis
+Young
+Carmelo
+Chuy
+Nueva Helvecia | Colonia Suiza
+Juan Lacaze
+Rosario
+Nueva Palmira
+Dolores
+Río Branco
+Bella Unión
+Paso de los Toros
+Santa Lucía
+Progreso
+La Paz
+Libertad
+Sarandí del Yí
+Sarandí Grande
+Castillos
+Lascano
+San Carlos
+Pan de Azúcar
+Atlántida
+Sauce
+Tala
+San Ramón
+Santa Rosa
+Toledo
+Joaquín Suárez
+Barros Blancos
+Guichón
+Tranqueras
+Vichadero
+Minas de Corrales
+San Gregorio de Polanco
+Tarariras
+Ombúes de Lavalle
+Cardona
+José Enrique Rodó
+Ecilda Paullier
+Ciudad del Plata
+Constitución
+Belén
+Baltasar Brum
+Tomás Gomensoro
+Aceguá
+Fraile Muerto
+Isidoro Noblía
+Santa Clara de Olimar
+Vergara
+Cerro Chato
+José Batlle y Ordóñez
+Solís de Mataojo
+Aiguá
+Mariscala
+José Pedro Varela
+Velázquez
+Cebollatí
+Blanquillo
+Carlos Reyles
+La Paloma
+Ismael Cortinas
+Cardal
+Casupá
+Fray Marcos
+25 de Mayo | Veinticinco de Mayo
+25 de Agosto | Veinticinco de Agosto
+Villa del Carmen
+Conchillas
+Colonia Valdense
+Florencio Sánchez
+Tambores
+Ansina
+Quebracho
+Piedras Coloradas
+Nuevo Berlín
+San Javier
+Algorta
+Palmitas
+Villa Soriano
+Paso Carrasco
+Colonia Nicolich
+Migues
+Montes
+Soca
+Empalme Olmos
+San Bautista
+San Jacinto
+Los Cerrillos
+Aguas Corrientes
+Juanicó
+Parque del Plata
+Salinas
+Garzón | Pueblo Garzón
+~ Montevideo
+
+? balnearios-uruguay | Nombrá una playa o un balneario de Uruguay | total=90 | strip=Playa de los ;Playa ;Balneario ;La Playa | prefix=Playa
+Punta del Este
+Piriápolis
+La Paloma
+Punta del Diablo
+Cabo Polonio
+Atlántida
+José Ignacio
+La Pedrera
+Aguas Dulces
+Barra de Valizas | Valizas
+Pocitos | Playa Pocitos
+La Floresta
+Parque del Plata
+Playa Brava | La Brava
+Playa Mansa | La Mansa
+Ramírez | Playa Ramírez
+Malvín | Playa Malvín
+Carrasco | Playa Carrasco
+Buceo | Playa del Buceo
+Costa Azul
+Salinas
+Marindia
+Pinamar
+Neptunia
+Solymar
+Lagomar
+El Pinar
+Shangrilá
+San Francisco
+Playa Verde
+Playa Hermosa
+Playa Grande
+Bella Vista
+Las Flores
+Solís
+Balneario Buenos Aires
+La Barra
+Manantiales
+El Chorro
+Punta Ballena
+Portezuelo
+Solanas
+Las Grutas
+Chihuahua
+Punta Colorada
+Punta Negra
+Bikini | Playa Bikini
+Montoya | Playa Montoya
+Arachania
+La Aguada
+La Coronilla
+Barra del Chuy
+Oceanía del Polonio
+Kiyú
+Boca del Cufré
+Santa Ana
+Fomento
+Playa Ferrando | Ferrando
+Real de San Carlos
+Las Cañas
+Cuchilla Alta
+Santa Lucía del Este
+Biarritz
+Jaureguiberry
+Guazuvirá
+San Luis
+Los Titanes
+La Tuna
+Araminda
+Argentino
+Bello Horizonte
+Las Vegas
+Fortín de Santa Rosa
+Villa Argentina
+Las Toscas
+Médanos de Solymar
+Playa de los Ingleses
+Santa Teresa
+Puimayen
+Anaconda
+Barra de Maldonado
+Sauce de Portezuelo
+El Emir | Playa El Emir
+Playa Honda
+
+? clubes-futbol-uruguay | Nombrá un club de fútbol uruguayo | total=92
+Peñarol | Club Atlético Peñarol, CA Peñarol, CURCC
+Nacional | Club Nacional de Football, Nacional de Football
+Defensor Sporting | Defensor
+Danubio
+Liverpool | Liverpool de Montevideo
+Wanderers | Montevideo Wanderers
+River Plate | River, River Plate de Montevideo
+Cerro | Club Atlético Cerro
+Fénix | Centro Atlético Fénix
+Racing | Racing de Montevideo
+Progreso
+Rentistas
+Plaza Colonia
+Boston River
+Cerro Largo
+Juventud | Juventud de Las Piedras
+Montevideo City Torque | Torque, City Torque
+Rampla Juniors | Rampla
+Bella Vista
+Central Español
+Sud América
+Miramar Misiones | Miramar, Misiones
+Villa Española
+Huracán Buceo
+Tacuarembó | Tacuarembó FC
+Atenas | Atenas de San Carlos
+Deportivo Maldonado
+Oriental | Oriental de La Paz
+Uruguay Montevideo
+Villa Teresa
+La Luz
+Albion
+Colón
+Canadian
+Basáñez
+El Tanque Sisley | El Tanque, Tanque Sisley
+Alto Perú
+Rocha
+Potencia
+Mar de Fondo
+Platense
+Salus
+Cooper
+Durazno
+Huracán | Huracán FC
+Lito
+
+? jugadores-celeste | Nombrá un jugador de la selección uruguaya de fútbol (actual o histórico) | total=92
+Luis Suárez | Suárez, Lucho Suárez
+Edinson Cavani | Cavani
+Diego Forlán | Forlán
+Federico Valverde | Valverde, Fede Valverde, Pajarito Valverde
+Diego Godín | Godín
+Enzo Francescoli | Francescoli, El Príncipe
+Fernando Muslera | Muslera
+Darwin Núñez | Darwin
+Obdulio Varela | Obdulio, Negro Jefe
+Alcides Ghiggia | Ghiggia
+Álvaro Recoba | Recoba, Chino Recoba
+Ronald Araujo | Araujo
+José María Giménez | Josema Giménez, Josema
+Rodrigo Bentancur | Bentancur
+Juan Alberto Schiaffino | Schiaffino, Pepe Schiaffino
+Sebastián Abreu | Loco Abreu, Abreu
+Diego Lugano | Lugano
+Lucas Torreira | Torreira
+Manuel Ugarte | Ugarte
+Paolo Montero | Montero
+Rubén Sosa
+Cristian Rodríguez | Cebolla Rodríguez, Cebolla
+Martín Cáceres | Cáceres
+Maxi Pereira | Maximiliano Pereira
+Álvaro Pereira | Palito Pereira
+Egidio Arévalo Ríos | Arévalo Ríos
+Diego Pérez | Ruso Pérez
+Nicolás Lodeiro | Lodeiro
+Giorgian de Arrascaeta | De Arrascaeta, Arrascaeta
+Facundo Pellistri | Pellistri
+Maximiliano Gómez | Maxi Gómez
+Matías Vecino | Vecino
+Nahitan Nández | Nández
+Mathías Olivera
+Sergio Rochet | Rochet
+Facundo Torres
+Agustín Canobbio | Canobbio
+Maximiliano Araújo
+Brian Rodríguez
+Nicolás de la Cruz | De la Cruz
+Mauro Arambarri | Arambarri
+Guillermo Varela
+Sebastián Cáceres
+Santiago Bueno
+Joaquín Piquerez | Piquerez
+Federico Viñas
+Damián Suárez
+Gastón Ramírez
+Rubén Paz
+Antonio Alzamendi | Alzamendi
+Daniel Fonseca | Fonseca
+Pablo Bengoechea | Bengoechea
+Fernando Álvez | Álvez
+Rodolfo Rodríguez
+Nelson Gutiérrez
+Hugo de León
+José Nasazzi | Nasazzi
+José Leandro Andrade | Andrade
+Héctor Scarone | Scarone
+Pedro Petrone | Petrone
+Héctor Castro | Manco Castro
+Pedro Cea
+Roque Máspoli | Máspoli
+Óscar Míguez | Míguez
+Víctor Rodríguez Andrade
+Schubert Gambetta | Gambetta
+Ladislao Mazurkiewicz | Mazurkiewicz
+Pedro Rocha
+Luis Cubilla | Cubilla
+Fernando Morena | Nando Morena, Morena
+Julio César Morales | Cascarilla Morales
+Venancio Ramos
+Jorge da Silva
+Carlos Aguilera | Pato Aguilera
+José Perdomo | Perdomo
+Santiago Ostolaza | Ostolaza
+Marcelo Zalayeta | Zalayeta
+Darío Silva
+Gustavo Poyet | Poyet
+Fabián O'Neill | O'Neill
+Gianni Guigou | Guigou
+Gonzalo Sorondo | Sorondo
+Richard Morales
+Federico Magallanes | Magallanes
+Mario Regueiro | Regueiro
+Walter Pandiani | Pandiani, Rifle Pandiani
+Andrés Scotti | Scotti
+Mauricio Victorino | Victorino
+Jorge Fucile | Fucile
+Walter Gargano | Gargano
+Sebastián Eguren | Eguren
+Abel Hernández
+Cristhian Stuani | Stuani
+Martín Silva
+Diego Alonso
+Marcelo Saralegui | Saralegui
+Gerardo Miranda
+~ Óscar Tabárez, Tabárez, Marcelo Bielsa, Bielsa
+
+? presidentes-uruguay | Nombrá un presidente de Uruguay (de cualquier época) | total=92
+José Mujica | Pepe Mujica, Mujica
+Tabaré Vázquez | Tabaré
+Luis Lacalle Pou | Lacalle Pou
+Julio María Sanguinetti | Sanguinetti
+Yamandú Orsi | Orsi
+Jorge Batlle
+Luis Alberto Lacalle | Lacalle Herrera
+José Batlle y Ordóñez | Batlle y Ordóñez
+Fructuoso Rivera | Rivera
+Manuel Oribe | Oribe
+Juan María Bordaberry | Bordaberry
+Jorge Pacheco Areco | Pacheco Areco, Pacheco
+Luis Batlle Berres | Batlle Berres
+Gregorio Álvarez | Goyo Álvarez
+Aparicio Méndez
+Gabriel Terra | Terra
+Baltasar Brum | Brum
+Óscar Gestido | Gestido
+Venancio Flores | Flores
+Lorenzo Latorre | Latorre
+Máximo Santos
+Joaquín Suárez
+Bernardo Berro | Berro
+Atanasio Aguirre
+Gabriel Pereira
+Juan Francisco Giró | Giró
+Lorenzo Batlle
+Tomás Gomensoro | Gomensoro
+José Eugenio Ellauri | Ellauri
+Pedro Varela
+Francisco Antonino Vidal
+Máximo Tajes | Tajes
+Julio Herrera y Obes | Herrera y Obes
+Juan Idiarte Borda | Idiarte Borda
+Juan Lindolfo Cuestas | Cuestas
+Claudio Williman | Williman
+Feliciano Viera | Viera
+José Serrato | Serrato
+Juan Campisteguy | Campisteguy
+Alfredo Baldomir | Baldomir
+Juan José de Amézaga | Amézaga
+Tomás Berreta | Berreta
+Andrés Martínez Trueba | Martínez Trueba
+Alberto Demicheli | Demicheli
+Rafael Addiego Bruno | Addiego
+
+? escritores-uruguayos | Nombrá un escritor o una escritora de Uruguay | total=88
+Mario Benedetti | Benedetti
+Eduardo Galeano | Galeano
+Juan Carlos Onetti | Onetti
+Horacio Quiroga | Quiroga
+Juana de Ibarbourou | Juana de América, Ibarbourou
+Delmira Agustini | Delmira
+Idea Vilariño | Vilariño
+Felisberto Hernández | Felisberto
+José Enrique Rodó | Rodó
+Juan Zorrilla de San Martín | Zorrilla de San Martín
+Florencio Sánchez
+Ida Vitale
+Cristina Peri Rossi | Peri Rossi
+Mario Levrero | Levrero
+Mauricio Rosencof | Rosencof
+Julio Herrera y Reissig | Herrera y Reissig
+Bartolomé Hidalgo
+Javier de Viana
+Eduardo Acevedo Díaz | Acevedo Díaz
+Carlos Reyles | Reyles
+Paco Espínola | Francisco Espínola
+Juan José Morosoli | Morosoli
+Líber Falco
+Circe Maia
+Marosa di Giorgio
+Armonía Somers
+Carlos Maggi
+Mario Delgado Aparaín | Delgado Aparaín
+Tomás de Mattos
+Hugo Burel
+Fernando Butazzoni | Butazzoni
+Washington Benavides
+Rafael Courtoisie | Courtoisie
+Claudia Amengual
+Fernanda Trías
+Sylvia Lago
+Carlos Vaz Ferreira | Vaz Ferreira
+Conde de Lautréamont | Lautréamont, Isidore Ducasse
+Jules Supervielle | Supervielle
+Jules Laforgue | Laforgue
+Emir Rodríguez Monegal | Rodríguez Monegal
+Ángel Rama
+Carlos Martínez Moreno
+Enrique Amorim
+Leo Maslíah
+Mercedes Rein
+Teresa Porzecanski
+Carlos Liscano | Liscano
+Elvio Gandolfo
+Mario Arregui | Arregui
+Susana Soca
+Sara de Ibáñez
+María Eugenia Vaz Ferreira
+Clara Silva
+Roberto de las Carreras
+Alberto Zum Felde | Zum Felde
+Carlos Real de Azúa | Real de Azúa
+Inés Bortagaray
+Daniel Mella
+Gustavo Espinosa
+
+? bandas-uruguayas | Nombrá una banda o grupo musical de Uruguay | total=90
+No Te Va Gustar | NTVG
+El Cuarteto de Nos | Cuarteto de Nos
+La Vela Puerca | Vela Puerca
+Buitres | Buitres Después de la Una
+Once Tiros
+Trotsky Vengarán | Trotsky
+Rombai
+Márama
+Los Estómagos
+Los Traidores
+El Kinto
+Los Shakers
+Los Iracundos
+La Trampa
+Karibe con K
+Snake
+Cursi
+Hereford
+El Peyote Asesino | Peyote Asesino
+Exilio Psíquico
+Abuela Coca
+Hablan por la Espalda
+Santé Les Amis
+La Tabaré | La Tabaré Riverock Banda, Tabaré Riverock
+Níquel
+Sordromo
+Eté & Los Problems | Ete y los Problems
+Astroboy
+Los Mockers
+Días de Blues
+Cuatro Pesos de Propina | 4 Pesos de Propina
+Molina y los Cósmicos
+La Teja Pride
+Bajofondo
+Los Olimareños
+Los Que Iban Cantando
+Rumbo
+Canciones para no Dormir la Siesta
+Los Zucará
+Larbanois y Carrero | Larbanois Carrero
+Opa
+Tótem
+Montevideo Blues
+Psiglo
+La Triple Nelson
+Buenos Muchachos
+Mandrake Wolf
+Sonido Profesional
+Monterrojo
+Los Fatales
+Sonora Borinquen
+Los Sabaleros
+Plátano Macho
+Chala Madre
+La Dosis
+Toque de Queda
+~ Agapornis, Los Palmeras, Soda Stereo
+
+? solistas-uruguayos | Nombrá un cantante o una cantante de Uruguay (solista) | total=88
+Jorge Drexler | Drexler
+Jaime Roos | Roos
+Rubén Rada | Rada, Negro Rada
+Natalia Oreiro | Oreiro
+Alfredo Zitarrosa | Zitarrosa
+Lucas Sugo | Sugo
+Agustín Casanova | Casanova
+Daniel Viglietti | Viglietti
+Fernando Cabrera
+Eduardo Mateo | Mateo
+Carlos Gardel | Gardel
+Pitufo Lombardo | Pitufo
+Emiliano Brancciari | Brancciari
+Sebastián Teysera | Teysera
+Roberto Musso | Musso
+Hugo Fattoruso
+Laura Canoura
+Ana Prada
+Samantha Navarro
+Martín Buscaglia | Buscaglia
+Franny Glass
+Dani Umpi
+Leo Maslíah | Maslíah
+Mariana Ingold
+Rossana Taddei
+Estela Magnone
+Mauricio Ubal
+Rubén Olivera
+Numa Moraes
+José Carbajal | El Sabalero
+Osvaldo Fattoruso
+Gabriel Peluffo | Peluffo
+Malena Muyala
+Luciano Supervielle
+Gustavo Pena | El Príncipe
+Garo Arakelian
+Daniel Drexler
+Julieta Rada
+Tabaré Cardozo
+Abel García
+Pablo Estramín | Estramín
+Romeo Gavioli | Gavioli
+Julio Sosa
+Francisco Canaro | Canaro
+Jorge Nasser | Nasser
+Luana
+Alberto Wolf
+Washington Carrasco
+Diego Presa
+Nicolás Ibarburu
+
+? carnaval-conjuntos | Nombrá un conjunto del Carnaval uruguayo (murga, parodistas, humoristas, lubolos o revista) | total=86
+Agarrate Catalina
+Falta y Resto
+Asaltantes con Patente
+La Mojigata
+Diablos Verdes | Los Diablos Verdes
+Curtidores de Hongos
+Los Saltimbanquis | Saltimbanquis
+Queso Magro
+Contrafarsa
+Araca la Cana
+Cayó la Cabra
+La Gran Muñeca
+Metele que son Pasteles
+Patos Cabreros | Los Patos Cabreros
+Don Timoteo
+La Clave
+Momosapiens
+Zíngaros
+Los Muchachos
+Sociedad Anónima
+Cyranos
+La Trasnochada
+Doña Bastarda
+Nos Obligan a Salir
+Garufa
+La Línea Maginot
+La Margarita
+Momolandia
+Reina de la Teja | La Reina de la Teja
+Aristophanes
+Caballeros
+Nazarenos
+Los Carlitos
+C1080 | C 1080
+Sarabanda
+Valores de Ansina
+Yambo Kenia
+La Jacinta
+Tronar de Tambores
+Serenata Africana
+Kanela y su Barakutanga | Kanela
+Esclavos de Nyaza
+Morenada
+Revista Tabú | Tabú
+Madame Gótica
+Los Chobys
+Antimurga BCG | BCG
+Phonnyx
+La Milonga Nacional
+Los Mareados
+
+? comida-uruguaya | Nombrá una comida bien uruguaya | total=90
+Asado
+Chivito | Chivito al pan, Chivito canadiense
+Milanesa | Milanesas
+Torta frita | Tortas fritas
+Pizza
+Fainá
+Choripán | Chorizo al pan
+Empanadas | Empanada
+Milanesa napolitana | Napolitana
+Pascualina | Torta pascualina
+Chajá | Postre chajá
+Muzzarella | Muzza, Pizza muzzarella
+Dulce de leche
+Alfajor | Alfajores
+Ensalada rusa
+Puchero
+Guiso | Guiso de lentejas
+Buseca
+Mondongo
+Bizcochos
+Refuerzos | Refuerzo
+Olímpico | Sándwich olímpico
+Martín Fierro | Postre Martín Fierro
+Capeletis a la Caruso | Caruso, Salsa Caruso
+Pan con chicharrones | Chicharrones
+Morcilla dulce | Morcilla
+Panchos | Pancho, Frankfurter
+Húngaras | Húngara
+Polenta
+Ñoquis | Ñoquis del 29
+Tallarines
+Tortilla | Tortilla de papas
+Arroz con leche
+Panqueques | Panqueque con dulce de leche
+Chivito al plato
+Sándwiches de miga | Sándwich de miga
+Matambre | Matambre relleno
+Lengua a la vinagreta
+Bondiola
+Carbonada
+Mazamorra
+Pastel de carne
+Pamplona
+Provoleta
+Churros
+Masitas | Masas
+Ojitos
+Garrapiñada
+Pan dulce
+Rosca de Reyes
+Ticholos | Ticholo
+Arroz con pollo
+Pastafrola | Pasta frola
+Pizzetas | Pizzeta
+Tostado | Sándwich caliente
+Chorizo
+Asado con cuero
+Faina de orilla
+~ Mate
+
+? palabras-uruguayas | Nombrá una palabra o expresión bien uruguaya | total=88
+Bo
+Ta | Tá
+Gurí | Gurises, Gurisa
+Botija | Botijas
+Championes
+Pah | Pa
+Pila
+Guita
+Laburo | Laburar
+Tranqui
+Salado
+Bondi
+Morfar
+Chorro
+Garpar
+Bolazo
+Rezongo | Rezongar
+Piola
+Embole
+Yeta
+Pucho
+Chiquilín | Chiquilina
+Mango
+Plancha | Planchas
+Cheto
+Bardo
+Joda
+Afanar
+Mangar
+Careta
+Chamuyo
+Trucho
+Curro
+Gil
+Gurisada
+Tarro
+Ni ahí
+Re
+Capaz
+De una
+Bárbaro
+Tremendo
+Bagayo | Bagayero
+Bichicome
+Garrón
+Atorrante
+Fiaca
+Changa | Changador
+Pichi
+Croto
+Bolso | Bolsos
+Manya | Manyas
+Canario | Canarios
+Estar al horno | Al horno
+Hacerse el sota
+Rajar | Rajá
+Bancar
+Afilar | Afilador
+Túnica
+Moña
+Liceo
+Ómnibus
+Coso
+Opa
+Ño
+Zarpado
+Groso
+Nabo
+Mamado
+Escabio
+Birra
+Botón
+Milico
+Cana
+Agarrar viaje
+De más | Ta de más
+Garra charrúa
+Maestro
+Che
+Vo
+Cuidacoches
+Ta bien
+Cachila
+Pechar
+Ojota
+Chapar
+Pelotudo
+Boludo
+Mate
+Termo
+Ticholo
+Bizcochos
+Fainá
+
+Picado
+Chiquito
+Arrimar
+Embarrar
+Cagada
+Mina
+Pibe
+
+? fauna-uruguaya | Nombrá un animal silvestre que viva en Uruguay | total=88
+Carpincho
+Ñandú
+Hornero
+Tero
+Mulita
+Zorrillo
+Zorro | Zorro de campo, Zorro de monte
+Gato montés
+Venado de campo | Venado
+Guazubirá | Guazú-birá
+Nutria | Coipo
+Comadreja | Comadreja overa
+Apereá
+Tucu-tucu | Tuco-tuco
+Lobo marino
+Ballena franca | Ballena franca austral, Ballena
+Yacaré
+Tortuga | Tortuga de agua
+Víbora de la cruz | Crucera, Yarará
+Víbora de coral | Coral
+Lagarto overo | Lagarto
+Benteveo | Bichofeo
+Cardenal
+Chajá
+Garza | Garza blanca
+Cisne de cuello negro | Cisne
+Flamenco
+Martín pescador
+Picaflor | Colibrí
+Lechuza
+Ñacurutú | Búho
+Carancho
+Caracolero
+Gaviota
+Pingüino | Pingüino de Magallanes
+Dorado
+Tararira
+Bagre
+Corvina
+Pejerrey
+Tiburón
+Mojarra
+Sábalo
+Surubí
+Boga
+Lisa
+Cangrejo
+Rana
+Sapo | Escuerzo
+Murciélago
+Tatú
+Hurón
+Mano pelada
+Gato de pajonal
+Aguará guazú
+Lobito de río
+Franciscana | Delfín franciscana
+Tonina
+Tortuga verde
+Lagartija
+Culebra
+Perdiz
+Pato
+Torcaza | Paloma
+Gorrión
+Calandria
+Zorzal
+Golondrina
+Tordo
+Churrinche
+Pirincho
+Chimango
+Halcón
+Biguá
+Cotorra
+Sabiá
+Jilguero
+Gallareta
+Espátula rosada
+Cigüeña
+Tijereta
+Pecho amarillo
+Araña | Araña pollito
+Alacrán
+Mariposa
+Luciérnaga | Bichito de luz
+Hormiga
+Abeja
+Mamboretá
+Camoatí
+Vaquita de San Antonio
+Tábano
+Cascarudo
+Grillo
+Langosta
+Liebre
+Jabalí
+Ciervo axis
+
+? pintores-uruguayos | Nombrá un pintor, escultor o artista plástico de Uruguay | total=85
+Joaquín Torres García | Torres García
+Pedro Figari | Figari
+Juan Manuel Blanes | Blanes
+Carlos Páez Vilaró | Páez Vilaró
+Rafael Barradas | Barradas
+José Cúneo | Cúneo
+José Gurvich | Gurvich
+José Belloni | Belloni
+Pablo Atchugarry | Atchugarry
+Pedro Blanes Viale | Blanes Viale
+Petrona Viera
+Carlos Federico Sáez | Carlos Sáez
+Ignacio Iturria | Iturria
+Gonzalo Fonseca
+Nelson Ramos
+Carmelo Arden Quin | Arden Quin
+Julio Alpuy | Alpuy
+Augusto Torres
+Horacio Torres
+Amalia Nieto
+Clever Lara
+Manuel Espínola Gómez | Espínola Gómez
+Miguel Ángel Pareja
+Anhelo Hernández
+Luis Camnitzer | Camnitzer
+Rimer Cardillo
+Lacy Duarte
+Hermenegildo Sábat | Sábat
+Juan Storm
+Leandro Castellanos Balparda
+Edgardo Ribeiro
+Francisco Matto
+Octavio Podestá
+Washington Barcala
+Rhod Rothfuss
+José Luis Zorrilla de San Martín
+Bernabé Michelena
+Germán Cabrera
+Eduardo Díaz Yepes
+Leonilda González
+Luis Solari
+Ernesto Laroche
+Domingo Laporte
+Wifredo Díaz Valdéz
+Alfredo De Simone
+Vicente Martín
+Hugo Nantes
+Jorge Damiani
+
+? proceres-uruguay | Nombrá un prócer o un personaje de la historia de Uruguay | total=88
+José Artigas | Artigas, José Gervasio Artigas
+Juan Antonio Lavalleja | Lavalleja
+Fructuoso Rivera | Rivera, Don Frutos
+Manuel Oribe | Oribe
+Ansina | Joaquín Lenzina
+José Batlle y Ordóñez | Batlle y Ordóñez, Batlle
+Los Treinta y Tres Orientales | Treinta y Tres Orientales, Los 33 Orientales, 33 Orientales
+Aparicio Saravia | Saravia
+Leandro Gómez
+José Pedro Varela | Varela
+Bruno Mauricio de Zabala | Zabala
+Juan Díaz de Solís | Solís
+Venancio Flores
+Dámaso Antonio Larrañaga | Larrañaga
+Joaquín Suárez
+Hernandarias
+Bernabé Rivera
+Wilson Ferreira Aldunate | Wilson
+Luis Alberto de Herrera
+Líber Seregni | Seregni
+Zelmar Michelini | Michelini
+Héctor Gutiérrez Ruiz | Gutiérrez Ruiz
+Paulina Luisi
+Baltasar Brum
+Josefa Oribe
+Melchora Cuenca
+Fernando Otorgués | Otorgués
+Andresito Artigas | Andresito, Andrés Guazurary
+Manuel Artigas
+Leonardo Olivera
+Miguel Barreiro
+José Rondeau | Rondeau
+Pablo Zufriategui | Zufriategui
+Simón del Pino
+Manuel Freire
+Juan Spikerman
+Basilio Araújo
+Vaimaca Perú | Vaimaca
+Senaqué
+Tacuabé
+Guyunusa
+Zapicán
+Francisco Bauzá
+Juan Francisco Giró
+Gabriel Pereira
+Bernardo Berro
+Timoteo Aparicio
+Lorenzo Latorre
+Máximo Santos
+Clotilde Luisi
+
+? lugares-montevideo | Nombrá un lugar emblemático de Montevideo | total=88
+Palacio Salvo | Salvo
+Teatro Solís | Solís
+Rambla | La Rambla, Rambla de Montevideo
+Estadio Centenario | Centenario
+Palacio Legislativo
+Mercado del Puerto
+Plaza Independencia
+Puerta de la Ciudadela | Ciudadela
+Cerro de Montevideo | El Cerro
+Fortaleza del Cerro | Fortaleza General Artigas
+Mausoleo de Artigas
+Ciudad Vieja
+Torre de Antel | Torre de las Telecomunicaciones
+Letras de Montevideo | Cartel de Montevideo
+Faro de Punta Carretas
+Plaza Matriz | Plaza Constitución
+Catedral | Catedral Metropolitana, Iglesia Matriz
+Parque Rodó
+Rosedal | Rosedal del Prado
+Prado | Parque Prado
+Jardín Botánico
+Parque Batlle
+Avenida 18 de Julio | 18 de Julio
+Tres Cruces | Terminal Tres Cruces
+Montevideo Shopping
+Punta Carretas Shopping
+Antel Arena
+Palacio Peñarol
+Gran Parque Central | Parque Central
+Campeón del Siglo
+Feria de Tristán Narvaja | Tristán Narvaja
+Mercado Agrícola | MAM
+Cementerio Central
+Cementerio del Buceo
+Museo Torres García
+Museo Blanes
+Museo Nacional de Artes Visuales | MNAV
+Teatro El Galpón | El Galpón
+Sala Zitarrosa
+World Trade Center | WTC
+Hotel Carrasco
+Palacio Santos
+Intendencia | Palacio Municipal
+Mirador de la Intendencia
+Biblioteca Nacional
+Universidad de la República
+Estación Central | Estación Central General Artigas
+Puerto de Montevideo | Puerto
+Monumento a la Carreta | La Carreta
+Monumento a La Diligencia | La Diligencia
+Obelisco | Obelisco a los Constituyentes
+Castillo Pittamiglio
+Palacio Taranco
+Palacio Estévez
+Torre Ejecutiva
+Cabildo
+Plaza Fabini | El Entrevero, Plaza del Entrevero
+Monumento al Gaucho
+Memorial del Holocausto
+Isla de Flores
+Playa Ramírez
+Parque Lecocq
+Zoológico de Villa Dolores | Villa Dolores
+Planetario
+Museo del Carnaval
+Museo Andes 1972
+Museo del Fútbol
+Plaza Cagancha
+Plaza Zabala
+Peatonal Sarandí
+Puertito del Buceo | Puerto del Buceo
+Teatro de Verano | Teatro de Verano Ramón Collazo
+Hipódromo de Maroñas | Maroñas
+Castillito del Parque Rodó
+Molino de Pérez
+Kibón | Plaza Kibón
+~ Aeropuerto de Carrasco, Parque Roosevelt
+
+? rios-uruguay | Nombrá un río, un arroyo o una laguna de Uruguay | total=88 | strip=Río de la ;Río ;Arroyo ;Laguna de ;Laguna del ;Laguna ;Lago de ;Lago ;Embalse de | prefix=Río
+Río Uruguay
+Río de la Plata | La Plata
+Río Negro
+Río Santa Lucía
+Laguna Merín | Laguna Mirim
+Laguna del Sauce
+Río Yí
+Río Cuareim
+Río Tacuarembó
+Arroyo Miguelete
+Arroyo Pantanoso
+Arroyo Carrasco
+Laguna de Rocha
+Río Queguay
+Río Daymán
+Río Arapey
+Río Cebollatí
+Río Tacuarí
+Río Yaguarón
+Río San José
+Río Rosario
+Río Olimar
+Río San Salvador
+Arroyo Solís Grande
+Arroyo Solís Chico
+Arroyo Pando
+Arroyo Maldonado
+Arroyo Valizas
+Arroyo Las Piedras
+Arroyo Colorado
+Arroyo Toledo
+Arroyo Canelón Grande
+Arroyo Cufré
+Arroyo de la Virgen
+Arroyo Grande
+Arroyo Mataojo
+Laguna de Castillos
+Laguna Garzón
+Laguna José Ignacio
+Laguna Negra
+Laguna del Diario
+Lago de Rincón del Bonete | Rincón del Bonete
+Lago de Salto Grande | Salto Grande
+Lago de Palmar | Palmar
+Lago de Baygorria | Baygorria
+Embalse de Paso Severino | Paso Severino
+Río Santa Lucía Chico
+Río Tacuarembó Chico
+Arroyo Cuñapirú
+
+? carnaval-tipico | Nombrá algo típico del Carnaval uruguayo | total=86
+Murga | Murgas
+Candombe
+Tablado | Tablados
+Llamadas | Las Llamadas, Desfile de Llamadas
+Desfile Inaugural | Desfile
+Teatro de Verano
+Comparsa | Comparsas, Lubolos, Comparsa lubola
+Parodistas
+Humoristas
+Revista | Revistas
+Bombo
+Platillos
+Redoblante
+Tambor | Tambores
+Tambor chico | Chico
+Piano
+Repique
+Cuerda de tambores | Cuerda
+Mama Vieja
+Gramillero
+Escobero
+Vedette
+Estandarte
+Reina del Carnaval | Reina de las Llamadas
+Rey Momo | Momo
+Cuplé | Cuplés, Cupletero
+Retirada
+Presentación
+Salpicón
+Saludo
+Popurrí
+Bajada
+Maquillaje
+Disfraz | Disfraces
+Serpentina | Serpentinas
+Papel picado
+Pomo | Pomos, Pomo de agua
+Espuma
+Carro alegórico | Carros alegóricos
+Escenario
+Concurso Oficial | Concurso
+Jurado | Fallo del jurado
+Letrista | Letra
+Coro
+Director escénico | Director
+Murguista | Murguistas
+Cabezudos
+Lonja | Lonjas
+Fogata | Fuego
+Barrio Sur
+Palermo
+Conventillo Mediomundo | Mediomundo, Medio Mundo
+Primo
+Sobreprimo
+Segunda
+Falsete
+Corso
+Mascarita | Mascaritas
+Carnaval de las Promesas
+Murga joven

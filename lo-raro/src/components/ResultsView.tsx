@@ -1,0 +1,206 @@
+'use client';
+
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { GAME, MAX_DEPTH, MAX_SCORE } from '@/config';
+import type { DaySummary, ResultItem } from '@/lib/api-types';
+import { categoryEmoji } from '@/lib/categories';
+import { formatInt, formatShare } from '@/lib/format';
+import { depthTitle, levelById, pointsToMeters } from '@/lib/levels';
+import { normalize } from '@/lib/normalize';
+import { buildShareText } from '@/lib/share';
+import { formatDayLong } from '@/lib/time';
+import { CoreStrip, Countdown, CountUp, LevelChip } from './bits';
+import { LevelIcon } from './LevelIcon';
+import { ShareButton } from './ShareButton';
+
+export function ResultsView({
+  day,
+  dayNumber,
+  score,
+  items,
+  summary,
+  practice = false,
+  nextDayAt,
+  streak,
+}: {
+  day: string;
+  dayNumber: number;
+  score: number;
+  items: ResultItem[];
+  summary?: DaySummary | null;
+  practice?: boolean;
+  nextDayAt?: number;
+  streak?: { current: number; best: number } | null;
+}) {
+  const depth = pointsToMeters(score);
+  const levels = items.map((i) => i.level);
+  const shareText = buildShareText({ dayNumber, score, levels, streak: streak?.current, practice });
+  const others = summary ? summary.finished - 1 : 0;
+  const beat = summary && others > 0 ? Math.round((summary.below / others) * 100) : null;
+
+  return (
+    <div className="space-y-5">
+      <section className="panel animate-rise overflow-hidden rounded-3xl p-5 text-center sm:p-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-dust">
+          {GAME.roundLabel} #{dayNumber}
+          {practice ? ' · práctica' : ''} · {formatDayLong(day)}
+        </p>
+        <p className="mt-3 text-sm font-semibold text-dust">Bajaste</p>
+        <p className="font-display text-6xl leading-none text-lamp emboss sm:text-7xl">
+          <CountUp value={depth} />
+          <span className="text-3xl"> m</span>
+        </p>
+        <p className="mt-1 text-sm text-dust tabular">
+          de {formatInt(MAX_DEPTH)} m · {score}/{MAX_SCORE} pts
+        </p>
+        <p className="mt-3 inline-block rounded-full border border-lamp/40 bg-lamp/10 px-4 py-1.5 font-display text-base text-lamp">
+          {depthTitle(depth)}
+        </p>
+
+        <div className="mt-5">
+          <CoreStrip levels={levels} total={items.length} size="lg" />
+          <p className="mt-2 text-xs text-ash">Tu testigo de perforación: un tramo por pregunta.</p>
+        </div>
+
+        {summary && (
+          <p className="mt-4 text-balance text-sm text-bone">
+            {beat === null
+              ? 'Sos de los primeros en terminar hoy: estás marcando el camino.'
+              : `Cavaste más hondo que el ${beat} % de los ${formatInt(others)} mineros que ya terminaron hoy.`}
+            {summary.finished > 1 && (
+              <span className="text-dust"> Promedio del día: {formatInt(pointsToMeters(summary.avgScore))} m.</span>
+            )}
+          </p>
+        )}
+
+        <div className="mt-5">
+          <ShareButton text={shareText} />
+        </div>
+
+        {!practice && (
+          <div className="mt-2 grid grid-cols-2 gap-3 text-left">
+            <div className="rounded-2xl border border-seam bg-black/30 p-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-dust">Próxima excavación</p>
+              <p className="mt-1 font-display text-xl text-bone">{nextDayAt ? <Countdown target={nextDayAt} /> : '—'}</p>
+            </div>
+            <div className="rounded-2xl border border-seam bg-black/30 p-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-dust">Racha</p>
+              <p className="mt-1 font-display text-xl text-bone">
+                🔥 {streak?.current ?? 1} {streak?.current === 1 ? 'día' : 'días'}
+              </p>
+              {streak && streak.best > streak.current && <p className="text-xs text-ash">Récord: {streak.best}</p>}
+            </div>
+          </div>
+        )}
+        {practice && (
+          <p className="mt-2 text-xs text-ash">
+            En la práctica no se guarda nada ni cuenta para la racha. Los porcentajes son los del día original.
+          </p>
+        )}
+      </section>
+
+      <h2 className="px-1 font-display text-xl text-bone">Pregunta por pregunta</h2>
+      <ol className="space-y-3">
+        {items.map((item) => (
+          <ResultCard key={item.index} item={item} />
+        ))}
+      </ol>
+
+      <div className="flex flex-wrap justify-center gap-3 pb-6">
+        <Link href="/practica" className="btn-ghost">
+          ⛏️ Practicar con días anteriores
+        </Link>
+        <Link href="/como-se-juega" className="btn-ghost">
+          ¿Cómo se calcula?
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function ResultCard({ item }: { item: ResultItem }) {
+  const info = levelById(item.level);
+  const fewPlayers = item.players < 20;
+  let answerLine: ReactNode;
+  if (item.valid && item.answerText) {
+    const differs = normalize(item.raw) !== normalize(item.answerText);
+    answerLine = (
+      <>
+        <b className="text-bone">{item.answerText}</b>
+        {differs && <span className="text-ash"> (escribiste «{item.raw}»)</span>}
+      </>
+    );
+  } else if (item.timedOut && !item.raw) {
+    answerLine = <span className="text-ash">Se apagó la mecha: sin respuesta.</span>;
+  } else {
+    answerLine = (
+      <>
+        <span className="text-bone line-through decoration-fuse/70">«{item.raw}»</span>
+        <span className="text-ash"> {item.timedOut ? 'llegó tarde.' : 'no está en la lista.'}</span>
+      </>
+    );
+  }
+
+  return (
+    <li
+      className="panel animate-rise rounded-2xl p-4"
+      style={{ borderLeft: `5px solid ${info.color}`, animationDelay: `${item.index * 60}ms` }}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-xs font-semibold uppercase tracking-wider text-dust">
+          {item.index + 1} · <span aria-hidden="true">{categoryEmoji(item.category)}</span> {item.category}
+        </p>
+        <LevelChip level={item.level} points={item.points} />
+      </div>
+      <p className="mt-1.5 font-bold text-bone">{item.prompt}</p>
+      <div className="mt-2 flex items-center gap-2.5">
+        <LevelIcon level={item.level} size={30} className="shrink-0" />
+        <p className="min-w-0 break-words text-[15px]">{answerLine}</p>
+      </div>
+
+      <dl className="mt-3 space-y-1.5 text-sm text-dust">
+        {item.valid && (
+          <div>
+            <dt className="inline">Rareza al cavar: </dt>
+            <dd className="inline text-bone">{item.share !== null ? formatShare(item.share) : '—'}</dd>
+            {item.shareNow !== null && (
+              <span>
+                {' '}
+                · hoy la dieron {formatInt(item.sameCount)} de {formatInt(item.players)}
+                {fewPlayers && ' (todavía somos pocos: pesa la estimación)'}
+              </span>
+            )}
+          </div>
+        )}
+        {item.mostGiven && (item.players > 1 || item.mostGiven.text !== item.answerText) && (
+          <div>
+            <dt className="inline">La más dada: </dt>
+            <dd className="inline text-bone">
+              {item.mostGiven.text} <span className="text-dust">({formatShare(item.mostGiven.share)})</span>
+            </dd>
+          </div>
+        )}
+        {item.rarestGiven.length > 0 && (
+          <div>
+            <dt className="mb-1">Joyas que encontraron otros:</dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {item.rarestGiven.map((r) => (
+                <span key={r.text} className="chip border border-amatista/40 bg-amatista/10 text-[#dcc4ff]">
+                  {r.text} <span className="opacity-70">{formatShare(r.share)}</span>
+                </span>
+              ))}
+            </dd>
+          </div>
+        )}
+        {item.unfound.length > 0 && (
+          <div>
+            <dt className="inline">Nadie dijo todavía: </dt>
+            <dd className="inline italic text-bone/85">{item.unfound.join(', ')}</dd>
+          </div>
+        )}
+        <div className="text-xs text-ash">Había {formatInt(item.validCount)} respuestas válidas.</div>
+      </dl>
+    </li>
+  );
+}

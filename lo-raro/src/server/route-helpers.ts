@@ -1,0 +1,75 @@
+import 'server-only';
+import { connection, type NextRequest, type NextResponse } from 'next/server';
+import { RATE_LIMITS } from '@/config';
+import { requireAdmin } from './admin';
+import { clientIp, errorResponse, json } from './http';
+import { attachPlayer, resolvePlayer, type Player } from './player';
+import { enforceRateLimit } from './ratelimit';
+import { hashIp } from './secret';
+import { getStore, type Store } from './store';
+
+type Bucket = keyof typeof RATE_LIMITS;
+
+export interface PlayerCtx {
+  store: Store;
+  player: Player;
+  ipHash: string;
+}
+
+/** Ruta pública del juego: resuelve el jugador, aplica rate limit y devuelve JSON. */
+export async function playerRoute<T extends object>(
+  req: NextRequest,
+  bucket: Bucket,
+  fn: (ctx: PlayerCtx) => Promise<T>,
+): Promise<NextResponse> {
+  // Fuera del try: durante el build, Next interrumpe acá y no hay que atrapar esa señal.
+  await connection();
+  try {
+    const store = getStore();
+    const player = resolvePlayer(req);
+    const ipHash = hashIp(clientIp(req));
+    const rule = RATE_LIMITS[bucket];
+    await enforceRateLimit(store, `${bucket}:p:${player.id}`, rule);
+    // Por IP somos más generosos (casas, oficinas y liceos comparten IP).
+    await enforceRateLimit(store, `${bucket}:ip:${ipHash}`, { limit: rule.limit * 5, windowSec: rule.windowSec });
+    const data = await fn({ store, player, ipHash });
+    return attachPlayer(json({ ...data, player: player.token }), player);
+  } catch (err) {
+    return errorResponse(err);
+  }
+}
+
+/** Ruta sin jugador (modo práctica): rate limit por IP. */
+export async function ipRoute<T extends object>(
+  req: NextRequest,
+  bucket: Bucket,
+  fn: (ctx: { store: Store; ipHash: string }) => Promise<T>,
+): Promise<NextResponse> {
+  // Fuera del try: durante el build, Next interrumpe acá y no hay que atrapar esa señal.
+  await connection();
+  try {
+    const store = getStore();
+    const ipHash = hashIp(clientIp(req));
+    await enforceRateLimit(store, `${bucket}:ip:${ipHash}`, RATE_LIMITS[bucket]);
+    return json(await fn({ store, ipHash }));
+  } catch (err) {
+    return errorResponse(err);
+  }
+}
+
+/** Ruta del panel admin: exige sesión. */
+export async function adminRoute<T extends object>(
+  req: NextRequest,
+  fn: (ctx: { store: Store }) => Promise<T>,
+): Promise<NextResponse> {
+  // Fuera del try: durante el build, Next interrumpe acá y no hay que atrapar esa señal.
+  await connection();
+  try {
+    const store = getStore();
+    await enforceRateLimit(store, `admin:ip:${hashIp(clientIp(req))}`, RATE_LIMITS.admin);
+    requireAdmin(req);
+    return json(await fn({ store }));
+  } catch (err) {
+    return errorResponse(err);
+  }
+}

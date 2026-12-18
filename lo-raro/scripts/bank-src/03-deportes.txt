@@ -1,0 +1,1330 @@
+# Fútbol y deportes
+== Deportes
+
+? clubes-argentina | Nombrá un club de fútbol de Argentina | total=92
+Boca Juniors | Boca
+River Plate | River
+Independiente
+Racing Club | Racing
+San Lorenzo | San Lorenzo de Almagro
+Estudiantes de La Plata | Estudiantes, Pincha
+Vélez Sarsfield | Vélez
+Newell's Old Boys | Newell's, Newells
+Rosario Central
+Huracán
+Lanús
+Banfield
+Talleres | Talleres de Córdoba
+Belgrano | Belgrano de Córdoba
+Gimnasia y Esgrima La Plata | Gimnasia, Gimnasia de La Plata, Gimnasia La Plata
+Argentinos Juniors | Argentinos
+Colón | Colón de Santa Fe
+Unión | Unión de Santa Fe
+Godoy Cruz
+Tigre
+Platense
+Atlético Tucumán
+Defensa y Justicia
+Arsenal de Sarandí | Arsenal
+Quilmes
+Chacarita Juniors | Chacarita
+Ferro Carril Oeste | Ferro
+All Boys
+Nueva Chicago
+Olimpo
+Instituto
+Sarmiento | Sarmiento de Junín
+Barracas Central
+Central Córdoba
+San Martín de Tucumán
+San Martín de San Juan
+Aldosivi
+Patronato
+Temperley
+Los Andes
+Atlanta
+Almagro
+Deportivo Riestra | Riestra
+Independiente Rivadavia
+Gimnasia de Jujuy
+Gimnasia de Mendoza
+Chaco For Ever
+Deportivo Morón | Morón
+Estudiantes de Río Cuarto
+Talleres de Remedios de Escalada
+Tristán Suárez
+Excursionistas
+Deportivo Armenio
+Sportivo Italiano
+Dock Sud
+Brown de Adrogué
+Agropecuario
+Racing de Córdoba
+Unión de Sunchales
+~ Peñarol, Nacional, Defensor
+
+? clubes-brasil | Nombrá un club de fútbol de Brasil | total=90
+Flamengo
+Corinthians
+Palmeiras
+São Paulo | Sao Paulo FC
+Santos
+Grêmio | Gremio de Porto Alegre
+Internacional | Inter de Porto Alegre, Internacional de Porto Alegre
+Vasco da Gama | Vasco
+Fluminense | Flu
+Botafogo
+Cruzeiro
+Atlético Mineiro | Galo
+Bahia
+Sport Recife | Sport
+Athletico Paranaense | Atlético Paranaense
+Coritiba
+Fortaleza
+Ceará
+Goiás
+Vitória
+Red Bull Bragantino | Bragantino
+Cuiabá
+Juventude
+América Mineiro
+Chapecoense
+Ponte Preta
+Guarani
+Náutico
+Santa Cruz
+Portuguesa
+Figueirense
+Avaí
+Criciúma
+Paraná Clube
+Remo
+Paysandu
+Mirassol
+Atlético Goianiense
+Vila Nova
+CRB
+CSA
+Botafogo de Ribeirão Preto
+Ituano
+Novorizontino
+América de Natal
+ABC
+
+? clubes-espana | Nombrá un club de fútbol de España | total=90
+Real Madrid | Madrid
+Barcelona | Barça, FC Barcelona, Barsa
+Atlético de Madrid | Atlético, Atleti
+Sevilla
+Valencia
+Athletic Bilbao | Athletic Club, Athletic, Bilbao
+Real Betis | Betis
+Villarreal
+Real Sociedad
+Deportivo La Coruña | Deportivo, Depor
+Celta de Vigo | Celta
+Espanyol
+Málaga
+Getafe
+Osasuna
+Rayo Vallecano | Rayo
+Mallorca
+Real Zaragoza | Zaragoza
+Real Valladolid | Valladolid
+Las Palmas
+Granada
+Cádiz
+Almería
+Girona
+Alavés | Deportivo Alavés
+Levante
+Sporting de Gijón | Sporting
+Real Oviedo | Oviedo
+Racing de Santander | Racing
+Elche
+Leganés
+Eibar
+Tenerife
+Huesca
+Recreativo de Huelva | Recreativo
+Numancia
+Hércules
+Córdoba
+Albacete
+Xerez
+Logroñés
+Burgos
+Mérida
+Salamanca
+Real Murcia | Murcia
+Compostela
+Castellón
+Mirandés
+~ Real
+
+? clubes-italia | Nombrá un club de fútbol de Italia | total=90
+Juventus | Juve
+Milan | AC Milan, Milán
+Inter | Inter de Milán, Internazionale, Inter Milan
+Roma | AS Roma
+Napoli | Nápoles
+Lazio
+Fiorentina
+Atalanta
+Torino
+Sampdoria
+Genoa
+Bologna | Bolonia
+Parma
+Udinese
+Hellas Verona | Verona
+Cagliari
+Palermo
+Sassuolo
+Empoli
+Lecce
+Salernitana
+Monza
+Bari
+Brescia
+Chievo | Chievo Verona
+Venezia
+Cremonese
+Spezia
+Frosinone
+Como
+Pisa
+Perugia
+Livorno
+Reggina
+Catania
+Ascoli
+Siena
+Vicenza
+Piacenza
+Ternana
+Modena
+Pescara
+Cesena
+Avellino
+Foggia
+Padova
+Sudtirol
+~ Milano
+
+? clubes-inglaterra | Nombrá un club del fútbol inglés | total=90
+Manchester United | Man United, Man Utd, United
+Liverpool
+Manchester City | Man City, City
+Chelsea
+Arsenal
+Tottenham | Tottenham Hotspur, Spurs
+Everton
+Newcastle | Newcastle United
+Aston Villa
+West Ham | West Ham United
+Leeds | Leeds United
+Leicester | Leicester City
+Nottingham Forest | Forest
+Southampton
+Crystal Palace
+Fulham
+Wolverhampton | Wolves
+Brighton
+Brentford
+Bournemouth
+Burnley
+Sunderland
+Middlesbrough
+Blackburn Rovers | Blackburn
+Sheffield United
+Sheffield Wednesday
+West Bromwich Albion | West Bromwich, West Brom
+Watford
+Norwich | Norwich City
+Stoke City | Stoke
+Ipswich Town | Ipswich
+Luton Town | Luton
+Derby County | Derby
+Queens Park Rangers | QPR
+Wigan | Wigan Athletic
+Bolton | Bolton Wanderers
+Portsmouth
+Hull City | Hull
+Swansea | Swansea City
+Cardiff City | Cardiff
+Coventry City | Coventry
+Charlton Athletic | Charlton
+Birmingham City | Birmingham
+Reading
+Wrexham
+Millwall
+Preston North End | Preston
+Blackpool
+Bristol City
+Plymouth Argyle | Plymouth
+~ Manchester, Sheffield
+
+? clubes-alemania-francia | Nombrá un club de fútbol de Alemania o de Francia | total=90
+Bayern Múnich | Bayern, Bayern Munich, Bayern München
+Paris Saint-Germain | PSG, París Saint-Germain
+Borussia Dortmund | Dortmund
+Olympique de Marsella | Marsella, Marseille, Olympique Marseille
+Olympique de Lyon | Lyon, Olympique Lyonnais
+Mónaco | AS Monaco
+Bayer Leverkusen | Leverkusen
+Schalke 04 | Schalke
+Hamburgo | Hamburgo SV, Hamburger SV, Hamburg
+Werder Bremen | Bremen
+Borussia Mönchengladbach | Mönchengladbach, Gladbach
+Lille
+Saint-Étienne
+Burdeos | Bordeaux, Girondins de Burdeos
+Nantes
+Stuttgart | VfB Stuttgart
+Eintracht Frankfurt | Frankfurt, Eintracht
+RB Leipzig | Leipzig
+Wolfsburg
+Colonia | Köln, FC Köln
+Hertha Berlín | Hertha
+Union Berlín | Union Berlin
+Rennes
+Niza | Nice
+Lens
+Montpellier
+Toulouse | Tolosa
+Estrasburgo | Strasbourg
+Auxerre
+Kaiserslautern
+Friburgo | Freiburg
+Hoffenheim
+Mainz | Mainz 05
+Augsburgo | Augsburg
+Núremberg | Nürnberg
+Hannover 96 | Hannover
+St. Pauli | Sankt Pauli
+Bochum
+Fortuna Düsseldorf | Düsseldorf
+Heidenheim
+1860 Múnich | 1860 Munich
+Darmstadt
+Dynamo Dresden | Dresden
+Holstein Kiel | Kiel
+Sochaux
+Brest
+Reims
+Lorient
+Metz
+Angers
+Le Havre
+Bastia
+Guingamp
+Nancy
+Caen
+~ Borussia
+
+? clubes-sudamerica | Nombrá un club de fútbol de Sudamérica que NO sea de Uruguay, Argentina ni Brasil | total=90
+Colo-Colo | Colo Colo
+Universidad de Chile | U de Chile
+Olimpia
+Cerro Porteño
+Atlético Nacional | Nacional de Medellín
+Barcelona de Guayaquil | Barcelona, Barcelona SC
+Liga de Quito | LDU, LDU Quito, Liga Deportiva Universitaria
+Alianza Lima
+Universitario | Universitario de Deportes
+Universidad Católica
+Millonarios
+América de Cali
+Bolívar
+The Strongest
+Sporting Cristal
+Emelec
+Independiente del Valle
+Libertad
+Junior | Junior de Barranquilla, Atlético Junior
+Independiente Medellín | DIM
+Deportivo Cali
+Santa Fe | Independiente Santa Fe
+Once Caldas
+Cobreloa
+Guaraní
+Unión Española
+Palestino
+Everton de Viña del Mar | Everton de Viña
+Audax Italiano
+O'Higgins
+Huachipato
+Santiago Wanderers
+Cienciano
+Melgar | FBC Melgar
+Jorge Wilstermann | Wilstermann
+Oriente Petrolero
+Blooming
+Aucas
+El Nacional
+Deportivo Quito
+Caracas FC | Caracas
+Deportivo Táchira | Táchira
+Estudiantes de Mérida
+Sportivo Luqueño
+Sol de América
+Deportes Tolima | Tolima
+Real Cartagena
+Deportivo Pasto
+Cusco FC
+Sport Boys
+Coquimbo Unido
+Deportes Iquique
+Rangers de Talca
+~ Peñarol, Nacional, Boca, River, Flamengo
+
+? jugadores-argentina | Nombrá un jugador de la selección argentina de fútbol (actual o histórico) | total=92
+Lionel Messi | Messi, Leo Messi
+Diego Maradona | Maradona, Diego Armando Maradona
+Ángel Di María | Di María, Fideo
+Gabriel Batistuta | Batistuta, Batigol
+Mario Kempes | Kempes
+Juan Román Riquelme | Riquelme, Román
+Sergio Agüero | Agüero, Kun Agüero, Kun
+Carlos Tevez | Tevez
+Emiliano Martínez | Dibu Martínez, Dibu
+Julián Álvarez | Araña Álvarez
+Lautaro Martínez | Lautaro
+Enzo Fernández
+Alexis Mac Allister | Mac Allister
+Rodrigo De Paul | De Paul
+Nicolás Otamendi | Otamendi
+Cristian Romero | Cuti Romero
+Gonzalo Higuaín | Higuaín, Pipita
+Javier Mascherano | Mascherano, Masche
+Javier Zanetti | Zanetti, Pupi Zanetti
+Hernán Crespo | Crespo
+Juan Sebastián Verón | Verón, Brujita Verón
+Alfredo Di Stéfano | Di Stéfano
+Daniel Passarella | Passarella
+Jorge Burruchaga | Burruchaga
+Jorge Valdano | Valdano
+Oscar Ruggeri | Ruggeri
+Claudio Caniggia | Caniggia
+Sergio Goycochea | Goycochea
+Ariel Ortega | Burrito Ortega
+Marcelo Gallardo | Gallardo, Muñeco Gallardo
+Diego Simeone | Simeone, Cholo Simeone
+Pablo Aimar | Aimar
+Juan Pablo Sorín | Sorín
+Roberto Ayala | Ayala
+Mauricio Pochettino | Pochettino
+Gabriel Heinze | Heinze
+Walter Samuel | Samuel
+Esteban Cambiasso | Cambiasso, Cuchu Cambiasso
+Javier Saviola | Saviola
+Martín Palermo | Palermo
+Ubaldo Fillol | Fillol, Pato Fillol
+René Houseman | Houseman
+Osvaldo Ardiles | Ardiles
+Ricardo Bochini | Bochini
+Omar Sívori | Sívori
+Leopoldo Luque | Luque
+Daniel Bertoni | Bertoni
+Alberto Tarantini | Tarantini
+Nahuel Molina
+Gonzalo Montiel | Montiel
+Nicolás Tagliafico | Tagliafico
+Marcos Acuña | Huevo Acuña
+Lisandro Martínez
+Leandro Paredes | Paredes
+Giovani Lo Celso | Lo Celso
+Alejandro Garnacho | Garnacho
+Paulo Dybala | Dybala
+Mauro Icardi | Icardi
+Javier Pastore | Pastore
+Ezequiel Lavezzi | Lavezzi, Pocho Lavezzi
+Fernando Gago | Gago
+Éver Banega | Banega
+Lucas Biglia | Biglia
+Marcos Rojo | Rojo
+Ezequiel Garay | Garay
+Sergio Romero | Chiquito Romero
+Nery Pumpido | Pumpido
+José Luis Brown | Tata Brown
+Sergio Batista | Checho Batista
+Héctor Enrique
+Ricardo Giusti | Giusti
+Fernando Redondo | Redondo
+Diego Latorre
+Abel Balbo | Balbo
+Claudio López | Piojo López
+Hernán Díaz
+Ángel Labruna | Labruna
+Adolfo Pedernera | Pedernera
+José Manuel Moreno
+Antonio Rattín | Rattín
+Ermindo Onega | Onega
+Thiago Almada | Almada
+Exequiel Palacios
+Guido Rodríguez
+Franco Armani | Armani
+Germán Pezzella | Pezzella
+Nicolás González
+~ Lionel Scaloni, Scaloni, Carlos Bilardo, Bilardo, César Luis Menotti, Menotti
+
+? jugadores-brasil | Nombrá un jugador de la selección brasileña de fútbol (actual o histórico) | total=92
+Pelé | Edson Arantes do Nascimento
+Ronaldo | Ronaldo Nazário, Ronaldo Fenómeno, El Fenómeno
+Ronaldinho | Ronaldinho Gaúcho
+Neymar | Neymar Jr
+Romário
+Kaká
+Rivaldo
+Zico
+Garrincha | Mané Garrincha
+Roberto Carlos
+Cafú
+Vinícius Júnior | Vini Jr, Vinícius, Vini
+Sócrates
+Rivellino
+Jairzinho
+Tostão
+Careca
+Bebeto
+Dunga
+Taffarel
+Júlio César
+Alisson | Alisson Becker
+Ederson
+Marcelo
+Dani Alves | Daniel Alves
+Thiago Silva
+Marquinhos
+Casemiro
+Rodrygo
+Raphinha
+Richarlison
+Gabriel Jesus
+Roberto Firmino | Firmino
+Philippe Coutinho | Coutinho
+Adriano | Adriano Imperador
+Robinho
+Lúcio
+Gilberto Silva
+Emerson
+Denílson
+Didi
+Vavá
+Nilton Santos
+Djalma Santos
+Carlos Alberto | Carlos Alberto Torres
+Falcão | Paulo Roberto Falcão
+Júnior
+Leonardo
+Fred
+Luís Fabiano
+Hulk
+Willian
+Oscar
+David Luiz
+Paulinho
+Fernandinho
+Endrick
+Branco
+Mauro Silva
+Aldair
+Zagallo
+Juninho Pernambucano | Juninho
+Edmundo
+Gérson
+Toninho Cerezo | Cerezo
+Éder
+Leônidas | Leônidas da Silva
+Friedenreich | Arthur Friedenreich
+Ademir
+Zizinho
+Barbosa | Moacir Barbosa
+Bruno Guimarães
+Lucas Paquetá | Paquetá
+Éder Militão | Militão
+Gabriel Martinelli | Martinelli
+Antony
+Gabriel Magalhães
+Danilo
+Alex Sandro
+Elano
+Diego Ribas
+Ganso | Paulo Henrique Ganso
+Pato | Alexandre Pato
+Kléberson
+Edílson
+Zé Roberto
+~ Tite, Telê Santana, Felipão, Scolari
+
+? paises-mundial | Nombrá un país que haya jugado un Mundial de fútbol masculino (hasta Qatar 2022 inclusive) | total=92
+Brasil
+Argentina
+Uruguay
+Alemania | Alemania Federal, Alemania Occidental, RFA
+Italia
+Francia
+España
+Inglaterra
+Países Bajos | Holanda
+México
+Portugal
+Croacia
+Bélgica
+Estados Unidos | EEUU, EE UU, USA
+Chile
+Colombia
+Paraguay
+Japón
+Corea del Sur
+Camerún
+Marruecos
+Suecia
+Suiza
+Dinamarca
+Rusia
+Perú
+Ecuador
+Nigeria
+Senegal
+Polonia
+Costa Rica
+Arabia Saudita
+Australia
+Ghana
+Serbia
+Escocia
+Bolivia
+Irán
+Túnez
+Egipto
+Hungría
+Austria
+Rumania
+Bulgaria
+Grecia
+Turquía
+Costa de Marfil
+Sudáfrica
+Argelia
+Qatar
+Canadá
+Gales
+Irlanda
+Irlanda del Norte
+Noruega
+Honduras
+Panamá
+Jamaica
+Islandia
+Ucrania
+Eslovaquia
+Eslovenia
+República Checa | Chequia
+Checoslovaquia
+Unión Soviética | URSS
+Yugoslavia
+Serbia y Montenegro
+Alemania Oriental | RDA, Alemania Democrática
+Bosnia y Herzegovina | Bosnia
+Corea del Norte
+China
+Nueva Zelanda
+El Salvador
+Haití
+Cuba
+Trinidad y Tobago
+Israel
+Kuwait
+Irak
+Emiratos Árabes Unidos | Emiratos
+Indonesia | Indias Orientales Neerlandesas
+Angola
+Togo
+Zaire | RD Congo, República Democrática del Congo
+~ Venezuela, Gran Bretaña, Reino Unido
+
+? equipos-nba | Nombrá un equipo actual de la NBA | total=90
+Los Angeles Lakers | Lakers, LA Lakers
+Chicago Bulls | Bulls
+Boston Celtics | Celtics
+Golden State Warriors | Warriors, Golden State
+Miami Heat | Heat
+New York Knicks | Knicks
+San Antonio Spurs | Spurs
+Brooklyn Nets | Nets
+Dallas Mavericks | Mavericks, Mavs
+Philadelphia 76ers | 76ers, Sixers
+Houston Rockets | Rockets
+Phoenix Suns | Suns
+Toronto Raptors | Raptors
+Los Angeles Clippers | Clippers, LA Clippers
+Milwaukee Bucks | Bucks
+Denver Nuggets | Nuggets
+Cleveland Cavaliers | Cavaliers, Cavs
+Oklahoma City Thunder | Thunder, OKC
+Utah Jazz | Jazz
+Detroit Pistons | Pistons
+Orlando Magic | Magic
+Portland Trail Blazers | Trail Blazers, Blazers
+Minnesota Timberwolves | Timberwolves, Wolves
+Indiana Pacers | Pacers
+Atlanta Hawks | Hawks
+Sacramento Kings | Kings
+Memphis Grizzlies | Grizzlies
+New Orleans Pelicans | Pelicans
+Charlotte Hornets | Hornets
+Washington Wizards | Wizards
+~ Seattle SuperSonics, SuperSonics, Sonics, New Jersey Nets, Vancouver Grizzlies, Charlotte Bobcats, Bobcats
+
+? jugadores-nba | Nombrá un jugador de la NBA (actual o histórico) | total=90
+Michael Jordan | Jordan
+LeBron James | LeBron
+Kobe Bryant | Kobe
+Stephen Curry | Curry, Steph Curry
+Shaquille O'Neal | Shaq, Shaquille
+Manu Ginóbili | Manu, Ginóbili
+Magic Johnson | Magic
+Larry Bird | Bird
+Kevin Durant | Durant, KD
+Giannis Antetokounmpo | Giannis
+Tim Duncan | Duncan
+Kareem Abdul-Jabbar | Kareem, Abdul-Jabbar
+Dennis Rodman | Rodman
+Scottie Pippen | Pippen
+Allen Iverson | Iverson
+Dirk Nowitzki | Dirk, Nowitzki
+Nikola Jokić | Jokić
+Luka Dončić | Luka, Dončić
+James Harden | Harden
+Kevin Garnett | Garnett
+Wilt Chamberlain | Chamberlain
+Bill Russell
+Hakeem Olajuwon | Olajuwon, Hakeem
+Patrick Ewing | Ewing
+Karl Malone
+John Stockton | Stockton
+Charles Barkley | Barkley
+Yao Ming | Yao
+Pau Gasol | Gasol
+Marc Gasol
+Tony Parker
+Dwyane Wade | Wade
+Chris Paul | CP3
+Russell Westbrook | Westbrook
+Kawhi Leonard | Kawhi
+Jayson Tatum | Tatum
+Anthony Davis
+Carmelo Anthony | Carmelo, Melo
+Vince Carter
+Tracy McGrady | McGrady, T-Mac
+Steve Nash | Nash
+Jason Kidd | Kidd
+Ray Allen
+Paul Pierce | Pierce
+Kyrie Irving | Kyrie
+Klay Thompson | Klay
+Draymond Green | Draymond
+Damian Lillard | Lillard
+Joel Embiid | Embiid
+Victor Wembanyama | Wembanyama, Wemby
+Ja Morant | Morant
+Jimmy Butler
+Zion Williamson | Zion
+Shai Gilgeous-Alexander | Shai, SGA
+Dwight Howard
+Reggie Miller
+Isiah Thomas
+Julius Erving | Dr. J, Doctor J
+Moses Malone
+Jerry West
+Oscar Robertson
+Luis Scola | Scola
+Fabricio Oberto | Oberto
+Andrés Nocioni | Nocioni, Chapu Nocioni
+Carlos Delfino | Delfino
+Facundo Campazzo | Campazzo
+Esteban Batista
+Dražen Petrović | Petrović
+Toni Kukoč | Kukoč
+Arvydas Sabonis | Sabonis
+Ricky Rubio
+Anthony Edwards | Ant Edwards
+Devin Booker | Booker
+Paul George
+Kemba Walker
+Kevin Love
+Blake Griffin
+Pete Maravich | Pistol Pete
+Bob Cousy | Cousy
+Elgin Baylor
+Gary Payton | Payton
+Alonzo Mourning
+Chris Bosh | Bosh
+Rajon Rondo | Rondo
+Derrick Rose
+Manute Bol
+Muggsy Bogues
+Spud Webb
+Jalen Brunson | Brunson
+Trae Young
+Donovan Mitchell
+~ Harlem Globetrotters
+
+? pilotos-f1 | Nombrá un piloto de Fórmula 1 (actual o histórico) | total=90
+Ayrton Senna | Senna
+Michael Schumacher | Schumacher
+Lewis Hamilton | Hamilton
+Juan Manuel Fangio | Fangio
+Fernando Alonso | Alonso
+Max Verstappen | Verstappen
+Franco Colapinto | Colapinto
+Alain Prost | Prost
+Niki Lauda | Lauda
+Sebastian Vettel | Vettel
+Carlos Reutemann | Reutemann, Lole Reutemann
+Kimi Räikkönen | Räikkönen, Kimi
+Nelson Piquet | Piquet
+Charles Leclerc | Leclerc
+Nigel Mansell | Mansell
+Emerson Fittipaldi | Fittipaldi
+Rubens Barrichello | Barrichello
+Jenson Button | Button
+Mika Häkkinen | Häkkinen
+Carlos Sainz | Sainz
+Lando Norris | Norris
+Sergio Pérez | Checo Pérez, Checo
+Damon Hill
+Jackie Stewart
+Jim Clark
+Gilles Villeneuve
+Jacques Villeneuve
+Nico Rosberg | Rosberg
+Keke Rosberg
+Felipe Massa | Massa
+George Russell
+Oscar Piastri | Piastri
+Daniel Ricciardo | Ricciardo
+Valtteri Bottas | Bottas
+Mark Webber | Webber
+David Coulthard | Coulthard
+Juan Pablo Montoya | Montoya
+Ralf Schumacher
+Mick Schumacher
+Graham Hill
+Jochen Rindt | Rindt
+James Hunt | Hunt
+Mario Andretti | Andretti
+Alberto Ascari | Ascari
+Stirling Moss | Moss
+Jack Brabham | Brabham
+Pastor Maldonado
+Esteban Ocon | Ocon
+Pierre Gasly | Gasly
+Yuki Tsunoda | Tsunoda
+Kimi Antonelli | Andrea Kimi Antonelli, Antonelli
+Oliver Bearman | Bearman
+Gabriel Bortoleto | Bortoleto
+Nico Hülkenberg | Hülkenberg
+Kevin Magnussen | Magnussen
+Alexander Albon | Albon
+Lance Stroll | Stroll
+Gastón Mazzacane | Mazzacane
+Esteban Tuero | Tuero
+José Froilán González | Froilán González
+Eitel Cantoni | Cantoni
+Ricardo Patrese | Patrese
+Gerhard Berger | Berger
+Jean Alesi | Alesi
+Eddie Irvine | Irvine
+Heinz-Harald Frentzen | Frentzen
+Jarno Trulli | Trulli
+Giancarlo Fisichella | Fisichella
+Robert Kubica | Kubica
+Romain Grosjean | Grosjean
+Nelson Piquet Jr | Nelsinho Piquet
+Jos Verstappen
+Denny Hulme | Hulme
+John Surtees | Surtees
+Jody Scheckter | Scheckter
+Alan Jones
+Clay Regazzoni | Regazzoni
+Ronnie Peterson | Peterson
+Jacky Ickx | Ickx
+Bruce McLaren
+Pedro Rodríguez
+Isack Hadjar | Hadjar
+Liam Lawson | Lawson
+~ Valentino Rossi, Marc Márquez
+
+? tenistas-numero-uno | Nombrá un tenista que haya sido número 1 del mundo (ATP o WTA) | total=90
+Roger Federer | Federer
+Rafael Nadal | Nadal, Rafa Nadal
+Novak Djokovic | Djokovic, Nole
+Serena Williams | Serena
+Carlos Alcaraz | Alcaraz
+Jannik Sinner | Sinner
+Pete Sampras | Sampras
+Andre Agassi | Agassi
+Steffi Graf | Graf
+Björn Borg | Borg
+John McEnroe | McEnroe
+Martina Navratilova | Navratilova
+Ivan Lendl | Lendl
+Jimmy Connors | Connors
+Boris Becker | Becker
+Stefan Edberg | Edberg
+Venus Williams | Venus
+Andy Murray | Murray
+Daniil Medvedev | Medvedev
+Marcelo Ríos | Chino Ríos
+Gustavo Kuerten | Guga, Kuerten
+Lleyton Hewitt | Hewitt
+Juan Carlos Ferrero | Ferrero
+Carlos Moyá | Moyá
+Marat Safin | Safin
+Andy Roddick | Roddick
+Chris Evert | Evert
+Monica Seles | Seles
+Arantxa Sánchez Vicario | Arantxa
+Martina Hingis | Hingis
+Maria Sharapova | Sharapova
+Iga Świątek | Swiatek
+Aryna Sabalenka | Sabalenka
+Ashleigh Barty | Barty
+Naomi Osaka | Osaka
+Simona Halep | Halep
+Kim Clijsters | Clijsters
+Justine Henin | Henin
+Lindsay Davenport | Davenport
+Jennifer Capriati | Capriati
+Amélie Mauresmo | Mauresmo
+Caroline Wozniacki | Wozniacki
+Victoria Azarenka | Azarenka
+Angelique Kerber | Kerber
+Garbiñe Muguruza | Muguruza
+Karolína Plíšková | Pliskova
+Ana Ivanović | Ivanovic
+Jelena Janković | Jankovic
+Dinara Safina | Safina
+Mats Wilander | Wilander
+Jim Courier | Courier
+Thomas Muster | Muster
+Yevgeny Kafelnikov | Kafelnikov
+Patrick Rafter | Rafter
+Ilie Năstase | Nastase
+John Newcombe | Newcombe
+Tracy Austin
+Evonne Goolagong | Goolagong
+~ Gabriela Sabatini, Sabatini, Guillermo Vilas, Vilas, Juan Martín del Potro, Del Potro, David Nalbandian, Nalbandian, Gastón Gaudio, Pablo Cuevas
+
+? deportes-olimpicos | Nombrá un deporte olímpico (de verano o de invierno, actual o del pasado) | total=88
+Fútbol
+Atletismo
+Natación
+Básquetbol | Básquet, Basquetbol, Baloncesto, Basketball
+Vóleibol | Vóley, Voleibol, Volleyball
+Tenis
+Gimnasia | Gimnasia artística, Gimnasia rítmica
+Boxeo
+Judo
+Ciclismo
+Hockey sobre césped | Hockey
+Handball | Balonmano, Hándbol
+Remo
+Esgrima
+Tiro
+Tiro con arco | Arquería
+Lucha | Lucha libre, Lucha grecorromana
+Halterofilia | Levantamiento de pesas, Pesas
+Taekwondo
+Vela | Yachting
+Canotaje | Piragüismo, Canoa, Kayak
+Equitación | Salto ecuestre
+Pentatlón moderno | Pentatlón
+Triatlón
+Waterpolo | Water polo
+Saltos ornamentales | Clavados
+Natación artística | Nado sincronizado
+Rugby | Rugby 7
+Golf
+Bádminton
+Tenis de mesa | Ping pong
+Skateboarding | Skate
+Surf
+Escalada deportiva | Escalada
+Breaking | Breakdance
+Vóley de playa | Beach vóley
+BMX
+Maratón
+Esquí | Esquí alpino
+Snowboard
+Patinaje artístico
+Patinaje de velocidad
+Hockey sobre hielo
+Curling
+Biatlón
+Bobsleigh | Bobsled
+Luge
+Skeleton
+Salto de esquí
+Esquí de fondo
+Béisbol
+Softbol
+Karate
+Polo
+Cricket
+Lacrosse
+Tira y afloje | Tirar de la cuerda, Soga tira
+Pelota vasca
+Short track | Patinaje de velocidad en pista corta
+Flag football
+Squash
+Mountain bike
+Natación en aguas abiertas
+Combinada nórdica
+Esquí acrobático
+Marcha atlética
+Decatlón
+Salto con garrocha
+~ Ajedrez, Pádel, Fórmula 1
+
+? deportes-con-pelota | Nombrá un deporte que se juegue con pelota | total=88
+Fútbol
+Básquetbol | Básquet, Basquetbol, Baloncesto, Basketball
+Tenis
+Vóleibol | Vóley, Voleibol, Volleyball
+Handball | Balonmano, Hándbol
+Rugby
+Béisbol
+Golf
+Pádel | Paddle
+Tenis de mesa | Ping pong
+Fútbol americano
+Waterpolo | Water polo
+Hockey sobre césped | Hockey
+Fútbol sala | Futsal, Fútbol 5, Baby fútbol
+Vóley de playa | Beach vóley
+Squash
+Pelota vasca | Paleta, Frontón, Jai alai
+Bowling
+Billar | Pool
+Cricket
+Polo
+Softbol
+Fútbol playa | Beach soccer
+Pato
+Bochas
+Quemado | Dodgeball
+Futvóley | Fútbol tenis
+Netball
+Lacrosse
+Hurling
+Fútbol australiano
+Fútbol gaélico
+Croquet
+Petanca
+Sepak takraw
+Korfball
+Goalball
+Ráquetbol
+Pickleball
+Hockey sobre patines
+Tchoukball
+Kickball
+Rugby league
+Cestoball
+Calcio storico
+~ Bádminton, Hockey sobre hielo, Curling, Ajedrez
+
+? balon-de-oro | Nombrá a alguien que haya ganado el Balón de Oro (masculino o femenino) | total=90
+Lionel Messi | Messi
+Cristiano Ronaldo | CR7
+Ronaldo | Ronaldo Nazário, Ronaldo Fenómeno
+Ronaldinho
+Zinedine Zidane | Zidane, Zizou
+Kaká
+Luka Modrić | Modrić
+Karim Benzema | Benzema
+Rivaldo
+Michel Platini | Platini
+Johan Cruyff | Cruyff
+Franz Beckenbauer | Beckenbauer
+Marco van Basten | Van Basten
+Alfredo Di Stéfano | Di Stéfano
+Luis Figo | Figo
+Rodri | Rodrigo Hernández
+Ousmane Dembélé | Dembélé
+Fabio Cannavaro | Cannavaro
+Andriy Shevchenko | Shevchenko
+Pavel Nedvěd | Nedvěd
+Michael Owen | Owen
+Roberto Baggio | Baggio
+George Weah | Weah
+Ruud Gullit | Gullit
+Lothar Matthäus | Matthäus
+Paolo Rossi
+Karl-Heinz Rummenigge | Rummenigge
+Kevin Keegan | Keegan
+Gerd Müller
+Eusébio
+Bobby Charlton | Charlton
+George Best | Best
+Lev Yashin | Yashin
+Omar Sívori | Sívori
+Luis Suárez Miramontes | Luis Suárez
+Stanley Matthews
+Raymond Kopa | Kopa
+Gianni Rivera | Rivera
+Denis Law
+Josef Masopust | Masopust
+Flórián Albert
+Oleg Blokhin | Blokhin
+Allan Simonsen | Simonsen
+Igor Belanov | Belanov
+Jean-Pierre Papin | Papin
+Matthias Sammer | Sammer
+Aitana Bonmatí | Bonmatí, Aitana
+Alexia Putellas | Putellas, Alexia
+Megan Rapinoe | Rapinoe
+Ada Hegerberg | Hegerberg
+~ Neymar, Diego Maradona, Maradona, Pelé, Kylian Mbappé, Mbappé, Erling Haaland, Haaland
+
+? boxeadores | Nombrá un boxeador o una boxeadora (real) | total=90
+Muhammad Ali | Ali, Cassius Clay
+Mike Tyson | Tyson
+Floyd Mayweather | Mayweather
+Manny Pacquiao | Pacquiao
+Carlos Monzón | Monzón
+Canelo Álvarez | Canelo, Saúl Álvarez
+Óscar de la Hoya | De la Hoya
+Julio César Chávez | Chávez
+Rocky Marciano | Marciano
+George Foreman | Foreman
+Joe Frazier | Frazier
+Sugar Ray Leonard
+Ringo Bonavena | Bonavena, Oscar Bonavena
+Evander Holyfield | Holyfield
+Sergio Martínez | Maravilla Martínez
+Marcos Maidana | Chino Maidana, Maidana
+Locomotora Oliveras | Alejandra Oliveras
+Nicolino Locche | Locche
+Pascual Pérez
+Sugar Ray Robinson
+Lennox Lewis
+Wladimir Klitschko
+Vitali Klitschko
+Joe Louis
+Jack Dempsey | Dempsey
+Marvin Hagler | Hagler
+Thomas Hearns | Hearns
+Roberto Durán | Mano de Piedra, Durán
+Larry Holmes
+Tyson Fury | Fury
+Anthony Joshua | Joshua
+Oleksandr Usyk | Usyk
+Naseem Hamed | Príncipe Naseem
+Pernell Whitaker
+Bernard Hopkins | Hopkins
+Roy Jones Jr | Roy Jones
+Gennady Golovkin | Golovkin, GGG
+Chris Namús | Namús
+Víctor Galíndez | Galíndez
+Luis Ángel Firpo | Firpo
+Juan Martín Coggi | Látigo Coggi
+Omar Narváez
+Jorge Castro | Locomotora Castro
+Naoya Inoue | Inoue
+Vasyl Lomachenko | Lomachenko
+Terence Crawford | Crawford
+Jake Paul
+Sonny Liston | Liston
+Jack Johnson
+Ken Norton
+Julio César Chávez Jr
+Érik Morales
+Marco Antonio Barrera
+Juan Manuel Márquez
+Amir Khan
+Ricky Hatton
+Laila Ali
+Claressa Shields
+Katie Taylor
+Amanda Serrano
+Juan Carlos Gómez
+~ Rocky Balboa, Rocky, Apollo Creed, Ivan Drago
+
+? estadios | Nombrá un estadio de fútbol famoso | total=90
+Estadio Centenario | Centenario
+Maracaná | Maracanã
+Camp Nou | Nou Camp
+Santiago Bernabéu | Bernabéu
+La Bombonera | Bombonera, Alberto J. Armando
+Monumental | Estadio Monumental, Más Monumental, Monumental de Núñez
+Wembley
+Estadio Azteca | Azteca
+Old Trafford
+San Siro | Giuseppe Meazza
+Anfield
+Gran Parque Central | Parque Central
+Campeón del Siglo
+Allianz Arena
+Signal Iduna Park | Westfalenstadion
+Metropolitano | Wanda Metropolitano, Cívitas Metropolitano
+Parque de los Príncipes | Parc des Princes
+Stade de France
+Estadio Olímpico de Roma | Olímpico de Roma
+Mestalla
+Stamford Bridge
+Emirates | Emirates Stadium
+Etihad | Etihad Stadium
+Mario Alberto Kempes | Estadio Kempes, Chateau Carreras
+El Cilindro | Presidente Perón, Cilindro de Avellaneda
+Libertadores de América | Estadio de Independiente
+Nuevo Gasómetro | Pedro Bidegain
+José Amalfitani | Amalfitani, Liniers
+Morumbí | Morumbi
+Mineirão
+Pacaembú
+Estadio Nacional de Chile | Estadio Nacional
+Monumental de Lima
+Hernando Siles
+Atanasio Girardot
+El Campín
+Defensores del Chaco
+Juventus Stadium | Allianz Stadium
+Celtic Park
+Ibrox
+Rose Bowl
+Lusail
+Estadio Olímpico de Berlín | Olympiastadion
+Luzhniki
+Soccer City
+Johan Cruyff Arena | Ámsterdam Arena
+De Kuip
+Estadio da Luz | Da Luz
+Do Dragão | Estadio do Dragão
+José Alvalade | Alvalade
+San Mamés
+Ramón Sánchez Pizjuán | Sánchez Pizjuán
+Benito Villamarín | Villamarín
+Diego Armando Maradona | San Paolo, Estadio Maradona
+Estadio Único de La Plata | Estadio Único
+Gigante de Arroyito | El Gigante
+Coloso del Parque | Marcelo Bielsa
+Tomás Adolfo Ducó | Ducó
+Belvedere
+Luis Franzini | Franzini
+Jardines del Hipódromo
+Domingo Burgueño | Campus de Maldonado
+Monumental de Guayaquil | Estadio Monumental Isidro Romero
+Arena Corinthians | Neo Química Arena
+Allianz Parque
+Beira-Rio
+Arena do Grêmio
+Tottenham Hotspur Stadium
+Goodison Park
+Villa Park
+St James' Park
+Highbury
+Estadio de la Cerámica | El Madrigal
+Anoeta | Reale Arena
+Estadio Olímpico Universitario
+Estadio Jalisco
+MetLife Stadium
+SoFi Stadium
+
+? vocabulario-futbol | Nombrá una palabra del vocabulario del fútbol (jugadas, posiciones, cosas de la cancha) | total=90
+Gol
+Penal | Penalti, Penalty
+Córner | Tiro de esquina
+Offside | Fuera de juego, Orsai
+Tiro libre
+Tarjeta roja | Roja, Expulsión
+Tarjeta amarilla | Amarilla, Amonestación
+Árbitro | Juez, Referí, Réferi
+Golero | Arquero, Portero, Guardameta
+Delantero | Atacante, Punta
+Defensa | Defensor, Zaguero
+Lateral
+Volante | Mediocampista, Centrocampista
+Centrodelantero | Nueve, 9
+Enganche | Diez, 10
+Líbero
+Chilena | Tijera, Media chilena
+Caño | Túnel
+Sombrero
+Rabona
+Taco | Taquito
+Hat-trick | Triplete
+Saque lateral | Saque de banda
+Saque de arco | Saque de meta
+Saque inicial | Saque del medio
+Alargue | Tiempo suplementario, Prórroga, Tiempo extra
+Tanda de penales | Penales, Definición por penales
+Empate
+Goleada
+Golazo
+Hinchada | Hincha, Hinchas
+Barra brava | Barra
+Camiseta
+Botines | Zapatos de fútbol, Chuteiras
+Pelota | Balón
+Arco | Portería, Valla
+Travesaño | Larguero
+Palo | Poste
+Red
+Área | Área chica, Área grande
+Mediocampo | Mitad de cancha
+Banderín
+Juez de línea | Línea, Asistente, Juez de raya
+Capitán | Brazalete, Cinta de capitán
+VAR
+Tribuna | Tribunas
+Clásico
+Descenso
+Fixture
+Director técnico | DT, Técnico, Entrenador
+Gambeta | Regate, Dribbling
+Pared | Paredes
+Contraataque | Contragolpe, Contra
+Cabezazo
+Volea
+Palomita
+Falta | Foul
+Mano
+Autogol | Gol en contra
+Gol olímpico
+Pase
+Asistencia
+Remate | Disparo
+Rebote
+Cancha
+Atajada | Tapada
+Doblete
+Vestuario
+Suplente | Banco de suplentes
+Cambio
+Silbato
+Wing | Extremo, Puntero
+Stopper
+Carrilero
+Pivote
+Marcador de punta
+Cinco
+Rosca
+Bicicleta
+Pisada
+Pase gol
+Mundial
+Copa
+Campeonato
+Liga
+Pretemporada
+Pressing | Presión
+Tiki-taka
+Catenaccio
+Achique
+Patadón | Pelotazo
+~ Touchdown, Home run, Set, Canasta, Triple

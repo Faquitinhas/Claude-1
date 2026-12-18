@@ -1,0 +1,1213 @@
+# Cultura: literatura, arte, idiomas, mitología
+== Cultura
+
+? escritores-latinoamericanos | Nombrá un escritor o una escritora de América Latina | total=90
+Gabriel García Márquez | García Márquez, Gabo
+Jorge Luis Borges | Borges
+Julio Cortázar | Cortázar
+Pablo Neruda | Neruda
+Mario Vargas Llosa | Vargas Llosa
+Isabel Allende
+Mario Benedetti | Benedetti
+Eduardo Galeano | Galeano
+Octavio Paz
+Gabriela Mistral
+Juan Rulfo | Rulfo
+Carlos Fuentes
+Ernesto Sabato | Sábato
+Adolfo Bioy Casares | Bioy Casares, Bioy
+Alfonsina Storni | Alfonsina
+Rubén Darío
+José Martí | Martí
+Horacio Quiroga | Quiroga
+Juan Carlos Onetti | Onetti
+Juana de Ibarbourou | Ibarbourou
+Delmira Agustini
+Felisberto Hernández | Felisberto
+Roberto Bolaño | Bolaño
+Alejandra Pizarnik | Pizarnik
+Manuel Puig | Puig
+Ricardo Piglia | Piglia
+Rodolfo Walsh | Walsh
+Roberto Arlt | Arlt
+José Hernández
+Domingo Faustino Sarmiento | Sarmiento
+Esteban Echeverría | Echeverría
+Leopoldo Lugones | Lugones
+Silvina Ocampo
+Victoria Ocampo
+Osvaldo Soriano | Soriano
+Mempo Giardinelli
+Mariana Enriquez
+Samanta Schweblin
+Claudia Piñeiro
+Guillermo Martínez
+Eduardo Sacheri | Sacheri
+Juan José Saer | Saer
+César Aira | Aira
+Elena Poniatowska
+Laura Esquivel
+Ángeles Mastretta
+Juan José Arreola
+Sor Juana Inés de la Cruz | Sor Juana
+Alfonso Reyes
+José Emilio Pacheco
+Alejo Carpentier | Carpentier
+José Lezama Lima | Lezama Lima
+Guillermo Cabrera Infante | Cabrera Infante
+Reinaldo Arenas
+Nicolás Guillén
+Rómulo Gallegos
+Arturo Uslar Pietri
+Andrés Bello
+Jorge Isaacs
+Álvaro Mutis
+José Eustasio Rivera
+Fernando Vallejo
+Héctor Abad Faciolince
+César Vallejo
+José María Arguedas | Arguedas
+Ciro Alegría
+Alfredo Bryce Echenique
+Ricardo Palma
+Augusto Roa Bastos | Roa Bastos
+Vicente Huidobro | Huidobro
+Nicanor Parra
+José Donoso
+Marcela Serrano
+Alberto Fuguet
+Pedro Lemebel
+Luis Sepúlveda
+Jorge Amado
+Paulo Coelho
+Clarice Lispector
+Machado de Assis
+Carlos Drummond de Andrade
+João Guimarães Rosa
+Vinicius de Moraes
+Rubem Fonseca
+Elena Garro
+Rosario Castellanos
+Juan Gelman
+Mario Levrero
+Idea Vilariño
+Cristina Peri Rossi
+Ida Vitale
+Gioconda Belli
+Ernesto Cardenal
+Rigoberta Menchú
+Valeria Luiselli
+Juan Villoro
+Jorge Volpi
+Guadalupe Nettel
+Fernanda Melchor
+Alejandro Zambra
+Pedro Mairal
+Selva Almada
+Hernán Casciari | Casciari
+~ Gabriel Rolón, Miguel de Cervantes, Cervantes, Federico García Lorca, Lorca, Shakespeare
+
+? nobel-literatura | Nombrá a alguien que haya ganado el Premio Nobel de Literatura | total=90
+Gabriel García Márquez | García Márquez, Gabo
+Pablo Neruda | Neruda
+Mario Vargas Llosa | Vargas Llosa
+Octavio Paz
+Gabriela Mistral
+Ernest Hemingway | Hemingway
+Albert Camus | Camus
+Bob Dylan | Dylan
+José Saramago | Saramago
+Miguel Ángel Asturias | Asturias
+Juan Ramón Jiménez
+Jean-Paul Sartre | Sartre
+William Faulkner | Faulkner
+John Steinbeck | Steinbeck
+Thomas Mann
+Hermann Hesse | Hesse
+Rudyard Kipling | Kipling
+George Bernard Shaw | Bernard Shaw
+T. S. Eliot
+Samuel Beckett | Beckett
+Camilo José Cela | Cela
+Vicente Aleixandre | Aleixandre
+Jacinto Benavente | Benavente
+José Echegaray | Echegaray
+Orhan Pamuk | Pamuk
+Doris Lessing
+Toni Morrison
+Kazuo Ishiguro | Ishiguro
+Alice Munro
+Svetlana Alexiévich
+Patrick Modiano | Modiano
+Mo Yan
+Tomas Tranströmer
+Herta Müller
+J. M. Coetzee | Coetzee
+Harold Pinter | Pinter
+Elfriede Jelinek | Jelinek
+Imre Kertész
+V. S. Naipaul | Naipaul
+Gao Xingjian
+Günter Grass | Grass
+Dario Fo
+Wisława Szymborska | Szymborska
+Seamus Heaney | Heaney
+Kenzaburō Ōe | Oe
+Nadine Gordimer
+Derek Walcott
+Naguib Mahfuz
+Joseph Brodsky
+Wole Soyinka
+Czesław Miłosz | Milosz
+Isaac Bashevis Singer
+Saul Bellow
+Aleksandr Solzhenitsyn | Solzhenitsyn
+Boris Pasternak | Pasternak
+Mijaíl Shólojov
+Yasunari Kawabata | Kawabata
+Selma Lagerlöf
+Rabindranath Tagore | Tagore
+Knut Hamsun
+W. B. Yeats | Yeats
+Luigi Pirandello | Pirandello
+Eugene O'Neill
+Pearl S. Buck
+Winston Churchill | Churchill
+Bertrand Russell
+Henri Bergson | Bergson
+André Gide | Gide
+Anatole France
+Sinclair Lewis
+Romain Rolland
+Maurice Maeterlinck
+Annie Ernaux | Ernaux
+Abdulrazak Gurnah
+Louise Glück
+Peter Handke | Handke
+Olga Tokarczuk | Tokarczuk
+Jon Fosse
+Han Kang
+László Krasznahorkai | Krasznahorkai
+Grazia Deledda
+Sigrid Undset
+Pär Lagerkvist
+Giosuè Carducci
+Bjørnstjerne Bjørnson
+Theodor Mommsen
+Halldór Laxness
+Ivo Andrić
+Giorgos Seferis
+Salvatore Quasimodo
+Eugenio Montale
+Elias Canetti
+Claude Simon
+~ Jorge Luis Borges, Borges, Julio Cortázar, Cortázar, León Tolstói, Tolstói, Mario Benedetti, Eduardo Galeano, James Joyce, Haruki Murakami
+
+? obras-shakespeare | Nombrá una obra de Shakespeare | total=88
+Romeo y Julieta
+Hamlet
+Macbeth
+Otelo
+El rey Lear | Rey Lear
+Sueño de una noche de verano
+El mercader de Venecia
+La tempestad
+Julio César
+Mucho ruido y pocas nueces
+La fierecilla domada
+Noche de reyes
+Ricardo III
+Enrique V
+Antonio y Cleopatra
+Como gustéis | Como les guste
+Las alegres comadres de Windsor
+Coriolano
+Tito Andrónico
+Timón de Atenas
+Troilo y Crésida
+Cuento de invierno
+Cimbelino
+Pericles
+Medida por medida
+Bien está lo que bien acaba
+La comedia de las equivocaciones
+Los dos hidalgos de Verona
+Trabajos de amor perdidos
+Ricardo II
+Enrique IV
+Enrique VI
+Enrique VIII
+El rey Juan
+Los dos nobles caballeros
+Sonetos
+Venus y Adonis
+La violación de Lucrecia
+Eduardo III
+El fénix y la tórtola
+Sir Thomas More
+~ Don Quijote, Fausto, La Odisea, Edipo Rey, Cyrano de Bergerac
+
+? pintores | Nombrá un pintor o una pintora famosa (de cualquier país) | total=90
+Pablo Picasso | Picasso
+Leonardo da Vinci | Da Vinci, Leonardo
+Vincent van Gogh | Van Gogh
+Salvador Dalí | Dalí
+Frida Kahlo | Frida
+Claude Monet | Monet
+Miguel Ángel
+Rembrandt
+Diego Velázquez | Velázquez
+Francisco de Goya | Goya
+Sandro Botticelli | Botticelli
+Rafael
+Diego Rivera
+Gustav Klimt | Klimt
+Edvard Munch | Munch
+Pierre-Auguste Renoir | Renoir
+Paul Cézanne | Cézanne
+Henri Matisse | Matisse
+Andy Warhol | Warhol
+René Magritte | Magritte
+Vasili Kandinsky | Kandinsky
+Joan Miró | Miró
+Jackson Pollock | Pollock
+Édouard Manet | Manet
+Edgar Degas | Degas
+Paul Gauguin | Gauguin
+Caravaggio
+Pedro Pablo Rubens | Rubens
+Johannes Vermeer | Vermeer
+El Greco
+Tiziano
+Alberto Durero | Durero
+El Bosco
+William Turner | Turner
+Edward Hopper | Hopper
+Jean-Michel Basquiat | Basquiat
+Banksy
+Keith Haring
+Henri de Toulouse-Lautrec | Toulouse-Lautrec
+Amedeo Modigliani | Modigliani
+Marc Chagall | Chagall
+Piet Mondrian | Mondrian
+Paul Klee | Klee
+Hokusai
+Fernando Botero | Botero
+Antonio Berni | Berni
+Benito Quinquela Martín | Quinquela Martín
+Xul Solar
+Joaquín Torres García | Torres García
+Pedro Figari | Figari
+Juan Manuel Blanes | Blanes
+Carlos Páez Vilaró | Páez Vilaró
+David Alfaro Siqueiros | Siqueiros
+José Clemente Orozco | Orozco
+Rufino Tamayo | Tamayo
+Oswaldo Guayasamín | Guayasamín
+Roberto Matta | Matta
+Wifredo Lam
+Tarsila do Amaral | Tarsila
+Cándido Portinari | Portinari
+Mark Rothko | Rothko
+Roy Lichtenstein | Lichtenstein
+Egon Schiele | Schiele
+Francis Bacon
+Lucian Freud
+David Hockney | Hockney
+Georges Seurat | Seurat
+Camille Pissarro | Pissarro
+Joaquín Sorolla | Sorolla
+Bartolomé Esteban Murillo | Murillo
+Francisco de Zurbarán | Zurbarán
+José de Ribera
+Fra Angelico
+Giotto
+Pieter Brueghel | Brueghel
+Jan van Eyck | Van Eyck
+Eugène Delacroix | Delacroix
+Gustave Courbet | Courbet
+Jean-François Millet | Millet
+Jacques-Louis David
+Jean-Auguste-Dominique Ingres | Ingres
+Artemisia Gentileschi | Gentileschi
+Georgia O'Keeffe | O'Keeffe
+James Whistler | Whistler
+John Singer Sargent
+Norman Rockwell
+Emilio Pettoruti | Pettoruti
+Lino Enea Spilimbergo | Spilimbergo
+Raúl Soldi | Soldi
+Antonio Seguí | Seguí
+Rómulo Macció
+Yayoi Kusama | Kusama
+Rafael Barradas | Barradas
+José Cúneo
+Gustave Caillebotte
+Berthe Morisot
+Mary Cassatt
+~ Auguste Rodin, Rodin, Bob Esponja
+
+? idiomas | Nombrá un idioma | total=90
+Español | Castellano
+Inglés
+Portugués
+Francés
+Italiano
+Alemán
+Chino | Mandarín, Chino mandarín
+Japonés
+Ruso
+Árabe
+Coreano
+Guaraní
+Hindi
+Latín
+Griego
+Quechua
+Hebreo
+Turco
+Polaco
+Neerlandés | Holandés
+Sueco
+Noruego
+Danés
+Finés | Finlandés
+Húngaro
+Rumano
+Catalán
+Gallego
+Euskera | Vasco
+Esperanto
+Aimara | Aymara
+Mapudungun | Mapuche
+Náhuatl
+Maya
+Suajili | Swahili
+Bengalí
+Urdu
+Persa | Farsi
+Tailandés
+Vietnamita
+Indonesio
+Malayo
+Tagalo
+Ucraniano
+Checo
+Eslovaco
+Búlgaro
+Serbio
+Croata
+Albanés
+Armenio
+Georgiano
+Islandés
+Irlandés | Gaélico
+Galés
+Lengua de señas | Lenguaje de señas, LSU
+Portuñol
+Zulú
+Afrikáans
+Amárico
+Yoruba
+Hausa
+Somalí
+Kurdo
+Pastún
+Tamil
+Panyabí | Punjabi
+Cantonés
+Tibetano
+Mongol
+Kazajo
+Uzbeko
+Estonio
+Letón
+Lituano
+Maltés
+Corso
+Bretón
+Occitano
+Romanche
+Sardo
+Siciliano
+Yidis | Ídish
+Sánscrito
+Arameo
+Copto
+Esloveno
+Macedonio
+Bielorruso
+Escocés
+Criollo haitiano
+Papiamento
+Guaraní jopara | Jopara
+~ Klingon, Élfico, Braille, Lunfardo, Morse, Código Morse
+
+? personajes-literarios | Nombrá un personaje de la literatura (de un libro) | total=90
+Don Quijote | Quijote, Don Quijote de la Mancha
+Sancho Panza | Sancho
+Sherlock Holmes | Sherlock
+Harry Potter
+Romeo
+Julieta
+Hamlet
+Drácula
+Frankenstein | Monstruo de Frankenstein, Víctor Frankenstein
+El Principito | Principito
+Alicia
+Martín Fierro
+Dulcinea
+Robinson Crusoe
+Gulliver
+Pinocho
+Peter Pan
+Tom Sawyer
+Huckleberry Finn | Huck Finn
+Oliver Twist
+Jane Eyre
+Elizabeth Bennet
+Señor Darcy | Darcy, Mr. Darcy
+Ana Karenina
+Madame Bovary | Emma Bovary
+Gregorio Samsa | Gregor Samsa
+Jean Valjean
+Quasimodo
+Esmeralda
+Ulises | Odiseo
+Aquiles
+Edipo
+Fausto
+Don Juan Tenorio | Don Juan
+Celestina
+Lazarillo de Tormes | Lazarillo
+Aureliano Buendía | Coronel Aureliano Buendía
+Úrsula Iguarán
+Remedios la Bella
+Florentino Ariza
+Pedro Páramo
+Funes el memorioso | Funes
+Horacio Oliveira
+La Maga
+Dorian Gray
+Dr. Jekyll | Mr. Hyde, Jekyll
+Capitán Ahab | Ahab
+Moby Dick
+Atticus Finch
+Holden Caulfield
+Gatsby | Jay Gatsby
+Frodo
+Gandalf
+Bilbo
+Katniss Everdeen | Katniss
+Bella Swan
+Hércules Poirot | Poirot
+Miss Marple
+Sandokán
+Phileas Fogg
+Capitán Nemo
+D'Artagnan
+Athos
+Porthos
+Aramis
+Edmundo Dantès | Conde de Montecristo
+Raskólnikov
+Iván Karamázov
+Heidi
+Pippi Calzaslargas
+Matilda
+Willy Wonka
+Charlie Bucket
+Mowgli
+Tarzán
+Winnie Pooh
+Bartleby
+Otelo
+Yago
+Macbeth
+Lady Macbeth
+Rey Lear
+Shylock
+Próspero
+Calibán
+Rocinante
+Platero
+Lolita
+Scarlett O'Hara
+Jo March
+Heathcliff
+Watson | Doctor Watson
+Moriarty
+Long John Silver
+Jim Hawkins
+Viernes
+Gargantúa
+Pantagruel
+Cándido
+Werther
+Ana Ozores | La Regenta
+Fortunata
+Bernarda Alba
+Yerma
+Segismundo
+Juan Moreira
+Santos Vega
+Facundo
+~ Ana Frank, Napoleón, Mickey Mouse, Bob Esponja
+
+? teatro-musicales | Nombrá un musical o una obra de teatro famosa | total=88
+El fantasma de la ópera | Fantasma de la Ópera
+Los miserables
+El Rey León
+Romeo y Julieta
+Hamlet
+Cats
+Chicago
+Mamma Mia!
+Grease
+West Side Story | Amor sin barreras
+Evita
+Jesucristo Superstar
+Hamilton
+Wicked
+El mago de Oz
+La bella y la bestia
+Aladdín
+Frozen
+Cabaret
+Rent
+Hair
+La novicia rebelde | Sonrisas y lágrimas, The Sound of Music
+My Fair Lady | Mi bella dama
+Mary Poppins
+Annie
+El violinista en el tejado
+Miss Saigon
+Sweeney Todd
+Matilda
+Dear Evan Hansen
+The Book of Mormon | El libro del mormón
+Moulin Rouge
+Hairspray
+Fama
+A Chorus Line
+The Rocky Horror Show | Rocky Horror
+Tommy
+Avenue Q
+Into the Woods
+Spring Awakening | Despertar de primavera
+Six
+Macbeth
+La casa de Bernarda Alba
+Bodas de sangre
+Yerma
+La vida es sueño
+Fuenteovejuna
+Don Juan Tenorio
+Esperando a Godot
+Un tranvía llamado deseo
+La muerte de un viajante
+Casa de muñecas
+Edipo rey
+Antígona
+Medea
+Lisístrata
+El avaro
+Tartufo
+Cyrano de Bergerac
+La gaviota
+El jardín de los cerezos
+Las brujas de Salem
+M'hijo el dotor
+Barranca abajo
+La gringa
+Saverio el cruel
+Stéfano
+Esperando la carroza
+Art
+La ratonera
+Otelo
+El rey Lear
+Sueño de una noche de verano
+El mercader de Venecia
+La tempestad
+Los Locos Addams | La familia Addams
+Notre Dame de París
+El hombre de La Mancha
+Jekyll y Hyde
+Priscilla, reina del desierto | Priscilla
+Billy Elliot
+Kinky Boots
+Come From Away
+Pippin
+Godspell
+Anything Goes
+Hello, Dolly! | Hello Dolly
+Oklahoma!
+Show Boat
+Porgy and Bess
+Mujercitas
+Drácula
+Tango Argentino
+? monumentos | Nombrá un monumento o una atracción turística famosa del mundo | total=90
+Torre Eiffel
+Estatua de la Libertad
+Coliseo | Coliseo Romano
+Machu Picchu
+Gran Muralla China | Muralla China
+Pirámides de Egipto | Pirámides de Giza, Pirámides
+Cristo Redentor | Cristo del Corcovado
+Taj Mahal
+Big Ben
+Torre de Pisa | Torre inclinada de Pisa
+Chichén Itzá
+Partenón | Acrópolis
+Sagrada Familia
+Esfinge | Esfinge de Giza
+Stonehenge
+Petra
+Ópera de Sídney
+Golden Gate | Puente Golden Gate
+Times Square
+Central Park
+Empire State
+Burj Khalifa
+Kremlin | Plaza Roja
+Arco del Triunfo
+Museo del Louvre | Louvre
+Vaticano | Basílica de San Pedro, Capilla Sixtina
+Fontana di Trevi
+Alhambra
+Obelisco | Obelisco de Buenos Aires
+Cataratas del Iguazú
+Cataratas del Niágara
+Isla de Pascua | Moáis
+Angkor Wat
+Monte Rushmore
+Torre de Londres
+Palacio de Buckingham
+Notre Dame
+Neuschwanstein
+Puerta de Brandeburgo
+Muro de Berlín
+La Mano | Los Dedos, Mano de Punta del Este
+Palacio Salvo
+Casapueblo
+Fortaleza de Santa Teresa
+Barrio Histórico de Colonia | Colonia del Sacramento
+Teatro Colón
+Caminito
+Glaciar Perito Moreno | Perito Moreno
+Tikal
+Teotihuacán
+Torre CN
+Space Needle
+Cartel de Hollywood | Hollywood
+Disney World
+Mezquita Azul
+Santa Sofía
+Torres Petronas
+Marina Bay Sands
+Tower Bridge | Puente de la Torre
+London Eye
+Atomium
+Manneken Pis
+La Sirenita de Copenhague | Sirenita de Copenhague
+Torre de Belém
+Castillo de Praga
+Puente Carlos
+Plaza de San Marcos
+Canales de Venecia | Venecia
+Monte Saint-Michel
+Palacio de Versalles | Versalles
+Ciudad Prohibida
+Monte Fuji
+Uluru
+Gran Cañón
+Salar de Uyuni
+Torre de Tokio
+Kiyomizu-dera
+Puente de Brooklyn
+Murallas de Dubrovnik
+Capadocia
+Valle de los Reyes
+Abu Simbel
+Templo de Karnak
+Cristo de la Concordia
+Panteón de Roma | Panteón
+Foro Romano
+Basílica de Guadalupe
+Plaza Mayor
+Puerta del Sol
+Museo del Prado | Prado
+Mausoleo de Artigas
+Estadio Centenario
+Rambla de Montevideo
+~ Montevideo, París, Roma, Londres
+
+? mitologia-grecorromana | Nombrá un dios, un héroe o un personaje de la mitología griega o romana | total=90
+Zeus | Júpiter
+Hércules | Heracles
+Poseidón | Neptuno
+Afrodita | Venus
+Hades | Plutón
+Atenea | Minerva
+Apolo
+Medusa
+Ares | Marte
+Hermes | Mercurio
+Aquiles
+Artemisa | Diana
+Hera | Juno
+Pegaso
+Dioniso | Baco
+Eros | Cupido
+Ulises | Odiseo
+Perseo
+Prometeo
+Minotauro
+Narciso
+Ícaro
+Cronos | Saturno
+Pandora
+Hefesto | Vulcano
+Deméter | Ceres
+Perséfone | Proserpina
+Teseo
+Jasón
+Orfeo
+Eurídice
+Dédalo
+Cerbero
+Hidra
+Atlas
+Helena de Troya | Helena
+Paris
+Héctor
+Agamenón
+Edipo
+Antígona
+Medea
+Psique
+Nike | Victoria
+Gea | Gaia
+Urano
+Rea
+Hestia | Vesta
+Tánatos
+Hipnos
+Morfeo
+Némesis
+Tique | Fortuna
+Pan
+Musas
+Moiras | Parcas
+Caronte
+Polifemo
+Cíclope
+Circe
+Calipso
+Penélope
+Telémaco
+Áyax
+Patroclo
+Eneas
+Rómulo
+Remo
+Jano
+Belerofonte
+Quimera
+Gorgonas
+Esfinge
+Sirenas
+Arpías
+Centauro | Centauros
+Quirón
+Faetón
+Midas
+Sísifo
+Tántalo
+Atalanta
+Ariadna
+Fedra
+Hipólito
+Andrómeda
+Dánae
+Leda
+Europa
+Ío
+Ganímedes
+Adonis
+Hebe
+Iris
+Eolo
+Bóreas
+Selene | Luna
+Helios | Sol
+Eos | Aurora
+Titanes
+Casandra
+Príamo
+Hécuba
+Laocoonte
+Aracne
+Eco
+Tifón
+Hiperión
+Temis
+Mnemósine
+Océano
+Tetis
+Pólux
+Cástor
+~ Odín, Thor, Loki, Ra, Anubis, Osiris
+
+? criaturas-mitologicas | Nombrá una criatura mitológica o fantástica | total=88
+Dragón
+Unicornio
+Sirena
+Fénix | Ave Fénix
+Minotauro
+Pegaso
+Centauro
+Grifo
+Hidra
+Medusa
+Cíclope
+Kraken
+Quimera
+Cerbero
+Basilisco
+Vampiro
+Hombre lobo | Lobizón, Licántropo, Luisón
+Duende
+Hada
+Elfo
+Gnomo
+Enano
+Troll
+Ogro
+Gigante
+Gárgola
+Golem
+Yeti | Abominable hombre de las nieves, Pie Grande, Bigfoot
+Monstruo del lago Ness | Nessie
+Chupacabras
+Leprechaun
+Banshee
+Arpía
+Esfinge
+Mantícora
+Hipogrifo
+Kelpie
+Valquiria
+Ninfa
+Sátiro
+Fauno
+Genio | Djinn
+Gul
+Wendigo
+Kitsune
+Tengu
+Oni
+Kappa
+Bunyip
+Pájaro de trueno
+Quetzalcóatl | Serpiente emplumada
+Pombero
+Caá Porá
+Yaguareté-Abá
+La Llorona | Llorona
+Silbón
+Cuco | Coco, El Coco
+Salamandra
+Behemot
+Leviatán
+Roc | Ave Roc
+Tritón
+Nereida
+Dríade
+Náyade
+Súcubo
+Íncubo
+Zombi
+Momia
+Wyvern
+Cocatriz
+Hipocampo
+Ouroboros
+Jinete sin cabeza
+Mandrágora
+Hombre del saco
+Nahual
+Cadejo
+Curupí
+Mboitatá
+Ent
+Orco
+Hobbit
+Kirin
+Naga
+Garuda
+~ León, Tigre, Ornitorrinco, Dinosaurio
+
+? dioses-otros | Nombrá un dios o una diosa de cualquier mitología que NO sea griega ni romana | total=88
+Odín
+Thor
+Loki
+Ra
+Anubis
+Osiris
+Isis
+Horus
+Pachamama
+Quetzalcóatl
+Freya
+Set
+Shiva
+Brahma
+Vishnu
+Ganesha
+Amaterasu
+Inti
+Tláloc
+Huitzilopochtli
+Kukulkán
+Viracocha
+Thot
+Bastet
+Hathor
+Frigg
+Baldur
+Heimdall
+Tyr
+Hel | Hela
+Njord
+Frey
+Idun
+Bragi
+Ptah
+Amón
+Atón
+Sobek
+Sekhmet
+Maat
+Nut
+Geb
+Shu
+Tefnut
+Neftis
+Khnum
+Apofis
+Tezcatlipoca
+Itzamná
+Pachacámac
+Mama Quilla
+Tupá
+Krishna
+Kali
+Lakshmi
+Indra
+Rama
+Hanuman
+Susanoo
+Izanagi
+Izanami
+Raijin
+Marduk
+Ishtar
+Enlil
+Baal
+Moloch
+Dagda
+Lugh
+Morrigan
+Cernunnos
+Perún
+Ahura Mazda
+Ometéotl
+Chaac
+Coatlicue
+Xipe Tótec
+Mictlantecuhtli
+Ixchel
+Xochiquétzal
+Chalchiuhtlicue
+Mama Cocha
+Illapa
+Kon
+Ngenechen
+Elal
+Aditi
+Durga
+Parvati
+Saraswati
+Yama
+Agni
+Inari
+Ninurta
+~ Zeus, Hera, Poseidón, Júpiter, Venus, Marte, Apolo, Atenea, Hércules, Jesús, Alá
+
+? pinturas | Nombrá una pintura famosa (el cuadro, no el pintor) | total=88
+La Gioconda | Mona Lisa, Gioconda
+La noche estrellada
+El grito
+La última cena
+Las meninas
+El nacimiento de Venus
+Guernica
+La persistencia de la memoria | Los relojes blandos, Relojes blandos
+La joven de la perla
+El beso
+Los girasoles
+La creación de Adán
+La libertad guiando al pueblo
+El jardín de las delicias
+Los fusilamientos del 3 de mayo | El 3 de mayo, Los fusilamientos
+Gótico americano | American Gothic
+La ronda de noche
+Impresión, sol naciente | Impresión sol naciente
+El hijo del hombre
+Halcones de la noche | Nighthawks
+La balsa de la Medusa
+Las señoritas de Avignon
+Saturno devorando a su hijo
+La maja desnuda
+La maja vestida
+El caminante sobre el mar de nubes
+La gran ola de Kanagawa | La gran ola
+Los nenúfares | Nenúfares
+Almuerzo sobre la hierba
+El almuerzo de los remeros
+Baile en el Moulin de la Galette
+Composición con rojo, amarillo y azul
+Latas de sopa Campbell
+Díptico de Marilyn | Marilyn
+Las dos Fridas
+La primavera
+La escuela de Atenas
+Los comedores de papas
+Terraza de café por la noche
+Autorretrato con oreja vendada
+Los jugadores de cartas
+El Ángelus
+La lección de anatomía
+El matrimonio Arnolfini
+Los embajadores
+La torre de Babel
+Cazadores en la nieve
+Judith y Holofernes
+Abaporu
+Manifestación
+Juanito Laguna
+La vuelta del malón
+Sin pan y sin trabajo
+Juramento de los Treinta y Tres Orientales | El juramento de los Treinta y Tres
+Un episodio de la fiebre amarilla en Buenos Aires | La fiebre amarilla
+América invertida
+La batalla de Sarandí
+El columpio
+Ofelia
+Venus de Urbino
+La Venus del espejo
+Las hilanderas
+El entierro del conde de Orgaz
+El caballero de la mano en el pecho
+Napoleón cruzando los Alpes
+La muerte de Marat
+La habitación de Van Gogh | El dormitorio en Arles
+Campo de trigo con cuervos
+Mujer con sombrilla
+Los amantes
+La traición de las imágenes | Esto no es una pipa
+Noche estrellada sobre el Ródano
+El Cristo de San Juan de la Cruz
+Las tentaciones de San Antonio
+El aquelarre
+El perro semihundido
+El coloso
+La Virgen de las Rocas
+Dama con armiño
+El hombre de Vitruvio
+Ivan el Terrible y su hijo
+La Dama de Shalott
+~ La Piedad, David, El pensador, Venus de Milo, La Victoria de Samotracia, Moisés
+
+? premios | Nombrá un premio o un galardón famoso | total=88
+Nobel | Premio Nobel
+Óscar | Oscar, Premios Óscar
+Grammy | Grammys
+Balón de Oro
+Emmy
+Globo de Oro
+Grammy Latino
+Martín Fierro
+Premio Iris | Iris
+Premio Florencio | Florencio
+Premio Graffiti | Graffiti
+Premio Gardel | Gardel
+Pulitzer
+Premio Cervantes | Cervantes
+Goya
+Palma de Oro
+León de Oro
+Oso de Oro
+Tony
+Booker | Premio Booker
+Princesa de Asturias | Príncipe de Asturias
+Premio Planeta | Planeta
+Rómulo Gallegos
+Medalla Fields
+Premio Abel
+Premio Turing
+Pritzker
+MTV Video Music Awards | VMA, MTV
+Billboard | Premios Billboard
+BAFTA
+César
+Ariel
+Cóndor de Plata
+Konex
+Premios Platino
+Bota de Oro
+The Best | Premio The Best
+Guante de Oro
+MVP
+Razzie
+Annie
+Lumière
+Cannes Lions | León de Cannes
+Hugo
+Nebula
+Goncourt
+Strega
+Medalla de oro olímpica | Medalla de oro
+Premio Bartolomé Hidalgo | Bartolomé Hidalgo
+Morosoli | Premio Morosoli
+Premio Juan Rulfo
+Premio Alfaguara | Alfaguara
+Premio Herralde | Herralde
+Premio Reina Sofía
+Premio Casa de las Américas | Casa de las Américas
+Premio Kavli
+Premio Wolf
+Medalla Copley
+Premio Lasker
+Premio Templeton
+Premio Sájarov | Sájarov
+Premio Laureus | Laureus
+Premio Puskás | Puskás
+Golden Boy
+Trofeo Pichichi | Pichichi
+Premio Clarín
+Premio Ondas | Ondas
+Premio Peabody | Peabody
+Kids' Choice Awards | Kids Choice
+Teen Choice Awards | Teen Choice
+American Music Awards
+Brit Awards
+Premios Lo Nuestro | Lo Nuestro
+Premios Juventud
+Medalla Presidencial de la Libertad
+Legión de Honor
+Victoria Cross
+~ Copa Libertadores, Mundial, Champions League, Lotería

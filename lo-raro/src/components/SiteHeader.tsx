@@ -1,0 +1,26 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { Logo } from './Logo';
+
+/** Barra de arriba. `right` permite poner el contador de metros durante el juego. */
+export function SiteHeader({ right, compact = false }: { right?: ReactNode; compact?: boolean }) {
+  return (
+    <header className="sticky top-0 z-20 bg-gradient-to-b from-night/85 via-night/40 to-transparent pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-3 px-4">
+        <Link href="/" className="shrink-0 rounded-lg" aria-label="Inicio">
+          <Logo size={compact ? 'sm' : 'md'} />
+        </Link>
+        {right ?? (
+          <nav className="flex items-center gap-0.5 text-sm font-semibold whitespace-nowrap">
+            <Link href="/como-se-juega" className="rounded-lg px-2.5 py-2 text-dust hover:text-bone">
+              Reglas
+            </Link>
+            <Link href="/practica" className="rounded-lg px-2.5 py-2 text-dust hover:text-bone">
+              Práctica
+            </Link>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}

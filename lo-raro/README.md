@@ -1,0 +1,303 @@
+# Lo Raro ⛏️
+
+Trivia diaria con temática de mina: **7 preguntas abiertas por día, 25 segundos cada una**.
+Cualquier respuesta correcta suma, pero **cuanta menos gente haya dicho lo mismo, más hondo cavás**.
+Cada punto son 10 metros. El máximo es 700 puntos: 7.000 metros, el centro de la Tierra.
+
+- Una excavación por día y por persona. Todos juegan las mismas preguntas, que cambian a las 00:00 de Montevideo.
+- Sin login: un id anónimo firmado, guardado en una cookie y en `localStorage`.
+- La validación y el puntaje se calculan **siempre en el servidor**. Las respuestas válidas nunca viajan al navegador antes de jugar.
+- Extras: racha de días seguidos, modo práctica con días anteriores y un panel `/admin` para cargar preguntas.
+
+> El nombre es provisorio. Se cambia en un solo lugar: `GAME.name` en [`src/config.ts`](src/config.ts).
+
+---
+
+## Índice
+
+1. [Correrlo en tu compu](#1-correrlo-en-tu-compu)
+2. [Base de datos: Supabase paso a paso](#2-base-de-datos-supabase-paso-a-paso)
+3. [Variables de entorno](#3-variables-de-entorno)
+4. [Publicarlo en Vercel](#4-publicarlo-en-vercel)
+5. [Cómo se calcula la rareza (umbrales)](#5-cómo-se-calcula-la-rareza-umbrales)
+6. [Cómo se validan las respuestas](#6-cómo-se-validan-las-respuestas)
+7. [El banco de preguntas](#7-el-banco-de-preguntas)
+8. [Panel admin](#8-panel-admin)
+9. [Seguridad y anti-trampa](#9-seguridad-y-anti-trampa)
+10. [Estructura del proyecto](#10-estructura-del-proyecto)
+
+---
+
+## 1. Correrlo en tu compu
+
+Necesitás **Node.js 20.9 o más nuevo**.
+
+```bash
+cd lo-raro
+npm install
+npm run dev
+```
+
+Abrí <http://localhost:3000>. **No hace falta base de datos**: sin `DATABASE_URL`, en desarrollo se usa una base en
+memoria que se borra cada vez que reiniciás el servidor. Para probar varias veces el mismo día, abrí una ventana de
+incógnito (es otro jugador) o reiniciá `npm run dev`.
+
+Para prender el panel admin en local, creá `lo-raro/.env.local` con:
+
+```bash
+ADMIN_PASSWORD=una-clave-de-prueba
+```
+
+Comandos útiles:
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm test` | Tests (normalización, fuzzy matching, niveles, banco, flujo completo del juego) |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm run build && npm start` | Build de producción local |
+| `npm run bank:build` | Regenera el banco de preguntas desde `scripts/bank-src/` |
+| `npm run db:migrate` | Crea las tablas en la base de `DATABASE_URL` |
+
+Para correr los tests también contra Postgres, apuntá `TEST_DATABASE_URL` a una **base de prueba** (se vacía antes de
+cada test):
+
+```bash
+TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/loraro_test npm test
+```
+
+---
+
+## 2. Base de datos: Supabase paso a paso
+
+Elegí **Supabase** (Postgres administrado). Tiene un plan gratis que alcanza de sobra para arrancar, servidores en São
+Paulo (cerca de Uruguay) y un *pooler* de conexiones pensado para funciones serverless como las de Vercel. El juego
+usa Postgres "pelado" con el driver [`postgres`](https://github.com/porsager/postgres), así que funciona con cualquier
+Postgres. No dependés de nada propio de Supabase.
+
+1. **Creá el proyecto.** Entrá a <https://supabase.com>, creá una cuenta y tocá **New project**.
+   - *Region*: **South America (São Paulo)**.
+   - *Database password*: generá una y **guardala**, la vas a necesitar en el paso 3.
+2. **Creá las tablas.** En el menú de la izquierda andá a **SQL Editor → New query**, pegá todo el contenido de
+   [`db/schema.sql`](db/schema.sql) y tocá **Run**. Tiene que decir *Success. No rows returned*.
+   El script se puede correr más de una vez sin romper nada.
+   (Alternativa por consola: `DATABASE_URL=... npm run db:migrate`.)
+3. **Copiá la cadena de conexión.** Arriba de todo tocá **Connect**, elegí **Transaction pooler** y copiá la URI.
+   Es algo así:
+   ```
+   postgresql://postgres.abcdefghijk:[YOUR-PASSWORD]@aws-0-sa-east-1.pooler.supabase.com:6543/postgres
+   ```
+   Cambiá `[YOUR-PASSWORD]` por la contraseña del paso 1. Fijate que el puerto sea **6543** (el del pooler en modo
+   transacción, el indicado para Vercel).
+4. **Usala como `DATABASE_URL`** en Vercel (ver la sección 4) o en tu `.env.local` si querés usar Supabase en local.
+
+Sobre la seguridad: las tablas tienen **Row Level Security activado y sin políticas**. La API pública de Supabase (la
+*anon key*) no puede leer ni escribir nada. Solo entra el servidor del juego, con la conexión directa.
+**No hace falta usar ninguna API key de Supabase.**
+
+---
+
+## 3. Variables de entorno
+
+Hay un ejemplo en [`.env.example`](.env.example).
+
+| Variable | ¿Obligatoria? | Para qué |
+| --- | --- | --- |
+| `DATABASE_URL` | Sí, en producción | Conexión a Postgres (Supabase, pooler puerto 6543). |
+| `APP_SECRET` | Sí, en producción | Firma el id anónimo del jugador y la sesión del admin, y hashea las IPs. Mínimo 16 caracteres al azar: `openssl rand -base64 32`. **Si la cambiás, todos los jugadores pasan a ser jugadores nuevos.** |
+| `ADMIN_PASSWORD` | No | Contraseña de `/admin` (mínimo 8 caracteres). Sin ella, el panel está apagado. |
+| `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública, por ejemplo `https://lo-raro.vercel.app`. Sale en el texto para compartir y en las imágenes para redes. |
+| `DATABASE_POOL_MAX` | No | Conexiones por instancia (por defecto 5). |
+| `ALLOW_MEMORY_STORE` | No | Solo para pruebas: `1` deja correr el build de producción sin base (con memoria). **No usar en Vercel.** |
+
+---
+
+## 4. Publicarlo en Vercel
+
+1. Subí el repo a GitHub (este proyecto vive en la carpeta `lo-raro/` del repo).
+2. En <https://vercel.com> tocá **Add New… → Project** e importá el repo.
+3. En la configuración del proyecto:
+   - **Root Directory**: `lo-raro` (importante: en la raíz del repo hay otra app).
+   - **Framework Preset**: Next.js (lo detecta solo). Build y output quedan por defecto.
+4. En **Environment Variables** cargá `DATABASE_URL`, `APP_SECRET`, `ADMIN_PASSWORD` y `NEXT_PUBLIC_SITE_URL`
+   (ver la sección 3).
+5. Tocá **Deploy**.
+6. Recomendado: en **Settings → Functions → Function Region** elegí **São Paulo (gru1)**, la misma zona que la base.
+   Cada respuesta va a tardar menos.
+7. Probalo: jugá una partida, entrá a `/admin` con tu contraseña y mirá que el calendario muestre la partida.
+
+**Fecha de lanzamiento.** El día de `RULES.launchDate` en `src/config.ts` es la *Excavación #1* y usa el set 1 del
+banco, que arranca con la pregunta de la mina. Cambiala al día en que lanzás de verdad.
+
+Cada `git push` a la rama principal vuelve a publicar solo. Si cambiás variables de entorno, hacé **Redeploy**.
+
+---
+
+## 5. Cómo se calcula la rareza (umbrales)
+
+La rareza de una respuesta es **el porcentaje de jugadores del día que dieron esa misma respuesta** para esa pregunta.
+
+| Nivel | La dio… | Puntos | Metros | Emoji al compartir |
+| --- | --- | ---: | ---: | :---: |
+| Barro | 25 % o más | 10 | 100 m | 🟫 |
+| Pedregullo | 12 % – 25 % | 15 | 150 m | ⬜ |
+| Cobre | 6 % – 12 % | 30 | 300 m | 🟧 |
+| Cuarzo | 3 % – 6 % | 60 | 600 m | 🟦 |
+| Oro | 1 % – 3 % | 85 | 850 m | 🟨 |
+| Amatista | menos de 1 % | 100 | 1.000 m | 🟪 |
+| Pozo seco | inválida, vacía o tarde | 0 | 0 m | ⬛ |
+
+Los intervalos incluyen el límite de abajo: con exactamente 12 % es Pedregullo y con 11,9 % es Cobre. En pantalla los
+porcentajes se **truncan**, así nunca se muestra un número que parezca de otro nivel.
+
+**Arranque en frío.** Con pocos jugadores, contar no sirve: el primero del día tendría siempre "100 %". Por eso cada
+respuesta del banco trae una **popularidad estimada** (`pop`, de 0 a 100) que se mezcla con los datos reales:
+
+```
+rareza = (veces_que_la_dieron + K × pop/100) / (jugadores + K)        K = 25
+```
+
+- `veces_que_la_dieron` y `jugadores` se cuentan **antes** de tu respuesta (solo los que ya respondieron esa pregunta).
+- Con 0 jugadores manda la estimación. Con 25 jugadores pesan igual. Con 250, los datos reales pesan más del 90 %.
+- **El puntaje queda fijo al responder.** Aunque más tarde mucha gente diga lo mismo, no te lo cambian.
+- En los resultados se ven las dos cosas: la rareza con la que se calculó tu puntaje y cuántos la dieron hasta ahora.
+
+Todo esto (umbrales, puntos, K, metros por punto) se configura en [`src/config.ts`](src/config.ts).
+
+---
+
+## 6. Cómo se validan las respuestas
+
+Cada pregunta tiene una **lista cerrada** de respuestas válidas, cada una con sus **alias** (sinónimos, siglas,
+nombres en otro idioma). Lo que escribe el jugador se compara así (ver [`src/lib/match.ts`](src/lib/match.ts)):
+
+1. **Normalización**: minúsculas, sin tildes, sin signos y sin espacios de más. `&` → `y`, y `+` y `#` se convierten
+   en palabras para que «C», «C++» y «C#» no sean lo mismo.
+2. **Coincidencia exacta** con el texto o algún alias, también sin artículo inicial («El Cairo» = «Cairo») y sin
+   espacios («Nueva York» = «nuevayork»).
+3. **Errores de tipeo** (distancia de Damerau-Levenshtein, contando la trasposición de dos letras vecinas como un error):
+   - hasta 4 letras: tiene que ser exacta;
+   - de 5 a 9 letras: se perdona 1 error;
+   - 10 letras o más: se perdonan 2.
+4. **Sin confusiones**:
+   - si la respuesta queda igual de cerca de dos opciones válidas, se rechaza;
+   - los números tienen que coincidir («Apolo 13» no es «Apolo 11»);
+   - cada pregunta puede tener **señuelos**: respuestas inválidas muy parecidas a una válida que nunca se aceptan
+     (por ejemplo «Austria» en una pregunta donde vale «Australia»).
+
+Los tests de [`tests/bank.test.ts`](tests/bank.test.ts) comprueban, para las 210 preguntas, que cada respuesta y cada
+alias se reconocen como sí mismos y que ningún señuelo se acepta.
+
+---
+
+## 7. El banco de preguntas
+
+- **30 días × 7 preguntas = 210 preguntas** y unas 14.900 respuestas válidas (mínimo 30 por pregunta).
+- 11 categorías: Geografía, Uruguay, Deportes, Música, Cine y TV, Comida, Naturaleza, Ciencia, Historia, Cultura y
+  Cosas. Nunca se repite categoría en un mismo día.
+- **El banco se repite en ciclo**: el día 31 vuelve el set 1. Los días cargados desde el admin tienen prioridad.
+- Las popularidades (`pop`) son **estimaciones** hechas a partir del orden de las respuestas, de la más común a la más
+  rara. Con jugadores reales se van corrigiendo solas (ver la sección 5).
+
+Los JSON que usa el juego están en `src/data/bank/set-XX.json` y se generan desde fuentes en texto plano, más fáciles
+de editar, en [`scripts/bank-src/`](scripts/bank-src):
+
+```text
+== Geografía                                    ← categoría de las preguntas que siguen
+? paises-africa | Nombrá un país de África | total=90 | day=1
+Egipto                                          ← una respuesta por línea, de la MÁS COMÚN a la MÁS RARA
+Sudáfrica | Sudafrica, RSA                      ← alias separados por coma
+Nigeria =9                                      ← "=9" fija la popularidad estimada en 9 %
+~ Australia, Austria                            ← señuelos
+```
+
+Opciones de cada pregunta: `total=` (porcentaje esperado de respuestas válidas; por defecto 88), `s=` (qué tan
+concentradas están las respuestas en las primeras; por defecto 1,25), `day=` (fija la pregunta en ese día), y
+`strip=` / `prefix=` (agregan alias quitando o agregando prefijos como «Río», «Playa» o «Queso»).
+
+Después de editar, corré `npm run bank:build`. El generador avisa si dos respuestas chocan, si falta alguna o si una
+pregunta tiene menos de 30 respuestas, y reparte las preguntas en los 30 días.
+
+Formato del JSON, por si querés armar días a mano e importarlos en el admin:
+
+```json
+{
+  "id": "set-01",
+  "questions": [
+    {
+      "id": "paises-africa",
+      "prompt": "Nombrá un país de África",
+      "category": "Geografía",
+      "answers": [
+        { "id": "egipto", "text": "Egipto", "pop": 21.5 },
+        { "id": "sudafrica", "text": "Sudáfrica", "aliases": ["RSA"], "pop": 9.8 }
+      ],
+      "decoys": ["Australia"]
+    }
+  ]
+}
+```
+
+---
+
+## 8. Panel admin
+
+En `/admin`, con la contraseña de `ADMIN_PASSWORD`:
+
+- **Calendario**: la última semana y los próximos 30 días, con el origen de las preguntas (banco o personalizado) y
+  cuántos jugaron.
+- **Editor**: cargás las 7 preguntas de un día. Va una respuesta por línea, con el formato
+  `Texto | alias, alias | popularidad`. Si dejás la popularidad vacía, se estima por el orden. Podés partir de un set
+  del banco, importar o exportar JSON y volver al banco. Pide mínimo 10 respuestas por pregunta (se recomiendan 30 o más).
+- **Estadísticas**: las respuestas más dadas y las **rechazadas** más comunes, para descubrir respuestas correctas que
+  faltaban en la lista.
+
+No se pueden editar días pasados, ni el día de hoy si alguien ya empezó a jugar, porque se romperían los puntajes.
+
+---
+
+## 9. Seguridad y anti-trampa
+
+- **Las respuestas válidas nunca salen del servidor** antes de que termines. El cliente recibe solo el enunciado.
+  Los resultados, con las respuestas reveladas, se piden recién al terminar los 7.
+- **El reloj lo lleva el servidor**: al pedir la pregunta se guarda `served_at`. Una respuesta que llega después de
+  25 s más 3 s de margen por la red vale 0. Si cerrás la pestaña, la mecha sigue corriendo.
+- **Una partida por jugador y por día**: lo garantiza la base (`unique (player_id, day)`). Reenviar una respuesta
+  devuelve lo ya guardado: no se puede cambiar ni sumar dos veces.
+- **Id anónimo firmado con HMAC**: nadie puede inventarse el id de otro jugador.
+- **Rate limiting** por jugador y por IP, guardado en la base para que funcione entre instancias serverless. También
+  limita las partidas nuevas por IP por hora, contra quien borra las cookies para jugar de nuevo. Los límites están en
+  `RATE_LIMITS` (`src/config.ts`).
+- Las IPs se guardan **hasheadas**, nunca en claro.
+
+Una limitación honesta: sin login, alguien que borre cookies y `localStorage`, o cambie de navegador, puede volver a
+jugar. El límite por IP lo hace molesto, pero no imposible.
+
+---
+
+## 10. Estructura del proyecto
+
+```text
+lo-raro/
+├── db/schema.sql              Esquema de Postgres (idempotente, con RLS)
+├── scripts/
+│   ├── bank-src/*.txt         Fuentes del banco de preguntas
+│   ├── build-bank.ts          Generador → src/data/bank/
+│   └── migrate.ts             Aplica db/schema.sql
+├── src/
+│   ├── config.ts              ★ Nombre, reglas, niveles, umbrales, títulos, rate limits
+│   ├── app/
+│   │   ├── page.tsx           Juego del día
+│   │   ├── como-se-juega/     Reglas y tabla de umbrales
+│   │   ├── practica/          Modo práctica (lista y [day])
+│   │   ├── admin/             Panel admin
+│   │   └── api/               today · play/next · play/answer · play/results · practice · admin/*
+│   ├── components/            UI: escena de la mina, mecha, tarjetas, resultados, admin
+│   ├── data/bank/             Banco generado (30 sets JSON)
+│   ├── lib/                   Lógica pura: normalize, match, levels, time, share, streak
+│   └── server/                Solo servidor: game, days, admin, player, ratelimit, store/(memory|postgres)
+└── tests/                     Vitest
+```
+
+Stack: Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Postgres (driver `postgres`)
+y Vitest. Tipografías: Bungee y Rubik, servidas localmente con Fontsource (licencia OFL).

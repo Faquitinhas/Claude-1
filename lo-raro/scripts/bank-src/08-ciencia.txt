@@ -1,0 +1,1499 @@
+# Ciencia, cuerpo humano y números
+== Ciencia
+
+? elementos | Nombrá un elemento químico | total=90 | s=1.1
+Oxígeno
+Hidrógeno
+Carbono
+Oro
+Hierro
+Nitrógeno
+Helio
+Plata
+Cobre
+Calcio
+Sodio
+Potasio
+Cloro
+Uranio
+Plomo
+Mercurio
+Aluminio
+Litio
+Zinc | Cinc
+Magnesio
+Fósforo
+Azufre
+Neón
+Platino
+Titanio
+Silicio
+Flúor
+Yodo | Iodo
+Níquel
+Plutonio
+Estaño
+Argón
+Cobalto
+Cromo
+Radio
+Boro
+Berilio
+Manganeso
+Arsénico
+Kriptón | Criptón
+Xenón
+Radón
+Bromo
+Selenio
+Wolframio | Tungsteno
+Cadmio
+Bario
+Cesio
+Estroncio
+Paladio
+Iridio
+Osmio
+Bismuto
+Vanadio
+Galio
+Germanio
+Polonio
+Francio
+Einstenio | Einsteinio
+Mendelevio
+Nobelio
+Curio
+Americio
+Californio
+Neptunio
+Torio
+Rubidio
+Escandio
+Itrio
+Circonio | Zirconio
+Niobio
+Molibdeno
+Tecnecio
+Rutenio
+Rodio
+Indio
+Antimonio
+Telurio
+Lantano
+Cerio
+Praseodimio
+Neodimio
+Prometio
+Samario
+Europio
+Gadolinio
+Terbio
+Disprosio
+Holmio
+Erbio
+Tulio
+Iterbio
+Lutecio
+Hafnio
+Tantalio | Tántalo
+Renio
+Talio
+Astato | Ástato
+Actinio
+Protactinio
+Berkelio
+Fermio
+Lawrencio | Laurencio
+Rutherfordio
+Dubnio
+Seaborgio
+Bohrio
+Hassio
+Meitnerio
+Darmstadtio | Darmstatio
+Roentgenio
+Copernicio
+Nihonio
+Flerovio
+Moscovio
+Livermorio
+Teneso | Tenesino
+Oganesón | Oganesson
+~ Agua, Aire, Acero, Bronce, Kryptonita, Vibranium, Adamantium
+
+? huesos | Nombrá un hueso del cuerpo humano | total=88
+Fémur
+Tibia
+Peroné
+Cráneo
+Húmero
+Radio
+Cúbito
+Costilla | Costillas
+Vértebra | Vértebras, Columna, Columna vertebral
+Clavícula
+Omóplato | Escápula
+Pelvis | Cadera, Hueso de la cadera
+Rótula
+Esternón
+Mandíbula
+Falange | Falanges
+Coxis
+Sacro
+Metacarpo | Metacarpianos
+Metatarso | Metatarsianos
+Carpo | Carpos
+Tarso
+Calcáneo | Hueso del talón
+Astrágalo
+Estribo
+Martillo
+Yunque
+Hioides
+Ilion | Ilíaco
+Isquion
+Pubis
+Atlas
+Axis
+Maxilar | Maxilar superior
+Frontal
+Parietal
+Occipital
+Temporal
+Esfenoides
+Etmoides
+Cigomático | Malar, Pómulo
+Nasal | Hueso nasal
+Vómer
+Lagrimal
+Palatino
+Escafoides
+Semilunar
+Piramidal
+Pisiforme
+Trapecio
+Trapezoide
+Grande | Hueso grande
+Ganchoso
+Cuboides
+Navicular
+Cuneiforme | Cuneiformes
+Cornete
+Sesamoideo
+Falangeta
+Falangina
+~ Bíceps, Cartílago, Tendón, Músculo, Diente
+
+? partes-cuerpo | Nombrá una parte del cuerpo humano | total=88
+Cabeza
+Brazo
+Mano
+Pierna
+Pie
+Ojo | Ojos
+Nariz
+Boca
+Oreja | Orejas
+Dedo | Dedos
+Rodilla
+Codo
+Hombro
+Cuello
+Espalda
+Panza | Barriga, Abdomen
+Pecho
+Corazón
+Cerebro
+Hígado
+Pulmón | Pulmones
+Riñón | Riñones
+Estómago
+Intestino | Intestinos
+Pelo | Cabello
+Uña | Uñas
+Diente | Dientes
+Lengua
+Labio | Labios
+Ceja | Cejas
+Pestaña | Pestañas
+Frente
+Mejilla | Cachete
+Mentón | Pera, Barbilla
+Tobillo
+Muñeca
+Cadera
+Cintura
+Ombligo
+Talón
+Nalga | Cola, Trasero, Glúteo, Nalgas
+Muslo
+Pantorrilla | Gemelo, Gemelos
+Axila | Sobaco
+Nuca
+Garganta
+Piel
+Hueso | Huesos
+Músculo
+Vena
+Arteria
+Páncreas
+Bazo
+Vejiga
+Tráquea
+Esófago
+Laringe
+Apéndice
+Columna | Columna vertebral
+Costilla
+Cráneo
+Párpado
+Pupila
+Iris
+Retina
+Tímpano
+Encía
+Paladar
+Amígdalas
+Tiroides
+Útero
+Ovario
+Palma
+Nudillo
+Pulgar
+Meñique
+Índice
+Empeine
+Planta del pie
+Sien
+Coronilla
+Lóbulo
+Clavícula
+Esqueleto
+Sangre
+Bíceps
+Tríceps
+Mandíbula
+Antebrazo
+Diafragma
+Faringe
+Uretra
+Vesícula
+Médula
+Nervio
+Tendón
+Cartílago
+Cutícula
+~ Alma, Corazón de melón
+
+? sistema-solar | Nombrá un planeta, una luna u otro cuerpo del sistema solar | total=90
+Sol
+Tierra
+Marte
+Júpiter
+Saturno
+Luna
+Venus
+Mercurio
+Neptuno
+Urano
+Plutón
+Ceres
+Europa
+Titán
+Ío | Io
+Ganímedes
+Fobos
+Deimos
+Calisto
+Encélado
+Tritón
+Caronte
+Eris
+Haumea
+Makemake
+Mimas
+Rea
+Japeto
+Dione
+Tetis
+Miranda
+Titania
+Oberón
+Ariel
+Umbriel
+Nereida
+Cinturón de asteroides
+Cometa Halley | Halley
+Vesta
+Palas
+Sedna
+Nube de Oort
+Cinturón de Kuiper
+Hiperión
+Febe
+Amaltea
+Proteo
+Juno
+Higía
+Arrokoth
+Bennu
+Apofis
+Cometa Hale-Bopp | Hale-Bopp
+Ryugu
+Itokawa
+Eros
+Cometa Shoemaker-Levy 9 | Shoemaker-Levy
+Pandora
+Prometeo
+Jano
+Epimeteo
+Metis
+Tebe
+Puck
+Galatea
+Larisa
+Despina
+Náyade
+Talasa
+Nix
+Hidra
+Cerbero
+Estigia
+~ Estrella Polar, Sirio, Alfa Centauri, Andrómeda, Vía Láctea, Orión
+
+? constelaciones | Nombrá una constelación o un signo del zodíaco | total=90
+Escorpio | Escorpión
+Leo
+Aries
+Tauro
+Géminis
+Cáncer
+Virgo
+Libra
+Sagitario
+Capricornio
+Acuario
+Piscis
+Osa Mayor
+Cruz del Sur
+Orión | Las Tres Marías, Tres Marías
+Osa Menor
+Casiopea
+Andrómeda
+Pegaso
+Perseo
+Can Mayor
+Can Menor
+Centauro
+Hércules
+Dragón
+Lira
+Cisne
+Águila
+Hidra
+Fénix
+Tucán
+Pavo
+Cefeo
+Auriga | Cochero
+Boyero
+Corona Boreal
+Ofiuco | Serpentario
+Delfín
+Lobo
+Ballena
+Erídano
+Liebre
+Paloma
+Unicornio
+Lince
+Jirafa
+Camaleón
+Mosca
+Telescopio
+Microscopio
+Brújula
+Reloj
+Escultor
+Grulla
+Pez Volador
+Triángulo
+Flecha | Sagita
+Cuervo
+Copa
+Lagarto
+Zorra
+Escudo
+Altar | Ara
+Corona Austral
+Quilla | Carina
+Vela
+Popa
+Octante
+Mesa
+Retículo
+Pintor
+Dorado
+Cabellera de Berenice
+Leo Menor
+Sextante
+Triángulo Austral
+Indio
+Ave del Paraíso
+Máquina Neumática
+Compás
+Regla
+Horno
+Cincel
+Caballo Menor
+Pez Austral
+Perros de Caza | Lebreles
+Serpiente
+Pléyades | Siete Cabritas
+~ Vía Láctea, Sol, Luna, Marte
+
+? piedras | Nombrá una piedra preciosa, semipreciosa o un mineral | total=90
+Diamante
+Rubí
+Esmeralda
+Zafiro
+Amatista
+Cuarzo
+Ágata
+Topacio
+Ópalo
+Turquesa
+Jade
+Perla
+Ámbar
+Granate
+Aguamarina
+Jaspe
+Ónix
+Obsidiana
+Malaquita
+Lapislázuli
+Citrino
+Turmalina
+Peridoto
+Tanzanita
+Piedra luna
+Ojo de tigre
+Cornalina
+Coral
+Calcita
+Pirita | Oro de los tontos
+Fluorita
+Hematita
+Cuarzo rosa
+Cuarzo ahumado
+Feldespato
+Mica
+Talco
+Yeso
+Grafito
+Halita | Sal gema
+Azurita
+Rodocrosita
+Sodalita
+Labradorita
+Alejandrita
+Espinela
+Berilo
+Circón
+Crisoberilo
+Morganita
+Kunzita
+Amazonita
+Calcedonia
+Selenita
+Galena
+Magnetita
+Bauxita
+Esfalerita
+Cinabrio
+Corindón
+Olivino
+Apatita
+Ortoclasa
+Dolomita
+Baritina
+Aragonito
+Geoda
+Cuarzo blanco | Cristal de roca
+Ópalo de fuego
+Turmalina negra
+Rodonita
+Crisocola
+Charoíta
+Moldavita
+Larimar
+Ametrino
+Heliotropo
+Unakita
+Iolita
+Kyanita | Cianita
+Diópsido
+Andalucita
+Prehnita
+Serpentina
+Esteatita
+Jadeíta
+Nefrita
+~ Kryptonita, Oro, Plata, Cemento, Ladrillo
+
+? metales | Nombrá un metal o una aleación | total=88
+Oro
+Plata
+Cobre
+Hierro
+Acero
+Aluminio
+Bronce
+Plomo
+Estaño
+Zinc | Cinc
+Níquel
+Titanio
+Platino
+Mercurio
+Latón
+Cromo
+Litio
+Magnesio
+Cobalto
+Tungsteno | Wolframio
+Uranio
+Sodio
+Potasio
+Calcio
+Acero inoxidable
+Hojalata
+Peltre
+Alpaca | Plata alemana
+Oro blanco
+Oro rosa
+Electro
+Amalgama
+Duraluminio
+Bismuto
+Paladio
+Rodio
+Iridio
+Osmio
+Manganeso
+Vanadio
+Molibdeno
+Cadmio
+Galio
+Indio
+Berilio
+Plutonio
+Torio
+Radio
+Cesio
+Bario
+Estroncio
+Hierro fundido | Fundición
+Nitinol
+Constantán
+Invar
+Monel
+Estelita
+Zamak
+Acero al carbono
+Acero galvanizado | Galvanizado
+Bronce de aluminio
+Cuproníquel
+Plata 925 | Plata ley 925
+Tantalio
+Renio
+Hafnio
+Niobio
+Escandio
+Itrio
+Rutenio
+Neodimio
+Lantano
+Francio
+Rubidio
+Talio
+Antimonio
+~ Plástico, Madera, Vidrio, Diamante, Kryptonita
+
+? figuras | Nombrá una figura geométrica (plana o con volumen) | total=88
+Círculo
+Cuadrado
+Triángulo
+Rectángulo
+Pentágono
+Hexágono
+Rombo
+Trapecio
+Óvalo
+Elipse
+Octógono
+Esfera
+Cubo
+Pirámide
+Cilindro
+Cono
+Prisma
+Romboide
+Heptágono
+Decágono
+Paralelogramo
+Estrella
+Polígono
+Tetraedro
+Octaedro
+Dodecaedro
+Icosaedro
+Semicírculo
+Eneágono
+Undecágono
+Dodecágono
+Trapezoide
+Deltoide | Cometa
+Paralelepípedo
+Toro
+Parábola
+Hipérbola
+Espiral
+Cuadrilátero
+Triángulo equilátero | Equilátero
+Triángulo isósceles | Isósceles
+Triángulo escaleno | Escaleno
+Triángulo rectángulo
+Media luna
+Cardioide
+Lemniscata
+Elipsoide
+Cuboctaedro
+Hemisferio | Semiesfera
+Corona circular | Anillo
+Sector circular
+Tronco de cono
+Ortoedro
+Circunferencia
+Hexaedro
+Pentagrama
+Rectángulo áureo
+Cruz
+~ Línea, Punto, Ángulo, Recta, Segmento
+
+? unidades | Nombrá una unidad de medida | total=88
+Metro
+Kilómetro
+Centímetro
+Kilo | Kilogramo
+Litro
+Gramo
+Milímetro
+Segundo
+Minuto
+Hora
+Grado | Grado Celsius, Celsius, Centígrado
+Kelvin
+Fahrenheit
+Pulgada
+Pie
+Yarda
+Milla
+Libra
+Onza
+Tonelada
+Hectárea
+Metro cuadrado
+Metro cúbico
+Voltio | Volt
+Amperio | Ampere, Amper
+Ohmio | Ohm
+Vatio | Watt
+Julio | Joule
+Newton
+Pascal
+Caloría
+Byte
+Megabyte
+Gigabyte
+Bit
+Hertz | Hercio
+Decibel | Decibelio
+Año luz
+Kilómetro por hora
+Nudo
+Milla náutica
+Galón
+Pinta
+Quilate
+Mol
+Candela
+Lumen
+Atmósfera
+Bar
+Caballo de fuerza | HP
+Legua
+Cuadra
+Día
+Semana
+Mes
+Año
+Siglo
+Década
+Milenio
+Radián
+Parsec
+Unidad astronómica
+Micrón | Micrómetro
+Nanómetro
+Angstrom
+Mililitro
+Centilitro
+Decímetro
+Miligramo
+Quintal
+Arroba
+Vara
+Tesla
+Weber
+Culombio | Coulomb
+Becquerel
+Sievert
+Gray
+Lux
+Kilovatio hora | kWh
+Terabyte
+Kilobyte
+Hectómetro
+Decámetro
+Hectolitro
+Mach
+Barril
+Acre
+Furlong
+Brazada
+Palmo
+Codo
+Cucharada
+Taza
+Pizca
+~ Termómetro, Regla, Balanza, Reloj
+
+? cientificos | Nombrá un científico o una científica (real) | total=90
+Albert Einstein | Einstein
+Isaac Newton | Newton
+Galileo Galilei | Galileo
+Marie Curie | Curie, Madame Curie
+Charles Darwin | Darwin
+Nikola Tesla | Tesla
+Stephen Hawking | Hawking
+Thomas Edison | Edison
+Louis Pasteur | Pasteur
+Arquímedes
+Pitágoras
+Nicolás Copérnico | Copérnico
+Johannes Kepler | Kepler
+Gregor Mendel | Mendel
+Alexander Fleming | Fleming
+Bernardo Houssay | Houssay
+Luis Federico Leloir | Leloir
+César Milstein | Milstein
+René Favaloro | Favaloro
+Clemente Estable
+Carl Sagan | Sagan
+Leonardo da Vinci | Da Vinci, Leonardo
+Aristóteles
+Michael Faraday | Faraday
+James Clerk Maxwell | Maxwell
+Niels Bohr | Bohr
+Max Planck | Planck
+Werner Heisenberg | Heisenberg
+Erwin Schrödinger | Schrödinger
+Richard Feynman | Feynman
+Alan Turing | Turing
+Ada Lovelace
+Rosalind Franklin
+James Watson | Watson
+Francis Crick | Crick
+Dmitri Mendeléyev | Mendeléyev, Mendeleiev
+Antoine Lavoisier | Lavoisier
+Robert Hooke | Hooke
+Robert Boyle | Boyle
+Amedeo Avogadro | Avogadro
+Alessandro Volta | Volta
+André-Marie Ampère | Ampère
+Georg Ohm
+Heinrich Hertz
+Lord Kelvin | Kelvin
+James Joule | Joule
+Blaise Pascal | Pascal
+Leonhard Euler | Euler
+Carl Friedrich Gauss | Gauss
+Euclides
+Hipócrates
+Galeno
+Andrés Vesalio | Vesalio
+William Harvey
+Iván Pávlov | Pávlov
+Sigmund Freud | Freud
+Jane Goodall | Goodall
+Edwin Hubble | Hubble
+Fibonacci
+René Descartes | Descartes
+Gottfried Leibniz | Leibniz
+Enrico Fermi | Fermi
+Robert Oppenheimer | Oppenheimer
+John Dalton | Dalton
+Ernest Rutherford | Rutherford
+J. J. Thomson | Thomson
+Wolfgang Pauli | Pauli
+Paul Dirac | Dirac
+Peter Higgs | Higgs
+Lise Meitner | Meitner
+Hipatia
+Tycho Brahe
+Ptolomeo
+Alexander von Humboldt | Humboldt
+Jean-Baptiste Lamarck | Lamarck
+Carlos Linneo | Linneo
+Georges Cuvier | Cuvier
+Edward Jenner | Jenner
+Robert Koch | Koch
+Santiago Ramón y Cajal | Ramón y Cajal
+Severo Ochoa
+Carlos Finlay | Finlay
+Florentino Ameghino | Ameghino
+Jacques Cousteau | Cousteau
+Neil deGrasse Tyson
+Richard Dawkins | Dawkins
+Katherine Johnson
+Hedy Lamarr
+Tim Berners-Lee
+Linus Pauling | Pauling
+Roberto Caldeyro Barcia | Caldeyro Barcia
+Rafael Radi
+Mario Molina
+Barbara McClintock
+Emmy Noether | Noether
+Srinivasa Ramanujan | Ramanujan
+Kurt Gödel | Gödel
+John von Neumann | Von Neumann
+Edmond Halley | Halley
+Christiaan Huygens | Huygens
+Benjamin Franklin
+Alfred Nobel | Nobel
+~ Frankenstein, Doc Brown, Rick Sánchez, Sheldon Cooper, Dexter
+
+? primos | Nombrá un número primo menor que 200 | total=90
+7 | siete
+3 | tres
+2 | dos
+5 | cinco
+11 | once
+13 | trece
+17 | diecisiete
+19 | diecinueve
+23 | veintitrés
+37 | treinta y siete
+31 | treinta y uno
+29 | veintinueve
+97 | noventa y siete
+41 | cuarenta y uno
+43 | cuarenta y tres
+47 | cuarenta y siete
+53 | cincuenta y tres
+59 | cincuenta y nueve
+61 | sesenta y uno
+67 | sesenta y siete
+71 | setenta y uno
+73 | setenta y tres
+79 | setenta y nueve
+83 | ochenta y tres
+89 | ochenta y nueve
+101 | ciento uno
+103 | ciento tres
+107 | ciento siete
+109 | ciento nueve
+113 | ciento trece
+127 | ciento veintisiete
+131 | ciento treinta y uno
+137 | ciento treinta y siete
+139 | ciento treinta y nueve
+149 | ciento cuarenta y nueve
+151 | ciento cincuenta y uno
+157 | ciento cincuenta y siete
+163 | ciento sesenta y tres
+167 | ciento sesenta y siete
+173 | ciento setenta y tres
+179 | ciento setenta y nueve
+181 | ciento ochenta y uno
+191 | ciento noventa y uno
+193 | ciento noventa y tres
+197 | ciento noventa y siete
+199 | ciento noventa y nueve
+~ 1, uno, 9, nueve, 15, quince, 21, veintiuno, 27, veintisiete, 33, treinta y tres, 39, treinta y nueve, 49, cuarenta y nueve, 51, cincuenta y uno, 57, cincuenta y siete, 87, ochenta y siete, 91, noventa y uno
+
+? numero-1-100 | Nombrá un número entero del 1 al 100 | total=80 | s=0.9
+7 | siete
+3 | tres
+8 | ocho
+10 | diez
+5 | cinco
+13 | trece
+4 | cuatro
+9 | nueve
+6 | seis
+2 | dos
+1 | uno, un
+11 | once
+12 | doce
+17 | diecisiete
+23 | veintitrés
+42 | cuarenta y dos
+100 | cien
+69 | sesenta y nueve
+27 | veintisiete
+21 | veintiuno
+22 | veintidós
+99 | noventa y nueve
+15 | quince
+14 | catorce
+37 | treinta y siete
+33 | treinta y tres
+16 | dieciséis
+18 | dieciocho
+19 | diecinueve
+20 | veinte
+24 | veinticuatro
+25 | veinticinco
+50 | cincuenta
+77 | setenta y siete
+88 | ochenta y ocho
+66 | sesenta y seis
+55 | cincuenta y cinco
+44 | cuarenta y cuatro
+30 | treinta
+40 | cuarenta
+28 | veintiocho
+26 | veintiséis
+32 | treinta y dos
+47 | cuarenta y siete
+64 | sesenta y cuatro
+73 | setenta y tres
+29 | veintinueve
+31 | treinta y uno
+34 | treinta y cuatro
+35 | treinta y cinco
+36 | treinta y seis
+38 | treinta y ocho
+39 | treinta y nueve
+41 | cuarenta y uno
+43 | cuarenta y tres
+45 | cuarenta y cinco
+46 | cuarenta y seis
+48 | cuarenta y ocho
+49 | cuarenta y nueve
+51 | cincuenta y uno
+52 | cincuenta y dos
+53 | cincuenta y tres
+54 | cincuenta y cuatro
+56 | cincuenta y seis
+57 | cincuenta y siete
+58 | cincuenta y ocho
+59 | cincuenta y nueve
+60 | sesenta
+61 | sesenta y uno
+62 | sesenta y dos
+63 | sesenta y tres
+65 | sesenta y cinco
+67 | sesenta y siete
+68 | sesenta y ocho
+70 | setenta
+71 | setenta y uno
+72 | setenta y dos
+74 | setenta y cuatro
+75 | setenta y cinco
+76 | setenta y seis
+78 | setenta y ocho
+79 | setenta y nueve
+80 | ochenta
+81 | ochenta y uno
+82 | ochenta y dos
+83 | ochenta y tres
+84 | ochenta y cuatro
+85 | ochenta y cinco
+86 | ochenta y seis
+87 | ochenta y siete
+89 | ochenta y nueve
+90 | noventa
+91 | noventa y uno
+92 | noventa y dos
+93 | noventa y tres
+94 | noventa y cuatro
+95 | noventa y cinco
+96 | noventa y seis
+97 | noventa y siete
+98 | noventa y ocho
+~ 0, cero, 101, ciento uno, 1000, mil, infinito, pi
+
+? programacion | Nombrá un lenguaje de programación (también valen HTML, CSS y SQL) | total=88
+Python
+Java
+JavaScript | JS
+C++ | Cpp, C mas mas
+C
+C# | C sharp, Csharp
+HTML
+PHP
+SQL
+CSS
+Ruby
+Swift
+Kotlin
+Go | Golang
+Rust
+TypeScript | TS
+R
+MATLAB
+Perl
+Scala
+Haskell
+Lisp
+Fortran
+COBOL
+Pascal
+BASIC
+Visual Basic | VB
+Ensamblador | Assembly, Assembler, ASM
+Delphi
+Dart
+Lua
+Julia
+Elixir
+Erlang
+Clojure
+F# | F sharp
+Objective-C
+Groovy
+Prolog
+Scratch
+Logo
+Ada
+Smalltalk
+Bash | Shell
+PowerShell
+Solidity
+Zig
+Nim
+OCaml
+Crystal
+Elm
+VHDL
+Verilog
+ABAP
+Racket
+Scheme
+Apex
+Algol
+Simula
+PL/I
+APL
+Forth
+GDScript
+Mojo
+Carbon
+Visual Basic .NET | VB.NET
+Arduino
+XML
+~ Word, Excel, Linux, Windows, Photoshop
+
+? ciencias | Nombrá una ciencia o una rama de la ciencia | total=88
+Biología
+Química
+Física
+Matemática | Matemáticas
+Astronomía
+Geología
+Medicina
+Botánica
+Zoología
+Ecología
+Genética
+Psicología
+Sociología
+Economía
+Historia
+Antropología
+Arqueología
+Paleontología
+Informática | Ciencias de la computación, Computación
+Bioquímica
+Microbiología
+Neurociencia | Neurociencias
+Meteorología
+Oceanografía
+Geografía
+Astrofísica
+Estadística
+Farmacología
+Anatomía
+Fisiología
+Inmunología
+Virología
+Entomología
+Ornitología
+Ictiología
+Herpetología
+Micología
+Mineralogía
+Vulcanología
+Sismología
+Cosmología
+Lingüística
+Robótica
+Nanotecnología
+Biotecnología
+Climatología
+Hidrología
+Edafología
+Glaciología
+Cristalografía
+Óptica
+Termodinámica
+Mecánica cuántica | Física cuántica
+Etología
+Embriología
+Citología
+Histología
+Parasitología
+Epidemiología
+Toxicología
+Agronomía
+Veterinaria
+Odontología
+Topografía
+Cartografía
+Criminalística
+Ciencias políticas | Ciencia política
+Química orgánica
+Física nuclear
+Geofísica
+Primatología
+Mastozoología
+Limnología
+Espeleología
+Petrología
+Metalurgia
+Biofísica
+Bioinformática
+Astrobiología
+Ciencia de datos
+~ Astrología, Alquimia, Brujería
+
+? musculos | Nombrá un músculo | total=86
+Bíceps
+Tríceps
+Cuádriceps
+Abdominales | Abdominal, Recto abdominal
+Pectoral | Pectorales
+Glúteo | Glúteos, Glúteo mayor
+Gemelos | Gemelo, Gastrocnemio, Pantorrilla
+Deltoides
+Trapecio
+Dorsal | Dorsales, Dorsal ancho
+Corazón | Miocardio
+Diafragma
+Isquiotibiales | Femoral, Femorales
+Oblicuos | Oblicuo
+Lengua
+Sóleo
+Aductores | Aductor
+Abductores | Abductor
+Serrato
+Masetero
+Esternocleidomastoideo
+Sartorio
+Psoas
+Romboides
+Infraespinoso
+Supraespinoso
+Redondo mayor
+Redondo menor
+Braquial
+Braquiorradial
+Tibial anterior | Tibial
+Peroneo
+Recto femoral
+Vasto interno
+Vasto externo
+Bíceps femoral
+Semitendinoso
+Semimembranoso
+Piramidal
+Glúteo medio
+Orbicular de los labios
+Orbicular de los ojos
+Frontal
+Temporal
+Buccinador
+Cigomático
+Platisma
+Esplenio
+Erectores de la columna | Lumbares, Lumbar
+Intercostales
+Transverso abdominal | Transverso
+Flexores
+Extensores
+Esfínter
+Escalenos
+Elevador de la escápula
+Pectoral menor
+Coracobraquial
+Pronador
+Supinador
+Tensor de la fascia lata
+Grácil
+Poplíteo
+Manguito rotador
+Músculo liso
+Cardíaco
+Glúteo menor
+~ Hueso, Tendón, Ligamento, Fémur
+
+? gases | Nombrá un gas | total=88
+Oxígeno
+Dióxido de carbono | CO2, Anhídrido carbónico
+Nitrógeno
+Hidrógeno
+Helio
+Metano
+Ozono
+Vapor de agua | Vapor
+Neón
+Argón
+Monóxido de carbono | CO, Monóxido
+Cloro
+Amoníaco
+Propano
+Butano
+Gas natural
+Kriptón | Criptón
+Xenón
+Radón
+Flúor
+Óxido nitroso | Gas hilarante
+Dióxido de azufre
+Ácido sulfhídrico | Sulfuro de hidrógeno
+Etano
+Acetileno
+Etileno
+Freón | CFC
+Gas mostaza
+Gas lacrimógeno
+Sarín | Gas sarín
+Cianuro de hidrógeno | Ácido cianhídrico
+Fosgeno
+Biogás
+Supergás | Gas licuado, GLP
+Óxido nítrico
+Dióxido de nitrógeno
+Hexafluoruro de azufre
+Cloruro de hidrógeno
+Aire
+Propileno
+Fluoruro de hidrógeno
+Deuterio
+Isobutano
+Dimetiléter
+Cloruro de vinilo
+Arsina
+Fosfina
+Silano
+Diborano
+~ Agua, Petróleo, Nafta, Gasoil, Humo
+
+? enfermedades | Nombrá una enfermedad | total=90
+Gripe | Influenza
+Covid | Coronavirus, Covid-19, Covid 19
+Cáncer
+Diabetes
+Sarampión
+Varicela
+Paperas
+Rubéola
+Hepatitis
+Tuberculosis
+Sida | VIH
+Neumonía | Pulmonía
+Bronquitis
+Asma
+Malaria | Paludismo
+Dengue
+Zika
+Chikungunya
+Ébola
+Rabia
+Tétanos
+Polio | Poliomielitis
+Viruela
+Cólera
+Lepra
+Peste | Peste bubónica, Peste negra
+Fiebre amarilla
+Alzheimer
+Parkinson
+Hipertensión
+Artritis
+Artrosis
+Osteoporosis
+Anemia
+Leucemia
+Migraña
+Epilepsia
+Otitis
+Conjuntivitis
+Angina | Amigdalitis
+Faringitis
+Sinusitis
+Gastritis
+Úlcera
+Apendicitis
+Cirrosis
+Celiaquía
+Escarlatina
+Tos convulsa | Tos ferina
+Difteria
+Mononucleosis
+Herpes
+Sífilis
+Gonorrea
+Clamidia
+VPH | HPV, Virus del papiloma humano
+Meningitis
+Encefalitis
+Lupus
+Esclerosis múltiple
+ELA | Esclerosis lateral amiotrófica
+Psoriasis
+Dermatitis
+Acné
+Hipotiroidismo
+Hipertiroidismo
+Gota
+Cálculos renales | Piedras en el riñón
+Infarto
+ACV | Accidente cerebrovascular
+Arritmia
+Insuficiencia renal
+Fibrosis quística
+Hemofilia
+Distrofia muscular
+Escorbuto
+Raquitismo
+Chagas | Mal de Chagas
+Leishmaniasis
+Hantavirus
+Brucelosis
+Toxoplasmosis
+Triquinosis
+Salmonelosis
+Botulismo
+Listeriosis
+Mpox | Viruela del mono, Viruela símica
+Gripe aviar
+Bocio
+Depresión
+Esquizofrenia
+Sarna
+Pediculosis | Piojos
+Resfrío | Resfriado
+Pie de atleta
+Gastroenteritis
+Cistitis
+Colitis
+Hemorroides
+Varices
+Glaucoma
+Cataratas
+~ Fiebre, Tos, Dolor de cabeza, Estrés, Vacuna
+
+? clima | Nombrá un fenómeno del tiempo o del clima | total=88
+Lluvia
+Nieve
+Granizo | Granizada
+Tormenta
+Viento
+Niebla
+Rayo
+Trueno
+Relámpago
+Huracán
+Tornado
+Ciclón
+Tifón
+Arcoíris | Arco iris
+Helada
+Rocío
+Llovizna
+Neblina
+Ola de calor
+Sequía
+Inundación
+Ciclón extratropical
+Pampero
+Sudestada
+Ventisca
+Escarcha
+Aguanieve
+Monzón
+Tormenta eléctrica
+Tormenta de arena
+Calima
+Bruma
+Aurora boreal
+Aurora austral
+El Niño
+La Niña
+Frente frío
+Ciclogénesis
+Tromba marina | Tromba
+Manga de agua
+Remolino
+Ráfaga
+Brisa
+Vendaval
+Temporal
+Chaparrón
+Diluvio
+Nube | Nubes
+Cumulonimbus
+Lluvia ácida
+Halo
+Tormenta tropical
+Anticiclón
+Baja presión
+Zonda
+Viento blanco
+Rayo globular
+Fuego de San Telmo
+Veranillo de San Juan
+Ola de frío
+Microrráfaga
+Tormenta de nieve
+Garúa
+Sereno
+Calor
+Frío
+Humedad
+Sol
+Nublado
+Corriente en chorro
+Inversión térmica
+Gota fría
+Galerna
+Siroco
+Mistral
+Föhn
+~ Terremoto, Volcán, Tsunami, Maremoto, Eclipse
