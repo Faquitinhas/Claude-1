@@ -1,7 +1,9 @@
 -- ─────────────────────────────────────────────────────────────────────────────
 --  Lo Raro — esquema de base de datos (PostgreSQL / Supabase)
 --  Es idempotente: se puede correr más de una vez sin romper nada.
---  Correlo en Supabase → SQL Editor, o con `npm run db:migrate`.
+--  La app lo aplica sola la primera vez que se conecta (si falta alguna tabla).
+--  También lo podés correr a mano: SQL Editor de tu base, o `npm run db:migrate`.
+--  Si lo cambiás, cambiá también src/server/store/schema.ts (un test los compara).
 -- ─────────────────────────────────────────────────────────────────────────────
 
 -- Una partida por jugador y por día (fecha de Montevideo).

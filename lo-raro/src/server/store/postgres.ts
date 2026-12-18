@@ -12,6 +12,7 @@ import type {
   ScoreSummary,
   Store,
 } from './types';
+import { SCHEMA_SQL, SCHEMA_TABLES } from './schema';
 
 type Sql = postgres.Sql;
 
@@ -69,7 +70,27 @@ function toAnswer(r: AnswerDb): AnswerRow {
   };
 }
 
-export function createSql(url: string): Sql {
+/**
+ * Parámetros de la URL que son del cliente (libpq, Prisma, Supabase) y no del
+ * servidor. postgres.js le manda a Postgres todo lo que no conoce, y Postgres
+ * corta la conexión con «unrecognized configuration parameter». Las URLs que
+ * inyectan Neon y Supabase en Vercel traen algunos (channel_binding, supa).
+ */
+const CLIENT_ONLY_PARAMS = ['channel_binding', 'supa', 'pgbouncer', 'connection_limit', 'pool_timeout', 'schema'];
+
+export function cleanDatabaseUrl(url: string): string {
+  if (!url.includes('?')) return url;
+  try {
+    const u = new URL(url);
+    for (const p of CLIENT_ONLY_PARAMS) u.searchParams.delete(p);
+    return u.toString();
+  } catch {
+    return url; // formatos raros (varios hosts, socket): que los lea postgres.js tal cual
+  }
+}
+
+export function createSql(rawUrl: string): Sql {
+  const url = cleanDatabaseUrl(rawUrl);
   const isLocal = /@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url) || url.includes('host=/');
   const hasSslMode = /[?&]sslmode=/.test(url);
   return postgres(url, {
@@ -81,6 +102,31 @@ export function createSql(url: string): Sql {
     ssl: hasSslMode ? undefined : isLocal ? false : 'require',
     onnotice: () => {},
   });
+}
+
+/** Clave del candado que evita que dos instancias apliquen el esquema a la vez. */
+const SCHEMA_LOCK_KEY = 7_248_617_320;
+
+/** Aplica db/schema.sql (es idempotente), con candado y en una transacción. */
+export async function applySchema(sql: Sql): Promise<void> {
+  await sql.begin(async (tx) => {
+    await tx.unsafe(`select pg_advisory_xact_lock(${SCHEMA_LOCK_KEY})`);
+    await tx.unsafe(SCHEMA_SQL);
+  });
+}
+
+/**
+ * Crea las tablas si falta alguna; si ya están todas no toca nada (así no se
+ * piden candados en cada arranque). Devuelve true si aplicó el esquema.
+ */
+export async function ensureSchema(sql: Sql): Promise<boolean> {
+  const names = SCHEMA_TABLES.map((t) => `('${t}')`).join(', ');
+  const [row] = await sql.unsafe<{ missing: number }[]>(
+    `select count(*)::int as missing from (values ${names}) as t(name) where to_regclass(t.name) is null`,
+  );
+  if (!row || row.missing === 0) return false;
+  await applySchema(sql);
+  return true;
 }
 
 export class PostgresStore implements Store {

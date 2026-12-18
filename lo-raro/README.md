@@ -16,7 +16,7 @@ Cada punto son 10 metros. El máximo es 700 puntos: 7.000 metros, el centro de l
 ## Índice
 
 1. [Correrlo en tu compu](#1-correrlo-en-tu-compu)
-2. [Base de datos: Supabase paso a paso](#2-base-de-datos-supabase-paso-a-paso)
+2. [Base de datos: Neon o Supabase](#2-base-de-datos-neon-o-supabase)
 3. [Variables de entorno](#3-variables-de-entorno)
 4. [Publicarlo en Vercel](#4-publicarlo-en-vercel)
 5. [Cómo se calcula la rareza (umbrales)](#5-cómo-se-calcula-la-rareza-umbrales)
@@ -68,32 +68,45 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/loraro_test npm te
 
 ---
 
-## 2. Base de datos: Supabase paso a paso
+## 2. Base de datos: Neon o Supabase
 
-Elegí **Supabase** (Postgres administrado). Tiene un plan gratis que alcanza de sobra para arrancar, servidores en São
-Paulo (cerca de Uruguay) y un *pooler* de conexiones pensado para funciones serverless como las de Vercel. El juego
-usa Postgres "pelado" con el driver [`postgres`](https://github.com/porsager/postgres), así que funciona con cualquier
-Postgres. No dependés de nada propio de Supabase.
+El juego usa Postgres "pelado" con el driver [`postgres`](https://github.com/porsager/postgres), así que anda con
+cualquier Postgres. **Las tablas se crean solas**: la primera vez que el servidor se conecta, se fija si están y, si
+falta alguna, aplica [`db/schema.sql`](db/schema.sql) (con un candado, para que dos instancias no lo hagan a la vez).
+No hace falta correr SQL a mano.
+
+La app lee la conexión de `DATABASE_URL` y, si no está, de `POSTGRES_URL`. Así funciona directo con lo que inyectan
+las integraciones de Vercel.
+
+### Opción A (la más corta): Neon desde Vercel
+
+1. En el proyecto de Vercel andá a **Storage → Create Database → Neon** (Serverless Postgres).
+2. Región: **São Paulo (gru1)** si aparece; si no, la más cercana. Plan gratis.
+3. Conectala al proyecto marcando **Production** y **Preview**. Vercel carga solo `DATABASE_URL` (y otras más).
+4. **Redeploy** del último deploy para que tome la variable. Listo.
+
+### Opción B: Supabase
 
 1. **Creá el proyecto.** Entrá a <https://supabase.com>, creá una cuenta y tocá **New project**.
    - *Region*: **South America (São Paulo)**.
-   - *Database password*: generá una y **guardala**, la vas a necesitar en el paso 3.
-2. **Creá las tablas.** En el menú de la izquierda andá a **SQL Editor → New query**, pegá todo el contenido de
-   [`db/schema.sql`](db/schema.sql) y tocá **Run**. Tiene que decir *Success. No rows returned*.
-   El script se puede correr más de una vez sin romper nada.
-   (Alternativa por consola: `DATABASE_URL=... npm run db:migrate`.)
-3. **Copiá la cadena de conexión.** Arriba de todo tocá **Connect**, elegí **Transaction pooler** y copiá la URI.
+   - *Database password*: generá una y **guardala**, la vas a necesitar en el paso 2.
+2. **Copiá la cadena de conexión.** Arriba de todo tocá **Connect**, elegí **Transaction pooler** y copiá la URI.
    Es algo así:
    ```
    postgresql://postgres.abcdefghijk:[YOUR-PASSWORD]@aws-0-sa-east-1.pooler.supabase.com:6543/postgres
    ```
    Cambiá `[YOUR-PASSWORD]` por la contraseña del paso 1. Fijate que el puerto sea **6543** (el del pooler en modo
    transacción, el indicado para Vercel).
-4. **Usala como `DATABASE_URL`** en Vercel (ver la sección 4) o en tu `.env.local` si querés usar Supabase en local.
+3. **Usala como `DATABASE_URL`** en Vercel (ver la sección 4) o en tu `.env.local` si querés usar Supabase en local.
+   (También sirve la integración de Supabase del Marketplace de Vercel: carga `POSTGRES_URL`, que la app toma sola.)
 
 Sobre la seguridad: las tablas tienen **Row Level Security activado y sin políticas**. La API pública de Supabase (la
 *anon key*) no puede leer ni escribir nada. Solo entra el servidor del juego, con la conexión directa.
 **No hace falta usar ninguna API key de Supabase.**
+
+**Crear las tablas a mano (opcional).** Si preferís no darle ese permiso a la app, poné `DATABASE_AUTO_SCHEMA=0` y
+corré el esquema vos: pegá [`db/schema.sql`](db/schema.sql) en el SQL Editor de tu base, o
+`DATABASE_URL=... npm run db:migrate`. Se puede correr más de una vez sin romper nada.
 
 ---
 
@@ -103,11 +116,12 @@ Hay un ejemplo en [`.env.example`](.env.example).
 
 | Variable | ¿Obligatoria? | Para qué |
 | --- | --- | --- |
-| `DATABASE_URL` | Sí, en producción | Conexión a Postgres (Supabase, pooler puerto 6543). |
+| `DATABASE_URL` | Sí, en producción | Conexión a Postgres (Neon, o Supabase con el pooler en el puerto 6543). Si no está, se usa `POSTGRES_URL`. Los parámetros que Postgres no entiende (`channel_binding`, `supa`, …) se sacan solos. |
 | `APP_SECRET` | Sí, en producción | Firma el id anónimo del jugador y la sesión del admin, y hashea las IPs. Mínimo 16 caracteres al azar: `openssl rand -base64 32`. **Si la cambiás, todos los jugadores pasan a ser jugadores nuevos.** |
 | `ADMIN_PASSWORD` | No | Contraseña de `/admin` (mínimo 8 caracteres). Sin ella, el panel está apagado. |
 | `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública, por ejemplo `https://lo-raro.vercel.app`. Sale en el texto para compartir y en las imágenes para redes. |
 | `DATABASE_POOL_MAX` | No | Conexiones por instancia (por defecto 5). |
+| `DATABASE_AUTO_SCHEMA` | No | `0` apaga la creación automática de tablas (ver la sección 2). |
 | `ALLOW_MEMORY_STORE` | No | Solo para pruebas: `1` deja correr el build de producción sin base (con memoria). **No usar en Vercel.** |
 
 ---
@@ -119,12 +133,14 @@ Hay un ejemplo en [`.env.example`](.env.example).
 3. En la configuración del proyecto:
    - **Root Directory**: `lo-raro` (importante: en la raíz del repo hay otra app).
    - **Framework Preset**: Next.js (lo detecta solo). Build y output quedan por defecto.
-4. En **Environment Variables** cargá `DATABASE_URL`, `APP_SECRET`, `ADMIN_PASSWORD` y `NEXT_PUBLIC_SITE_URL`
-   (ver la sección 3).
+4. En **Environment Variables** cargá `APP_SECRET`, `ADMIN_PASSWORD` y `NEXT_PUBLIC_SITE_URL` (ver la sección 3).
+   Si usás Supabase a mano, también `DATABASE_URL`.
 5. Tocá **Deploy**.
-6. Recomendado: en **Settings → Functions → Function Region** elegí **São Paulo (gru1)**, la misma zona que la base.
+6. **Conectá la base**: **Storage → Create Database → Neon** (sección 2, opción A) y después **Redeploy**. Hasta que
+   haya base, la página carga pero el juego responde «Se nos derrumbó un túnel».
+7. Recomendado: en **Settings → Functions → Function Region** elegí **São Paulo (gru1)**, la misma zona que la base.
    Cada respuesta va a tardar menos.
-7. Probalo: jugá una partida, entrá a `/admin` con tu contraseña y mirá que el calendario muestre la partida.
+8. Probalo: jugá una partida, entrá a `/admin` con tu contraseña y mirá que el calendario muestre la partida.
 
 **Fecha de lanzamiento.** El día de `RULES.launchDate` en `src/config.ts` es la *Excavación #1* y usa el set 1 del
 banco, que arranca con la pregunta de la mina. Cambiala al día en que lanzás de verdad.
@@ -319,7 +335,7 @@ lo-raro/
 ├── scripts/
 │   ├── bank-src/*.txt         Fuentes del banco de preguntas
 │   ├── build-bank.ts          Generador → src/data/bank/
-│   └── migrate.ts             Aplica db/schema.sql
+│   └── migrate.ts             Aplica db/schema.sql (opcional: la app lo hace sola)
 ├── src/
 │   ├── config.ts              ★ Nombre, reglas, niveles, umbrales, títulos, rate limits
 │   ├── app/
