@@ -13,7 +13,7 @@ export function formatMeters(m: number): string {
 /**
  * 0.0734 → "7,3 %", 0.31 → "31 %", 0.004 → "0,4 %".
  * Trunca (no redondea) para que el número mostrado nunca cruce el umbral del
- * nivel: 11,96 % se muestra "11,9 %" (Cobre) y no "12 %" (que sería Pedregullo).
+ * nivel: 11,96 % se muestra "11,9 %" (¡Algo brilla!) y no "12 %" (que sería Piedra nomás).
  */
 export function formatShare(share: number): string {
   const pct = share * 100;

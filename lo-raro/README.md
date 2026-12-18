@@ -139,16 +139,19 @@ La rareza de una respuesta es **el porcentaje de jugadores del día que dieron e
 
 | Nivel | La dio… | Puntos | Metros | Emoji al compartir |
 | --- | --- | ---: | ---: | :---: |
-| Barro | 25 % o más | 10 | 100 m | 🟫 |
-| Pedregullo | 12 % – 25 % | 15 | 150 m | ⬜ |
-| Cobre | 6 % – 12 % | 30 | 300 m | 🟧 |
-| Cuarzo | 3 % – 6 % | 60 | 600 m | 🟦 |
-| Oro | 1 % – 3 % | 85 | 850 m | 🟨 |
-| Amatista | menos de 1 % | 100 | 1.000 m | 🟪 |
+| Puro barro | 25 % o más | 10 | 100 m | 🟫 |
+| Piedra nomás | 12 % – 25 % | 15 | 150 m | ⬜ |
+| ¡Algo brilla! | 6 % – 12 % | 30 | 300 m | 🟧 |
+| ¡Cristal! | 3 % – 6 % | 60 | 600 m | 🟦 |
+| ¡Oro! | 1 % – 3 % | 85 | 850 m | 🟨 |
+| ¡Lo Raro! | menos de 1 % | 100 | 1.000 m | 🟪 |
 | Pozo seco | inválida, vacía o tarde | 0 | 0 m | ⬛ |
 
-Los intervalos incluyen el límite de abajo: con exactamente 12 % es Pedregullo y con 11,9 % es Cobre. En pantalla los
-porcentajes se **truncan**, así nunca se muestra un número que parezca de otro nivel.
+Los nombres son lo que grita el capataz cuando ve lo que sacaste. El último lleva el nombre del juego: si cambiás
+`GAME.name`, cambia solo.
+
+Los intervalos incluyen el límite de abajo: con exactamente 12 % es Piedra nomás y con 11,9 % es ¡Algo brilla!. En
+pantalla los porcentajes se **truncan**, así nunca se muestra un número que parezca de otro nivel.
 
 **Arranque en frío.** Con pocos jugadores, contar no sirve: el primero del día tendría siempre "100 %". Por eso cada
 respuesta del banco trae una **popularidad estimada** (`pop`, de 0 a 100) que se mezcla con los datos reales:
@@ -161,8 +164,26 @@ rareza = (veces_que_la_dieron + K × pop/100) / (jugadores + K)        K = 25
 - Con 0 jugadores manda la estimación. Con 25 jugadores pesan igual. Con 250, los datos reales pesan más del 90 %.
 - **El puntaje queda fijo al responder.** Aunque más tarde mucha gente diga lo mismo, no te lo cambian.
 - En los resultados se ven las dos cosas: la rareza con la que se calculó tu puntaje y cuántos la dieron hasta ahora.
+- Mientras jugaron menos de K personas, el juego lo dice: «Rareza estimada: todavía jugó poca gente hoy».
 
-Todo esto (umbrales, puntos, K, metros por punto) se configura en [`src/config.ts`](src/config.ts).
+**Nivel de arranque.** Así, antes de que juegue nadie, cada respuesta ya tiene un nivel. Sale de su puesto en la lista
+(las listas van de la más común a la más rara), con una escalera fija:
+
+| Puesto | Arranca en | Popularidad estimada |
+| --- | --- | --- |
+| 1.º | Puro barro | 30 % |
+| 2.º | Piedra nomás | 16 % |
+| 3.º y 4.º | ¡Algo brilla! | 9,5 % y 7 % |
+| 5.º al 7.º | ¡Cristal! | 5 %, 4 % y 3,2 % |
+| 8.º al 12.º | ¡Oro! | 2,5 % a 1,05 % |
+| 13.º en adelante | ¡Lo Raro! | menos de 1 % |
+
+Para preguntas donde ninguna respuesta se lleva todo (colores, útiles, cosas del baño) hay una escalera `plana`, en la
+que los tres primeros arrancan en Piedra nomás, y una `dispersa` para las de «cualquier cosa sirve» (un número del 1
+al 100), donde nadie pasa del 10 %. Cualquier respuesta se puede fijar a mano con un número o un nivel (ver la
+sección 7). Si la escalera no entra en el `total` de la pregunta, se achica pareja.
+
+Todo esto (umbrales, puntos, K, escaleras, metros por punto) se configura en [`src/config.ts`](src/config.ts).
 
 ---
 
@@ -184,9 +205,21 @@ nombres en otro idioma). Lo que escribe el jugador se compara así (ver [`src/li
    - los números tienen que coincidir («Apolo 13» no es «Apolo 11»);
    - cada pregunta puede tener **señuelos**: respuestas inválidas muy parecidas a una válida que nunca se aceptan
      (por ejemplo «Austria» en una pregunta donde vale «Australia»).
+5. **Cualquier cosa no cuenta.** Lo que no está en la lista vale 0, y la tolerancia es para errores de tipeo, no para
+   cambiar de palabra (ver [`src/lib/known-words.ts`](src/lib/known-words.ts)):
+   - una **palabra real distinta** no se «corrige» hacia una respuesta: «perro» no es «Cerro» mal escrito, «tierra»
+     no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~15.000 respuestas
+     del banco o en una lista de palabras comunes, muletillas y nombres. Sí se aceptan el plural o singular
+     («tijeras» → Tijera) y la letra doble («pero» → Perro);
+   - si una palabra de la respuesta coincide tal cual, el error en la otra se perdona («puerro vallarta» → Puerto
+     Vallarta);
+   - partir en más palabras no es un error de tipeo («me rindo» no es «Merino»);
+   - los alias que son pura palabra de relleno («la», «un») no valen solos.
 
 Los tests de [`tests/bank.test.ts`](tests/bank.test.ts) comprueban, para las 210 preguntas, que cada respuesta y cada
-alias se reconocen como sí mismos y que ningún señuelo se acepta.
+alias se reconocen como sí mismos, que ningún señuelo se acepta, que el texto sin sentido («asdf», «no sé», «jajaja»,
+«cualquier cosa») no vale en ninguna, que ninguna palabra real se «corrige» hacia otra respuesta y que más del 98,5 %
+de los errores de tipeo comunes se siguen aceptando.
 
 ---
 
@@ -196,8 +229,8 @@ alias se reconocen como sí mismos y que ningún señuelo se acepta.
 - 11 categorías: Geografía, Uruguay, Deportes, Música, Cine y TV, Comida, Naturaleza, Ciencia, Historia, Cultura y
   Cosas. Nunca se repite categoría en un mismo día.
 - **El banco se repite en ciclo**: el día 31 vuelve el set 1. Los días cargados desde el admin tienen prioridad.
-- Las popularidades (`pop`) son **estimaciones** hechas a partir del orden de las respuestas, de la más común a la más
-  rara. Con jugadores reales se van corrigiendo solas (ver la sección 5).
+- Las popularidades (`pop`), y con ellas el nivel de arranque, son **estimaciones** que salen del orden de las
+  respuestas, de la más común a la más rara. Con jugadores reales se van corrigiendo solas (ver la sección 5).
 
 Los JSON que usa el juego están en `src/data/bank/set-XX.json` y se generan desde fuentes en texto plano, más fáciles
 de editar, en [`scripts/bank-src/`](scripts/bank-src):
@@ -208,11 +241,12 @@ de editar, en [`scripts/bank-src/`](scripts/bank-src):
 Egipto                                          ← una respuesta por línea, de la MÁS COMÚN a la MÁS RARA
 Sudáfrica | Sudafrica, RSA                      ← alias separados por coma
 Nigeria =9                                      ← "=9" fija la popularidad estimada en 9 %
+Marruecos =piedra                               ← o fija el nivel de arranque (barro, piedra, brilla, cristal, oro, raro)
 ~ Australia, Austria                            ← señuelos
 ```
 
-Opciones de cada pregunta: `total=` (porcentaje esperado de respuestas válidas; por defecto 88), `s=` (qué tan
-concentradas están las respuestas en las primeras; por defecto 1,25), `day=` (fija la pregunta en ese día), y
+Opciones de cada pregunta: `total=` (porcentaje esperado de respuestas válidas; por defecto 88), `arranque=` (la
+escalera de arranque: `normal`, `plana` o `dispersa`; ver la sección 5), `day=` (fija la pregunta en ese día), y
 `strip=` / `prefix=` (agregan alias quitando o agregando prefijos como «Río», «Playa» o «Queso»).
 
 Después de editar, corré `npm run bank:build`. El generador avisa si dos respuestas chocan, si falta alguna o si una
@@ -247,8 +281,10 @@ En `/admin`, con la contraseña de `ADMIN_PASSWORD`:
 - **Calendario**: la última semana y los próximos 30 días, con el origen de las preguntas (banco o personalizado) y
   cuántos jugaron.
 - **Editor**: cargás las 7 preguntas de un día. Va una respuesta por línea, con el formato
-  `Texto | alias, alias | popularidad`. Si dejás la popularidad vacía, se estima por el orden. Podés partir de un set
-  del banco, importar o exportar JSON y volver al banco. Pide mínimo 10 respuestas por pregunta (se recomiendan 30 o más).
+  `Texto | alias, alias | popularidad`. La popularidad puede ser un número o un nivel (`piedra`, `oro`…); si la dejás
+  vacía, sale del puesto con la escalera de arranque. Debajo de cada pregunta se ve con qué nivel arranca cada
+  respuesta. Podés partir de un set del banco, importar o exportar JSON y volver al banco. Pide mínimo 10 respuestas
+  por pregunta (se recomiendan 30 o más).
 - **Estadísticas**: las respuestas más dadas y las **rechazadas** más comunes, para descubrir respuestas correctas que
   faltaban en la lista.
 

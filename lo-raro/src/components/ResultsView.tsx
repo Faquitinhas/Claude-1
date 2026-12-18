@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { GAME, MAX_DEPTH, MAX_SCORE } from '@/config';
+import { GAME, MAX_DEPTH, MAX_SCORE, RARITY } from '@/config';
 import type { DaySummary, ResultItem } from '@/lib/api-types';
 import { categoryEmoji } from '@/lib/categories';
 import { formatInt, formatShare } from '@/lib/format';
@@ -121,7 +121,8 @@ export function ResultsView({
 
 function ResultCard({ item }: { item: ResultItem }) {
   const info = levelById(item.level);
-  const fewPlayers = item.players < 20;
+  // Con menos de K jugadores, la rareza sale más de la estimación previa que de los datos.
+  const fewPlayers = item.players < RARITY.priorWeight;
   let answerLine: ReactNode;
   if (item.valid && item.answerText) {
     const differs = normalize(item.raw) !== normalize(item.answerText);
@@ -162,13 +163,12 @@ function ResultCard({ item }: { item: ResultItem }) {
       <dl className="mt-3 space-y-1.5 text-sm text-dust">
         {item.valid && (
           <div>
-            <dt className="inline">Rareza al cavar: </dt>
+            <dt className="inline">Rareza al cavar{fewPlayers ? ' (estimada)' : ''}: </dt>
             <dd className="inline text-bone">{item.share !== null ? formatShare(item.share) : '—'}</dd>
             {item.shareNow !== null && (
               <span>
                 {' '}
                 · hoy la dieron {formatInt(item.sameCount)} de {formatInt(item.players)}
-                {fewPlayers && ' (todavía somos pocos: pesa la estimación)'}
               </span>
             )}
           </div>

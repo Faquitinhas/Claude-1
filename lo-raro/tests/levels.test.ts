@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEVELS, MAX_DEPTH, MAX_SCORE, RARITY } from '@/config';
+import { GAME, LEVELS, MAX_DEPTH, MAX_SCORE, RARITY } from '@/config';
 import { blendedShare, depthTitle, levelById, levelForShare, pointsToMeters } from '@/lib/levels';
 
 describe('configuración de niveles', () => {
@@ -21,33 +21,46 @@ describe('configuración de niveles', () => {
   });
 });
 
+describe('nombres de los niveles', () => {
+  it('son los gritos del capataz y el último se llama como el juego', () => {
+    expect(LEVELS.map((l) => l.name)).toEqual([
+      'Puro barro',
+      'Piedra nomás',
+      '¡Algo brilla!',
+      '¡Cristal!',
+      '¡Oro!',
+      `¡${GAME.name}!`,
+    ]);
+  });
+});
+
 describe('levelForShare', () => {
-  const name = (share: number) => levelForShare(share).name;
+  const name = (share: number) => levelForShare(share).key;
 
   it('asigna cada rango a su nivel', () => {
-    expect(name(0.6)).toBe('Barro');
-    expect(name(0.18)).toBe('Pedregullo');
-    expect(name(0.08)).toBe('Cobre');
-    expect(name(0.04)).toBe('Cuarzo');
-    expect(name(0.015)).toBe('Oro');
-    expect(name(0.004)).toBe('Amatista');
-    expect(name(0)).toBe('Amatista');
+    expect(name(0.6)).toBe('barro');
+    expect(name(0.18)).toBe('piedra');
+    expect(name(0.08)).toBe('brilla');
+    expect(name(0.04)).toBe('cristal');
+    expect(name(0.015)).toBe('oro');
+    expect(name(0.004)).toBe('raro');
+    expect(name(0)).toBe('raro');
   });
 
   it('respeta los bordes (intervalos cerrados abajo)', () => {
-    expect(name(0.25)).toBe('Barro');
-    expect(name(0.2499)).toBe('Pedregullo');
-    expect(name(0.12)).toBe('Pedregullo');
-    expect(name(0.1199)).toBe('Cobre');
-    expect(name(0.06)).toBe('Cobre');
-    expect(name(0.03)).toBe('Cuarzo');
-    expect(name(0.01)).toBe('Oro');
-    expect(name(0.0099)).toBe('Amatista');
+    expect(name(0.25)).toBe('barro');
+    expect(name(0.2499)).toBe('piedra');
+    expect(name(0.12)).toBe('piedra');
+    expect(name(0.1199)).toBe('brilla');
+    expect(name(0.06)).toBe('brilla');
+    expect(name(0.03)).toBe('cristal');
+    expect(name(0.01)).toBe('oro');
+    expect(name(0.0099)).toBe('raro');
   });
 
   it('nivel 0 es pozo seco', () => {
     expect(levelById(0).points).toBe(0);
-    expect(levelById(6).name).toBe('Amatista');
+    expect(levelById(6).key).toBe('raro');
   });
 });
 
@@ -60,7 +73,7 @@ describe('blendedShare (arranque en frío)', () => {
   it('con muchos jugadores manda el dato real', () => {
     const s = blendedShare({ count: 10, players: 10_000, popPct: 30 });
     expect(s).toBeLessThan(0.002);
-    expect(levelForShare(s).name).toBe('Amatista');
+    expect(levelForShare(s).key).toBe('raro');
   });
 
   it('con K jugadores reales pesa mitad y mitad', () => {
@@ -74,12 +87,12 @@ describe('blendedShare (arranque en frío)', () => {
     let count = 0;
     const levels: string[] = [];
     for (let i = 0; i < 200; i++) {
-      levels.push(levelForShare(blendedShare({ count, players, popPct: 0.5 })).name);
+      levels.push(levelForShare(blendedShare({ count, players, popPct: 0.5 })).key);
       players++;
       count++;
     }
-    expect(levels[0]).toBe('Amatista');
-    expect(levels[199]).toBe('Barro');
+    expect(levels[0]).toBe('raro');
+    expect(levels[199]).toBe('barro');
   });
 
   it('acota valores raros', () => {

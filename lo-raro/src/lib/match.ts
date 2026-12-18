@@ -12,10 +12,17 @@
  *     igual de cerca de dos respuestas distintas (o de un "señuelo"), se rechaza.
  *     Así "nigera" no se convierte ni en Níger ni en Nigeria.
  *  3. Los números tienen que coincidir exactamente ("Toy Story 2" ≠ "Toy Story 3").
+ *  4. La tolerancia es para errores de tipeo, no para cambiar de palabra:
+ *       - una palabra real distinta no se "corrige": "perro" no es "Cerro" mal
+ *         escrito, "tierra" no es "Sierra" (ver known-words.ts). Sí se acepta
+ *         plural/singular ("tijeras" → Tijera) y la letra doble ("pero" → Perro).
+ *       - partir en más palabras tampoco: "me rindo" no es "Merino".
+ *     Y los alias de relleno ("LA", "Un") no valen solos.
  *
  * Los señuelos (`decoys`) son respuestas incorrectas conocidas que se parecen a
  * una válida (ej.: "Austria" en una pregunta donde solo vale "Australia").
  */
+import { isSameWordVariant, STOPWORDS } from './known-words';
 import { compact, normalize, stripArticle } from './normalize';
 
 export interface MatchableAnswer {
@@ -30,6 +37,7 @@ const AMBIGUOUS = '\u0000ambiguous';
 interface FuzzyEntry {
   owner: string; // answer id o DECOY
   key: string; // forma compacta
+  words: string[]; // la forma palabra por palabra
   digits: string;
   tolerance: number;
 }
@@ -37,6 +45,8 @@ interface FuzzyEntry {
 export interface CompiledQuestion {
   exact: Map<string, string>;
   fuzzy: FuzzyEntry[];
+  /** Palabras reales conocidas: no se corrigen hacia otra respuesta (ver known-words.ts). */
+  known?: ReadonlySet<string>;
 }
 
 export type MatchResult =
@@ -59,7 +69,11 @@ export function keysFor(text: string): string[] {
   return [...new Set([n, s, compact(n), compact(s)])];
 }
 
-export function compileQuestion(answers: MatchableAnswer[], decoys: string[] = []): CompiledQuestion {
+export function compileQuestion(
+  answers: MatchableAnswer[],
+  decoys: string[] = [],
+  known?: ReadonlySet<string>,
+): CompiledQuestion {
   const exact = new Map<string, string>();
   const fuzzy: FuzzyEntry[] = [];
   const seenFuzzy = new Set<string>();
@@ -91,35 +105,38 @@ export function compileQuestion(answers: MatchableAnswer[], decoys: string[] = [
     else if (owner !== DECOY) exact.set(key, AMBIGUOUS);
   };
 
-  const addFuzzy = (key: string, owner: string) => {
+  const addFuzzy = (form: string, owner: string) => {
+    const key = compact(form);
     const id = `${owner}|${key}`;
     if (seenFuzzy.has(id) || key.length < 3) return;
     seenFuzzy.add(id);
-    fuzzy.push({ owner, key, digits: digitsOf(key), tolerance: toleranceFor(key.length) });
+    fuzzy.push({ owner, key, words: form.split(' '), digits: digitsOf(key), tolerance: toleranceFor(key.length) });
   };
 
-  const register = (text: string, owner: string) => {
+  const register = (text: string, owner: string, isAlias = false) => {
     const n = normalize(text);
     if (!n) return;
+    // Un alias que es pura palabra de relleno ("LA", "Un") no vale solo.
+    if (isAlias && (STOPWORDS.has(n) || STOPWORDS.has(compact(n)))) return;
     // Forma completa y sin espacios: siempre.
     addExact(n, owner);
     addExact(compact(n), owner);
-    addFuzzy(compact(n), owner);
+    addFuzzy(n, owner);
     // Sin artículo: solo si no pisa otra cosa.
     const s = stripArticle(n);
     if (s !== n) {
       for (const k of [s, compact(s)]) addExact(k, owner, true);
-      addFuzzy(compact(s), owner);
+      addFuzzy(s, owner);
     }
   };
 
   for (const a of answers) {
     register(a.text, a.id);
-    for (const alias of a.aliases ?? []) register(alias, a.id);
+    for (const alias of a.aliases ?? []) register(alias, a.id, true);
   }
   for (const d of decoys) register(d, DECOY);
 
-  return { exact, fuzzy };
+  return { exact, fuzzy, known };
 }
 
 /**
@@ -166,6 +183,25 @@ export function osaDistance(a: string, b: string, max = Number.POSITIVE_INFINITY
   return prev[lb];
 }
 
+/**
+ * ¿Lo escrito puede ser un error de tipeo de esa forma? No, si:
+ *  - tiene más palabras ("me rindo" vs "merino"), o
+ *  - alguna palabra distinta es una palabra real conocida que no es una variante
+ *    de la que va en ese lugar ("perro" vs "cerro", "tierra" vs "sierra").
+ */
+function looksLikeTypo(inWords: string[], keyWords: string[], known?: ReadonlySet<string>): boolean {
+  if (inWords.length > keyWords.length) return false;
+  if (!known) return true;
+  if (inWords.length === keyWords.length) {
+    // Si alguna palabra coincide tal cual, el resto es un error de tipeo dentro de
+    // la misma respuesta ("puerro vallarta" → Puerto Vallarta).
+    if (inWords.length > 1 && inWords.some((w, i) => w === keyWords[i])) return true;
+    return inWords.every((w, i) => w === keyWords[i] || !known.has(w) || isSameWordVariant(w, keyWords[i]));
+  }
+  // Juntó palabras ("cerrolargo"): vale mientras no sea, entera, otra palabra real.
+  return !(inWords.length === 1 && known.has(inWords[0]));
+}
+
 export function matchAnswer(compiled: CompiledQuestion, raw: string): MatchResult {
   const n = normalize((raw ?? '').slice(0, 120));
   if (!n) return { ok: false, reason: 'empty' };
@@ -180,17 +216,20 @@ export function matchAnswer(compiled: CompiledQuestion, raw: string): MatchResul
   }
 
   // 2) Aproximada
-  const inputs = [...new Set([compact(n), compact(stripArticle(n))])].filter((s) => s.length >= 4);
+  const inputs = [...new Set([n, stripArticle(n)])]
+    .map((spaced) => ({ key: compact(spaced), words: spaced.split(' ') }))
+    .filter((x) => x.key.length >= 4);
   if (inputs.length === 0) return { ok: false, reason: 'nomatch' };
 
   const MAX = 2;
   const bestByOwner = new Map<string, { d: number; ok: boolean }>();
   for (const input of inputs) {
-    const inputDigits = digitsOf(input);
+    const inputDigits = digitsOf(input.key);
     for (const e of compiled.fuzzy) {
       if (e.digits !== inputDigits) continue;
-      const d = osaDistance(input, e.key, MAX);
+      const d = osaDistance(input.key, e.key, MAX);
       if (d > MAX) continue;
+      if (d > 0 && !looksLikeTypo(input.words, e.words, compiled.known)) continue;
       const accepted = d <= e.tolerance;
       const prev = bestByOwner.get(e.owner);
       if (!prev || d < prev.d || (d === prev.d && accepted && !prev.ok)) {

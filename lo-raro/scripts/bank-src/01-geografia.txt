@@ -1013,7 +1013,7 @@ Vichy
 
 ? ciudades-eeuu | Nombrá una ciudad de Estados Unidos | total=90
 Nueva York | New York, NY
-Los Ángeles | LA
+Los Ángeles
 Miami
 Las Vegas
 Chicago

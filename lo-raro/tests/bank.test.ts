@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { RULES } from '@/config';
 import { BANK } from '@/data/bank';
 import { validateDaySet } from '@/lib/bank-types';
+import { buildKnownWords } from '@/lib/known-words';
 import { compileQuestion, matchAnswer } from '@/lib/match';
+import { normalize } from '@/lib/normalize';
+
+const QUESTIONS = BANK.flatMap((s) => s.questions);
+const KNOWN = buildKnownWords(QUESTIONS);
+const COMPILED = new Map(QUESTIONS.map((q) => [q.id, compileQuestion(q.answers, q.decoys ?? [], KNOWN)]));
 
 describe('banco de preguntas', () => {
   it('tiene 30 días de 7 preguntas', () => {
@@ -37,7 +43,7 @@ describe('banco de preguntas', () => {
     const problems: string[] = [];
     for (const set of BANK) {
       for (const q of set.questions) {
-        const compiled = compileQuestion(q.answers, q.decoys ?? []);
+        const compiled = COMPILED.get(q.id)!;
         for (const a of q.answers) {
           for (const form of [a.text, ...(a.aliases ?? [])]) {
             const r = matchAnswer(compiled, form);
@@ -66,4 +72,68 @@ describe('banco de preguntas', () => {
       }
     }
   });
+
+  it('el texto sin sentido no vale en ninguna pregunta', () => {
+    const garbage = [
+      'asdf', 'asdasd', 'qwerty', 'zxcvb', 'ñlkj', 'aaaa', 'aaaaaaa', 'xxxx', 'xd', 'jaja', 'jajaja', 'jeje',
+      'no se', 'nose', 'ni idea', 'cualquier cosa', 'cualquiera', 'ninguno', 'nadie', 'algo', 'todos', 'todas',
+      'otro', 'otra', 'no me acuerdo', 'me rindo', 'paso de largo', 'hola', 'chau', 'dale', 'prueba', 'test',
+      'fulano', 'bla bla', 'sdfgsdfg', 'la', 'el', 'un', 'de', 'que', '...', '???', '-',
+    ];
+    const accepted: string[] = [];
+    for (const q of QUESTIONS) {
+      const c = COMPILED.get(q.id)!;
+      for (const g of garbage) {
+        const r = matchAnswer(c, g);
+        if (r.ok) accepted.push(`${q.id}: «${g}» → ${r.answerId}`);
+      }
+    }
+    expect(accepted).toEqual([]);
+  });
+
+  it('una palabra real distinta nunca se "corrige" a una respuesta (solo vale si está tal cual)', () => {
+    const realWords = ['perro', 'tierra', 'maria', 'agua', 'brasil', 'argentina', 'silla', 'mundo', 'pais', 'nada', 'mesa', 'casa'];
+    const fuzzy: string[] = [];
+    for (const q of QUESTIONS) {
+      const c = COMPILED.get(q.id)!;
+      for (const w of realWords) {
+        const r = matchAnswer(c, w);
+        if (r.ok && r.kind === 'fuzzy') fuzzy.push(`${q.id}: «${w}» → ${r.answerId}`);
+      }
+    }
+    expect(fuzzy).toEqual([]);
+  });
+
+  it('los errores de tipeo comunes se siguen aceptando (≥ 98,5 %)', () => {
+    // Un error por respuesta, determinístico: falta una letra, sobra una, dos cambiadas o tecla vecina.
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const neighbor: Record<string, string> = { a: 's', e: 'r', i: 'o', o: 'i', u: 'y', r: 't', n: 'm', s: 'a', l: 'k', t: 'r', c: 'v', d: 's', m: 'n', p: 'o' };
+    const typo = (w: string) => {
+      const i = 1 + Math.floor(rand() * (w.length - 2));
+      switch (Math.floor(rand() * 4)) {
+        case 0: return w.slice(0, i) + w.slice(i + 1);
+        case 1: return w.slice(0, i) + (neighbor[w[i]] ?? 'e') + w.slice(i + 1);
+        case 2: return w.slice(0, i - 1) + w[i] + w[i - 1] + w.slice(i + 1);
+        default: return w.slice(0, i) + w[i] + w.slice(i);
+      }
+    };
+    let total = 0;
+    let ok = 0;
+    for (const q of QUESTIONS) {
+      const c = COMPILED.get(q.id)!;
+      for (const a of q.answers) {
+        const n = normalize(a.text);
+        if (n.replace(/ /g, '').length < 5 || /\d/.test(n)) continue;
+        const t = typo(n);
+        if (t === n) continue;
+        total++;
+        const r = matchAnswer(c, t);
+        if (r.ok && r.answerId === a.id) ok++;
+      }
+    }
+    expect(total).toBeGreaterThan(10_000);
+    expect(ok / total).toBeGreaterThanOrEqual(0.985);
+  });
 });
+

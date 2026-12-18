@@ -19,7 +19,7 @@ export function levelById(id: number): LevelInfo {
 
 /**
  * Nivel para una proporción de jugadores (0–1) que dio la respuesta.
- * Ej.: 0.25 → Barro, 0.0999 → Cobre, 0.004 → Amatista.
+ * Ej.: 0.25 → Puro barro, 0.0999 → ¡Algo brilla!, 0.004 → ¡Lo Raro!.
  */
 export function levelForShare(share: number): LevelInfo {
   const pct = Math.max(0, share) * 100;

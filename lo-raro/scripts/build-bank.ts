@@ -13,22 +13,28 @@
  *   Egipto                               ← respuestas, de la MÁS COMÚN a la MÁS RARA
  *   Sudáfrica | Sudafrica, RSA           ← alias separados por coma
  *   Nigeria =9                           ← "=9" fija la popularidad estimada en 9 %
+ *   Marruecos =piedra                    ← o fija directamente el nivel de arranque
  *   ~ Australia, Austria                 ← señuelos (no válidas, parecidas a una válida)
  *
  * Opciones de la pregunta:
  *   total=88     porcentaje de jugadores que se espera que respondan algo válido
- *   s=1.25       qué tan concentradas están las respuestas en las primeras
+ *   arranque=plana   escalera de arranque para preguntas sin una respuesta dominante
+ *   arranque=dispersa   para preguntas de "cualquier cosa sirve" (nadie pasa del 10 %)
  *   day=N        fuerza la pregunta en el día N
  *   strip=Río ;Arroyo     agrega como alias el texto sin esos prefijos
  *   prefix=Río ;Volcán    agrega como alias el texto con esos prefijos adelante
  *
- * La popularidad estimada (`pop`) sale del orden: el puesto r recibe un peso
- * (r+1)^-s, normalizado para que todo sume `total` (menos lo fijado a mano).
+ * La popularidad estimada (`pop`) y con ella el NIVEL DE ARRANQUE de cada
+ * respuesta salen del puesto en la lista, con la escalera de START_LADDERS
+ * (config.ts): el 1.º arranca en Puro barro, el 2.º en Piedra nomás, etc.
+ * Ver src/lib/estimate.ts.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { RULES } from '../src/config';
+import { START_LADDERS, type StartLadder } from '../src/config';
 import { validateDaySet, type BankQuestion, type DaySet } from '../src/lib/bank-types';
+import { estimatePops, parsePin } from '../src/lib/estimate';
 import { compact, normalize, slugify } from '../src/lib/normalize';
 
 const ROOT = process.cwd();
@@ -93,9 +99,11 @@ function parseFile(file: string): SrcQuestion[] {
     }
     let body = line;
     let pin: number | undefined;
-    const pinMatch = body.match(/\s=(\d+(?:\.\d+)?)\s*$/);
+    const pinMatch = body.match(/\s=([^\s=|][^=|]*)$/);
     if (pinMatch) {
-      pin = Number(pinMatch[1]);
+      const p = parsePin(pinMatch[1]);
+      if (p === null) errors.push(`${where}: no entiendo "=${pinMatch[1].trim()}" (poné un % o un nivel)`);
+      else pin = p;
       body = body.slice(0, pinMatch.index).trim();
     }
     const bar = body.indexOf('|');
@@ -151,7 +159,9 @@ function startsWithWord(text: string, p: string): boolean {
 
 function buildQuestion(q: SrcQuestion): BankQuestion {
   const total = Number(q.opts.total ?? 88);
-  const s = Number(q.opts.s ?? 1.25);
+  const ladder = (q.opts.arranque ?? 'normal').trim() as StartLadder;
+  if (!(ladder in START_LADDERS)) errors.push(`${q.where}: arranque=${ladder} no existe (normal, plana o dispersa)`);
+  if (q.opts.s !== undefined) errors.push(`${q.where}: la opción s= ya no existe, usá arranque=plana`);
   const strip = prefixList(q.opts.strip);
   const prefix = prefixList(q.opts.prefix);
 
@@ -201,14 +211,11 @@ function buildQuestion(q: SrcQuestion): BankQuestion {
     }
   });
 
-  // Popularidad estimada.
-  const pinned = q.answers.reduce((acc, a) => acc + (a.pin ?? 0), 0);
-  const mass = Math.max(0, total - pinned);
-  const free = q.answers.map((a, i) => ({ a, i })).filter((x) => x.a.pin === undefined);
-  const weights = free.map((_, r) => (r + 1) ** -s);
-  const wsum = weights.reduce((x, y) => x + y, 0) || 1;
-  const pops = new Map<number, number>();
-  free.forEach((x, r) => pops.set(x.i, mass * (weights[r] / wsum)));
+  // Popularidad estimada → nivel de arranque.
+  const pops = estimatePops(
+    q.answers.map((a) => a.pin ?? null),
+    { total, ladder: ladder in START_LADDERS ? ladder : 'normal' },
+  );
 
   const ids = new Set<string>();
   const answers = q.answers.map((a, i) => {
@@ -218,7 +225,7 @@ function buildQuestion(q: SrcQuestion): BankQuestion {
     const aliases = [...new Set([...a.aliases, ...extra[i]])].filter(
       (al) => normalize(al) !== normalize(a.text),
     );
-    const pop = Math.max(0.02, Math.round((a.pin ?? pops.get(i) ?? 0) * 100) / 100);
+    const pop = pops[i];
     return aliases.length ? { id, text: a.text, aliases, pop } : { id, text: a.text, pop };
   });
 

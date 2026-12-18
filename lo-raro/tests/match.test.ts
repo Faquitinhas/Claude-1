@@ -218,3 +218,69 @@ describe('formas sin artículo', () => {
     expect(matchAnswer(q, 'Cairo')).toMatchObject({ ok: true, answerId: 'el-cairo' });
   });
 });
+
+describe('palabras reales no se "corrigen" a otra respuesta', () => {
+  const known = new Set(['perro', 'tierra', 'maria', 'nada', 'pero', 'todos', 'tijeras', 'puerro', 'chile']);
+  const q = compileQuestion(
+    [
+      { id: 'cerro', text: 'Cerro' },
+      { id: 'sierra', text: 'Sierra' },
+      { id: 'magia', text: 'Magia' },
+      { id: 'nadal', text: 'Rafael Nadal', aliases: ['Nadal'] },
+      { id: 'perro', text: 'Perro' },
+      { id: 'tijera', text: 'Tijera' },
+      { id: 'merino', text: 'Oveja merino', aliases: ['Merino'] },
+      { id: 'vallarta', text: 'Puerto Vallarta' },
+      { id: 'la', text: 'Los Ángeles', aliases: ['LA'] },
+      { id: 'uno', text: '1', aliases: ['Uno', 'Un'] },
+      { id: 'chicle', text: 'Chicle' },
+      { id: 'guadalajara', text: 'Guadalajara' },
+    ],
+    [],
+    known,
+  );
+  const m = (raw: string) => {
+    const r = matchAnswer(q, raw);
+    return r.ok ? r.answerId : null;
+  };
+
+  it('otra palabra real cerca de una respuesta: no vale', () => {
+    expect(m('perro largo')).toBeNull();
+    expect(m('tierra')).toBeNull(); // ≠ Sierra
+    expect(m('maria')).toBeNull(); // ≠ Magia
+    expect(m('nada')).toBeNull(); // ≠ Nadal
+    expect(m('chile')).toBeNull(); // ≠ Chicle
+  });
+
+  it('una palabra que existe tal cual en la lista sí vale', () => {
+    expect(m('perro')).toBe('perro');
+    expect(m('Cerro')).toBe('cerro');
+  });
+
+  it('plural/singular y letra doble: se aceptan aunque sean palabras reales', () => {
+    expect(m('tijeras')).toBe('tijera');
+    expect(m('pero')).toBe('perro');
+  });
+
+  it('errores de tipeo que no forman otra palabra: se siguen aceptando', () => {
+    expect(m('guadalajra')).toBe('guadalajara');
+    expect(m('sierrra')).toBe('sierra');
+    expect(m('magai')).toBe('magia');
+  });
+
+  it('si una palabra coincide, el error en la otra es de tipeo', () => {
+    expect(m('puerro vallarta')).toBe('vallarta');
+  });
+
+  it('partir en más palabras no es un error de tipeo', () => {
+    expect(m('me rindo')).toBeNull(); // ≠ Merino
+  });
+
+  it('los alias de relleno no valen solos', () => {
+    expect(m('la')).toBeNull();
+    expect(m('un')).toBeNull();
+    expect(m('LA')).toBeNull();
+    expect(m('uno')).toBe('uno');
+    expect(m('Los Angeles')).toBe('la');
+  });
+});

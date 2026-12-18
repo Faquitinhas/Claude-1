@@ -1,5 +1,5 @@
 import 'server-only';
-import { RULES } from '@/config';
+import { RARITY, RULES } from '@/config';
 import type {
   AnswerPayload,
   AnswerResult,
@@ -48,13 +48,23 @@ async function evaluate(
   getCounts: (answerId: string) => Promise<{ players: number; count: number }>,
 ) {
   const m = matchAnswer(compiledFor(q), text);
-  if (!m.ok) return { answerId: null, level: 0, points: 0, share: null as number | null, fuzzy: false };
+  if (!m.ok) return NO_OUTCOME;
   const answer = answersById(q).get(m.answerId)!;
   const { players, count } = await getCounts(m.answerId);
   const share = blendedShare({ count, players, popPct: answer.pop });
   const level = levelForShare(share);
-  return { answerId: m.answerId, level: level.id, points: level.points, share, fuzzy: m.kind === 'fuzzy' };
+  return {
+    answerId: m.answerId as string | null,
+    level: level.id,
+    points: level.points,
+    share: share as number | null,
+    fuzzy: m.kind === 'fuzzy',
+    // Mientras jugaron menos de K, pesa más la estimación previa que los datos reales.
+    estimated: players < RARITY.priorWeight,
+  };
 }
+
+const NO_OUTCOME = { answerId: null, level: 0, points: 0, share: null, fuzzy: false, estimated: false } as const;
 
 function reveal(
   q: BankQuestion,
@@ -272,7 +282,7 @@ export async function submitAnswer(
     const outcome =
       !late && text
         ? await evaluate(q, text, (id) => tx.getCounts(index, id))
-        : { answerId: null, level: 0, points: 0, share: null, fuzzy: false };
+        : NO_OUTCOME;
 
     const score = p.score + outcome.points;
     const finished = index + 1 >= total;
@@ -292,7 +302,7 @@ export async function submitAnswer(
       { ...row, normalized: !late && !outcome.answerId ? normalize(text) : '' },
       { currentIndex: index + 1, score, finished },
     );
-    return { result: toResult(row, q), score, finished };
+    return { result: { ...toResult(row, q), estimated: outcome.estimated }, score, finished };
   });
 }
 
@@ -354,7 +364,7 @@ export async function practiceAnswer(
   const players = stats.players.get(index) ?? 0;
   const outcome = text
     ? await evaluate(q, text, async (id) => ({ players, count: stats.counts.get(index)?.get(id) ?? 0 }))
-    : { answerId: null, level: 0, points: 0, share: null, fuzzy: false };
+    : NO_OUTCOME;
   const ans = outcome.answerId ? answersById(q).get(outcome.answerId) : undefined;
   const base: AnswerResult = {
     index,
@@ -368,6 +378,7 @@ export async function practiceAnswer(
     timedOut: !text,
     share: outcome.share,
     fuzzy: outcome.fuzzy,
+    estimated: outcome.estimated,
   };
   return { ...base, ...reveal(q, index, stats, outcome.answerId, false) };
 }

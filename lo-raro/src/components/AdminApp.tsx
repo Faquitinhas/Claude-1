@@ -1,9 +1,10 @@
 'use client';
 
 import { type FormEvent, useEffect, useState } from 'react';
-import { RULES } from '@/config';
+import { LEVELS, RULES } from '@/config';
 import type { BankQuestion, DaySet } from '@/lib/bank-types';
 import { api } from '@/lib/client/api';
+import { estimatePops, parsePin, startLevel } from '@/lib/estimate';
 import { formatDayShort } from '@/lib/time';
 
 /* ───────────── tipos de la API admin ───────────── */
@@ -37,7 +38,7 @@ interface DraftQuestion {
   decoys: string;
 }
 
-/** Una respuesta por línea: `Texto | alias, alias | popularidad` (lo último es opcional). */
+/** Una respuesta por línea: `Texto | alias, alias | popularidad o nivel` (lo último es opcional). */
 function answersToText(q: BankQuestion): string {
   return q.answers
     .map((a) => [a.text, (a.aliases ?? []).join(', '), String(Math.round(a.pop * 100) / 100)].join(' | '))
@@ -53,42 +54,85 @@ function toDraft(set: DaySet): DraftQuestion[] {
   }));
 }
 
+interface DraftRow {
+  text: string;
+  aliases: string[];
+  /** Popularidad fijada a mano (número o nivel); null = se estima por el puesto. */
+  pin: number | null;
+  /** Lo que se escribió y no se entendió. */
+  bad?: string;
+}
+
+function parseRows(answers: string): DraftRow[] {
+  return answers
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [text = '', aliases = '', pop = ''] = line.split('|').map((p) => p.trim());
+      const pin = pop ? parsePin(pop) : null;
+      return {
+        text,
+        aliases: aliases ? aliases.split(',').map((a) => a.trim()).filter(Boolean) : [],
+        pin,
+        bad: pop && pin === null ? pop : undefined,
+      };
+    });
+}
+
 /**
  * Pasa el borrador a JSON. Si una respuesta no trae popularidad, se estima por el
- * orden (las primeras son las más comunes), igual que el generador del banco.
+ * puesto con la misma escalera de arranque que el banco (src/lib/estimate.ts).
  */
 function fromDraft(drafts: DraftQuestion[]): DaySet {
   return {
     id: 'custom',
     questions: drafts.map((d, qi) => {
-      const rows = d.answers
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(Boolean)
-        .map((line) => {
-          const [text = '', aliases = '', pop = ''] = line.split('|').map((p) => p.trim());
-          const n = pop === '' ? NaN : Number(pop.replace(',', '.'));
-          return {
-            text,
-            aliases: aliases ? aliases.split(',').map((a) => a.trim()).filter(Boolean) : [],
-            pop: Number.isFinite(n) ? n : null,
-          };
-        });
-      const pinned = rows.reduce((acc, r) => acc + (r.pop ?? 0), 0);
-      const free = rows.map((r, i) => ({ r, i })).filter((x) => x.r.pop === null);
-      const budget = Math.max(0, 88 - pinned);
-      const weights = free.map((_, rank) => Math.pow(rank + 1, -1.25));
-      const sum = weights.reduce((a, b) => a + b, 0) || 1;
-      free.forEach((f, k) => (f.r.pop = Math.max(0.02, Math.round(((weights[k] / sum) * budget) * 100) / 100)));
+      const rows = parseRows(d.answers);
+      const pops = estimatePops(rows.map((r) => r.pin));
       return {
         id: `p${qi + 1}`,
         prompt: d.prompt.trim(),
         category: d.category.trim() || 'General',
         decoys: d.decoys.split(',').map((s) => s.trim()).filter(Boolean),
-        answers: rows.map((r) => ({ id: '', text: r.text, aliases: r.aliases, pop: r.pop ?? 0 })),
+        answers: rows.map((r, i) => ({ id: '', text: r.text, aliases: r.aliases, pop: pops[i] })),
       };
     }),
   };
+}
+
+/** Con qué nivel arranca cada respuesta antes de que juegue nadie. */
+function StartPreview({ answers }: { answers: string }) {
+  const rows = parseRows(answers);
+  if (rows.length === 0) return null;
+  const pops = estimatePops(rows.map((r) => r.pin));
+  const groups = LEVELS.map((l) => ({ l, names: [] as string[] }));
+  rows.forEach((r, i) => groups[startLevel(pops[i]).id - 1]?.names.push(r.text || '(vacía)'));
+  const bad = rows.filter((r) => r.bad);
+  return (
+    <div className="mt-2 rounded-lg bg-black/30 p-2 text-xs">
+      <p className="mb-1 font-semibold text-dust">Nivel de arranque (antes de que juegue nadie)</p>
+      <ul className="space-y-0.5">
+        {groups.map(({ l, names }) => (
+          <li key={l.key} className="flex gap-2">
+            <span className="w-28 shrink-0 font-semibold" style={{ color: l.color }}>
+              {l.emoji} {l.name}
+            </span>
+            <span className="min-w-0 text-dust">
+              {names.length === 0
+                ? '—'
+                : names.slice(0, 6).join(', ') + (names.length > 6 ? ` y ${names.length - 6} más` : '')}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {bad.length > 0 && (
+        <p className="mt-1 text-[#ffc4b8]">
+          No entiendo la popularidad de: {bad.map((b) => `${b.text} («${b.bad}»)`).join(', ')}. Poné un número o un nivel.
+        </p>
+      )}
+    </div>
+  );
 }
 
 const emptyDraft = (): DraftQuestion[] =>
@@ -349,8 +393,9 @@ function DayEditor({ day, onDone }: { day: string; onDone: () => void }) {
         </h2>
         <p className="mt-1 text-sm text-dust">
           Una respuesta por línea, de la más común a la más rara: <code className="text-bone">Texto | alias, alias | popularidad</code>.
-          La popularidad (0–100, % de jugadores que se espera que la digan) es opcional: si falta, se estima por el orden.
-          Mínimo 10 respuestas por pregunta (recomendado 30+).
+          La popularidad es opcional: un número (% de jugadores que se espera que la digan) o un nivel (
+          <code className="text-bone">{LEVELS.map((l) => l.key).join(', ')}</code>). Si falta, sale del puesto: la 1.ª
+          arranca en {LEVELS[0].name}, la 2.ª en {LEVELS[1].name} y así. Mínimo 10 respuestas por pregunta (recomendado 30+).
         </p>
       </div>
 
@@ -414,6 +459,7 @@ function DayEditor({ day, onDone }: { day: string; onDone: () => void }) {
             aria-label={`Respuestas ${i + 1}`}
           />
           <p className="text-xs text-ash">{q.answers.split('\n').filter((l) => l.trim()).length} respuestas</p>
+          <StartPreview answers={q.answers} />
           <input
             value={q.decoys}
             onChange={(e) => update(i, { decoys: e.target.value })}

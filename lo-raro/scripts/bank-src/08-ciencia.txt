@@ -1,7 +1,7 @@
 # Ciencia, cuerpo humano y números
 == Ciencia
 
-? elementos | Nombrá un elemento químico | total=90 | s=1.1
+? elementos | Nombrá un elemento químico | total=90 | arranque=plana
 Oxígeno
 Hidrógeno
 Carbono
@@ -935,7 +935,7 @@ Alfred Nobel | Nobel
 199 | ciento noventa y nueve
 ~ 1, uno, 9, nueve, 15, quince, 21, veintiuno, 27, veintisiete, 33, treinta y tres, 39, treinta y nueve, 49, cuarenta y nueve, 51, cincuenta y uno, 57, cincuenta y siete, 87, ochenta y siete, 91, noventa y uno
 
-? numero-1-100 | Nombrá un número entero del 1 al 100 | total=80 | s=0.9
+? numero-1-100 | Nombrá un número entero del 1 al 100 | total=80 | arranque=dispersa
 7 | siete
 3 | tres
 8 | ocho
@@ -946,7 +946,7 @@ Alfred Nobel | Nobel
 9 | nueve
 6 | seis
 2 | dos
-1 | uno, un
+1 | uno
 11 | once
 12 | doce
 17 | diecisiete

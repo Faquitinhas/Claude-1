@@ -37,7 +37,7 @@ export default function HowToPage() {
         <table className="w-full text-left text-[13px] sm:text-sm">
           <thead className="bg-black/40 text-[11px] uppercase tracking-wider text-dust">
             <tr>
-              <th className="px-2.5 py-2.5 font-semibold sm:px-3">Nivel</th>
+              <th className="py-2.5 pl-2 pr-1 font-semibold sm:px-3">Nivel</th>
               <th className="px-2.5 py-2.5 font-semibold sm:px-3">La dio</th>
               <th className="px-2.5 py-2.5 text-right font-semibold sm:px-3">Suma</th>
             </tr>
@@ -45,15 +45,15 @@ export default function HowToPage() {
           <tbody>
             {LEVELS.map((l, i) => (
               <tr key={l.key} className="border-t border-seam/70">
-                <td className="px-2.5 py-2.5 sm:px-3">
+                <td className="py-2.5 pl-2 pr-1 sm:px-3">
                   <span className="flex items-center gap-2">
-                    <LevelIcon level={l.id} size={26} className="shrink-0" />
-                    <span className="font-display text-[12px] sm:text-[13px]" style={{ color: l.color }}>
+                    <LevelIcon level={l.id} size={22} className="shrink-0 sm:h-[26px] sm:w-[26px]" />
+                    <span className="font-display text-[11px] leading-tight sm:text-[13px]" style={{ color: l.color }}>
                       {l.name}
                     </span>
                   </span>
                 </td>
-                <td className="px-2.5 py-2.5 whitespace-nowrap text-bone tabular sm:px-3">{levelRange(i)}</td>
+                <td className="px-2 py-2.5 text-bone tabular sm:px-3">{levelRange(i)}</td>
                 <td className="px-2.5 py-2.5 text-right whitespace-nowrap sm:px-3">
                   <span className="block font-semibold text-bone tabular">{l.points} pts</span>
                   <span className="block text-xs text-dust tabular">{formatInt(pointsToMeters(l.points))} m</span>
@@ -61,10 +61,10 @@ export default function HowToPage() {
               </tr>
             ))}
             <tr className="border-t border-seam/70">
-              <td className="px-2.5 py-2.5 sm:px-3">
+              <td className="py-2.5 pl-2 pr-1 sm:px-3">
                 <span className="flex items-center gap-2">
-                  <LevelIcon level={0} size={26} className="shrink-0" />
-                  <span className="font-display text-[12px] text-dust sm:text-[13px]">Pozo seco</span>
+                  <LevelIcon level={0} size={22} className="shrink-0 sm:h-[26px] sm:w-[26px]" />
+                  <span className="font-display text-[11px] leading-tight text-dust sm:text-[13px]">Pozo seco</span>
                 </span>
               </td>
               <td className="px-2.5 py-2.5 text-dust sm:px-3">no vale o tarde</td>
@@ -75,7 +75,7 @@ export default function HowToPage() {
       </div>
       <p className="mt-3 text-sm text-dust">
         El máximo es {MAX_SCORE} puntos: {formatInt(MAX_DEPTH)} metros, el centro de la Tierra. Los límites se cuentan
-        así: si la dio exactamente el 12 %, es Pedregullo; con 11,9 % ya es Cobre.
+        así: si la dio exactamente el 12 %, es «{LEVELS[1].name}»; con 11,9 % ya es «{LEVELS[2].name}».
       </p>
 
       <H2>¿Cómo se sabe qué tan rara es?</H2>
@@ -95,6 +95,12 @@ export default function HowToPage() {
         Con pocos jugadores manda la estimación; con cientos, mandan los datos de verdad. En los resultados ves las
         dos cosas: la rareza con la que se calculó tu puntaje y cuántos la dieron hasta ahora.
       </p>
+      <p className="mt-3 text-dust leading-relaxed">
+        La estimación sale del lugar de cada respuesta en la lista: la más obvia arranca en{' '}
+        <b className="text-bone">{LEVELS[0].name}</b>, la segunda en <b className="text-bone">{LEVELS[1].name}</b>, y
+        así hasta las rarísimas, que arrancan en <b className="text-bone">{LEVELS[LEVELS.length - 1].name}</b>. O sea:
+        aunque seas el primero del día, cada respuesta ya tiene su nivel.
+      </p>
 
       <H2>¿Qué respuestas valen?</H2>
       <ul className="list-disc space-y-2 pl-5 text-dust marker:text-lamp">
@@ -105,6 +111,10 @@ export default function HowToPage() {
           confunda con otra respuesta. «Burkna Faso» pasa; «Austria» no es «Australia».
         </li>
         <li>Los números tienen que estar bien: «Apolo 13» no es «Apolo 11».</li>
+        <li>
+          Cualquier cosa no cuenta: lo que no está en la lista vale 0. Y escribir otra palabra que existe no es un error
+          de tipeo: «perro» no es «Cerro», ni «tierra» es «Sierra». Plurales y letras dobles sí se perdonan.
+        </li>
         <li>Todo se corrige en el servidor y las respuestas válidas nunca llegan a tu navegador antes de jugar.</li>
       </ul>
 

@@ -210,7 +210,7 @@ Monociclo
 Segway
 Tándem
 
-? profesiones | Nombrá una profesión u oficio | total=92 | s=1.1
+? profesiones | Nombrá una profesión u oficio | total=92 | arranque=plana
 Médico | Médica, Doctor, Doctora
 Maestro | Maestra
 Abogado | Abogada
@@ -498,7 +498,7 @@ Vaporera
 Lavasecarropas | Lavasecadora
 Frigobar | Minibar
 
-? playa | Nombrá algo para llevar a la playa | total=88 | s=1.1
+? playa | Nombrá algo para llevar a la playa | total=88 | arranque=plana
 Sombrilla | Parasol
 Toalla | Toallón
 Protector solar | Protector, Bloqueador, Pantalla solar, Crema solar, Filtro solar
@@ -669,7 +669,7 @@ Mancala
 Shogi
 ~ Uno, Truco, Póker, Chinchón
 
-? juegos-cartas | Nombrá un juego de cartas | total=86 | s=1.35
+? juegos-cartas | Nombrá un juego de cartas | total=86
 Truco
 Uno
 Póker | Poker, Texas hold'em
@@ -708,7 +708,7 @@ Carta alta | Carta más alta
 Cuarenta
 ~ Generala, Ajedrez, Bingo
 
-? colores | Nombrá un color | total=95 | s=1.15
+? colores | Nombrá un color | total=95 | arranque=plana
 Rojo
 Azul
 Verde
@@ -771,7 +771,7 @@ Topo | Gris topo
 Siena
 Ultramar | Azul ultramar
 
-? marcas-autos | Nombrá una marca de autos | total=92 | s=1.15
+? marcas-autos | Nombrá una marca de autos | total=92 | arranque=plana
 Toyota
 Ford
 Chevrolet | Chevy
@@ -843,7 +843,7 @@ Lincoln
 Saab
 ~ Ferrero, Fiar
 
-? marcas-deportivas | Nombrá una marca de ropa o calzado deportivo | total=90 | s=1.4
+? marcas-deportivas | Nombrá una marca de ropa o calzado deportivo | total=90
 Nike
 Adidas
 Puma
@@ -904,7 +904,7 @@ Kalenji
 Quechua
 Admiral
 
-? redes-sociales | Nombrá una red social o una app de celular (con nombre propio) | total=92 | s=1.3
+? redes-sociales | Nombrá una red social o una app de celular (con nombre propio) | total=92
 WhatsApp | Wasap, Guasap, Wpp
 Instagram | Insta, IG
 Facebook | Face, FB
@@ -982,7 +982,7 @@ Vine
 Flickr
 Vimeo
 
-? marcas-celulares | Nombrá una marca de celulares | total=92 | s=1.45
+? marcas-celulares | Nombrá una marca de celulares | total=92
 Samsung
 Apple | iPhone
 Motorola | Moto
@@ -1089,7 +1089,7 @@ Kosiuko
 Ay Not Dead
 Óscar de la Renta
 
-? utiles-escolares | Nombrá un útil escolar | total=90 | s=1.15
+? utiles-escolares | Nombrá un útil escolar | total=90 | arranque=plana
 Lápiz | Lápiz negro
 Goma | Goma de borrar
 Cuaderno | Cuadernola, Cuadernos
@@ -1144,7 +1144,7 @@ Post-it | Notas adhesivas
 Minas
 Pendrive
 
-? fechas-festivas | Nombrá una fecha festiva o un feriado (de acá o del mundo) | total=90 | s=1.15
+? fechas-festivas | Nombrá una fecha festiva o un feriado (de acá o del mundo) | total=90 | arranque=plana
 Navidad | 25 de diciembre
 Año Nuevo | 1 de enero, Primero de enero
 Carnaval
@@ -1201,7 +1201,7 @@ Fiesta de 15 | Cumpleaños de 15, Quinceañera
 Vendimia | Fiesta de la Vendimia
 Mardi Gras
 
-? bano | Nombrá algo que hay en un baño | total=90 | s=1.15
+? bano | Nombrá algo que hay en un baño | total=90 | arranque=plana
 Inodoro | Wáter, Water, Taza, Retrete, Excusado
 Ducha | Regadera
 Lavatorio | Lavamanos, Lavabo, Pileta
@@ -1260,7 +1260,7 @@ Portarrollos | Portarrollo
 Vanitory | Mueble de baño
 Repisa | Estante
 
-? utensilios-cocina | Nombrá un utensilio de cocina | total=90 | s=1.15
+? utensilios-cocina | Nombrá un utensilio de cocina | total=90 | arranque=plana
 Cuchillo | Cuchilla
 Tenedor
 Cuchara | Cuchara de madera
@@ -1326,7 +1326,7 @@ Paellera
 Plancha
 Parrilla
 
-? calzado | Nombrá un tipo de calzado | total=92 | s=1.2
+? calzado | Nombrá un tipo de calzado | total=92 | arranque=plana
 Championes | Champión, Champions, Tenis, Sneakers, Deportivas
 Zapatos | Zapato
 Botas | Bota
@@ -1363,7 +1363,7 @@ Panchas
 Guillerminas | Merceditas
 Tamangos
 
-? aparatos-electronicos | Nombrá un aparato electrónico | total=92 | s=1.15
+? aparatos-electronicos | Nombrá un aparato electrónico | total=92 | arranque=plana
 Celular | Teléfono celular, Móvil, Smartphone, Teléfono
 Computadora | Compu, PC, Ordenador, Computador
 Televisor | Tele, Televisión, TV, Smart TV
@@ -1424,7 +1424,7 @@ Termómetro digital
 Balanza digital
 Blu-ray | Bluray
 
-? golosinas | Nombrá una golosina | total=90 | s=1.2
+? golosinas | Nombrá una golosina | total=90 | arranque=plana
 Chocolate | Chocolatín, Barra de chocolate
 Alfajor | Alfajores
 Chicle | Chicles, Goma de mascar
@@ -1475,7 +1475,7 @@ Mielcitas
 Bocaditos | Bocadito
 Turrón de maní
 
-? juguetes | Nombrá un juguete | total=90 | s=1.15
+? juguetes | Nombrá un juguete | total=90 | arranque=plana
 Pelota
 Muñeca | Muñecas
 Autito | Autitos, Auto de juguete, Carrito

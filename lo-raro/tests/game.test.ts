@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { RATE_LIMITS, RULES } from '@/config';
+import { RARITY, RATE_LIMITS, RULES } from '@/config';
 import { BANK } from '@/data/bank';
 import { deleteCustomDay, getSchedule, saveCustomDay } from '@/server/admin';
 import { getDaySet } from '@/server/days';
@@ -182,12 +182,17 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       // 80 jugadores dicen "Oro" en la primera pregunta.
       let first: number | null = null;
       let last = 0;
+      const estimated: boolean[] = [];
       for (let p = 0; p < 80; p++) {
         await nextQuestion(store, pid(`p${p}`), { now: T0 });
         const r = await submitAnswer(store, pid(`p${p}`), 0, 'Oro', at(1000));
         if (first === null) first = r.result.points;
         last = r.result.points;
+        estimated.push(Boolean(r.result.estimated));
       }
+      // Mientras jugaron menos de K, el nivel se marca como estimado.
+      expect(estimated.slice(0, RARITY.priorWeight).every(Boolean)).toBe(true);
+      expect(estimated.slice(RARITY.priorWeight).some(Boolean)).toBe(false);
       // El que dice algo rarísimo sigue sacando lo máximo.
       await nextQuestion(store, pid('raro'), { now: T0 });
       const rare = await submitAnswer(store, pid('raro'), 0, 'Brújula', at(1000));

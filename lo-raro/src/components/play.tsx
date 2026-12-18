@@ -137,6 +137,9 @@ function sameWords(a: string, b: string) {
 }
 
 /** Lo que pasó con tu respuesta, pintado del color del nivel. */
+/** "16 %" → "~16 %"; "< 0,1 %" queda igual. */
+const approx = (pct: string) => (pct.startsWith('<') ? pct : `~${pct}`);
+
 export function FeedbackCard({
   result,
   nextLabel,
@@ -192,7 +195,10 @@ export function FeedbackCard({
           <LevelIcon level={info.id} size={64} />
         </div>
         <div className="min-w-0">
-          <p className="font-display text-3xl leading-none" style={{ color: info.id ? info.color : '#a49a90' }}>
+          <p
+            className={`font-display leading-[0.95] ${info.name.length > 9 ? 'text-[26px]' : 'text-3xl'}`}
+            style={{ color: info.id ? info.color : '#a49a90' }}
+          >
             {info.name}
           </p>
           <p className="mt-1.5 font-display text-lg text-bone tabular">
@@ -204,7 +210,12 @@ export function FeedbackCard({
       <p className="mt-4 break-words text-xl font-bold text-bone">{headline}</p>
       {detail && <p className="mt-1 text-sm text-dust">{detail}</p>}
       <p className="mt-2 text-sm text-dust">
-        {result.valid && result.share !== null ? (
+        {result.valid && result.share !== null && result.estimated ? (
+          <>
+            Rareza estimada: <b className="text-bone">{approx(formatShare(result.share))}</b> (todavía jugó poca gente
+            hoy). {info.blurb}
+          </>
+        ) : result.valid && result.share !== null ? (
           <>
             Rareza: la dio el <b className="text-bone">{formatShare(result.share)}</b> de los mineros. {info.blurb}
           </>

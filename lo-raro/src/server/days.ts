@@ -1,6 +1,7 @@
 import 'server-only';
 import { BANK } from '@/data/bank';
 import type { BankAnswer, BankQuestion, DaySet } from '@/lib/bank-types';
+import { buildKnownWords } from '@/lib/known-words';
 import { compileQuestion, type CompiledQuestion } from '@/lib/match';
 import { dayNumber, type DayKey } from '@/lib/time';
 import type { Store } from './store';
@@ -44,13 +45,21 @@ export function invalidateDay(day: DayKey): void {
   customCache.delete(day);
 }
 
+let known: ReadonlySet<string> | null = null;
+
+/** Diccionario de palabras reales (todas las del banco + comunes), armado una vez. */
+export function knownWords(): ReadonlySet<string> {
+  known ??= buildKnownWords(BANK.flatMap((s) => s.questions));
+  return known;
+}
+
 const compiledCache = new WeakMap<BankQuestion, CompiledQuestion>();
 const answerCache = new WeakMap<BankQuestion, Map<string, BankAnswer>>();
 
 export function compiledFor(q: BankQuestion): CompiledQuestion {
   let c = compiledCache.get(q);
   if (!c) {
-    c = compileQuestion(q.answers, q.decoys ?? []);
+    c = compileQuestion(q.answers, q.decoys ?? [], knownWords());
     compiledCache.set(q, c);
   }
   return c;

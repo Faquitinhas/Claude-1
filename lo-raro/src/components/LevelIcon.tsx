@@ -64,7 +64,7 @@ function shape(key: string, c: string) {
           <circle cx="37" cy="31" r="1.1" fill={LO} />
         </g>
       );
-    case 'pedregullo':
+    case 'piedra':
       return (
         <g stroke={EDGE} strokeWidth="1.2">
           <ellipse cx="15" cy="33" rx="9" ry="6.5" fill="#9b948c" />
@@ -76,7 +76,7 @@ function shape(key: string, c: string) {
           <circle cx="39" cy="22" r="2.6" fill="#8a837c" />
         </g>
       );
-    case 'cobre':
+    case 'brilla':
       return (
         <g>
           <path d="M8 29 15 13l15-4.5L41 17l-2 17.5L24 41l-12.5-4.5Z" fill={c} stroke={EDGE} strokeWidth="1.2" strokeLinejoin="round" />
@@ -86,7 +86,7 @@ function shape(key: string, c: string) {
           <path d="M14 23c2-3.5 4.5-5.8 8-7" stroke="rgb(255 255 255 / 0.55)" strokeWidth="1.6" strokeLinecap="round" fill="none" />
         </g>
       );
-    case 'cuarzo':
+    case 'cristal':
       return (
         <g stroke={EDGE} strokeWidth="1.1" strokeLinejoin="round">
           <path d="M5 43h38" stroke="rgb(0 0 0 / 0.5)" strokeWidth="3" strokeLinecap="round" />
@@ -115,7 +115,7 @@ function shape(key: string, c: string) {
           <Sparkle x={39} y={10} s={0.9} />
         </g>
       );
-    case 'amatista':
+    case 'raro':
       return (
         <g>
           <path d="M24 44 5.5 20.5 13.5 9h21l8 11.5Z" fill={c} stroke="rgb(40 10 80 / 0.7)" strokeWidth="1.3" strokeLinejoin="round" />

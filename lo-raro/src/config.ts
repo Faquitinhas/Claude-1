@@ -55,22 +55,53 @@ export const RARITY = {
 } as const;
 
 /**
+ * NIVEL DE ARRANQUE: con qué nivel sale cada respuesta antes de que juegue nadie.
+ * Depende del puesto en la lista (de la más común a la más rara). Cada número es
+ * la popularidad estimada (%) de ese puesto; pasado el último escalón, todo es
+ * del nivel más raro. Con la escalera "normal":
+ *
+ *   puesto 1            → Puro barro      (30 %)
+ *   puesto 2            → Piedra nomás    (16 %)
+ *   puestos 3 y 4       → ¡Algo brilla!   (9,5 % y 7 %)
+ *   puestos 5 a 7       → ¡Cristal!       (5 %, 4 %, 3,2 %)
+ *   puestos 8 a 12      → ¡Oro!           (2,5 % … 1,05 %)
+ *   del 13 en adelante  → ¡Lo Raro!
+ *
+ * "plana" es para preguntas donde ninguna respuesta se lleva todo (colores,
+ * útiles, cosas del baño): los tres primeros arrancan en Piedra nomás.
+ * "dispersa" es para preguntas de "cualquier cosa sirve" (un número del 1 al
+ * 100): nadie pasa del 10 % y hay muchas en ¡Cristal! y ¡Oro!.
+ * Se elige por pregunta con `arranque=plana` en las fuentes del banco, y cada
+ * respuesta se puede fijar a mano con un número o un nivel (ver README).
+ */
+export const START_LADDERS = {
+  normal: [30, 16, 9.5, 7, 5, 4, 3.2, 2.5, 2, 1.6, 1.3, 1.05],
+  plana: [20, 15, 12.5, 9, 7, 5.5, 4.5, 3.5, 2.8, 2.2, 1.7, 1.3, 1.05],
+  dispersa: [9, 6.5, 5, 4.5, 4, 3.5, 3.2, 2.8, 2.5, 2.2, 2, 1.8, 1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.05],
+} as const;
+export type StartLadder = keyof typeof START_LADDERS;
+
+/**
  * NIVELES DE RAREZA (de más común a más raro).
  * `minPct`: porcentaje mínimo de jugadores que dieron la respuesta para caer en ese nivel.
  * Los intervalos son [minPct, minPct del nivel anterior). El último nivel cubre todo lo que queda.
  *
- *   Barro       ≥ 25 %          10 pts → 100 m
- *   Pedregullo  12 % – 25 %     15 pts → 150 m
- *   Cobre        6 % – 12 %     30 pts → 300 m
- *   Cuarzo       3 % –  6 %     60 pts → 600 m
- *   Oro          1 % –  3 %     85 pts → 850 m
- *   Amatista    < 1 %          100 pts → 1.000 m
+ *   Puro barro       ≥ 25 %          10 pts → 100 m
+ *   Piedra nomás     12 % – 25 %     15 pts → 150 m
+ *   ¡Algo brilla!     6 % – 12 %     30 pts → 300 m
+ *   ¡Cristal!         3 % –  6 %     60 pts → 600 m
+ *   ¡Oro!             1 % –  3 %     85 pts → 850 m
+ *   ¡Lo Raro!        < 1 %          100 pts → 1.000 m
+ *
+ * Los nombres son lo que grita el capataz cuando ve lo que sacaste. El último
+ * lleva el nombre del juego (si cambiás GAME.name, cambia solo).
+ * `key` es interno (íconos, fuentes del banco): no hace falta tocarlo.
  */
 export const LEVELS = [
   {
     id: 1,
     key: 'barro',
-    name: 'Barro',
+    name: 'Puro barro',
     points: 10,
     minPct: 25,
     color: '#a0714f',
@@ -80,8 +111,8 @@ export const LEVELS = [
   },
   {
     id: 2,
-    key: 'pedregullo',
-    name: 'Pedregullo',
+    key: 'piedra',
+    name: 'Piedra nomás',
     points: 15,
     minPct: 12,
     color: '#b3aca4',
@@ -91,19 +122,19 @@ export const LEVELS = [
   },
   {
     id: 3,
-    key: 'cobre',
-    name: 'Cobre',
+    key: 'brilla',
+    name: '¡Algo brilla!',
     points: 30,
     minPct: 6,
     color: '#e27d3f',
     ink: '#200d03',
     emoji: '🟧',
-    blurb: 'Ya brilla un poco.',
+    blurb: 'Esa no la dice cualquiera.',
   },
   {
     id: 4,
-    key: 'cuarzo',
-    name: 'Cuarzo',
+    key: 'cristal',
+    name: '¡Cristal!',
     points: 60,
     minPct: 3,
     color: '#7fcfff',
@@ -114,7 +145,7 @@ export const LEVELS = [
   {
     id: 5,
     key: 'oro',
-    name: 'Oro',
+    name: '¡Oro!',
     points: 85,
     minPct: 1,
     color: '#ffc93d',
@@ -124,14 +155,14 @@ export const LEVELS = [
   },
   {
     id: 6,
-    key: 'amatista',
-    name: 'Amatista',
+    key: 'raro',
+    name: `¡${GAME.name}!`,
     points: 100,
     minPct: 0,
     color: '#b981ff',
     ink: '#16052e',
     emoji: '🟪',
-    blurb: 'Una geoda. Casi nadie la encontró.',
+    blurb: 'Casi nadie la encontró. Eso es lo raro.',
   },
 ] as const;
 

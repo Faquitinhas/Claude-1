@@ -16,6 +16,11 @@ export interface AnswerResult {
   /** Rareza estimada en el momento de responder (0–1). */
   share: number | null;
   fuzzy: boolean;
+  /**
+   * La rareza salió más de la estimación previa que de datos reales (todavía
+   * jugó poca gente). Solo viene en la respuesta inmediata, no en el historial.
+   */
+  estimated?: boolean;
 }
 
 export interface QuestionPayload {

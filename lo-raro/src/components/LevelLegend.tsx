@@ -7,9 +7,10 @@ import { LevelIcon } from './LevelIcon';
 export function levelRange(index: number): string {
   const lvl = LEVELS[index];
   const upper = index > 0 ? LEVELS[index - 1].minPct : null;
-  if (upper === null) return `${lvl.minPct} % o más`;
-  if (lvl.minPct === 0) return `menos de ${upper} %`;
-  return `${lvl.minPct}–${upper} %`;
+  // Espacios duros para que "%" no quede solo en otra línea.
+  if (upper === null) return `${lvl.minPct}\u00a0% o\u00a0más`;
+  if (lvl.minPct === 0) return `menos de ${upper}\u00a0%`;
+  return `${lvl.minPct}–${upper}\u00a0%`;
 }
 
 export function LevelLegend({ compact = false, showDry = false }: { compact?: boolean; showDry?: boolean }) {
