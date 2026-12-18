@@ -28,7 +28,14 @@ export function LogoMark({ size = 36, className }: { size?: number; className?: 
 
 export function Logo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const mark = size === 'lg' ? 64 : size === 'md' ? 38 : 30;
-  const text = size === 'lg' ? 'text-5xl' : size === 'md' ? 'text-2xl' : 'text-lg';
+  // En pantallas angostas el md achica la letra para que entre todo el menú.
+  // (y en las muy angostas, menos de 360 px, queda solo el dibujo).
+  const text =
+    size === 'lg'
+      ? 'text-5xl'
+      : size === 'md'
+        ? 'text-xl max-[359px]:sr-only min-[400px]:text-2xl'
+        : 'text-lg';
   return (
     <span className="inline-flex items-center gap-2">
       <LogoMark size={mark} className="drop-shadow-[0_3px_0_rgb(0_0_0/0.5)]" />
