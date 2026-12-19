@@ -36,7 +36,7 @@ Paso Molino
 Nuevo París
 Sayago
 Peñarol
-Colón
+Colón | Villa Colón
 Lezica
 Conciliación
 Casavalle
@@ -102,6 +102,12 @@ Barrio Olímpico
 Barrio Peñarol Viejo
 Chacarita de los Padres
 Parque Posadas
+Villa Teresa
+Santa Catalina
+Euskal Erría
+Parque Miramar
+Trouville
+Paso del Molino
 ~ Montevideo
 
 ? ciudades-uruguay | Nombrá una ciudad o un pueblo del interior de Uruguay (fuera de Montevideo) | total=90
@@ -287,6 +293,55 @@ Balneario Buenos Aires
 La Barra
 Manantiales
 El Tesoro
+Colonia Miguelete | Miguelete
+Porvenir
+Constancia
+Merinos
+Bernabé Rivera
+Arbolito
+Ramón Trigo
+Bañado de Medina
+General Enrique Martínez | La Charqueada, Charqueada
+Isla Patrulla
+Dieciocho de Julio | 18 de Julio
+San Luis al Medio
+Cerros Azules
+Nueva Carrara
+Pueblo Edén
+Mal Abrigo
+Ituzaingó
+Rafael Perazza
+Delta del Tigre
+Raigón
+Juan Soler
+Mendoza Chico
+Nico Pérez
+Capilla del Sauce
+Chamizo
+Alejandro Gallinal | Cerro Colorado
+Santa Bernardina
+Achar
+Las Toscas de Caraguatá
+Moirones
+Pintadito
+Colonia Lavalleja
+Rincón de Valentín
+Orgoroso
+Nuevo Paysandú
+Grecco
+Paso de los Mellizos
+Bellaco
+Cañada Nieto
+Villa Darwin
+Cufré
+Colonia Cosmopolita
+Estación Atlántida
+Villa Aeroparque
+Castellanos
+Piedras de Afilar
+Totoral del Sauce
+Dieciocho de Mayo | 18 de Mayo
+Pueblo Bolívar
 ~ Montevideo
 
 ? balnearios-uruguay | Nombrá una playa o un balneario de Uruguay | total=90 | strip=Playa de los ;Playa ;Balneario ;La Playa | prefix=Playa
@@ -397,6 +452,19 @@ Balneario Jaureguiberry
 Balneario Iporá
 Rincón del Bonete
 La Esmeralda
+Termas del Daymán | Daymán
+Termas del Arapey | Arapey
+Termas de Guaviyú | Guaviyú
+Termas de Almirón | Almirón
+Termas de Salto Grande
+San Gregorio de Polanco
+Zagarzazú
+Blancarena
+Playa Seré
+Playa Agraciada | Agraciada
+San Rafael
+San José de Carrasco
+Playa Penino
 
 ? clubes-futbol-uruguay | Nombrá un club de fútbol uruguayo | total=92
 Peñarol | Club Atlético Peñarol, CA Peñarol, CURCC
@@ -419,7 +487,7 @@ Montevideo City Torque | Torque, City Torque
 Rampla Juniors | Rampla
 Bella Vista
 Central Español
-Sud América
+Sud América | IASA
 Miramar Misiones | Miramar, Misiones
 Villa Española
 Huracán Buceo
@@ -455,6 +523,7 @@ Wanderers de Artigas
 Nacional de Florida
 Bristol
 Olimpia
+Sportivo Cerrito | Cerrito
 
 ? jugadores-celeste | Nombrá un jugador de la selección uruguaya de fútbol (actual o histórico) | total=92
 Luis Suárez | Suárez, Lucho Suárez
@@ -494,7 +563,7 @@ Mathías Olivera
 Sergio Rochet | Rochet
 Facundo Torres
 Agustín Canobbio | Canobbio
-Maximiliano Araújo
+Maximiliano Araújo | Maxi Araújo
 Brian Rodríguez
 Nicolás de la Cruz | De la Cruz
 Mauro Arambarri | Arambarri
@@ -554,6 +623,47 @@ Martín Silva
 Diego Alonso
 Marcelo Saralegui | Saralegui
 Gerardo Miranda
+Jonathan Rodríguez | Cabecita Rodríguez
+Sebastián Coates
+Matías Viña
+Fabián Carini
+Gustavo Munúa
+Sebastián Viera
+Darío Rodríguez
+Pablo García
+Ignacio González
+Carlos Bueno
+Vicente Sánchez
+Ernesto Chevantón
+Santiago Silva
+Washington Tais
+Julio Pérez
+Eusebio Tejera
+Matías González
+Rubén Morán
+Héctor Silva
+Ildo Maneiro
+Julio Montero Castillo
+Atilio Ancheta
+Juan Martín Mugica
+Rubén da Silva
+José Batista
+Diego Aguirre
+Sergio Martínez | Manteca Martínez
+Marcelo Otero
+Gustavo Méndez
+Alejandro Lembo
+Joe Bizera
+Marcelo Romero
+Guillermo Giacomazzi
+Mauricio Pereyra
+Agustín Rogel
+Camilo Cándido
+Mathías Suárez
+Luciano Rodríguez
+Juan Manuel Sanabria
+Cristian Olivera
+Brian Ocampo
 ~ Óscar Tabárez, Tabárez, Marcelo Bielsa, Bielsa
 
 ? presidentes-uruguay | Nombrá un presidente de Uruguay (de cualquier época) | total=92
@@ -602,6 +712,18 @@ Tomás Berreta | Berreta
 Andrés Martínez Trueba | Martínez Trueba
 Alberto Demicheli | Demicheli
 Rafael Addiego Bruno | Addiego
+Gabriel Antonio Pereira
+Duncan Stewart
+Benito Nardone
+Martín Echegoyen
+Eduardo Víctor Haedo
+Daniel Fernández Crespo
+Luis Giannattasio
+Washington Beltrán
+Alberto Fermín Zubiría
+Alberto Heber Usher
+Carlos Fischer
+Arturo Lezama
 
 ? escritores-uruguayos | Nombrá un escritor o una escritora de Uruguay | total=88
 Mario Benedetti | Benedetti
@@ -718,12 +840,31 @@ Magdalena Helguera
 Mónica Weiss
 Sergio López Suárez
 Lalo Barrubia
+Elías Regules
+Antonio Lussich
+José Pedro Barrán
+Benjamín Nahum
+Juan Pivel Devoto
+Paulina Medeiros
+Selva Márquez
+Alfredo Mario Ferreiro
+Fernán Silva Valdés
+Pedro Leandro Ipuche
+Serafín J. García
+Wenceslao Varela
+Osiris Rodríguez Castillos
+Eduardo Milán
+Tatiana Oroño
+Carlos Rehermann
+Juan Introini
+Fernando Ainsa
+Alejandro Paternain
 
 ? bandas-uruguayas | Nombrá una banda o grupo musical de Uruguay | total=90
 No Te Va Gustar | NTVG
 El Cuarteto de Nos | Cuarteto de Nos
-La Vela Puerca | Vela Puerca
-Buitres | Buitres Después de la Una
+La Vela Puerca | Vela Puerca, La Vela
+Buitres | Buitres Después de la Una, Los Buitres
 Once Tiros
 Trotsky Vengarán | Trotsky
 Rombai
@@ -780,6 +921,12 @@ Campo
 Sexteto Electrónico Moderno
 Ruidosa Inmundicia
 El Club de Tobi
+Los Tontos
+Guerrilla Urbana
+Los Higiénicos
+Neoh 23
+Toco Para Vos
+La Chancha Francisca
 ~ Agapornis, Los Palmeras, Soda Stereo
 
 ? solistas-uruguayos | Nombrá un cantante o una cantante de Uruguay (solista) | total=88
@@ -852,21 +999,32 @@ Alberto Mastra
 Lágrima Ríos
 Nicolás Molina
 Fernando Santullo | Santullo
+Gerardo Nieto
+Martín Quiroga
+Tabaré Rivero
+Jorge Galemire
+Jorge Lazaroff
+Daniel Amaro
+Ricardo Comba
+Diane Denoir
+Tabaré Etcheverry
+Eli Almic
+Max Capote
 
 ? carnaval-conjuntos | Nombrá un conjunto del Carnaval uruguayo (murga, parodistas, humoristas, lubolos o revista) | total=86
-Agarrate Catalina
-Falta y Resto
-Asaltantes con Patente
+Agarrate Catalina | Agarrate
+Falta y Resto | La Falta
+Asaltantes con Patente | Asaltantes
 La Mojigata
 Diablos Verdes | Los Diablos Verdes
-Curtidores de Hongos
+Curtidores de Hongos | Curtidores
 Los Saltimbanquis | Saltimbanquis
 Queso Magro
 Contrafarsa
-Araca la Cana
+Araca la Cana | Araca
 Cayó la Cabra
 La Gran Muñeca
-Metele que son Pasteles
+Metele que son Pasteles | Metele
 Patos Cabreros | Los Patos Cabreros
 Don Timoteo
 La Clave
@@ -911,6 +1069,12 @@ La Soberana
 Las Cañas
 Mi Morena
 Zumbaé
+La Venganza de los Utileros
+Sinfonía de Ansina
+Demimurga
+Los Klaper's | Klapers
+La Nueva Milonga
+Cenceribó
 
 ? comida-uruguaya | Nombrá una comida bien uruguaya | total=90
 Asado
@@ -919,10 +1083,10 @@ Milanesa | Milanesas
 Torta frita | Tortas fritas
 Pizza
 Fainá
-Choripán | Chorizo al pan
+Choripán | Chorizo al pan, Pan con chorizo
 Empanadas | Empanada
 Milanesa napolitana | Napolitana
-Pascualina | Torta pascualina
+Pascualina | Torta pascualina, Pascualina de acelga
 Chajá | Postre chajá
 Muzzarella | Muzza, Pizza muzzarella, Pizza de muzzarella
 Dulce de leche
@@ -931,14 +1095,14 @@ Ensalada rusa
 Puchero
 Guiso | Guiso de lentejas
 Buseca
-Mondongo
+Mondongo | Cazuela de mondongo
 Bizcochos
 Refuerzos | Refuerzo
 Olímpico | Sándwich olímpico
 Martín Fierro | Postre Martín Fierro
 Capeletis a la Caruso | Caruso, Salsa Caruso
 Pan con chicharrones | Chicharrones
-Morcilla dulce | Morcilla
+Morcilla dulce | Morcilla, Morcilla salada
 Panchos | Pancho, Frankfurter
 Húngaras | Húngara
 Polenta
@@ -946,11 +1110,11 @@ Polenta
 Tallarines
 Tortilla | Tortilla de papas
 Arroz con leche
-Panqueques | Panqueque con dulce de leche
+Panqueques | Panqueque con dulce de leche, Panqueques con dulce de leche
 Chivito al plato
 Sándwiches de miga | Sándwich de miga
-Matambre | Matambre relleno
-Lengua a la vinagreta
+Matambre | Matambre relleno, Matambre a la leche
+Lengua a la vinagreta | Lengua
 Bondiola
 Carbonada
 Mazamorra
@@ -971,9 +1135,9 @@ Tostado | Sándwich caliente
 Chorizo
 Asado con cuero
 Faina de orilla
-Buñuelos
+Buñuelos | Buñuelos de acelga
 Masini
-Medialunas
+Medialunas | Medialunas de grasa
 Pan con grasa
 Torta de fiambre
 Pizza a la leña
@@ -993,9 +1157,9 @@ Bombas de crema
 Isla flotante
 Flan con dulce de leche
 Budín de pan
-Rogel
+Rogel | Torta Rogel
 Bondiola al pan | Sándwich de bondiola
-Milanesa al pan
+Milanesa al pan | Sándwich de milanesa
 Milanesa a caballo
 Canelones a la Rossini | Canelones
 Ravioles
@@ -1003,13 +1167,44 @@ Polenta con tuco
 Dulce de membrillo
 Dulce de batata
 Bizcochos de grasa
-Cordero
-Tarta de jamón y queso
+Cordero | Asado de cordero
+Tarta de jamón y queso | Torta de jamón y queso
 Choto
 Tripa gorda
 Hamburguesa al pan
 Corvina
 Miniaturas
+Asado de tira | Tira de asado
+Pulpón
+Falda
+Pan casero
+Galleta de campaña
+Galleta marina
+Cañoncitos de dulce de leche | Cañoncitos
+Pastelitos | Pastelitos de membrillo, Pastelitos de dulce
+Alfajor de maicena | Alfajores de maicena
+Dulce de zapallo
+Dulce de higo
+Ambrosía
+Leche asada
+Torta de ricota
+Lechón
+Brótola
+Buñuelos de algas
+Pororó
+Caracoles
+Empanada gallega | Empanadas gallegas
+Milhojas
+Arrollado de pollo
+Ensalada de papas
+Salpicón
+Tarta de choclo
+Polenta frita
+Buñuelos de bacalao
+Rosca de Pascua
+Bizcochuelo
+Merengues | Merengue, Merengues con dulce de leche
+Cuernitos
 ~ Mate
 
 ? palabras-uruguayas | Nombrá una palabra o expresión bien uruguaya | total=88
@@ -1019,7 +1214,7 @@ Gurí | Gurises, Gurisa
 Botija | Botijas
 Championes
 Pah | Pa
-Pila
+Pila | Pila de veces
 Guita
 Laburo | Laburar
 Tranqui
@@ -1031,7 +1226,7 @@ Garpar
 Bolazo
 Rezongo | Rezongar
 Piola
-Embole
+Embole | Embolado
 Yeta
 Pucho
 Chiquilín | Chiquilina
@@ -1114,6 +1309,79 @@ Embarrar
 Cagada
 Mina
 Pibe
+Biyuya
+Chirolas
+Vintén
+Al pedo
+Al palo
+Hacer la gamba | Gamba
+Hacer gancho
+Tirarse a muerto
+Julepe
+Malla
+Musculosa
+Buzo
+Campera
+Pollera
+Caravanas
+Boliche
+Chiquilinada
+Garronero
+Gauchada
+Rabona | Hacerse la rabona
+Tubo
+Cuchá
+Ni en pedo
+A los piques
+Atracar
+Relojear
+Yorugua
+Concheto
+Grasa
+Joya
+Macana
+Macanudo
+Pucha | La pucha
+Fulero
+Guampa
+Bombilla
+Cebar
+Pingo
+Matungo
+Barra
+Bajar un cambio
+Cortala
+Dar bolilla | Bolilla
+Revolear
+Mufa
+Linyera
+Fondo
+Ganso
+Salame
+Arrimado
+Bichar | Vichar
+Chanta
+Garronear
+Abombado
+Al santo botón
+Al cuete
+Mal llevado
+De arriba
+Chancleta
+Pinta
+Ya fue
+Sacar la ficha | Fichar
+Vamo arriba | Vamos arriba
+Chiche
+Sobre el pucho
+Bajón
+Guacho
+Despelote
+Hecho bolsa
+Chupamedias
+Pituco
+Toco
+Manija | Estar manija
 
 ? fauna-uruguaya | Nombrá un animal silvestre que viva en Uruguay | total=88
 Carpincho
@@ -1125,7 +1393,7 @@ Zorrillo
 Zorro | Zorro de campo, Zorro de monte
 Gato montés
 Venado de campo | Venado
-Guazubirá | Guazú-birá
+Guazubirá | Guazú-birá, Corzuela
 Nutria | Coipo
 Comadreja | Comadreja overa
 Apereá
@@ -1136,7 +1404,7 @@ Yacaré
 Tortuga | Tortuga de agua
 Víbora de la cruz | Crucera, Yarará
 Víbora de coral | Coral
-Lagarto overo | Lagarto
+Lagarto overo | Lagarto, Teyú
 Benteveo | Bichofeo
 Cardenal
 Chajá
@@ -1173,7 +1441,7 @@ Gato de pajonal
 Aguará guazú
 Lobito de río
 Franciscana | Delfín franciscana
-Tonina
+Tonina | Delfín nariz de botella
 Tortuga verde
 Lagartija
 Culebra
@@ -1201,7 +1469,7 @@ Pecho amarillo
 Araña | Araña pollito
 Alacrán
 Mariposa
-Luciérnaga | Bichito de luz
+Luciérnaga | Bichito de luz, Bicho de luz
 Hormiga
 Abeja
 Mamboretá
@@ -1222,9 +1490,9 @@ León marino
 Cascabel
 Rana criolla
 Ranita
-Coscoroba
+Coscoroba | Cisne coscoroba
 Carpintero
-Jote
+Jote | Urubú
 Gavilán
 Martineta
 Ostrero
@@ -1268,6 +1536,100 @@ Abejorro
 Esperanza
 Tucura
 Chicharra
+Comadreja colorada
+Orca
+Ballena jorobada
+Elefante marino
+Lobo fino | Lobo marino de dos pelos
+Culebra verde
+Falsa coral
+Ñacaniná
+Tortuga cabezona
+Tortuga laúd
+Brótola
+Pescadilla
+Merluza
+Lenguado
+Anchoíta
+Burriqueta
+Pargo
+Corvina negra
+Mero
+Raya
+Palometa
+Anguila
+Vieja del agua
+Patí
+Armado
+Dientudo
+Chanchita
+Madrecita
+Caracol
+Babosa
+Lombriz
+Almeja amarilla
+Berberecho
+Mejillón
+Camarón
+Langostino
+Pulpo
+Calamar
+Aguaviva | Medusa
+Estrella de mar
+Erizo de mar
+Sirí
+Cucaracha
+Mosca
+Polilla
+Garrapata
+Bicho palo
+Saltamontes
+Alguacil | Libélula
+Isoca
+Bicho moro
+Mangangá
+Viuda negra
+Araña de los rincones
+Cardenal amarillo
+Chingolo
+Ratona
+Carpintero real
+Carpintero de campo
+Lechucita vizcachera | Lechucita de campo
+Lechuza de campanario
+Halconcito colorado
+Águila mora
+Águila coronada
+Paloma de monte
+Torcacita
+Yerutí
+Pepitero
+Siete colores
+Boyero
+Pecho colorado
+Chorlo
+Chorlito
+Playero
+Gaviotín
+Albatros
+Petrel
+Garza bruja
+Mirasol
+Gallineta
+Pollona
+Macá
+Pato barcino
+Pato capuchino
+Pato maicero
+Sirirí
+Vencejo
+Atajacaminos
+Cuclillo
+Misto | Mixto
+Cachirla
+Corbatita
+Naranjero
+Celestino
 
 ? pintores-uruguayos | Nombrá un pintor, escultor o artista plástico de Uruguay | total=85
 Joaquín Torres García | Torres García
@@ -1328,6 +1690,31 @@ José Pedro Costigliolo | Costigliolo
 María Freire
 Linda Kohen
 Lily Salvo
+José Gamarra
+Ernesto Vila
+Óscar García Reino
+Eduardo Vernazza
+Guillermo Fernández
+Jorge Páez Vilaró
+Carlos Musso
+Fidel Sclavo
+Ricardo Lanzarini
+Marcelo Legrand
+Rita Fischer
+Ernesto Aroztegui
+Ana Tiscornia
+Mario Sagradini
+Joaquín Ragni
+Dumas Oroño
+Hilda López
+Zoma Baitler
+Carlos Prevosti
+Américo Spósito
+Felipe Seade
+Pablo Uribe
+Juan Burgos
+Lincoln Presno
+Antonio Frasconi
 
 ? proceres-uruguay | Nombrá un prócer o un personaje de la historia de Uruguay | total=88
 José Artigas | Artigas, José Gervasio Artigas
@@ -1402,6 +1789,15 @@ Ana Monterroso
 Pedro Millán
 Juan Lindolfo Cuestas
 Basilio Muñoz
+Ignacio Oribe
+Eugenio Garzón
+Giuseppe Garibaldi | Garibaldi
+Luisa Cuesta
+Elena Quinteros
+Líber Arce
+Carlos María Ramírez
+Juan Carlos Gómez
+Andrés Lamas
 
 ? lugares-montevideo | Nombrá un lugar emblemático de Montevideo | total=88
 Palacio Salvo | Salvo
@@ -1416,7 +1812,7 @@ Cerro de Montevideo | El Cerro
 Fortaleza del Cerro | Fortaleza General Artigas
 Mausoleo de Artigas
 Ciudad Vieja
-Torre de Antel | Torre de las Telecomunicaciones
+Torre de Antel | Torre de las Telecomunicaciones, Torre de las Comunicaciones, Torre Antel
 Letras de Montevideo | Cartel de Montevideo
 Faro de Punta Carretas
 Plaza Matriz | Plaza Constitución
@@ -1480,6 +1876,55 @@ Hipódromo de Maroñas | Maroñas
 Castillito del Parque Rodó
 Molino de Pérez
 Kibón | Plaza Kibón
+Museo Gurvich
+Museo de la Memoria
+Museo del Gaucho
+Museo Histórico Nacional
+Museo Naval
+Jardín Japonés
+Plaza de los Treinta y Tres
+Plaza Seregni
+Plaza Virgilio
+Plaza Gomensoro
+Fuente de los Candados
+Faro del Cerro
+Nuevocentro
+Portones Shopping | Portones
+Parque Rivera
+Parque Capurro
+Parque Vaz Ferreira
+Velódromo
+Bulevar Artigas
+Avenida Italia
+Rambla Sur
+Rambla de Pocitos
+Playa Pocitos
+Playa Malvín
+Bahía de Montevideo
+Mercado de la Abundancia
+Mercado Ferrando
+Edificio Panamericano
+Club Uruguay
+Jockey Club
+Auditorio Adela Reta | Auditorio del SODRE, SODRE
+Teatro Victoria
+Café Brasilero
+Bar Fun Fun | Fun Fun
+Templo Inglés
+Torre de los Profesionales
+Edificio Lapido
+Barrio Reus
+Escollera Sarandí
+Plaza de la Bandera
+Cementerio Británico
+Cementerio de la Teja
+Hospital de Clínicas
+Hospital Maciel
+Facultad de Ingeniería
+Facultad de Derecho
+Palacio de la Luz
+Palacio Piria
+Palacio Heber
 ~ Aeropuerto de Carrasco, Parque Roosevelt
 
 ? rios-uruguay | Nombrá un río, un arroyo o una laguna de Uruguay | total=88 | strip=Río de la ;Río ;Arroyo ;Laguna de ;Laguna del ;Laguna ;Lago de ;Lago ;Embalse de | prefix=Río
@@ -1490,7 +1935,7 @@ Río Santa Lucía
 Laguna Merín | Laguna Mirim
 Laguna del Sauce
 Río Yí
-Río Cuareim
+Río Cuareim | Cuaró
 Río Tacuarembó
 Arroyo Miguelete
 Arroyo Pantanoso
@@ -1524,10 +1969,10 @@ Laguna Garzón
 Laguna José Ignacio
 Laguna Negra
 Laguna del Diario
-Lago de Rincón del Bonete | Rincón del Bonete
-Lago de Salto Grande | Salto Grande
-Lago de Palmar | Palmar
-Lago de Baygorria | Baygorria
+Lago de Rincón del Bonete | Rincón del Bonete, Embalse de Rincón del Bonete
+Lago de Salto Grande | Salto Grande, Embalse de Salto Grande
+Lago de Palmar | Palmar, Embalse de Palmar
+Lago de Baygorria | Baygorria, Embalse de Baygorria
 Embalse de Paso Severino | Paso Severino
 Río Santa Lucía Chico
 Río Tacuarembó Chico
@@ -1556,6 +2001,22 @@ Arroyo Maciel
 Arroyo Timote
 Río Arapey Chico | Arapey Chico
 Laguna del Cisne
+Arroyo Casavalle
+Arroyo Malvín
+Arroyo Manga
+Arroyo Tres Cruces
+Arroyo Chapicuy
+Arroyo Marmarajá
+Arroyo Aiguá
+Arroyo San Carlos
+Arroyo Garzón
+Arroyo India Muerta
+Arroyo Salsipuedes
+Arroyo Cordobés
+Arroyo Riachuelo
+Laguna Blanca
+Laguna de los Cisnes
+Embalse de Canelón Grande
 
 ? carnaval-tipico | Nombrá algo típico del Carnaval uruguayo | total=86
 Murga | Murgas
@@ -1573,8 +2034,8 @@ Platillos
 Redoblante
 Tambor | Tambores
 Tambor chico | Chico
-Piano
-Repique
+Piano | Tambor piano
+Repique | Tambor repique
 Cuerda de tambores | Cuerda
 Mama Vieja
 Gramillero
@@ -1582,7 +2043,7 @@ Escobero
 Vedette
 Estandarte
 Reina del Carnaval | Reina de las Llamadas
-Rey Momo | Momo
+Rey Momo | Momo, Dios Momo
 Cuplé | Cuplés, Cupletero
 Retirada
 Presentación
@@ -1595,11 +2056,11 @@ Disfraz | Disfraces
 Serpentina | Serpentinas
 Papel picado
 Pomo | Pomos, Pomo de agua
-Espuma
+Espuma | Nieve en spray
 Carro alegórico | Carros alegóricos
 Escenario
 Concurso Oficial | Concurso
-Jurado | Fallo del jurado
+Jurado | Fallo del jurado, Fallo
 Letrista | Letra
 Coro
 Director escénico | Director
@@ -1632,7 +2093,7 @@ Ansina
 Vestuario
 Primer premio
 Liguilla
-Bombitas de agua | Bombitas
+Bombitas de agua | Bombitas, Bombuchas
 Candomberos | Candombero
 Tamborileros | Tamborilero
 Tablado barrial
@@ -1677,3 +2138,11 @@ Bailarín de candombe
 Desfile de escuelas de samba
 Baile de carnaval
 Corso infantil
+Batería
+Galera
+Lentejuelas
+Plumas
+Prueba de admisión
+DAECPU
+Isla de Flores
+Templar los tambores | Templada

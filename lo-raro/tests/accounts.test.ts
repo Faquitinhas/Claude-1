@@ -142,7 +142,7 @@ if (pgSql) {
     'postgres',
     async () => {
       await pgSql.unsafe(
-        'truncate plays, play_answers, question_totals, answer_counts, rejected_answers, custom_days, rate_limits, accounts restart identity cascade',
+        'truncate plays, play_answers, question_totals, answer_counts, rejected_answers, custom_days, rate_limits, accounts, unlimited_rounds restart identity cascade',
       );
       return new PostgresStore(pgSql);
     },
@@ -170,6 +170,26 @@ async function finishPlay(store: Store, playerId: string, day: string, score: nu
       { currentIndex: 7, score, finished: true },
     ),
   );
+}
+
+/** Crea una partida ilimitada con `answered` preguntas respondidas y `score` puntos. */
+async function playRound(store: Store, playerId: string, day: string, score: number, answered = 7) {
+  const r = await store.createRound({
+    id: uid(`ronda:${playerId}:${day}:${score}:${Math.random()}`),
+    playerId,
+    day,
+    questions: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+    startedAt: new Date(),
+  });
+  await store.withRoundLock(r.id, (tx) =>
+    tx.update({
+      currentIndex: answered,
+      score,
+      levels: Array.from({ length: answered }, () => 1),
+      finishedAt: answered >= 7 ? new Date() : null,
+    }),
+  );
+  return r.id;
 }
 
 async function makeAccount(store: Store, name: string): Promise<string> {
@@ -300,6 +320,50 @@ describe.each(backends)('cuentas y rankings: %s', (_name, makeStore) => {
     // Sin partidas no hay ranking.
     const empty = await q('dia', '2026-12-19');
     expect(empty).toEqual({ rows: [], me: null, total: 0 });
+  });
+
+  it('el modo ilimitado suma en semana e histórico y tiene ranking propio', async () => {
+    const ana = await makeAccount(store, 'ana');
+    const beto = await makeAccount(store, 'Beto');
+    const caro = await makeAccount(store, 'caro');
+    const anon = uid('anonimo-ilimitado');
+    await finishPlay(store, ana, '2026-12-18', 400);
+    await playRound(store, ana, '2026-12-17', 1000);
+    await playRound(store, ana, '2026-12-18', 50, 3); // a medias: lo que sumó, cuenta
+    await playRound(store, beto, '2026-12-01', 5000);
+    await playRound(store, beto, '2026-12-16', 2000);
+    await playRound(store, caro, '2026-12-18', 0, 0); // empezada sin responder: no cuenta
+    await playRound(store, anon, '2026-12-18', 7000); // sin cuenta: no entra
+
+    const q = (kind: 'dia' | 'semana' | 'historico' | 'rachas' | 'ilimitado', from: string) =>
+      store.getRanking({ kind, from, to: '2026-12-18', limit: 50, me: null });
+    const names = (r: Awaited<ReturnType<typeof q>>) => r.rows.map((x) => `${x.rank}:${x.username}:${x.value}`);
+
+    // El del día y las rachas son solo de la excavación del día.
+    expect(names(await q('dia', '2026-12-18'))).toEqual(['1:ana:400']);
+    expect(names(await q('rachas', '2026-12-18'))).toEqual(['1:ana:1']);
+
+    const semana = await q('semana', '2026-12-14');
+    expect(names(semana)).toEqual(['1:Beto:2000', '2:ana:1450']);
+    expect(semana.rows[0]).toMatchObject({ days: 0, rounds: 1, best: 2000 });
+    expect(semana.rows[1]).toMatchObject({ days: 1, rounds: 2, best: 1000 });
+
+    expect(names(await q('historico', '2026-12-01'))).toEqual(['1:Beto:7000', '2:ana:1450']);
+
+    const ilimitado = await q('ilimitado', '2026-12-01');
+    expect(names(ilimitado)).toEqual(['1:Beto:5000', '2:ana:1000']);
+    expect(ilimitado.rows[0]).toMatchObject({ rounds: 2, best: 7000, days: 0 });
+    expect(ilimitado.rows[1]).toMatchObject({ rounds: 2, best: 1050 });
+
+    // Al crear la cuenta, las partidas ilimitadas anónimas pasan a la cuenta.
+    expect(await store.roundRecord(caro)).toEqual({ rounds: 0, best: 0 });
+    await store.adoptPlays(anon, caro);
+    expect(await store.roundRecord(caro)).toEqual({ rounds: 1, best: 7000 });
+    expect(names(await q('ilimitado', '2026-12-01'))).toEqual(['1:caro:7000', '2:Beto:5000', '3:ana:1000']);
+
+    // Las cuentas ocultas no aparecen.
+    await store.updateAccount(beto, { hidden: true });
+    expect(names(await q('semana', '2026-12-14'))).toEqual(['1:caro:7000', '2:ana:1450']);
   });
 
   it('listado del panel admin', async () => {

@@ -4,7 +4,7 @@ import { RATE_LIMITS } from '@/config';
 import { applySessionCookie, requireAccounts, resolveSession, signSession, type SessionState } from './accounts';
 import { requireAdmin } from './admin';
 import { clientIp, errorResponse, json } from './http';
-import { PlayCookieSync } from './play-cookie';
+import { PlayCookieSync, RoundCookieSync } from './play-cookie';
 import { attachPlayer, resolvePlayer, type Player } from './player';
 import {
   attachPass,
@@ -109,6 +109,10 @@ export async function proRoute<T extends object>(
     await limitPlayer(store, bucket, id.player.id, ipHash);
     const account = id.session.account;
     const access = resolveAccess(req, account?.pass, giftedAccount(account));
+    // Sin base: la partida ilimitada en curso viene y vuelve en una cookie cifrada.
+    const sync =
+      storeMode() === 'cookie' && store instanceof MemoryStore ? new RoundCookieSync(store, id.player.id) : null;
+    sync?.restore(req);
     const out = await fn({ store, player: id.player, anon: id.anon, account, ipHash, access });
     const finalPass = out.pass ?? access.pass;
     if (account && !samePass(finalPass, account.pass)) await store.updateAccount(account.id, { pass: finalPass });
@@ -116,6 +120,7 @@ export async function proRoute<T extends object>(
     const res = attachPlayer(json({ ...out.body, player: id.anon.token, proPass: token }), id.anon);
     if (out.pass || access.setCookie) attachPass(res, token);
     applySessionCookie(res, id.session.cookie);
+    sync?.save(res);
     return res;
   } catch (err) {
     return errorResponse(err);

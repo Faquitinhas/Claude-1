@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GAME, RULES } from '@/config';
 import type { PracticeAnswerPayload, PracticeDay, PracticeSetPayload } from '@/lib/api-types';
 import { api } from '@/lib/client/api';
@@ -10,7 +10,7 @@ import { formatDayLong, formatDayShort } from '@/lib/time';
 import { CountUp } from './bits';
 import { MineScene } from './MineScene';
 import { ResultsView } from './ResultsView';
-import { RoundStage, useRound, type SendAttempt } from './round';
+import { RoundStage, serveFromList, useRound, type SendAttempt } from './round';
 import { SiteHeader } from './SiteHeader';
 
 type Phase =
@@ -43,7 +43,8 @@ export function PracticeGame({ day }: { day: string }) {
     [day],
   );
   const onError = useCallback((err: Error) => setPhase({ kind: 'error', message: err.message }), []);
-  const round = useRound(send, onError);
+  const serve = useMemo(() => serveFromList(set?.questions ?? []), [set]);
+  const round = useRound(send, onError, serve);
   const inGame = phase.kind === 'playing';
 
   return (
@@ -107,7 +108,7 @@ export function PracticeGame({ day }: { day: string }) {
         {phase.kind === 'playing' && set && (
           <RoundStage
             round={round}
-            questions={set.questions}
+            total={set.questions.length}
             note="Práctica: la rareza sale de las respuestas de ese día."
             onFinish={() => {
               setPhase({ kind: 'results' });

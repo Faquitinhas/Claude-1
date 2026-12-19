@@ -10,7 +10,7 @@ San Lorenzo | San Lorenzo de Almagro
 Estudiantes de La Plata | Estudiantes, Pincha
 Vélez Sarsfield | Vélez
 Newell's Old Boys | Newell's, Newells
-Rosario Central
+Rosario Central | Central
 Huracán
 Lanús
 Banfield
@@ -32,10 +32,10 @@ Ferro Carril Oeste | Ferro
 All Boys
 Nueva Chicago
 Olimpo
-Instituto
+Instituto | Instituto de Córdoba
 Sarmiento | Sarmiento de Junín
 Barracas Central
-Central Córdoba
+Central Córdoba | Central Córdoba de Santiago del Estero
 San Martín de Tucumán
 San Martín de San Juan
 Aldosivi
@@ -46,7 +46,7 @@ Atlanta
 Almagro
 Deportivo Riestra | Riestra
 Independiente Rivadavia
-Gimnasia de Jujuy
+Gimnasia de Jujuy | Gimnasia y Esgrima de Jujuy
 Gimnasia de Mendoza
 Chaco For Ever
 Deportivo Morón | Morón
@@ -54,8 +54,8 @@ Estudiantes de Río Cuarto
 Talleres de Remedios de Escalada
 Tristán Suárez
 Excursionistas
-Deportivo Armenio
-Sportivo Italiano
+Deportivo Armenio | Armenio
+Sportivo Italiano | Italiano
 Dock Sud
 Brown de Adrogué
 Agropecuario
@@ -84,6 +84,25 @@ Santamarina
 Deportivo Maipú
 Colegiales
 Laferrere
+San Telmo
+Gimnasia y Esgrima de Mendoza
+Guillermo Brown
+Deportivo Madryn
+Ferrocarril Midland
+Argentino de Quilmes
+Victoriano Arenas
+Liniers
+Claypole
+Cañuelas
+Sportivo Barracas
+Defensores de Cambaceres | Cambaceres
+Juventud Unida de Gualeguaychú
+Club Atlético Atlas | Atlas
+Club Atlético San Miguel
+Def. Unidos de Zárate | Defensores Unidos
+Club Atlético Fénix
+Central Norte
+Sportivo Belgrano
 ~ Peñarol, Nacional, Defensor
 
 ? clubes-brasil | Nombrá un club de fútbol de Brasil | total=90
@@ -140,7 +159,7 @@ Operário | Operário Ferroviário
 Sampaio Corrêa
 Bangu
 Madureira
-America | America-RJ
+America | America-RJ, America do Rio
 São Caetano
 Santo André
 XV de Piracicaba
@@ -150,6 +169,10 @@ Confiança
 Treze
 Campinense
 Ypiranga
+Brasiliense
+Gama
+Brusque
+Ferroviária
 
 ? clubes-espana | Nombrá un club de fútbol de España | total=90
 Real Madrid | Madrid
@@ -157,7 +180,7 @@ Barcelona | Barça, FC Barcelona, Barsa
 Atlético de Madrid | Atlético, Atleti
 Sevilla
 Valencia
-Athletic Bilbao | Athletic Club, Athletic, Bilbao
+Athletic Bilbao | Athletic Club, Athletic, Bilbao, Athletic de Bilbao
 Real Betis | Betis
 Villarreal
 Real Sociedad
@@ -215,6 +238,12 @@ Real Unión
 Nàstic | Gimnàstic de Tarragona
 Badajoz
 Amorebieta
+Cultural Leonesa
+Ourense
+Pontevedra
+Real Jaén | Jaén
+Écija
+Atlético Baleares
 ~ Real
 
 ? clubes-italia | Nombrá un club de fútbol de Italia | total=90
@@ -279,6 +308,12 @@ Spal
 Treviso
 Messina
 Arezzo
+Ancona
+Alessandria
+Casertana
+Juve Stabia
+Taranto
+Lucchese
 ~ Milano
 
 ? clubes-inglaterra | Nombrá un club del fútbol inglés | total=90
@@ -361,19 +396,23 @@ Accrington Stanley
 Mansfield | Mansfield Town
 Lincoln City
 Salford City
+Burton Albion
+Shrewsbury Town
+Hartlepool United
+Forest Green Rovers
 ~ Manchester, Sheffield
 
 ? clubes-alemania-francia | Nombrá un club de fútbol de Alemania o de Francia | total=90
 Bayern Múnich | Bayern, Bayern Munich, Bayern München
 Paris Saint-Germain | PSG, París Saint-Germain
 Borussia Dortmund | Dortmund
-Olympique de Marsella | Marsella, Marseille, Olympique Marseille
+Olympique de Marsella | Marsella, Marseille, Olympique Marseille, OM
 Olympique de Lyon | Lyon, Olympique Lyonnais
 Mónaco | AS Monaco
 Bayer Leverkusen | Leverkusen
 Schalke 04 | Schalke
-Hamburgo | Hamburgo SV, Hamburger SV, Hamburg
-Werder Bremen | Bremen
+Hamburgo | Hamburgo SV, Hamburger SV, Hamburg, HSV
+Werder Bremen | Bremen, Werder
 Borussia Mönchengladbach | Mönchengladbach, Gladbach
 Lille
 Saint-Étienne
@@ -421,11 +460,11 @@ Nancy
 Caen
 Arminia Bielefeld | Bielefeld
 Paderborn
-Greuther Fürth
+Greuther Fürth | Fürth
 Karlsruhe
 Hansa Rostock
 Energie Cottbus
-Duisburgo | MSV Duisburg
+Duisburgo | MSV Duisburg, Duisburg
 Eintracht Braunschweig
 Troyes
 Ajaccio
@@ -439,18 +478,22 @@ Grenoble
 Amiens
 Le Mans
 Paris FC
+Dynamo Dresde | Dresde
+Kickers Offenbach
+Magdeburgo | Magdeburg
+Laval
 ~ Borussia
 
 ? clubes-sudamerica | Nombrá un club de fútbol de Sudamérica que NO sea de Uruguay, Argentina ni Brasil | total=90
 Colo-Colo | Colo Colo
-Universidad de Chile | U de Chile
+Universidad de Chile | U de Chile, La U
 Olimpia
 Cerro Porteño
 Atlético Nacional | Nacional de Medellín
 Barcelona de Guayaquil | Barcelona, Barcelona SC
 Liga de Quito | LDU, LDU Quito, Liga Deportiva Universitaria
 Alianza Lima
-Universitario | Universitario de Deportes
+Universitario | Universitario de Deportes, La U de Perú
 Universidad Católica
 Millonarios
 América de Cali
@@ -461,7 +504,7 @@ Emelec
 Independiente del Valle
 Libertad
 Junior | Junior de Barranquilla, Atlético Junior
-Independiente Medellín | DIM
+Independiente Medellín | DIM, Medellín
 Deportivo Cali
 Santa Fe | Independiente Santa Fe
 Once Caldas
@@ -490,7 +533,7 @@ Sol de América
 Deportes Tolima | Tolima
 Real Cartagena
 Deportivo Pasto
-Cusco FC
+Cusco FC | Real Garcilaso
 Sport Boys
 Coquimbo Unido
 Deportes Iquique
@@ -524,7 +567,7 @@ Unión Magdalena
 12 de Octubre
 Sportivo Ameliano
 Tacuary
-Rubio Ñu
+Rubio Ñu | Club Rubio Ñu
 General Díaz
 Royal Pari
 Nacional Potosí
@@ -532,6 +575,15 @@ Real Potosí
 San José de Oruro
 Aurora
 Guabirá
+Nacional de Paraguay | Nacional de Asunción
+Sportivo Trinidense
+Deportivo Pereira
+Zamora FC
+Carabobo FC
+Deportivo Lara
+Monagas
+Portuguesa FC
+Trujillanos
 ~ Peñarol, Nacional, Boca, River, Flamengo
 
 ? jugadores-argentina | Nombrá un jugador de la selección argentina de fútbol (actual o histórico) | total=92
@@ -553,22 +605,22 @@ Nicolás Otamendi | Otamendi
 Cristian Romero | Cuti Romero
 Gonzalo Higuaín | Higuaín, Pipita
 Javier Mascherano | Mascherano, Masche
-Javier Zanetti | Zanetti, Pupi Zanetti
+Javier Zanetti | Zanetti, Pupi Zanetti, Pupi
 Hernán Crespo | Crespo
-Juan Sebastián Verón | Verón, Brujita Verón
+Juan Sebastián Verón | Verón, Brujita Verón, Brujita
 Alfredo Di Stéfano | Di Stéfano
 Daniel Passarella | Passarella
 Jorge Burruchaga | Burruchaga
 Jorge Valdano | Valdano
 Oscar Ruggeri | Ruggeri
 Claudio Caniggia | Caniggia
-Sergio Goycochea | Goycochea
+Sergio Goycochea | Goycochea, Goyco
 Ariel Ortega | Burrito Ortega
-Marcelo Gallardo | Gallardo, Muñeco Gallardo
-Diego Simeone | Simeone, Cholo Simeone
+Marcelo Gallardo | Gallardo, Muñeco Gallardo, Muñeco
+Diego Simeone | Simeone, Cholo Simeone, Cholo
 Pablo Aimar | Aimar
 Juan Pablo Sorín | Sorín
-Roberto Ayala | Ayala
+Roberto Ayala | Ayala, Ratón Ayala
 Mauricio Pochettino | Pochettino
 Gabriel Heinze | Heinze
 Walter Samuel | Samuel
@@ -594,7 +646,7 @@ Alejandro Garnacho | Garnacho
 Paulo Dybala | Dybala
 Mauro Icardi | Icardi
 Javier Pastore | Pastore
-Ezequiel Lavezzi | Lavezzi, Pocho Lavezzi
+Ezequiel Lavezzi | Lavezzi, Pocho Lavezzi, Pocho
 Fernando Gago | Gago
 Éver Banega | Banega
 Lucas Biglia | Biglia
@@ -607,13 +659,13 @@ Sergio Batista | Checho Batista
 Héctor Enrique
 Ricardo Giusti | Giusti
 Fernando Redondo | Redondo
-Diego Latorre
+Diego Latorre | Latorre
 Abel Balbo | Balbo
 Claudio López | Piojo López
 Hernán Díaz
 Ángel Labruna | Labruna
 Adolfo Pedernera | Pedernera
-José Manuel Moreno
+José Manuel Moreno | Charro Moreno
 Antonio Rattín | Rattín
 Ermindo Onega | Onega
 Thiago Almada | Almada
@@ -622,11 +674,62 @@ Guido Rodríguez
 Franco Armani | Armani
 Germán Pezzella | Pezzella
 Nicolás González
+Gerónimo Rulli | Rulli
+Juan Foyth | Foyth
+Ángel Correa
+Papu Gómez | Alejandro Gómez
+Valentín Carboni
+Maxi Rodríguez | Maxi
+Américo Gallego | Gallego
+Julio Olarticoechea | Olarticoechea
+Pedro Pasculli | Pasculli
+Ariel Garcé
+Rolando Schiavi | Schiavi
+Martín Demichelis | Demichelis
+Pablo Zabaleta | Zabaleta
+Enzo Pérez
+Rodrigo Palacio | Palacio
+José Pekerman | Pekerman
+Alejandro Sabella | Sabella
+Diego Milito | Milito, Príncipe
+Gabriel Milito
+Germán Burgos | Mono Burgos
+Carlos Roa | Roa
+Roberto Abbondanzieri | Pato Abbondanzieri
+Juan Pablo Carrizo
+Nicolás Burdisso | Burdisso
+Leandro Cufré
+Fabricio Coloccini | Coloccini
+Gustavo López
+Kily González | Cristian González
+Matías Almeyda | Almeyda
+Néstor Sensini | Sensini
+José Basualdo
+Hugo Gatti | Loco Gatti
+Amadeo Carrizo
+Norberto Alonso | Beto Alonso
+Jorge Olguín
+Luis Galván
+Miguel Ángel Brindisi | Brindisi
+Héctor Yazalde | Chirola Yazalde
+Rubén Ayala
+Roberto Perfumo | Perfumo
+Silvio Marzolini | Marzolini
+Guillermo Stábile | Stábile
+Luis Monti | Monti
+Bernabé Ferreyra
+Raimundo Orsi | Orsi
+Facundo Medina
+Franco Mastantuono | Mastantuono
+Leonardo Balerdi | Balerdi
+Giuliano Simeone
+Matías Soulé | Soulé
+Juan Musso
 ~ Lionel Scaloni, Scaloni, Carlos Bilardo, Bilardo, César Luis Menotti, Menotti
 
 ? jugadores-brasil | Nombrá un jugador de la selección brasileña de fútbol (actual o histórico) | total=92
 Pelé | Edson Arantes do Nascimento
-Ronaldo | Ronaldo Nazário, Ronaldo Fenómeno, El Fenómeno
+Ronaldo | Ronaldo Nazário, Ronaldo Fenómeno, El Fenómeno, Fenómeno
 Ronaldinho | Ronaldinho Gaúcho
 Neymar | Neymar Jr
 Romário
@@ -644,7 +747,7 @@ Tostão
 Careca
 Bebeto
 Dunga
-Taffarel
+Taffarel | Cláudio Taffarel
 Júlio César
 Alisson | Alisson Becker
 Ederson
@@ -685,7 +788,7 @@ Endrick
 Branco
 Mauro Silva
 Aldair
-Zagallo
+Zagallo | Mário Zagallo
 Juninho Pernambucano | Juninho
 Edmundo
 Gérson
@@ -711,6 +814,62 @@ Pato | Alexandre Pato
 Kléberson
 Edílson
 Zé Roberto
+Rivelino | Roberto Rivelino
+Gilmar
+Raí
+Leandro
+Dida
+Marcos
+Maicon
+Ramires
+Fabinho
+Savinho
+Estêvão
+João Pedro
+Douglas Luiz
+Arthur
+Allan
+Renato Augusto
+Diego Costa
+Anderson
+Luizão
+Vampeta
+Belletti
+Ricardinho
+Amaral
+Jorginho
+Mazinho
+Müller
+Zinho
+Viola
+Ronaldão
+Márcio Santos
+Valdo
+Silas
+Alemão
+Elzo
+Josimar
+Edinho
+Mozer
+Ricardo Rocha
+Ricardo Gomes
+Renato Gaúcho
+Serginho Chulapa
+Waldir Peres
+Batista
+Bellini
+Mauro Ramos
+Zito
+Amarildo
+Clodoaldo
+Everaldo
+Brito
+Piazza
+Félix
+Paulo César Caju
+Dirceu
+Reinaldo
+Roberto Dinamite
 ~ Tite, Telê Santana, Felipão, Scolari
 
 ? paises-mundial | Nombrá un país que haya jugado un Mundial de fútbol masculino (hasta Qatar 2022 inclusive) | total=92
@@ -763,7 +922,7 @@ Turquía
 Costa de Marfil
 Sudáfrica
 Argelia
-Qatar
+Qatar | Catar
 Canadá
 Gales
 Irlanda
@@ -925,6 +1084,59 @@ Spud Webb
 Jalen Brunson | Brunson
 Trae Young
 Donovan Mitchell
+David Robinson
+Jaylen Brown
+Clyde Drexler
+Dikembe Mutombo
+Chris Webber
+Grant Hill
+Penny Hardaway
+Shawn Kemp
+Dominique Wilkins
+Kevin McHale
+Robert Parish
+James Worthy
+George Mikan
+Rick Barry
+Bill Walton
+DeMar DeRozan
+Kyle Lowry
+Tony Allen
+Ben Wallace
+Rasheed Wallace
+Chauncey Billups
+Richard Hamilton
+Amar'e Stoudemire
+Bradley Beal
+Jamal Murray
+Rudy Gobert
+Domantas Sabonis
+Vlade Divac
+Peja Stojaković
+Andrei Kirilenko
+Serge Ibaka
+Jrue Holiday
+Tyrese Haliburton
+Paolo Banchero
+Chet Holmgren
+Cade Cunningham
+LaMelo Ball
+Lonzo Ball
+Zach LaVine
+Karl-Anthony Towns
+Bam Adebayo
+Pascal Siakam
+Lauri Markkanen
+Kristaps Porziņģis | Porzingis
+Alperen Şengün | Sengun
+Dennis Schröder
+Nate Robinson
+J.R. Smith
+Lamar Odom
+Metta World Peace | Ron Artest
+Robert Horry
+Derek Fisher
+Steve Kerr
 ~ Harlem Globetrotters
 
 ? pilotos-f1 | Nombrá un piloto de Fórmula 1 (actual o histórico) | total=90
@@ -938,7 +1150,7 @@ Franco Colapinto | Colapinto
 Alain Prost | Prost
 Niki Lauda | Lauda
 Sebastian Vettel | Vettel
-Carlos Reutemann | Reutemann, Lole Reutemann
+Carlos Reutemann | Reutemann, Lole Reutemann, Lole
 Kimi Räikkönen | Räikkönen, Kimi
 Nelson Piquet | Piquet
 Charles Leclerc | Leclerc
@@ -974,7 +1186,7 @@ Mario Andretti | Andretti
 Alberto Ascari | Ascari
 Stirling Moss | Moss
 Jack Brabham | Brabham
-Pastor Maldonado
+Pastor Maldonado | Maldonado
 Esteban Ocon | Ocon
 Pierre Gasly | Gasly
 Yuki Tsunoda | Tsunoda
@@ -983,7 +1195,7 @@ Oliver Bearman | Bearman
 Gabriel Bortoleto | Bortoleto
 Nico Hülkenberg | Hülkenberg
 Kevin Magnussen | Magnussen
-Alexander Albon | Albon
+Alexander Albon | Albon, Alex Albon
 Lance Stroll | Stroll
 Gastón Mazzacane | Mazzacane
 Esteban Tuero | Tuero
@@ -1011,6 +1223,67 @@ Bruce McLaren
 Pedro Rodríguez
 Isack Hadjar | Hadjar
 Liam Lawson | Lawson
+Riccardo Patrese
+Michele Alboreto
+Nick Heidfeld
+Kamui Kobayashi
+Zhou Guanyu
+Logan Sargeant
+Nyck de Vries
+Jack Doohan
+Stoffel Vandoorne
+Daniil Kvyat | Kvyat
+Marcus Ericsson
+Felipe Nasr
+Pascal Wehrlein
+Esteban Gutiérrez
+Jean-Éric Vergne | Vergne
+Sébastien Buemi
+Jaime Alguersuari
+Vitaly Petrov
+Heikki Kovalainen
+Adrian Sutil
+Paul di Resta
+Timo Glock
+Bruno Senna
+Takuma Sato
+Anthony Davidson
+Christian Klien
+Vitantonio Liuzzi
+Tiago Monteiro
+Narain Karthikeyan
+Norberto Fontana
+Oscar Larrauri
+Ricardo Zunino
+Onofre Marimón
+Giuseppe Farina | Nino Farina
+Mike Hawthorn
+Phil Hill
+Patrick Depailler
+Jacques Laffite
+Didier Pironi
+René Arnoux
+Patrick Tambay
+Elio de Angelis
+Thierry Boutsen
+Ivan Capelli
+Martin Brundle
+Johnny Herbert
+Olivier Panis
+Mika Salo
+Pedro de la Rosa
+Roberto Moreno
+Christian Fittipaldi
+Wilson Fittipaldi
+José Carlos Pace | Carlos Pace
+Pedro Diniz
+Ricardo Rosset
+Luciano Burti
+Antonio Pizzonia
+Lucas di Grassi
+Roland Ratzenberger | Ratzenberger
+Alex Zanardi | Zanardi
+Andrea de Cesaris
 ~ Valentino Rossi, Marc Márquez
 
 ? tenistas-numero-uno | Nombrá un tenista que haya sido número 1 del mundo (ATP o WTA) | total=90
@@ -1042,7 +1315,7 @@ Marat Safin | Safin
 Andy Roddick | Roddick
 Chris Evert | Evert
 Monica Seles | Seles
-Arantxa Sánchez Vicario | Arantxa
+Arantxa Sánchez Vicario | Arantxa, Sánchez Vicario
 Martina Hingis | Hingis
 Maria Sharapova | Sharapova
 Iga Świątek | Swiatek
@@ -1096,12 +1369,12 @@ Halterofilia | Levantamiento de pesas, Pesas
 Taekwondo
 Vela | Yachting
 Canotaje | Piragüismo, Canoa, Kayak
-Equitación | Salto ecuestre
+Equitación | Salto ecuestre, Hípica
 Pentatlón moderno | Pentatlón
 Triatlón
 Waterpolo | Water polo
 Saltos ornamentales | Clavados
-Natación artística | Nado sincronizado
+Natación artística | Nado sincronizado, Natación sincronizada
 Rugby | Rugby 7
 Golf
 Bádminton
@@ -1131,25 +1404,25 @@ Karate
 Polo
 Cricket
 Lacrosse
-Tira y afloje | Tirar de la cuerda, Soga tira
-Pelota vasca
+Tira y afloje | Tirar de la cuerda, Soga tira, Tira de la cuerda
+Pelota vasca | Jai alai
 Short track | Patinaje de velocidad en pista corta
 Flag football
 Squash
 Mountain bike | Ciclismo de montaña
 Natación en aguas abiertas
 Combinada nórdica
-Esquí acrobático
-Marcha atlética
+Esquí acrobático | Freestyle
+Marcha atlética | Marcha
 Decatlón
-Salto con garrocha
+Salto con garrocha | Salto con pértiga
 Trampolín
 Ciclismo de pista
-Salto en largo
-Salto en alto
+Salto en largo | Salto de longitud
+Salto en alto | Salto de altura
 Lanzamiento de jabalina | Jabalina
 Lanzamiento de disco | Disco
-Lanzamiento de bala | Bala
+Lanzamiento de bala | Bala, Peso
 Lanzamiento de martillo | Martillo
 Heptatlón
 100 metros
@@ -1169,7 +1442,11 @@ Gimnasia en trampolín
 Ciclismo de ruta
 Ciclismo BMX freestyle | BMX freestyle
 Escalada en roca
-Esquí de montaña
+Esquí de montaña | Esquí de travesía
+Triple salto
+Roque
+Jeu de paume
+Raquetas
 ~ Ajedrez, Pádel, Fórmula 1
 
 ? deportes-con-pelota | Nombrá un deporte que se juegue con pelota | total=88
@@ -1192,14 +1469,14 @@ Squash
 Pelota vasca | Paleta, Frontón, Jai alai
 Bowling
 Billar | Pool
-Cricket
+Cricket | Críquet
 Polo
 Softbol
 Fútbol playa | Beach soccer
 Pato
 Bochas
 Quemado | Dodgeball
-Futvóley | Fútbol tenis
+Futvóley | Fútbol tenis, Footvolley
 Netball
 Lacrosse
 Hurling
@@ -1223,17 +1500,29 @@ Bolos
 Pelota mano
 Rugby 7 | Seven, Rugby seven
 Fútbol 7
-Beach tennis | Tenis de playa
+Beach tennis | Tenis de playa, Tenis playa
 Teqball
 Spikeball | Roundnet
 Newcom
 Básquet 3x3 | 3x3
 Polo acuático
+Racquetball
+Korfbal
+Rounders
+Rugby subacuático
+Bandy
+Frontenis
+Pelota mapuche | Palín
+Ulama
+Pelota maya | Juego de pelota
+Calcio florentino
+Minigolf
+Fistball | Faustball
 ~ Bádminton, Hockey sobre hielo, Curling, Ajedrez
 
 ? balon-de-oro | Nombrá a alguien que haya ganado el Balón de Oro (masculino o femenino) | total=90
 Lionel Messi | Messi
-Cristiano Ronaldo | CR7
+Cristiano Ronaldo | CR7, Cristiano
 Ronaldo | Ronaldo Nazário, Ronaldo Fenómeno
 Ronaldinho
 Zinedine Zidane | Zidane, Zizou
@@ -1282,6 +1571,7 @@ Aitana Bonmatí | Bonmatí, Aitana
 Alexia Putellas | Putellas, Alexia
 Megan Rapinoe | Rapinoe
 Ada Hegerberg | Hegerberg
+Hristo Stoichkov | Stoichkov
 ~ Neymar, Diego Maradona, Maradona, Pelé, Kylian Mbappé, Mbappé, Erling Haaland, Haaland
 
 ? boxeadores | Nombrá un boxeador o una boxeadora (real) | total=90
@@ -1299,7 +1589,7 @@ Joe Frazier | Frazier
 Sugar Ray Leonard
 Ringo Bonavena | Bonavena, Oscar Bonavena
 Evander Holyfield | Holyfield
-Sergio Martínez | Maravilla Martínez
+Sergio Martínez | Maravilla Martínez, Sergio Maravilla Martínez
 Marcos Maidana | Chino Maidana, Maidana
 Locomotora Oliveras | Alejandra Oliveras
 Nicolino Locche | Locche
@@ -1327,7 +1617,7 @@ Víctor Galíndez | Galíndez
 Luis Ángel Firpo | Firpo
 Juan Martín Coggi | Látigo Coggi
 Omar Narváez
-Jorge Castro | Locomotora Castro
+Jorge Castro | Locomotora Castro, Jorge Fernando Castro
 Naoya Inoue | Inoue
 Vasyl Lomachenko | Lomachenko
 Terence Crawford | Crawford
@@ -1346,17 +1636,67 @@ Claressa Shields
 Katie Taylor
 Amanda Serrano
 Juan Carlos Gómez
+Deontay Wilder
+Errol Spence
+Félix Trinidad | Tito Trinidad
+Miguel Cotto
+Ricardo López | Finito López
+Salvador Sánchez
+Alexis Argüello
+Wilfredo Gómez
+Héctor Camacho | Macho Camacho
+Sergio Víctor Palma
+Santos Laciar
+Lucas Matthysse
+Gustavo Ballas
+Juan Roldán | Martillo Roldán
+Hugo Corro
+Miguel Ángel Castellini
+Chris Byrd
+Riddick Bowe
+James Toney
+Zab Judah
+Shane Mosley
+Joe Calzaghe
+Ryan Garcia
+Gervonta Davis | Tank Davis
+Devin Haney
+Shakur Stevenson
+Dmitry Bivol
+Artur Beterbiev
+Jake LaMotta | LaMotta
+Rocky Graziano
+Henry Armstrong
+Gene Tunney
+Max Schmeling
+Primo Carnera
+Ingemar Johansson
+Floyd Patterson
+Leon Spinks
+Michael Spinks
+James Braddock
+Archie Moore
+Kid Gavilán
+Wilfredo Benítez
+Carlos Ortiz
+Ruben Olivares
+Carlos Zárate
+Kostya Tszyu
+Nonito Donaire
+Christy Martin
+Marcela Acuña | Tigresa Acuña
+Yésica Bopp | Tuti Bopp
 ~ Rocky Balboa, Rocky, Apollo Creed, Ivan Drago
 
 ? estadios | Nombrá un estadio de fútbol famoso | total=90
 Estadio Centenario | Centenario
 Maracaná | Maracanã
-Camp Nou | Nou Camp
+Camp Nou | Nou Camp, Spotify Camp Nou
 Santiago Bernabéu | Bernabéu
 La Bombonera | Bombonera, Alberto J. Armando
 Monumental | Estadio Monumental, Más Monumental, Monumental de Núñez
 Wembley
-Estadio Azteca | Azteca
+Estadio Azteca | Azteca, Estadio Banorte
 Old Trafford
 San Siro | Giuseppe Meazza
 Anfield
@@ -1367,25 +1707,25 @@ Signal Iduna Park | Westfalenstadion
 Metropolitano | Wanda Metropolitano, Cívitas Metropolitano
 Parque de los Príncipes | Parc des Princes
 Stade de France
-Estadio Olímpico de Roma | Olímpico de Roma
+Estadio Olímpico de Roma | Olímpico de Roma, Stadio Olimpico
 Mestalla
 Stamford Bridge
 Emirates | Emirates Stadium
 Etihad | Etihad Stadium
-Mario Alberto Kempes | Estadio Kempes, Chateau Carreras
+Mario Alberto Kempes | Estadio Kempes, Chateau Carreras, Kempes
 El Cilindro | Presidente Perón, Cilindro de Avellaneda
-Libertadores de América | Estadio de Independiente
+Libertadores de América | Estadio de Independiente, Estadio Libertadores de América
 Nuevo Gasómetro | Pedro Bidegain
 José Amalfitani | Amalfitani, Liniers
 Morumbí | Morumbi
 Mineirão
 Pacaembú
-Estadio Nacional de Chile | Estadio Nacional
+Estadio Nacional de Chile | Estadio Nacional, Estadio Nacional Julio Martínez Prádanos
 Monumental de Lima
-Hernando Siles
+Hernando Siles | Estadio Hernando Siles
 Atanasio Girardot
-El Campín
-Defensores del Chaco
+El Campín | Estadio El Campín
+Defensores del Chaco | Estadio Defensores del Chaco
 Juventus Stadium | Allianz Stadium
 Celtic Park
 Ibrox
@@ -1393,7 +1733,7 @@ Rose Bowl
 Lusail
 Estadio Olímpico de Berlín | Olympiastadion
 Luzhniki
-Soccer City
+Soccer City | FNB Stadium
 Johan Cruyff Arena | Ámsterdam Arena
 De Kuip
 Estadio da Luz | Da Luz
@@ -1402,16 +1742,16 @@ José Alvalade | Alvalade
 San Mamés
 Ramón Sánchez Pizjuán | Sánchez Pizjuán
 Benito Villamarín | Villamarín
-Diego Armando Maradona | San Paolo, Estadio Maradona
-Estadio Único de La Plata | Estadio Único
-Gigante de Arroyito | El Gigante
+Diego Armando Maradona | San Paolo, Estadio Maradona, Estadio Diego Armando Maradona
+Estadio Único de La Plata | Estadio Único, Único
+Gigante de Arroyito | El Gigante, Estadio Gigante de Arroyito
 Coloso del Parque | Marcelo Bielsa
 Tomás Adolfo Ducó | Ducó
-Belvedere
-Luis Franzini | Franzini
+Belvedere | Estadio Belvedere
+Luis Franzini | Franzini, Estadio Luis Franzini
 Jardines del Hipódromo
 Domingo Burgueño | Campus de Maldonado
-Monumental de Guayaquil | Estadio Monumental Isidro Romero
+Monumental de Guayaquil | Estadio Monumental Isidro Romero, Estadio Monumental Banco Pichincha
 Arena Corinthians | Neo Química Arena
 Allianz Parque
 Beira-Rio
@@ -1427,6 +1767,34 @@ Estadio Olímpico Universitario
 Estadio Jalisco
 MetLife Stadium
 SoFi Stadium
+Riazor
+Balaídos
+Hampden Park
+Elland Road
+Estadio Olímpico Atatürk | Atatürk
+São Januário
+Estadio Malvinas Argentinas
+Estadio Monumental de Lima | Monumental U
+Estadio Nacional de Lima
+Estadio Monumental David Arellano
+Estadio Atahualpa
+Metropolitano de Barranquilla | Estadio Metropolitano Roberto Meléndez
+Estadio Olímpico de Caracas
+Estadio 974
+Estadio Olímpico de Múnich
+Estadio Akron
+Estadio BBVA
+Estadio Universitario | El Volcán
+Ellis Park
+Saitama Stadium
+Estadio Internacional de Yokohama | Nissan Stadium
+Estadio Olímpico de Atenas
+Wankdorf
+Heysel | Estadio Rey Balduino
+Estadio Olímpico de Montjuïc | Montjuïc
+Estadio de la Cartuja | La Cartuja
+Estadio Vicente Calderón | Vicente Calderón
+Estadio Jardines del Hipódromo
 
 ? vocabulario-futbol | Nombrá una palabra del vocabulario del fútbol (jugadas, posiciones, cosas de la cancha) | total=90
 Gol
@@ -1442,14 +1810,14 @@ Delantero | Atacante, Punta
 Defensa | Defensor, Zaguero
 Lateral
 Volante | Mediocampista, Centrocampista
-Centrodelantero | Nueve, 9
+Centrodelantero | Nueve, 9, Centroatacante
 Enganche | Diez, 10
 Líbero
 Chilena | Tijera, Media chilena
 Caño | Túnel
 Sombrero
 Rabona
-Taco | Taquito
+Taco | Taquito, Taconazo
 Hat-trick | Triplete
 Saque lateral | Saque de banda
 Saque de arco | Saque de meta
@@ -1470,7 +1838,7 @@ Palo | Poste
 Red
 Área | Área chica, Área grande
 Mediocampo | Mitad de cancha
-Banderín
+Banderín | Banderín del córner
 Juez de línea | Línea, Asistente, Juez de raya
 Capitán | Brazalete, Cinta de capitán
 VAR
@@ -1480,11 +1848,11 @@ Descenso
 Fixture
 Director técnico | DT, Técnico, Entrenador
 Gambeta | Regate, Dribbling
-Pared | Paredes
+Pared | Paredes, Uno-dos
 Contraataque | Contragolpe, Contra
 Cabezazo
 Volea
-Palomita
+Palomita | Palomita de cabeza
 Falta | Foul
 Mano
 Autogol | Gol en contra
@@ -1496,9 +1864,9 @@ Rebote
 Cancha
 Atajada | Tapada
 Doblete
-Vestuario
-Suplente | Banco de suplentes
-Cambio
+Vestuario | Vestuarios
+Suplente | Banco de suplentes, Banco, Banca
+Cambio | Sustitución
 Silbato
 Wing | Extremo, Puntero
 Stopper
@@ -1510,13 +1878,13 @@ Rosca
 Bicicleta
 Pisada
 Pase gol
-Mundial
+Mundial | Copa del Mundo
 Copa
 Campeonato
 Liga
 Pretemporada
 Pressing | Presión
-Tiki-taka
+Tiki-taka | Tiqui-taca
 Catenaccio
 Achique
 Patadón | Pelotazo
@@ -1527,15 +1895,15 @@ Lateral izquierdo
 Punto penal
 Medialuna
 Estadio
-Canilleras
+Canilleras | Espinilleras
 Titular
 Victoria
 Derrota
 Ascenso
-Marca | Marcación
-Marca personal
+Marca | Marcación, Marcaje
+Marca personal | Marca hombre a hombre
 Barrera
-Elástica
+Elástica | Elástico
 Garra charrúa | Garra
 Cuadro
 Patada
@@ -1543,19 +1911,19 @@ Planchazo
 Codazo
 Gol de oro
 Medio tiempo | Entretiempo
-Descuento | Minutos de descuento, Tiempo agregado
-Pitazo
+Descuento | Minutos de descuento, Tiempo agregado, Tiempo de descuento, Adición
+Pitazo | Pitido
 Bandera
 Bombo
-Fichaje
+Fichaje | Pase de jugador
 Pase libre
-Cláusula
+Cláusula | Cláusula de rescisión
 Libro de pases
 Juveniles | Formativas
 Primera división
 Segunda división
-Fecha
-Tabla
+Fecha | Jornada
+Tabla | Tabla de posiciones
 Puntos
 Diferencia de gol
 Goleador
@@ -1570,13 +1938,13 @@ Eliminatorias
 Repechaje
 Mano de Dios
 Maracanazo
-Picado
+Picado | Partido
 Fútbol 5
 Baby fútbol
 Golpe de cabeza
 Rechazo
 Despeje
-Estirada
+Estirada | Volada
 Achique del arquero
 Salida
 Chanfle
@@ -1615,4 +1983,89 @@ Ley del ex
 Gol fantasma
 Gol de vestuario
 Gol agónico
+Chalaca
+Ruleta | Marsellesa
+Lambretta
+Vaselina | Globito
+Cucharita
+Paradinha
+Panenka | Penal a lo Panenka
+Media volea
+Tiro al ángulo | Ángulo
+Círculo central
+Línea de cal
+Platea
+Popular
+Medias
+Short
+Ayudante de campo
+Cuarto árbitro
+Plancha
+Simulación
+Primer tiempo
+Segundo tiempo
+Pase filtrado | Pase en profundidad
+Marca en zona
+Pelota parada
+Muralla
+Barrida | Entrada
+Doble amarilla
+Torneo
+Promedio
+Selección
+Transferencia
+Mercado de pases
+Préstamo
+Contrato
+Representante
+Cantera | Inferiores, Divisiones inferiores
+Pibe | Juvenil
+Debut
+Esquema | Táctica, Formación
+Triangulación
+Desborde
+Diagonal
+Amague
+Finta
+Bombazo | Cañonazo, Zapatazo
+Puntinazo | Puntín, Puntazo
+Cabeza
+Pecho
+Control | Recepción
+Sombrerito
+Lujo
+Huevo
+Cascarita
+Pan y queso
+Pelota dividida
+Pelota quieta
+Pelota al medio
+Arco en contra
+Gol de media cancha
+Utilero
+Aguatero
+Masajista
+Césped | Pasto
+Sintético
+Grada
+Palco
+Trapo
+Cántico
+Ola
+Fair play | Juego limpio
+Doping
+Tribunal de disciplina
+Sanción
+Suspensión
+Walkover
+Partido suspendido
+Octavos de final | Octavos
+Cuartos de final | Cuartos
+Semifinal
+Final
+Ida y vuelta
+Grupo de la muerte
+Cabeza de serie
+Sorteo
+Bolillero
 ~ Touchdown, Home run, Set, Canasta, Triple

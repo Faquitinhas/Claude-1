@@ -16,7 +16,7 @@ Mono
 Jirafa
 Conejo
 Ratón
-Cerdo | Chancho
+Cerdo | Chancho, Puerco, Marrano
 Murciélago
 Zorro
 Lobo
@@ -32,12 +32,12 @@ Cabra
 Ardilla
 Castor
 Nutria
-Carpincho
+Carpincho | Capibara
 Mulita | Armadillo, Peludo
 Panda | Oso panda
-Puma
+Puma | León de montaña
 Leopardo
-Guepardo
+Guepardo | Chita
 Jaguar
 Hiena
 Gorila
@@ -162,9 +162,144 @@ Hurón grande
 Gato de pajonal
 Gato del Geoffroy
 Apereá
-Rata nutria | Coipo
+Rata nutria | Coipo, Nutria criolla
 Tatú carreta
 Pichiciego
+Tatú | Quirquincho
+Chivo
+Ternero
+Oso grizzly
+Oso malayo
+Oso Kodiak
+Zorro rojo
+Zorro ártico
+Fénec | Zorro del desierto
+Zorro culpeo
+Zorro chilla
+Licaón | Perro salvaje africano
+Lobo gris
+Lobo ártico
+Lobo etíope
+Perro mapache
+Lince ibérico
+Lince boreal
+Caracal
+Serval
+Gato andino
+Yaguarundí | Gato moro
+Huiña
+Leopardo de las nieves | Irbis
+Pantera nebulosa
+Tigre de Bengala
+Tigre siberiano
+León africano
+Elefante asiático
+Elefante africano
+Rinoceronte blanco
+Rinoceronte negro
+Hipopótamo pigmeo
+Kudu
+Eland
+Órix | Oryx
+Íbice
+Cabra montés
+Muflón
+Rebeco | Gamuza
+Gamo
+Corzo
+Wapití
+Caribú
+Saiga
+Takín
+Buey almizclero
+Facóquero | Jabalí verrugoso
+Babirusa
+Hiena manchada
+Fosa
+Civeta
+Gineta
+Binturong
+Damán
+Tenrec
+Solenodonte
+Desmán
+Ardilla voladora
+Paca
+Agutí
+Coendú
+Degú
+Lemming
+Pika
+Rata canguro
+Ratón de campo
+Topillo
+Monito de monte
+Cuica
+Quokka
+Numbat
+Bilby
+Tilacino | Tigre de Tasmania
+Delfín rosado | Boto
+Tonina
+Franciscana
+Ballena minke
+Rorcual
+Ballena gris
+Ballena boreal
+Calderón | Ballena piloto
+Zifio
+Foca leopardo
+Foca de Weddell
+Foca monje
+Vaca marina de Steller
+Olingo
+Cacomixtle
+Turón
+Garduña
+Nutria gigante | Ariraña
+Huillín
+Bantengue
+Gaur
+Nilgó
+Springbok
+Gerenuk
+Dik-dik
+Nyala
+Bongo
+Topi
+Ciervo rojo
+Ciervo axis
+Pudú
+Huemul
+Taruca
+Corzuela
+Ciervo almizclero
+Muntíaco
+Camello bactriano
+Mastodonte
+Toxodonte
+Macrauquenia
+Smilodon
+Rinoceronte lanudo
+Megaloceros | Ciervo gigante
+Uro
+Quagga
+Tamanduá
+Oso hormiguero gigante
+Perezoso de dos dedos
+Perezoso de tres dedos
+Colugo
+Tupaya
+Aye-aye
+Sifaka
+Mono capuchino
+Mono aullador | Carayá
+Macaco
+Yegua
+Potro
+Cordero
+Carnero
+Murciélago frugívoro
 ~ Pingüino, Cocodrilo, Tiburón, Avestruz, Gallina
 
 ? aves | Nombrá un ave | total=88
@@ -346,6 +481,222 @@ Fueguero
 Picaflor bronceado
 Picaflor de barbijo
 Colibrí garganta rubí
+Arrendajo
+Herrerillo
+Carbonero
+Verderón
+Lúgano
+Pardillo
+Camachuelo
+Piquituerto
+Escribano
+Alondra
+Bisbita
+Lavandera
+Chochín
+Reyezuelo
+Oropéndola
+Abejaruco
+Carraca
+Vencejo
+Avión
+Chotacabras
+Cuco | Cuclillo
+Torcecuello
+Pito real
+Mochuelo
+Autillo
+Cárabo
+Búho real
+Búho nival
+Lechuza común
+Azor
+Ratonero | Busardo
+Águila harpía | Harpía
+Águila mora
+Águila coronada
+Águila imperial
+Águila pescadora
+Águila marcial
+Elanio
+Milano real
+Halcón aplomado
+Esmerejón
+Alcotán
+Jote cabeza negra
+Jote cabeza colorada
+Jote real | Cóndor real
+Zopilote
+Urubú
+Cóndor de California
+Cóndor andino
+Secretario | Serpentario
+Gallito de las rocas
+Hoatzín
+Arasarí
+Tucán toco
+Cálao
+Garza blanca
+Garza bruja
+Garcita bueyera
+Hocó
+Mirasol
+Ánade real
+Pato mandarín
+Pato joyuyo
+Pato silbón
+Pato colorado
+Pato cuchara
+Pato zambullidor
+Pato vapor
+Pato de los torrentes
+Pato crestón
+Pato overo
+Cisne blanco
+Cisne negro
+Cisne trompetero
+Cauquén | Avutarda magallánica
+Pingüino emperador
+Pingüino rey
+Pingüino de Magallanes
+Pingüino papúa
+Pingüino de Humboldt
+Pingüino de Adelia
+Pingüino de penacho amarillo
+Pingüino azul
+Petrel
+Petrel gigante
+Pardela
+Paíño
+Skúa | Págalo
+Charrán
+Rayador
+Gaviota capucho café
+Gaviota de Olrog
+Alca
+Arao
+Flamenco andino
+Flamenco austral
+Parina
+Ibis escarlata | Corocoro
+Jabirú | Tuyuyú
+Cigüeña blanca
+Maguarí
+Rascón
+Polla de agua
+Focha
+Calamón
+Caraú
+Carao
+Seriema | Chuña
+Inambú | Perdiz colorada
+Copetona
+Pava de monte
+Charata
+Muitú
+Yacutinga
+Faisán dorado
+Urogallo
+Lagópodo
+Gallina de Guinea | Pintada
+Paloma doméstica
+Paloma mensajera
+Paloma picazuró
+Palomita
+Loro hablador
+Loro gris africano | Yaco
+Guacamayo rojo
+Guacamayo jacinto
+Guacamayo azul y amarillo
+Kakapo
+Kea
+Catita
+Perico
+Aratinga
+Lori
+Rosella
+Galah
+Colibrí abeja
+Colibrí gigante
+Carpintero campestre
+Carpintero blanco
+Carpintero negro
+Espinero
+Canastero
+Coludito
+Remolinera
+Caminera
+Pijuí
+Tordo renegrido
+Varillero
+Pecho colorado
+Loica
+Chopí
+Zorzal colorado
+Zorzal chalchalero
+Sinsonte
+Golondrina doméstica
+Golondrina negra
+Corbatita
+Capuchino
+Misto
+Cachilo
+Verdón
+Cardenal copete rojo
+Reina mora
+Rey del bosque
+Pepitero
+Brasita de fuego
+Pico de plata
+Monjita
+Picabuey
+Chorlito
+Playerito
+Jacana | Gallito de agua
+Avetoro
+Morito
+Grulla coronada
+Grulla canadiense
+Agachadiza
+Zarapito
+Correlimos
+Vuelvepiedras
+Mirlo acuático
+Curruca
+Mosquitero
+Zorzal real
+Estornino pinto
+Mainá
+Cuervo grande
+Grajilla
+Corneja
+Chova
+Arrendajo azul
+Cardenal norteño
+Azulejo
+Ave elefante
+Gran alca
+Paloma migratoria
+Takahe
+Tui
+Pukeko
+Huia
+Turaco
+Picozapato | Pico de zapato
+Pájaro tejedor | Tejedor
+Diamante mandarín | Pinzón cebra
+Pelícano pardo
+Piquero de patas azules
+Cormorán imperial
+Chimachima
+Aguilucho langostero
+Gavilán mixto
+Taguató
+Lechuza de campanario
+Caburé chico
+Garza azul
+Tucán de pico verde
+Tucán grande
 ~ Murciélago, Mariposa, Pterodáctilo
 
 ? peces | Nombrá un pez | total=88
@@ -375,7 +726,7 @@ Brótola
 Anchoa | Anchoíta, Boquerón
 Boga
 Lisa
-Surubí
+Surubí | Pintado
 Sábalo
 Pacú
 Pez dorado | Goldfish, Carassius
@@ -437,7 +788,7 @@ Pez cebra
 Pez tigre
 Molly
 Platy
-Jurel
+Jurel | Chicharro
 Pez vela
 Marlín
 Pez mariposa
@@ -492,6 +843,137 @@ Manduví
 Armado
 Salmón de río
 Lisa de río
+Bagre amarillo
+Bagre sapo
+Moncholo
+Manguruyú
+Dientudo
+Chafalote
+Pirá pitá
+Saraca
+Chanchita
+Congrio
+Merluza austral
+Merluza de cola
+Polaca
+Bacaladilla
+Pez palo
+Testolín
+Salmón de mar
+Pampanito
+Melva
+Marlín azul
+Tiburón mako
+Tiburón azul
+Tiburón peregrino
+Tiburón zorro
+Tiburón gris
+Tiburón nodriza
+Tiburón de Groenlandia
+Tiburón duende
+Tiburón anguila
+Tiburón limón
+Tiburón leopardo
+Tiburón gato
+Tiburón cebra
+Tiburón de arrecife
+Megalodón
+Cazón
+Raya águila
+Raya látigo
+Pastinaca
+Torpedo
+Quimera
+Pez rata
+Mixino | Anguila babosa, Pez bruja
+Tambaquí | Cachama
+Coridora
+Pleco | Plecostomus
+Otocinclus
+Tetra
+Tetra cardenal
+Pez lápiz
+Gurami
+Pez luchador de Siam
+Colisa
+Danio
+Rasbora
+Barbo tigre
+Botia
+Cíclido convicto
+Ramirezi
+Apistograma
+Flowerhorn
+Carpa herbívora
+Carpa plateada
+Lucioperca
+Black bass | Lobina
+Pez sol
+Bagre de canal
+Pez víbora
+Pez dragón
+Pez ogro
+Pez gota
+Pez lagarto
+Pez cocodrilo
+Pez corneta
+Pez flauta
+Pez ballesta
+Pez gatillo
+Pez unicornio
+Damisela
+Pez sargento
+Pez halcón
+Pez mandarín
+Blenio
+Pez rana
+Escorpina | Cabracho
+Pez araña
+Mújol
+Róbalo
+Huachinango | Pargo rojo
+Pez emperador
+Tamboril
+Fugu
+Dragón de mar
+Pez pipa
+Bichir
+Anguila eléctrica
+Salmón rey | Salmón chinook
+Salmón coho
+Salmón atlántico
+Salmón del Pacífico
+Trucha de arroyo
+Trucha alpina | Salvelino
+Tímalo
+Corégono
+Eperlano
+Capelán
+Espadín
+Sardinela
+Alacha
+Macabí
+Tarpón
+Pez de San Pedro | San Pedro
+Halibut | Fletán
+Solla
+Pez hielo
+Bacalao de profundidad
+Pez lobo
+Pez napoleón
+Cirujano azul
+Pez payaso tomate
+Mero gigante
+Cherna
+Pargo blanco
+Pejerrey de mar
+Pez torpedo
+Pejerrey bonaerense
+Tilapia del Nilo
+Perca del Nilo
+Bacalao de Murray
+Barramundi
+Pez arcoíris
 ~ Ballena, Delfín, Orca, Pulpo, Calamar, Cangrejo, Lobo marino
 
 ? insectos | Nombrá un insecto | total=88
@@ -505,14 +987,14 @@ Grillo
 Escarabajo
 Avispa
 Libélula | Alguacil
-Luciérnaga | Bichito de luz
+Luciérnaga | Bichito de luz, Bicho de luz
 Vaquita de San Antonio | Mariquita, Catarina
 Mamboretá | Mantis, Mantis religiosa
 Saltamontes | Tucura, Langosta
 Pulga
 Piojo
 Polilla
-Termita
+Termita | Comején
 Chinche
 Cigarra | Chicharra
 Tábano
@@ -571,6 +1053,95 @@ Mantis orquídea
 Grillo topo
 Langosta migratoria
 Esperanza
+Chapulín
+Chicharrita
+Mosca verde
+Mosca de la carne
+Mosca del vinagre
+Mosca blanca
+Mosca de las flores | Sírfido
+Mosca ladrona
+Mosca soldado negra
+Mosca escorpión
+Típula
+Mosquito anopheles | Anopheles
+Aedes aegypti | Mosquito del dengue
+Mbarigüí
+Polvorín
+Escarabajo bombardero
+Escarabajo tigre
+Escarabajo Goliat
+Escarabajo titán
+Escarabajo joya
+Escarabajo japonés
+Escarabajo sagrado
+Longicornio
+Ditisco
+Girino
+Carcoma
+Picudo
+Torito
+Gusano de la harina | Tenebrio
+Morfo azul | Mariposa morfo
+Mariposa búho
+Mariposa limonera
+Macaón | Mariposa cola de golondrina
+Vanesa
+Mariposa alas de pájaro
+Polilla atlas
+Polilla luna
+Esfinge de la calavera | Mariposa calavera
+Bicho canasto | Bicho de cesto
+Procesionaria
+Lagarta
+Gata peluda
+Hormiga bala
+Hormiga carpintera
+Hormiga argentina
+Hormiga de fuego
+Hormiga tejedora
+Hormiga melífera
+Hormiga legionaria
+Hormiga guerrera
+Abeja melífera
+Abeja africanizada | Abeja asesina
+Abeja sin aguijón
+Abeja obrera
+Yateí
+Mangangá | Mamangá
+Lechiguana
+Avispa alfarera
+Avispa chaqueta amarilla
+Avispa asiática
+Avispón gigante asiático
+Avispa papelera
+Avispa caza tarántulas
+Chinche de cama
+Chinche besucona
+Chinche de agua
+Barquero | Notonecta
+Zapatero | Gerris
+Salivazo
+Cucaracha americana
+Cucaracha alemana
+Cucaracha rubia
+Cucaracha de Madagascar
+Cucaracha oriental
+Grillo de campo
+Ladilla
+Frigánea
+Fásmido
+Cochinilla del carmín
+Escarabajo estercolero
+Abeja de las orquídeas
+Avispa del higo
+Mosca del establo
+Moscón
+Escarabajo de agua
+Gorgojo del arroz
+Polilla de la harina
+Mariposa bandera argentina
+Isoca medidora
 ~ Araña, Alacrán, Escorpión, Ciempiés, Milpiés, Lombriz, Caracol, Garrapata, Ácaro
 
 ? reptiles | Nombrá un reptil | total=88
@@ -655,6 +1226,104 @@ Víbora de Russell
 Krait
 Serpiente tigre
 Cocodrilo del Nilo
+Cobra escupidora
+Áspid | Cobra egipcia
+Víbora áspid
+Crótalo
+Cabeza de cobre
+Mocasín de agua
+Mamba verde
+Boomslang
+Taipán del interior
+Serpiente marrón
+Terciopelo | Fer-de-lance
+Culebra verde
+Culebra de escalera
+Culebra bastarda
+Culebra lisa
+Serpiente lechera
+Serpiente rata
+Serpiente nariz de cerdo
+Serpiente ciega
+Boa esmeralda
+Boa de las arenas
+Anaconda amarilla | Curiyú
+Lampalagua | Ampalagua, Boa de las vizcacheras
+Pitón de Seba
+Pitón verde
+Pitón sangre
+Pitón alfombra
+Titanoboa
+Cocodrilo americano
+Cocodrilo de agua salada | Cocodrilo marino
+Cocodrilo enano
+Cocodrilo de Morelet
+Cocodrilo cubano
+Falso gavial
+Yacaré overo
+Yacaré negro
+Caimán de anteojos
+Caimán negro
+Aligátor chino
+Aligátor americano
+Tortuga boba
+Tortuga lora
+Tortuga golfina
+Tortuga de agua
+Tortuga de río
+Tortuga pintada
+Tortuga matamata | Matamata
+Tortuga de Hermann
+Tortuga mediterránea
+Tortuga estrellada
+Tortuga del desierto
+Tortuga de espolones
+Tortuga radiada
+Tortuga de Aldabra
+Tortuga terrestre argentina
+Tortuga de cuello largo
+Lagarto ocelado
+Lagarto verde
+Iguana del desierto
+Iguana rinoceronte
+Iguana de cola espinosa
+Chuckwalla
+Lagarto Jesucristo
+Gecko diurno
+Gecko crestado
+Gecko de cola gruesa
+Salamanquesa
+Varano del Nilo
+Varano acuático
+Perentie
+Goanna
+Lagarto monitor
+Lagarto de lengua azul
+Lagarto armadillo
+Camaleón pantera
+Camaleón velado
+Camaleón de Jackson
+Lagartija común
+Heloderma
+Lagarto de cuentas | Escorpión mexicano
+Tiranosaurio | Tyrannosaurus rex, T-Rex, T rex
+Velociraptor
+Triceratops
+Mosasaurio
+Plesiosaurio
+Ictiosaurio
+Pterodáctilo
+Sarcosuchus
+Deinosuchus
+Yarará chica
+Yarará grande
+Lagarto colorado
+Matuasto
+Lagartija de las dunas
+Culebra ratonera
+Musurana
+Tortuga de agua dulce
+Tortuga de pantano
 ~ Rana, Sapo, Salamandra, Ajolote, Dinosaurio, Delfín
 
 ? animales-marinos | Nombrá un animal que viva en el mar | total=88
@@ -793,6 +1462,136 @@ Dragón de mar
 Pez pipa
 Medusa inmortal
 Medusa luna
+Ballena de Groenlandia | Ballena boreal
+Calderón | Ballena piloto
+Zifio
+Delfín común
+Delfín oscuro
+Tonina overa | Delfín de Commerson
+Delfín mular
+Delfín listado
+Delfín moteado
+Delfín austral
+Marsopa espinosa
+Vaquita marina
+Foca monje
+Foca de Weddell
+Foca cangrejera
+Foca de Groenlandia
+Foca gris
+Foca común
+Lobo marino de un pelo
+Lobo marino de dos pelos
+León marino de California
+Oso polar
+Pingüino emperador
+Pingüino rey
+Pingüino de Magallanes
+Petrel
+Pardela
+Cormorán
+Piquero
+Frailecillo
+Fragata
+Gaviotín
+Tiburón mako
+Tiburón azul
+Tiburón peregrino
+Tiburón toro
+Tiburón limón
+Tiburón nodriza
+Tiburón de arrecife
+Tiburón de Groenlandia
+Tiburón duende
+Tiburón anguila
+Tiburón zorro
+Tiburón boca ancha
+Gatuzo
+Cazón
+Pez guitarra
+Raya águila
+Raya látigo
+Pez vela
+Marlín
+Dorado | Mahi mahi
+Pez mandarín
+Pez napoleón
+Pez trompeta
+Pez escorpión
+Pez lagarto
+Pez gota
+Pez ogro
+Pez dragón
+Pez víbora
+Anguila pelícano
+Pez lobo
+Pescadilla
+Brótola
+Besugo
+Pargo
+Lisa
+Congrio
+Cherna
+Abadejo
+Coral cerebro
+Gorgonia
+Pluma de mar
+Abanico de mar
+Medusa melena de león
+Aguamala
+Ctenóforo
+Salpa
+Ascidia
+Dólar de arena | Galleta de mar
+Estrella corona de espinas
+Pulpo dumbo
+Pulpo mimo
+Argonauta
+Calamar vampiro
+Calamar colosal
+Caracola
+Caracol cono
+Caurí
+Liebre de mar
+Almeja gigante
+Ostra perlífera
+Mejillín
+Cholga
+Quitón
+Abulón | Oreja de mar
+Loco
+Bellota de mar
+Cangrejo araña
+Cangrejo real
+Cangrejo violinista
+Cangrejo azul
+Cangrejo fantasma
+Centollón
+Langosta espinosa
+Cigarra de mar
+Galera | Camarón mantis
+Quisquilla
+Copépodo
+Isópodo gigante
+Pulga de mar
+Gusano bobbit
+Tortuga boba
+Tortuga carey
+Tortuga lora
+Tortuga golfina
+Chungungo
+Zooplancton
+Fitoplancton
+Mantarraya gigante
+Medusa de cristal
+Merluza negra
+Mero gigante
+Pejerrey
+Corvina negra
+Anchoíta
+Calamar argentino
+Langostino patagónico
+Vieira patagónica
 ~ Hipopótamo, Rana, Carpincho
 
 ? razas-perro | Nombrá una raza de perro | total=88
@@ -831,7 +1630,7 @@ Dogo argentino
 Cimarrón uruguayo | Cimarrón
 Mastín
 Basset Hound | Basset
-Sabueso | Bloodhound
+Sabueso | Bloodhound, Sabueso de San Huberto
 Terranova
 Boyero de Berna | Bernés de la montaña
 Samoyedo
@@ -850,13 +1649,13 @@ Lhasa Apso
 Cavalier King Charles
 Corgi
 Pastor australiano
-Pastor belga | Malinois
+Pastor belga | Malinois, Pastor belga malinois
 Pastor inglés | Old English Sheepdog
 Afgano | Galgo afgano
 Whippet
 Cane Corso
 Bullmastiff
-Staffordshire | Amstaff
+Staffordshire | Amstaff, American Staffordshire Terrier
 Pinscher
 Dogo de Burdeos
 Rhodesian Ridgeback
@@ -880,13 +1679,109 @@ Papillón
 Bulldog americano
 Pastor del Cáucaso
 Kelpie
+Labrador Retriever
+Akita americano
+American Bully
+Airedale Terrier
+Alano español
+Bearded Collie
+Bedlington Terrier
+Borzoi | Galgo ruso
+Boston Terrier
+Braco alemán
+Cairn Terrier
+Caniche toy
+Chesapeake Bay Retriever
+Crestado chino
+Cocker americano
+Cocker spaniel inglés
+Coton de Tuléar
+Dandie Dinmont
+Dogo alemán
+Presa canario | Dogo canario
+Kangal | Pastor de Anatolia
+Keeshond
+Kerry Blue Terrier
+Kuvasz
+Lagotto Romagnolo
+Leonberger
+Mastín napolitano
+Mastín tibetano
+Mastín inglés
+Mastín español
+Norfolk Terrier
+Norwich Terrier
+Pastor de Brie | Briard
+Pastor blanco suizo
+Pastor holandés
+Pastor maremmano
+Montaña de los Pirineos | Gran pirineo
+Perro de agua español
+Perro de agua portugués
+Perro lobo checoslovaco
+Perro lobo de Saarloos
+Pinscher miniatura
+Saluki
+Schipperke
+Schnauzer gigante
+Schnauzer miniatura
+Setter inglés
+Setter Gordon
+Skye Terrier
+Spitz alemán
+Spitz japonés
+Staffordshire Bull Terrier
+Terrier tibetano
+Tosa inu
+Welsh Terrier
+Lebrel irlandés | Wolfhound irlandés
+Galgo italiano
+Greyhound | Galgo inglés
+Blue heeler | Pastor ganadero australiano
+Maltipoo
+Cockapoo
+Bichón habanero
+Bichón boloñés
+Ratonero bodeguero andaluz
+Podenco ibicenco
+Perro de Groenlandia
+Perro pila | Pila
+Bouvier de Flandes | Boyero de Flandes
+Entlebucher
+Appenzeller
+Gran boyero suizo
+Foxhound
+Coonhound
+Harrier
+Perro del faraón
+Azawakh
+Sloughi
+Pomsky
+Golden doodle
+Shikoku
+Kishu
+Jindo
+Hokkaido
+Spinone italiano
+Grifón de Bruselas
+Pinscher austriaco
+Yorkie
+Pastor catalán
+Mastín de los Pirineos
+Pastor garafiano
+Bulldog continental
+Bulldog campeiro
+Ovejero magallánico
+Pointer inglés
+Braco húngaro
+Lhasa
 ~ Callejero, Cuzco, Mestizo, Sin raza
 
 ? dinosaurios | Nombrá un dinosaurio (o un reptil prehistórico, como el pterodáctilo) | total=88
 Tiranosaurio | T-Rex, Tiranosaurio Rex, Tyrannosaurus, Tyrannosaurus rex
 Velociraptor | Raptor
 Triceratops
-Brontosaurio | Apatosaurio
+Brontosaurio | Apatosaurio, Apatosaurus
 Estegosaurio | Stegosaurus
 Diplodocus | Diplodoco
 Pterodáctilo
@@ -987,6 +1882,132 @@ Tanystropheus
 Postosuchus
 Sarcosuchus
 Deinosuchus
+Acrocantosaurio | Acrocanthosaurus
+Criolofosaurio | Cryolophosaurus
+Concavenator
+Dracorex
+Stygimoloch
+Pachyrhinosaurus
+Einiosaurus
+Kosmoceratops
+Nasutoceratops
+Zuniceratops
+Gastonia
+Polacanthus
+Edmontonia
+Borealopelta
+Scelidosaurus
+Scutellosaurus
+Huayangosaurus
+Tuojiangosaurus
+Gigantspinosaurus
+Miragaia
+Camptosaurus
+Ouranosaurus
+Tenontosaurus
+Hypsilophodon
+Dryosaurus
+Heterodontosaurus
+Saurolophus
+Tsintaosaurus
+Olorotitan
+Brachylophosaurus
+Gryposaurus
+Barosaurus
+Camarasaurio | Camarasaurus
+Cetiosaurus
+Dicraeosaurus
+Brachytrachelopan
+Bajadasaurus
+Nigersaurus
+Sauroposeidon
+Puertasaurus
+Futalognkosaurus
+Antarctosaurus
+Andesaurus
+Rapetosaurus
+Alamosaurus
+Omeisaurus
+Shunosaurus
+Turiasaurus
+Giraffatitan
+Europasaurus
+Massospondylus
+Riojasaurus
+Mussaurus
+Coloradisaurus
+Pisanosaurus
+Eodromaeus
+Staurikosaurus
+Aucasaurus
+Skorpiovenator
+Ekrixinatosaurus
+Rugops
+Masiakasaurus
+Noasaurus
+Elaphrosaurus
+Limusaurus
+Torvosaurus
+Afrovenator
+Piatnitzkysaurus
+Condorraptor
+Sinraptor
+Yangchuanosaurus
+Monolophosaurus
+Neovenator
+Australovenator
+Orkoraptor
+Aerosteon
+Tyrannotitan
+Meraxes
+Oxalaia
+Struthiomimus
+Deinocheirus
+Pelecanimimus
+Nothronychus
+Beipiaosaurus
+Alvarezsaurus
+Mononykus
+Patagonykus
+Caudipteryx
+Citipati
+Anzu
+Dromaeosaurus
+Bambiraptor
+Halszkaraptor
+Sinornithosaurus
+Rahonavis
+Neuquenraptor
+Saurornithoides
+Anchiornis
+Ornitholestes
+Dilong
+Eotyrannus
+Alioramus
+Qianzhousaurus
+Teratophoneus
+Lythronax
+Nanotyrannus
+Gorgosaurus
+Zhuchengtyrannus
+Hatzegopteryx
+Tupandactylus
+Tapejara
+Pterodaustro
+Anhanguera
+Ornithocheirus
+Nyctosaurus
+Eudimorphodon
+Darwinopterus
+Pliosaurio | Pliosaurus
+Tylosaurus
+Ophthalmosaurus
+Shonisaurus
+Archelon
+Purussaurus
+Metriorhynchus
+Dakosaurus
+Dinosaurio pico de pato
 ~ Mamut, Tigre dientes de sable, Megaterio, Gliptodonte, Cocodrilo, Godzilla
 
 ? arboles | Nombrá un árbol | total=88
@@ -1129,6 +2150,144 @@ Guaraniná
 Blanquillo
 Viraró
 Cedrón
+Guatambú
+Incienso
+Peteribí
+Cancharana
+Lapacho rosado
+Lapacho amarillo
+Palo rosa
+Urunday
+Curupí
+Cebil
+Itín
+Palo blanco
+Palo amarillo
+Sombra de toro
+Tusca
+Brea
+Tembetarí
+Mataojo
+Guaviyú | Guabiyú
+Ubajay
+Pino Paraná | Pino Brasil
+Pino elliotis | Pino elliottii
+Pino taeda
+Pino insigne | Pino radiata
+Pino silvestre
+Pino negro
+Pino canario
+Pino ponderosa
+Pino de Alepo | Pino carrasco
+Pícea | Abeto rojo
+Abeto blanco
+Abeto balsámico
+Cedro azul
+Cedro del Atlas
+Cedro deodara
+Cedro misionero
+Cedro rojo
+Ciprés de Lawson
+Ciprés de Leyland
+Ciprés italiano
+Ciprés de la cordillera
+Lenga
+Ñire
+Coihue
+Raulí
+Roble pellín
+Ciprés de las Guaitecas
+Maitén
+Canelo
+Ulmo
+Luma
+Notro | Ciruelillo
+Radal
+Quillay
+Peumo
+Boldo
+Litre
+Algarrobo blanco
+Algarrobo negro
+Roble americano
+Roble rojo
+Roble blanco
+Quejigo
+Rebollo
+Carpe
+Castaño de Indias
+Plátano oriental
+Sicomoro
+Arce japonés
+Arce rojo
+Arce azucarero
+Arce plateado
+Aliso
+Olmo siberiano
+Almez | Lodoño
+Acebo
+Boj
+Madroño
+Serbal
+Saúco
+Espino
+Majuelo
+Endrino
+Guindo
+Damasco | Damasquero, Albaricoquero
+Nectarino
+Mandarino
+Pomelo
+Limero
+Kumquat | Quinoto
+Bergamoto
+Naranjo amargo
+Papayo
+Chirimoyo
+Guanábano
+Lichi
+Mangostán
+Durián
+Árbol del pan
+Jaca
+Palma real
+Palmera canaria
+Washingtonia
+Yatay
+Caranday
+Palma de aceite
+Palo de rosa
+Palo brasil | Pau brasil
+Higuerón
+Ficus benjamina
+Baniano | Banyan
+Higuera sagrada | Árbol de Bodhi
+Mangle
+Mangle rojo
+Ahuehuete
+Aromo francés
+Kiri | Paulownia
+Catalpa
+Metasecuoya
+Secuoya roja
+Grevillea | Roble sedoso
+Brachichito
+Tamarisco
+Álamo blanco
+Álamo negro
+Chopo
+Álamo temblón
+Pino de Wollemi
+Ingá
+Laurel negro
+Sauce colorado
+Sarandí colorado
+Guayabo del país | Feijoa
+Mirto
+Ciruelo japonés
+Arce negundo
+Fresno europeo
+Algarrobo europeo
 ~ Rosa, Girasol, Margarita, Cactus, Bambú
 
 ? flores | Nombrá una flor | total=88
@@ -1139,7 +2298,7 @@ Tulipán
 Jazmín
 Clavel
 Orquídea
-Lirio
+Lirio | Lilium
 Violeta
 Hortensia
 Lavanda
@@ -1160,23 +2319,23 @@ Camelia
 Azalea
 Malvón
 Geranio
-Alelí
+Alelí | Alhelí
 Pensamiento
-Nomeolvides
+Nomeolvides | Myosotis
 Loto | Flor de loto
 Fresia
-Glicina
-Santa Rita | Buganvilla
+Glicina | Glicinia, Wisteria
+Santa Rita | Buganvilla, Bugambilia
 Hibisco
 Gardenia | Jazmín del Cabo
 Diente de león
 Flor de cerezo
-Cala | Calas
+Cala | Calas, Calla, Alcatraz
 Agapanto
-Estrella federal | Flor de pascua, Poinsettia
+Estrella federal | Flor de pascua, Poinsettia, Nochebuena
 Malva
 Caléndula
-Copete | Tagete
+Copete | Tagete, Tagetes, Clavel de moro, Cempasúchil, Flor de muerto
 Cosmos
 Zinnia
 Anémona
@@ -1195,7 +2354,7 @@ Conejito | Boca de dragón
 Lantana
 Verbena
 Salvia
-Nardo
+Nardo | Tuberosa
 Junquillo
 Fucsia
 Edelweiss | Flor de las nieves
@@ -1205,7 +2364,7 @@ Estrelitzia | Ave del paraíso
 Plumbago
 Rosa china
 Dama de noche
-Flor de azahar | Azahar
+Flor de azahar | Azahar, Flor de naranjo
 Camalote
 Jacarandá
 Lapacho
@@ -1233,18 +2392,82 @@ Flor de jamaica
 Flor de calabaza
 Manzanilla
 Espuela de caballero
-Dedalera
+Dedalera | Digital
 Malvarrosa
 Aster
 Estatice
 Flor de lavanda
 Flor de la pasión
+Astromelia | Alstroemeria, Lirio de los Incas
+Protea
+Heliconia
+Plumeria | Frangipani
+Victoria regia | Irupé
+Gazania
+Cineraria
+Impatiens
+Jazmín paraguayo
+Rosa mosqueta | Mosqueta
+Malvavisco
+Muscari
+Crocus | Azafrán
+Campánula
+Lupino | Altramuz
+Aguileña
+Ixia
+Espatifilo | Cuna de Moisés
+Phalaenopsis
+Cattleya
+Dendrobium
+Cymbidium
+Zapatito de la Virgen
+Pelargonio
+Ciclamen | Violeta de los Alpes
+Clavel chino
+Velo de novia | Gypsophila, Lluvia
+Amapola de California
+Adormidera
+Equinácea
+Rudbeckia
+Coreopsis
+Gaillardia
+Flor de cardo | Cardo
+Lirio de día | Hemerocallis
+Reina de la noche
+Jazmín estrella
+Mandevilla | Dipladenia
+Portulaca | Flor de seda
+Dimorfoteca | Margarita africana
+Lobelia
+Alyssum
+Capuchina | Taco de reina
+Flor de manzano
+Flor de durazno
+Rafflesia
+Flor cadáver | Aro gigante
+Corazón sangrante | Dicentra
+Nigella
+Ageratum
+Amaranto
+Celosía
+Orquídea mariposa
+Flor de jacarandá
+Flor de lapacho
+Flor de tilo
+Flor de saúco
+Flor de almendro
+Cactus de Navidad
+Kalanchoe
+Hoya | Flor de cera
+Rosa de Siria
+Gloxinia
+Torenia
 ~ Pino, Roble, Cactus, Helecho
 
 ? animales-granja | Nombrá un animal de granja | total=86
 Vaca
 Caballo
-Cerdo | Chancho
+Cerdo | Chancho, Puerco, Marrano
 Gallina
 Oveja
 Cabra
@@ -1302,6 +2525,74 @@ Percherón
 Gallina ponedora
 Potro
 Borrego
+Cerdito
+Cochinillo
+Capón
+Ternera
+Vaquilla
+Petiso | Petizo
+Asno
+Patito
+Pava
+Emú
+Búfalo de agua
+Cebú
+Dromedario
+Reno
+Visón
+Cuy
+Tilapia
+Jersey
+Shorthorn
+Brangus
+Braford
+Charolais
+Limousin
+Normando
+Pardo suizo
+Corriedale
+Romney Marsh
+Texel
+Hampshire Down
+Karakul
+Pietrain
+Duroc
+Landrace
+Large White
+Cerdo ibérico
+Cuarto de milla
+Pura sangre | Purasangre
+Caballo árabe
+Clydesdale
+Appaloosa
+Shetland
+Frisón
+Leghorn
+Rhode Island
+Plymouth Rock
+Sussex
+Orpington
+Brahma
+Gallina araucana
+Saanen
+Anglo-Nubian
+Boer
+Cabra angora
+Gallina sedosa
+Gallo de riña
+Pato Pekín
+Pato criollo
+Ganso de Toulouse
+Pavo bronceado
+Conejo de angora
+Conejo gigante de Flandes
+Paloma mensajera
+Mulo
+Burra
+Chancha
+Cerda
+Ovejero
+Perro pastor
 ~ León, Tigre, Elefante, Jirafa
 
 ? animales-africa | Nombrá un animal que viva en África | total=88
@@ -1313,7 +2604,7 @@ Hipopótamo
 Rinoceronte
 Gorila
 Chimpancé
-Guepardo
+Guepardo | Chita
 Leopardo
 Hiena
 Cocodrilo
@@ -1326,7 +2617,7 @@ Búfalo
 Mandril
 Babuino
 Jabalí verrugoso | Facóquero, Pumba
-Okapi
+Okapi | Jirafa de bosque
 Lémur
 Camello | Dromedario
 Flamenco
@@ -1421,6 +2712,94 @@ Waterbuck
 Lechwe
 Addax
 Íbice de Nubia
+Gacela de Grant
+Gerenuk
+Nyala
+Antílope ruano
+Bontebok
+Blesbok
+Klipspringer | Saltarrocas
+Oribi
+Suni
+Potamóquero | Cerdo de río rojo
+Hilóquero
+Gato de patas negras
+Lobo etíope
+Chacal de lomo negro
+Chacal dorado
+Lobo de tierra | Proteles
+Hiena parda
+Ratel
+Erizo africano
+Rata gigante de Gambia
+Indri
+Sifaka
+Tenrec
+Gelada
+Dril
+Mono patas
+Mono de Diana
+Potto
+Cebra de montaña
+Cebra de llanura
+Picozapato | Pico de zapato
+Cálao terrestre
+Turaco
+Abejaruco
+Carraca
+Buitre orejudo
+Águila marcial
+Águila coronada
+Ibis hadada
+Jabirú africano
+Gallina de Guinea | Pintada
+Avutarda kori
+Loro gris africano | Yaco
+Inseparable
+Cobra egipcia
+Cobra escupidora
+Víbora del Gabón
+Pitón de Seba
+Tortuga de espolones
+Tortuga radiada
+Camaleón pantera
+Rana africana de uñas
+Rana toro africana
+Pez pulmonado
+Bichir
+Pez elefante
+Escarabajo Goliat
+Langosta del desierto
+Antílope negro
+Cobo de agua
+León africano
+Antílope jeroglífico
+Kudu menor
+Kudu mayor
+Impala de cara negra
+Elefante de sabana
+Pangolín gigante
+Mangosta rayada
+Mangosta enana
+Avestruz somalí
+Lémur de cola anillada
+Lémur ratón
+Cocodrilo enano
+Babuino chacma
+Babuino oliva
+Chimpancé común
+Gorila occidental
+Gorila de llanura
+Buitre dorsiblanco
+Flamenco enano
+Pelícano blanco
+Garza goliat
+Martín pescador pío
+Tejedor de cabeza negra
+Gacela dorcas
+Mono vervet
+Cercopiteco
+Galago senegalés
 ~ Tigre, Canguro, Koala, Oso panda, Panda, Jaguar, Llama, Oso polar, Pingüino emperador
 
 ? razas-gato | Nombrá una raza de gato | total=86
@@ -1428,7 +2807,7 @@ Siamés
 Persa
 Angora | Angora turco
 Maine Coon
-Esfinge | Sphynx
+Esfinge | Sphynx, Gato sin pelo
 Bengalí | Bengala
 Ragdoll
 British Shorthair | Británico de pelo corto
@@ -1490,6 +2869,35 @@ Thai | Siamés tradicional
 Tiffanie
 Australian Mist
 York Chocolate
+Gato de Bengala
+Neva Masquerade
+Ruso azul
+British Longhair
+Scottish Straight
+Highland Fold
+German Rex
+Ural Rex
+Javanés
+Egipcio Mau
+Levkoy ucraniano
+Minskin
+Minuet | Napoleón
+Kinkalow
+Dwelf
+Arabian Mau
+Pelo corto brasileño
+Asiático
+Persa chinchilla
+Oriental de pelo largo
+Gato de Chipre
+Suphalak
+Cheetoh
+Mandalay
+Seychellois
+Burmés europeo
+Burmés americano
+Doméstico de pelo corto
+Doméstico de pelo largo
 ~ Callejero, Mestizo, Tigre, León, Garfield
 
 ? mascotas | Nombrá un animal que se tenga como mascota | total=88
@@ -1501,7 +2909,7 @@ Conejo
 Tortuga
 Loro
 Canario
-Cobayo | Chanchito de la India
+Cobayo | Chanchito de la India, Conejillo de Indias, Cuy, Cuyo
 Periquito
 Hurón
 Chinchilla
@@ -1519,8 +2927,8 @@ Tarántula | Araña
 Jerbo
 Axolote | Ajolote
 Rana
-Ninfa
-Agapornis
+Ninfa | Carolina
+Agapornis | Inseparable
 Pato
 Mini pig | Cerdo
 Cabra
@@ -1566,6 +2974,53 @@ Zorrino
 Pez ángel
 Tetra neón
 Mapache
+Erizo africano
+Ardilla
+Ardilla listada | Ardilla coreana
+Cerdo vietnamita
+Ganso
+Codorniz
+Petiso
+Culebra
+Tortuga de orejas rojas
+Tritón
+Salamandra
+Molly
+Platy
+Escalar
+Pez disco
+Koi | Carpa koi
+Camarón de agua dulce
+Caracol manzana
+Mantis religiosa
+Lorito
+Calancate
+Hámster sirio
+Hámster enano
+Tortuga terrestre
+Pez gato
+Pez cebra
+Tetra
+Gurami
+Pez espada
+Gallo
+Conejo belier
+Rata dumbo
+Ratón blanco
+Lagarto overo
+Pitón bola
+Rana pacman
+Rana flecha
+Rana arborícola
+Cangrejo de río
+Tortuga de río
+Galápago
+Iguana verde
+Camaleón velado
+Gecko crestado
+Paloma mensajera
+Chivo
+Zorro fénec
 ~ León, Tigre, Elefante, Tiburón
 
 ? primates | Nombrá un primate (vale cualquiera, incluso extinto) | total=88
@@ -1607,7 +3062,7 @@ Gálago
 Potto
 Neandertal | Hombre de Neandertal
 Australopiteco | Lucy, Australopithecus
-Homo erectus
+Homo erectus | Hombre de Java, Hombre de Pekín, Pitecántropo
 Gigantopithecus | Gigantopiteco
 Homo habilis
 Simio
@@ -1617,10 +3072,56 @@ Mono de Gibraltar | Macaco de Berbería
 Tití león dorado
 Homo floresiensis
 Gorila de montaña
-Mono lanudo
+Mono lanudo | Mono choro
 Mangabey
 Drill
 Marmoset
+Mono caí
+Tití pigmeo
+Tití cabeza de algodón
+Gorila occidental
+Gorila oriental
+Gorila de llanura
+Orangután de Borneo
+Orangután de Sumatra
+Siamang
+Hoolock
+Macaco cangrejero
+Macaco cola de león
+Douc | Langur douc
+Cercopiteco
+Mono verde
+Lémur de cola anillada
+Lémur ratón
+Loris perezoso
+Homo naledi
+Homo heidelbergensis
+Denisovano | Hombre de Denísova
+Homo ergaster
+Paranthropus
+Ardipithecus
+Sahelanthropus
+Homo antecessor
+Cromañón | Cro-Magnon
+Proconsul
+Dryopithecus
+Mono de Brazza
+Mono de cola de cerdo
+Tití común
+Tamarino bigotudo
+Tamarino bicolor
+Mono aullador negro
+Mono aullador rojo
+Macaco de Formosa
+Macaco negro crestado
+Gibón de manos blancas
+Lémur de collar
+Lémur saltador
+Lémur del bambú
+Tarsero filipino
+Gálago menor
+Gálago mayor
+Potto dorado
 ~ King Kong, Perezoso, Koala, Mapache
 
 ? bajo-tierra | Nombrá un animal que viva bajo tierra o cave madrigueras | total=86
@@ -1722,6 +3223,44 @@ Cuis
 Apereá
 Oso hormiguero
 Armadillo de nueve bandas
+Topo de nariz estrellada
+Tuza
+Bilby
+Quirquincho
+Tatú
+Coruro
+Degú
+Ratón de campo
+Lemming
+Zorro ártico
+Abejaruco
+Golondrina barranquera
+Loro barranquero
+Minero
+Kiwi
+Petrel
+Pardela
+Tortuga gopher
+Lagarto overo
+Escuerzo
+Avispa excavadora
+Abeja minera
+Hormiga león
+Araña pollito
+Araña trampera
+Nematodo
+Gusano alambre
+Hormiga de fuego
+Ardilla listada
+Pingüino de Humboldt
+Pingüino azul
+Sapo excavador
+Sapo de espuelas
+Rana excavadora
+Serpiente ciega
+Tortuga de espolones
+Cigarra periódica
+Grillo de campo
 ~ Jirafa, Elefante, Águila, Delfín, Ballena
 
 ? invertebrados | Nombrá un invertebrado que NO sea insecto | total=86
@@ -1761,7 +3300,7 @@ Caracol de mar
 Vieira
 Cangrejo ermitaño
 Bogavante
-Tenia | Lombriz solitaria, Solitaria
+Tenia | Lombriz solitaria, Solitaria, Taenia
 Planaria
 Hidra
 Opilión
@@ -1823,6 +3362,80 @@ Gusano plano
 Gusano redondo
 Poliqueto
 Pulpo gigante
+Araña tejedora
+Araña cangrejo
+Araña violinista
+Araña bananera
+Araña errante brasileña
+Araña de seda dorada
+Araña pavo real
+Araña trampera
+Araña de agua
+Solífugo | Araña camello
+Vinagrillo | Escorpión látigo
+Amblipigio
+Pseudoescorpión
+Caracol de jardín
+Babosa banana
+Argonauta
+Pulpo mimo
+Pulpo dumbo
+Calamar vampiro
+Calamar colosal
+Abulón | Oreja de mar
+Loco
+Cholga
+Mejillín
+Almeja gigante
+Teredo | Broma
+Caurí
+Caracol cono
+Liebre de mar
+Nudibranquio
+Cangrejo araña
+Cangrejo real
+Artemia
+Langosta espinosa
+Galera | Camarón mantis
+Quisquilla
+Cangrejo cocotero
+Anisakis
+Duela del hígado | Fasciola
+Gusano bobbit
+Nemertino | Gusano cinta
+Gusano flecha | Quetognato
+Peripato | Gusano de terciopelo
+Avispa de mar
+Medusa melena de león
+Medusa inmortal
+Medusa luna
+Gorgonia
+Pluma de mar
+Abanico de mar
+Coral cerebro
+Ctenóforo
+Dólar de arena | Galleta de mar
+Estrella corona de espinas
+Briozoo
+Ascidia
+Salpa
+Anfioxo
+Ostra perlífera
+Babosa leopardo
+Cangrejo fantasma
+Centollón
+Escorpión amarillo
+Escorpión emperador
+Tarántula de rodillas rojas
+Viuda marrón
+Araña de jardín
+Araña de patas largas
+Ácaro rojo
+Ácaro de la sarna | Sarcoptes
+Sanguijuela medicinal
+Planaria terrestre
+Esponja de baño
+Coral rojo
 ~ Mosca, Mariposa, Hormiga, Abeja, Mosquito, Cucaracha, Escarabajo, Pez, Rana
 
 ? animales-australia | Nombrá un animal que viva en Australia | total=86
@@ -1842,7 +3455,7 @@ Cocodrilo de agua salada | Cocodrilo
 Taipán
 Clamidosaurio | Lagarto de collar
 Diablo espinoso | Moloch
-Zarigüeya | Possum, Zarigüeya australiana
+Zarigüeya | Possum, Zarigüeya australiana, Pósum
 Petauro del azúcar
 Quokka
 Numbat
@@ -1892,4 +3505,57 @@ Perentie
 Cocodrilo de agua dulce
 Rana arborícola verde
 Tortuga de cuello largo
+Canguro gris
+Pademelón
+Bettong
+Dunnart
+Antechinus
+Cuscús
+Falangero
+Ballena franca austral
+Cacatúa galerita
+Corella
+Loro rey australiano
+Pelícano australiano
+Jabirú
+Ibis blanco australiano
+Brolga
+Talégalo
+Urraca australiana
+Pinzón cebra | Diamante mandarín
+Diamante de Gould
+Taipán del interior
+Serpiente tigre
+Víbora de la muerte
+Pitón verde
+Dragón barbudo
+Rana corroboree
+Barramundi
+Pez pulmonado australiano
+Bacalao de Murray
+Irukandji
+Estrella corona de espinas
+Araña cazadora
+Hormiga melífera
+Brumby
+Búfalo de agua
+Zorro rojo
+Dragón de mar común
+Tortuga boba
+Tortuga carey
+Cacatúa rosada
+Ualabí de roca
+Ualabí de pantano
+Pitón de Children
+Cocodrilo marino
+Tiburón toro
+Tiburón ballena
+Mantarraya
+Delfín de Irrawaddy
+Delfín jorobado australiano
+Murciélago fantasma
+Martín pescador sagrado
+Mielero
+Pájaro campana
+Gecko de cola de hoja
 ~ Panda, Tigre, León, Jirafa, Llama, Carpincho

@@ -2,26 +2,26 @@
 == Historia
 
 ? presidentes-argentina | Nombrá un presidente o una presidenta de Argentina (de cualquier época) | total=90
-Juan Domingo Perón | Perón, Juan Perón
+Juan Domingo Perón | Perón, Juan Perón, General Perón
 Javier Milei | Milei
 Mauricio Macri | Macri
 Cristina Fernández de Kirchner | Cristina, Cristina Kirchner, CFK, Cristina Fernández
 Néstor Kirchner | Néstor
-Carlos Menem | Menem
-Raúl Alfonsín | Alfonsín
-Alberto Fernández
+Carlos Menem | Menem, Carlos Saúl Menem
+Raúl Alfonsín | Alfonsín, Raúl Ricardo Alfonsín
+Alberto Fernández | Alberto
 Fernando de la Rúa | De la Rúa
 Eduardo Duhalde | Duhalde
-Domingo Faustino Sarmiento | Sarmiento
-Hipólito Yrigoyen | Yrigoyen
+Domingo Faustino Sarmiento | Sarmiento, Domingo Sarmiento
+Hipólito Yrigoyen | Yrigoyen, Irigoyen
 Bartolomé Mitre | Mitre
-Julio Argentino Roca | Roca
+Julio Argentino Roca | Roca, Julio A. Roca
 Bernardino Rivadavia | Rivadavia
 Arturo Frondizi | Frondizi
-Arturo Illia | Illia
+Arturo Illia | Illia, Arturo Umberto Illia
 Justo José de Urquiza | Urquiza
 Nicolás Avellaneda | Avellaneda
-Marcelo T. de Alvear | Alvear
+Marcelo T. de Alvear | Alvear, Marcelo Torcuato de Alvear, Marcelo Alvear
 Roque Sáenz Peña
 Isabel Perón | Isabelita, María Estela Martínez de Perón
 Héctor Cámpora | Cámpora
@@ -53,28 +53,33 @@ José Evaristo Uriburu
 Manuel Quintana
 José Figueroa Alcorta | Figueroa Alcorta
 Victorino de la Plaza
+Arturo Rawson | Rawson
+Carlos Lacoste | Lacoste
+Alfredo Saint-Jean | Saint-Jean
+Juan Esteban Pedernera | Pedernera
+Vicente López y Planes | López y Planes
 ~ Juan Manuel de Rosas, Rosas, José de San Martín, San Martín, Manuel Belgrano, Belgrano, Evita, Eva Perón
 
 ? presidentes-eeuu | Nombrá un presidente de Estados Unidos (de cualquier época) | total=90
-Donald Trump | Trump
+Donald Trump | Trump, Donald J. Trump
 Barack Obama | Obama
-Abraham Lincoln | Lincoln
+Abraham Lincoln | Lincoln, Abe Lincoln
 George Washington | Washington
-John F. Kennedy | Kennedy, JFK
-Joe Biden | Biden
-George W. Bush | Bush
-Bill Clinton | Clinton
+John F. Kennedy | Kennedy, JFK, John Kennedy, John Fitzgerald Kennedy
+Joe Biden | Biden, Joseph Biden
+George W. Bush | Bush, Bush hijo
+Bill Clinton | Clinton, William Clinton
 Ronald Reagan | Reagan
-Richard Nixon | Nixon
-Franklin D. Roosevelt | Roosevelt, FDR
+Richard Nixon | Nixon, Richard M. Nixon
+Franklin D. Roosevelt | Roosevelt, FDR, Franklin Roosevelt, Franklin Delano Roosevelt
 Thomas Jefferson | Jefferson
 Jimmy Carter | Carter
-Dwight Eisenhower | Eisenhower
-Harry Truman | Truman
+Dwight Eisenhower | Eisenhower, Ike, Dwight D. Eisenhower
+Harry Truman | Truman, Harry S. Truman
 George H. W. Bush | Bush padre
-Theodore Roosevelt | Teddy Roosevelt
+Theodore Roosevelt | Teddy Roosevelt, Teddy
 Gerald Ford | Ford
-Lyndon B. Johnson | Lyndon Johnson
+Lyndon B. Johnson | Lyndon Johnson, LBJ
 John Adams
 James Madison | Madison
 James Monroe | Monroe
@@ -175,6 +180,115 @@ José de la Mar
 Andrés de Santa Cruz | Santa Cruz
 Juan Bautista Azopardo | Azopardo
 José Bonifácio
+Hipólito Vieytes | Vieytes
+Nicolás Rodríguez Peña
+Manuel Dorrego | Dorrego
+Francisco Narciso de Laprida | Laprida
+Gervasio Antonio de Posadas | Posadas
+Carlos María de Alvear | Alvear
+Tomás Guido
+Mariano Necochea | Necochea
+Juan Lavalle | Lavalle
+José Rondeau | Rondeau
+Juan Antonio Álvarez de Arenales | Arenales
+Eustoquio Díaz Vélez | Díaz Vélez
+Ignacio Warnes | Warnes
+Manuel Ascencio Padilla | Padilla
+Sargento Cabral | Juan Bautista Cabral
+Macacha Güemes
+Mariquita Sánchez de Thompson | Mariquita Sánchez
+Pablo Zufriategui
+Manuel Lavalleja
+Simón del Pino
+Ignacio Oribe
+Juan Spikerman
+Joaquín Suárez
+Leonardo Olivera
+Fernando Otorgués | Otorgués
+Bernabé Rivera
+Manuel Artigas
+Javiera Carrera
+Juan Martínez de Rozas
+Mateo de Toro y Zambrano
+Camilo Henríquez
+Juan Mackenna
+Luis Carrera
+Juan José Carrera
+José de la Riva-Agüero | Riva-Agüero
+Hipólito Unanue | Unanue
+José Faustino Sánchez Carrión | Sánchez Carrión
+Mateo Pumacahua | Pumacahua
+Micaela Bastidas
+Túpac Katari
+Bartolina Sisa
+José Olaya
+María Parado de Bellido
+Simón Rodríguez
+Santiago Mariño | Mariño
+Manuel Piar | Piar
+Luisa Cáceres de Arismendi
+Juan Germán Roscio
+José Antonio Anzoátegui | Anzoátegui
+Josefa Camejo
+Camilo Torres Tenorio | Camilo Torres
+Francisco José de Caldas | Caldas
+José María Córdova | Córdova
+Atanasio Girardot | Girardot
+Manuela Beltrán
+Manuela Cañizares
+Juan Pío Montúfar
+Abdón Calderón
+Vicente Rocafuerte
+Esteban Arze
+Eustaquio Méndez | Moto Méndez
+Pedro Juan Caballero
+Juan Aldama | Aldama
+Mariano Matamoros | Matamoros
+Guadalupe Victoria
+Nicolás Bravo
+Ignacio López Rayón | López Rayón
+Francisco Javier Mina | Mina
+Hermenegildo Galeana | Galeana
+El Pípila | Pípila
+Gertrudis Bocanegra
+Andrés Quintana Roo
+José Matías Delgado
+Manuel José Arce
+Antonio Maceo | Maceo
+Máximo Gómez
+Carlos Manuel de Céspedes | Céspedes
+Ignacio Agramonte | Agramonte
+Mariana Grajales
+Calixto García
+Félix Varela
+Ramón Emeterio Betances | Betances
+Francisco del Rosario Sánchez
+Matías Ramón Mella | Mella
+Henri Christophe
+Alexandre Pétion | Pétion
+Maria Quitéria
+María Leopoldina | Leopoldina
+John Hancock
+Patrick Henry
+Thomas Paine
+James Madison | Madison
+John Jay
+Marqués de Lafayette | Lafayette
+Nathan Hale
+Betsy Ross
+Ethan Allen
+Feliciano Antonio Chiclana | Chiclana
+Juan José Viamonte
+Juan Ramón Balcarce | Balcarce
+Antonio González Balcarce
+Domingo French | French
+Antonio Beruti | Beruti
+Martín Rodríguez
+José Moldes
+Fray Luis Beltrán | Luis Beltrán
+Fray Justo Santa María de Oro | Justo Santa María de Oro
+Pedro Ignacio de Castro Barros
+Juana Moro
 ~ Cristóbal Colón, Colón, Hernán Cortés, Napoleón, Che Guevara, Fidel Castro
 
 ? emperadores-romanos | Nombrá un emperador romano (ojo: Julio César no fue emperador) | total=88
@@ -247,6 +361,65 @@ Antemio
 Glicerio
 Julio Nepote
 Zenón
+Magno Máximo
+Carausio
+Póstumo
+Tétrico
+Quintilo
+Floriano
+Tácito
+Emiliano
+Treboniano Galo
+Hostiliano
+Volusiano
+Herenio Etrusco
+Filipo II
+Pupieno
+Balbino
+Gordiano I
+Gordiano II
+Maximino Daya
+Severo II
+Constancio III
+Avito
+Libio Severo
+Olibrio
+León I
+León II
+Basilisco
+Anastasio I
+Justino I
+Justino II
+Tiberio II
+Mauricio
+Focas
+Constante II
+Constantino IV
+Justiniano II
+León III el Isaurio | León III
+Constantino V
+Irene de Atenas | Irene
+Nicéforo I
+Miguel III
+Basilio I
+León VI el Sabio | León VI
+Constantino VII
+Nicéforo II Focas
+Juan I Tzimisces
+Romano IV Diógenes
+Manuel I Comneno
+Andrónico I Comneno
+Isaac II Ángelo
+Miguel VIII Paleólogo
+Andrónico II Paleólogo
+Juan VIII Paleólogo
+Teodora
+Zoe
+Vetranio
+Magnencio
+Procopio
+Eugenio
+Constantino III
 ~ Julio César, César, Cleopatra, Marco Antonio, Espartaco, Napoleón, Carlomagno, Rómulo, Remo
 
 ? filosofos | Nombrá un filósofo o una filósofa | total=88
@@ -343,6 +516,135 @@ Ibn Jaldún
 Enrique Dussel | Dussel
 Rodolfo Kusch
 Emmanuel Levinas
+Anaxágoras
+Empédocles
+Jenófanes
+Zenón de Citio
+Zenón de Elea
+Crisipo
+Epicteto
+Cicerón
+Lucrecio
+Boecio
+Juan Escoto Erígena | Escoto Erígena
+San Anselmo | Anselmo de Canterbury
+Pedro Abelardo | Abelardo
+Guillermo de Ockham | Ockham
+Duns Escoto
+Roger Bacon
+Ramon Llull | Raimundo Lulio
+Nicolás de Cusa
+Giordano Bruno
+Pico della Mirandola
+Michel de Montaigne | Montaigne
+Hugo Grocio | Grocio
+Pierre Gassendi
+Nicolas Malebranche | Malebranche
+Adam Smith
+Thomas Reid
+Condorcet
+Jean le Rond d'Alembert | D'Alembert
+Barón de Holbach | Holbach
+Johann Gottfried Herder | Herder
+Moses Mendelssohn
+Max Stirner | Stirner
+Ralph Waldo Emerson | Emerson
+Henry David Thoreau | Thoreau
+Charles Sanders Peirce | Peirce
+William James
+John Dewey | Dewey
+George Santayana | Santayana
+Henri Bergson | Bergson
+Max Scheler | Scheler
+Edith Stein
+Karl Jaspers | Jaspers
+Gabriel Marcel
+Maurice Merleau-Ponty | Merleau-Ponty
+Emmanuel Mounier
+Jacques Maritain | Maritain
+Paul Ricoeur | Ricoeur
+Hans-Georg Gadamer | Gadamer
+Rudolf Carnap | Carnap
+Gottlob Frege | Frege
+G. E. Moore
+Alfred North Whitehead | Whitehead
+Willard Van Orman Quine | Quine
+Thomas Kuhn | Kuhn
+Paul Feyerabend | Feyerabend
+Imre Lakatos | Lakatos
+Saul Kripke | Kripke
+Richard Rorty | Rorty
+Daniel Dennett | Dennett
+John Searle | Searle
+Thomas Nagel
+Hilary Putnam | Putnam
+Robert Nozick | Nozick
+Alasdair MacIntyre | MacIntyre
+Charles Taylor
+Isaiah Berlin
+Leo Strauss
+Max Horkheimer | Horkheimer
+Erich Fromm | Fromm
+Louis Althusser | Althusser
+Roland Barthes | Barthes
+Jean Baudrillard | Baudrillard
+Jean-François Lyotard | Lyotard
+Guy Debord | Debord
+Alain Badiou | Badiou
+Jacques Rancière | Rancière
+Giorgio Agamben | Agamben
+Gianni Vattimo | Vattimo
+Umberto Eco
+Zygmunt Bauman | Bauman
+Peter Sloterdijk | Sloterdijk
+Michel Onfray | Onfray
+Fernando Savater | Savater
+María Zambrano
+Xavier Zubiri | Zubiri
+Julián Marías
+José Vasconcelos | Vasconcelos
+Leopoldo Zea
+Antonio Caso
+Alejandro Korn
+José Ingenieros | Ingenieros
+Carlos Astrada
+León Rozitchner
+Ernesto Laclau | Laclau
+Darío Sztajnszrajber | Sztajnszrajber
+Tomás Abraham
+José Enrique Rodó | Rodó
+Mario Bunge
+Frantz Fanon | Fanon
+Swami Vivekananda | Vivekananda
+Nagarjuna
+Adi Shankara | Shankara
+Mozi
+Han Feizi
+Xunzi
+Wang Yangming
+Zhu Xi
+Dogen
+Kitaro Nishida | Nishida
+Al-Farabi
+Al-Kindi
+Al-Ghazali
+Ibn Arabi
+Mary Wollstonecraft | Wollstonecraft
+Ayn Rand
+Iris Murdoch
+Philippa Foot
+Elizabeth Anscombe | Anscombe
+Angela Davis
+Nancy Fraser
+Donna Haraway
+Julia Kristeva | Kristeva
+Luce Irigaray
+Jacques Lacan | Lacan
+Cornel West
+Vilém Flusser
+Arturo Roig
+Francisco Romero
+Coriolano Alberini
 ~ Paulo Coelho, Coelho, Jorge Bucay, Bucay
 
 ? monedas | Nombrá una moneda (de cualquier país, actual o antigua) | total=88
@@ -359,7 +661,7 @@ Rupia
 Bolívar
 Sol
 Guaraní
-Boliviano
+Boliviano | Peso boliviano
 Colón
 Quetzal
 Lempira
@@ -426,10 +728,136 @@ Peso chileno
 Peso mexicano
 Dólar canadiense
 Dólar australiano
+Dólar estadounidense
+Peso cubano
+Peso colombiano
+Peso dominicano
+Peso filipino
+Dólar neozelandés
+Dólar de Hong Kong
+Dólar de Singapur
+Dólar del Caribe Oriental
+Dólar jamaiquino
+Dólar taiwanés
+Dólar fiyiano
+Libra egipcia
+Libra libanesa
+Lira turca
+Franco CFA
+Franco belga
+Corona sueca
+Corona noruega
+Corona danesa
+Corona checa
+Corona islandesa
+Rupia pakistaní
+Rupia indonesia
+Rupia nepalí
+Rupia de Sri Lanka
+Won surcoreano
+Won norcoreano
+Dírham marroquí
+Dírham de los Emiratos
+Dinar kuwaití
+Dinar tunecino
+Dinar argelino
+Dinar serbio
+Dinar iraquí
+Riyal saudí
+Rial iraní
+Rial omaní
+Riyal qatarí
+Chelín keniano
+Chelín austríaco
+Florín neerlandés
+Florín arubeño
+Escudo portugués
+Escudo caboverdiano
+Escudo chileno
+Lira italiana
+Marco alemán
+Marco finlandés
+Libra irlandesa
+Ecu
+Rublo bielorruso
+Rublo soviético
+Gourde
+Colón costarricense
+Colón salvadoreño
+Bolívar soberano
+Bolívar fuerte
+Real brasileño
+Sol peruano
+Peso ley
+Peso fuerte
+Peso convertible | CUC
+Nuevo peso uruguayo
+Ariary
+Pula
+Loti
+Lilangeni
+Kwacha
+Metical
+Dalasi
+Leone
+Ouguiya
+Nakfa
+Ngultrum
+Rufiyaa
+Kip
+Riel
+Tugrik
+Pataca
+Somoni
+Pa'anga
+Tala
+Vatu
+Áureo
+Sólido
+Óbolo
+Siclo
+Darico
+Estátera
+Tetradracma
+Tostón
+Ochavo
+Centavo
+Centésimo
+Penique | Penny
+Guinea
+Soberano
+Farthing
+Luis de oro
+Groschen
+Pfennig
+Kopek
+Réis | Mil réis
+Yen japonés
+Yuan chino
+Rublo ruso
+Rand sudafricano
+Bolívar venezolano
+Guaraní paraguayo
+Quetzal guatemalteco
+Lempira hondureño
+Córdoba nicaragüense
+Balboa panameño
+Dólar bahameño
+Dólar barbadense
+Dólar de Trinidad y Tobago
+Florín antillano
+Dólar liberiano
+Dólar de Namibia
+Dólar de Brunéi
+Dólar de las Islas Salomón
+Escudo de oro
+Real de vellón
+Medio real
+Onza de oro
 ~ Bitcoin, Ethereum, Cheque, Tarjeta
 
 ? personajes-biblicos | Nombrá un personaje de la Biblia | total=90
-Jesús | Jesucristo, Cristo
+Jesús | Jesucristo, Cristo, Jesús de Nazaret
 Moisés
 Adán
 Eva
@@ -437,7 +865,7 @@ Noé
 Abraham
 David | Rey David
 Goliat
-María | Virgen María
+María | Virgen María, María de Nazaret
 José
 Salomón
 Pedro | San Pedro, Simón Pedro
@@ -530,37 +958,140 @@ Benjamín
 Rubén
 Leví
 Judá
+Ana
+Silas
+Apolos
+Priscila
+Áquila
+Lidia
+Febe
+Tabita | Dorcas
+Cornelio
+Ananías
+Safira
+Simón el Mago
+Onésimo
+Filemón
+Tito
+Gamaliel
+Jairo
+Bartimeo
+Malco
+Simón de Cirene | Simón Cirineo, Cirineo
+José de Arimatea
+Herodes Antipas
+Herodes el Grande
+Agripa
+Félix
+Festo
+Anás
+Juana
+Susana
+Zebedeo
+Cleofás
+Juan Marcos
+Natanael
+Enós
+Lamec
+Sem
+Cam
+Jafet
+Nimrod
+Taré
+Labán
+Dina
+Simeón
+Dan
+Neftalí
+Gad
+Aser
+Isacar
+Zabulón
+Efraín
+Manasés
+Potifar
+Miriam
+Séfora
+Jetró
+Caleb
+Rahab
+Barac
+Jefté
+Noemí
+Booz
+Elí
+Mical
+Urías
+Natán
+Reina de Saba
+Roboam
+Jeroboam
+Acab
+Naamán
+Ezequías
+Josías
+Atalía
+Jehú
+Baruc
+Sadrac
+Mesac
+Abed-nego
+Darío
+Ciro
+Mardoqueo
+Amán
+Asuero
+Nehemías
+Esdras
+Oseas
+Amós
+Joel
+Miqueas
+Habacuc
+Malaquías
+Mujer de Lot
+Belcebú
+Asmodeo
+Hijo pródigo
+Buen samaritano
+María de Betania
+Santiago el Mayor
+Santiago el Menor
+Hageo
+Abdías
+Nahúm
+Sofonías
 ~ Mahoma, Buda, Zeus, Papa Francisco
 
 ? libros-biblia | Nombrá un libro de la Biblia | total=86 | strip=Evangelio según ;Evangelio de ;Libro de ;Carta a los ;Epístola a los ;Carta de ;Epístola de
-Génesis
-Éxodo
-Apocalipsis
-Salmos
-Mateo | Evangelio según Mateo
-Juan | Evangelio según Juan, 1 Juan, 2 Juan, 3 Juan, Primera de Juan
-Lucas | Evangelio según Lucas
-Marcos | Evangelio según Marcos
+Génesis | Libro del Génesis
+Éxodo | Libro del Éxodo
+Apocalipsis | Revelación, Libro de la Revelación
+Salmos | Libro de los Salmos
+Mateo | Evangelio según Mateo, Evangelio de Mateo, San Mateo
+Juan | Evangelio según Juan, 1 Juan, 2 Juan, 3 Juan, Primera de Juan, Evangelio de Juan, San Juan
+Lucas | Evangelio según Lucas, Evangelio de Lucas, San Lucas
+Marcos | Evangelio según Marcos, Evangelio de Marcos, San Marcos
 Levítico
 Números
 Deuteronomio
-Proverbios
+Proverbios | Libro de los Proverbios
 Hechos | Hechos de los Apóstoles
-Job
+Job | Libro de Job
 Josué
 Jueces
 Rut | Ruth
-Samuel | 1 Samuel, 2 Samuel, Primero de Samuel
-Reyes | 1 Reyes, 2 Reyes, Primero de Reyes
-Crónicas | 1 Crónicas, 2 Crónicas
+Samuel | 1 Samuel, 2 Samuel, Primero de Samuel, Segundo de Samuel
+Reyes | 1 Reyes, 2 Reyes, Primero de Reyes, Segundo de Reyes, Libro de los Reyes
+Crónicas | 1 Crónicas, 2 Crónicas, Primero de Crónicas, Paralipómenos
 Esdras
 Nehemías
 Ester
-Eclesiastés
-Cantar de los Cantares | Cantares
+Eclesiastés | Qohélet
+Cantar de los Cantares | Cantares, Cantar de Cantares, Cantar
 Isaías
 Jeremías
-Lamentaciones
+Lamentaciones | Lamentaciones de Jeremías
 Ezequiel
 Daniel
 Oseas
@@ -576,23 +1107,23 @@ Hageo
 Zacarías
 Malaquías
 Romanos | Carta a los Romanos
-Corintios | 1 Corintios, 2 Corintios, Primera de Corintios
-Gálatas
-Efesios
-Filipenses
-Colosenses
-Tesalonicenses | 1 Tesalonicenses, 2 Tesalonicenses
-Timoteo | 1 Timoteo, 2 Timoteo
-Tito
-Filemón
-Hebreos
-Santiago
-Pedro | 1 Pedro, 2 Pedro
-Judas
+Corintios | 1 Corintios, 2 Corintios, Primera de Corintios, Carta a los Corintios
+Gálatas | Carta a los Gálatas
+Efesios | Carta a los Efesios
+Filipenses | Carta a los Filipenses
+Colosenses | Carta a los Colosenses
+Tesalonicenses | 1 Tesalonicenses, 2 Tesalonicenses, Carta a los Tesalonicenses
+Timoteo | 1 Timoteo, 2 Timoteo, Primera a Timoteo
+Tito | Carta a Tito
+Filemón | Carta a Filemón
+Hebreos | Carta a los Hebreos
+Santiago | Epístola de Santiago, Carta de Santiago
+Pedro | 1 Pedro, 2 Pedro, Primera de Pedro, Segunda de Pedro
+Judas | Carta de Judas
 Tobías
 Judit
-Macabeos | 1 Macabeos, 2 Macabeos
-Sabiduría
+Macabeos | 1 Macabeos, 2 Macabeos, Primero de Macabeos
+Sabiduría | Libro de la Sabiduría
 Eclesiástico | Sirácida
 Baruc
 ~ Corán, Torá, Talmud, Evangelio, Nuevo Testamento, Antiguo Testamento
@@ -702,18 +1233,187 @@ Guillermo Alejandro
 Augusto
 Nerón
 Calígula
+Guillermo III
+Ana Estuardo | Reina Ana
+María Tudor | María I
+Jacobo I
+Jacobo II
+Eduardo I
+Eduardo III
+Eduardo VI
+Enrique V
+Ricardo III
+Juan sin Tierra
+Alfredo el Grande
+Canuto el Grande
+Eduardo el Confesor
+Macbeth
+Roberto I de Escocia | Robert the Bruce
+Ana Bolena
+Catalina de Aragón
+Leonor de Aquitania
+Felipe el Hermoso
+Felipe III
+Felipe V
+Isabel II de España
+Alfonso XII
+Amadeo de Saboya | Amadeo I
+José Bonaparte | Pepe Botella
+Alfonso VI
+Fernando III el Santo
+Pedro I el Cruel
+Clodoveo
+Pipino el Breve
+Hugo Capeto
+Felipe Augusto
+Luis IX | San Luis
+Felipe IV el Hermoso
+Francisco I
+Enrique II
+Catalina de Médici
+Carlos IX
+Enrique III
+Napoleón III
+Josefina | Josefina de Beauharnais
+Otón I
+Federico Barbarroja
+Maximiliano I
+María Teresa de Austria
+José II
+Guillermo I de Alemania
+Iván III
+Alejandro I de Rusia
+Nicolás I
+Alejandro II
+Alejandro III
+Boris Godunov
+Vladimiro I
+Gustavo Adolfo
+Cristina de Suecia
+Carlos XII
+Margarita I de Dinamarca
+Harald Diente Azul | Harald Bluetooth
+Carlos XVI Gustavo
+Harald V
+Federico X
+Guillermo de Orange
+Guillermina
+Juliana
+Balduino
+Alberto II
+Felipe de Bélgica
+Alberto II de Mónaco
+Camila | Reina Camila
+Reina Sofía | Sofía de Grecia
+Manuel I de Portugal
+Juan VI de Portugal
+Sebastián I de Portugal
+Víctor Manuel II
+Humberto I
+Víctor Manuel III
+Constantino II de Grecia
+Sargón de Acad
+Asurbanipal
+Senaquerib
+Artajerjes
+Cambises
+Creso
+Filipo II de Macedonia
+Ptolomeo I
+Mitrídates
+Herodes el Grande
+Boudica | Boudicca
+Vercingétorix
+Zenobia
+Teodorico el Grande
+Alarico
+Ataúlfo
+Recaredo
+Don Rodrigo | Rodrigo, Rey Rodrigo
+Genserico
+Odoacro
+Tutmosis III
+Amenofis III
+Seti I
+Kefrén
+Micerinos
+Djoser | Zoser
+Narmer
+Nefertari
+Akbar
+Shah Jahan
+Aurangzeb
+Babur
+Tamerlán | Timur
+Qin Shi Huang
+Wu Zetian
+Puyi
+Kangxi
+Qianlong
+Emperador Meiji | Meiji, Mutsuhito
+Sejong el Grande
+Bhumibol | Rama IX
+Norodom Sihanouk
+Mohammad Reza Pahlavi | Sha de Persia
+Osmán I
+Selim I
+Abdul Hamid II
+Harún al-Rashid
+Abderramán III
+Abdalá II
+Salmán bin Abdulaziz | Salmán
+Menelik II
+Ranavalona I
+Nzinga | Reina Nzinga
+Sundiata Keita
+Cetshwayo
+Mohamed VI
+Huayna Cápac
+Túpac Yupanqui
+Manco Inca
+Nezahualcóyotl
+Itzcóatl
+Pakal | Pakal el Grande
+Liliuokalani
+Agustín de Iturbide | Agustín I
+Carlota de México
+Henri Christophe
+Carlos I de Austria
+Fernando I
+Isabel de Portugal
+Ana de Austria
+María de Médici
+Luis XII
+Carlos VII
+Carlos VIII
+Enrique I
+Enrique VI
+Ricardo II
+Juan I
+Jorge I
+Jorge II
+Jorge IV
+Ana de Bretaña
+Margarita de Valois
+Leonor de Castilla
+Urraca I
+Berenguela
+Sancho el Mayor
+Jaime II
+Pedro IV el Ceremonioso
+Ramiro I
 ~ Rey Arturo, Simba, Rey Momo, Burger King, Rey Midas, Rey Lear
 
 ? exploradores | Nombrá un explorador, una exploradora o un navegante de la historia | total=88
-Cristóbal Colón | Colón
-Fernando de Magallanes | Magallanes
+Cristóbal Colón | Colón, Cristoforo Colombo
+Fernando de Magallanes | Magallanes, Hernando de Magallanes
 Américo Vespucio | Vespucio, Amerigo Vespucci
 Marco Polo
 Vasco da Gama
 Hernán Cortés | Cortés
 Francisco Pizarro | Pizarro
 Juan Sebastián Elcano | Elcano
-Juan Díaz de Solís | Solís
+Juan Díaz de Solís | Solís, Juan de Solís
 Sebastián Gaboto | Gaboto
 Pedro de Mendoza
 Juan de Garay | Garay
@@ -747,7 +1447,7 @@ Walter Raleigh | Raleigh
 Henry Hudson | Hudson
 Jacques Cartier | Cartier
 Samuel de Champlain | Champlain
-Abel Tasman | Tasman
+Abel Tasman | Tasman, Abel Janszoon Tasman
 Willem Barentsz | Barentsz
 Vitus Bering | Bering
 Robert Peary | Peary
@@ -774,6 +1474,135 @@ Alonso de Ojeda
 Vicente Yáñez Pinzón | Pinzón
 Martín Alonso Pinzón
 Juan de la Cosa
+Pedro de Alvarado | Alvarado
+Francisco Vázquez de Coronado | Coronado
+Juan Rodríguez Cabrillo | Cabrillo
+Sebastián Vizcaíno
+Gonzalo Jiménez de Quesada | Jiménez de Quesada
+Sebastián de Belalcázar | Belalcázar
+Diego de Rojas
+Juan de Ayolas | Ayolas
+Ñuflo de Chaves
+Jerónimo Luis de Cabrera
+Alessandro Malaspina | Malaspina
+Félix de Azara | Azara
+Louis Antoine de Bougainville | Bougainville
+Jean-François de La Pérouse | La Pérouse
+Jules Dumont d'Urville | Dumont d'Urville
+George Vancouver | Vancouver
+Matthew Flinders | Flinders
+William Dampier | Dampier
+Robert FitzRoy | FitzRoy
+Alexander Mackenzie
+Daniel Boone
+Richard Burton
+John Speke | Speke
+Mungo Park
+René Caillié
+Pierre Savorgnan de Brazza | Brazza
+Samuel Baker
+Gertrude Bell
+Isabella Bird
+Ida Pfeiffer
+Freya Stark
+Alexandra David-Néel
+Mary Kingsley
+Nellie Bly
+Jeanne Baret
+Sacagawea
+Meriwether Lewis
+William Clark
+Gaspar de Portolá | Portolá
+Pedro Teixeira
+Frederick Cook
+Richard Byrd | Byrd
+Douglas Mawson | Mawson
+Umberto Nobile | Nobile
+Salomon Andrée
+John Franklin
+James Clark Ross
+Ranulph Fiennes
+José María Sobral | Sobral
+Hernán Pujato | Pujato
+Julio Popper | Popper
+Ramón Lista
+George Musters | Musters
+Luis Jorge Fontana | Fontana
+George Mallory | Mallory
+Junko Tabei
+Matthias Zurbriggen | Zurbriggen
+Edward Whymper | Whymper
+Hermann Buhl
+Maurice Herzog
+Walter Bonatti
+Jerzy Kukuczka
+Jacques Piccard
+Auguste Piccard
+Don Walsh
+Sylvia Earle
+Robert Ballard
+William Beebe
+Alexei Leonov | Leonov
+Michael Collins
+John Glenn
+Alan Shepard
+Sally Ride
+Mae Jemison
+Chris Hadfield
+Yang Liwei
+Franklin Chang-Díaz
+Rodolfo Neri Vela
+Arnaldo Tamayo Méndez
+Pedro Duque
+Marcos Pontes
+Piteas
+Hannón el Navegante | Hannón
+Ibn Fadlan
+Xuanzang
+Guillermo de Rubruck | Rubruck
+Diogo Cão
+Enrique el Navegante
+Gil Eanes
+Fernão Mendes Pinto
+Jorge Newbery | Newbery
+Juan de Grijalva | Grijalva
+Francisco Hernández de Córdoba
+Lope de Aguirre
+Pedro de Ursúa
+Francisco de Aguirre
+Juan de Oñate
+Gonzalo Pizarro
+Hernando Pizarro
+Pedro de Heredia
+Alonso de Alvarado
+Diego de Nicuesa
+Pánfilo de Narváez | Narváez
+Esteban Gómez
+Fernando Po
+Bartolomé Ferrelo
+Pedro Fernández de Quirós | Quirós
+Álvaro de Mendaña | Mendaña
+Luis Váez de Torres
+Jacob Roggeveen | Roggeveen
+Samuel Wallis
+Philip Carteret
+John Byron
+Robert O'Hara Burke | Burke
+William John Wills
+Ludwig Leichhardt
+Ernest Giles
+Peter Freuchen
+Knud Rasmussen | Rasmussen
+Otto Sverdrup
+Adrien de Gerlache | De Gerlache
+Carsten Borchgrevink
+Erich von Drygalski
+Otto Nordenskjöld | Nordenskjöld
+Adolf Erik Nordenskiöld
+Jean-Baptiste Charcot | Charcot
+Nobu Shirase
+Vivian Fuchs
+Lincoln Ellsworth | Ellsworth
 ~ Indiana Jones, Dora la Exploradora, Phileas Fogg, Robinson Crusoe
 
 ? guerras-batallas | Nombrá una guerra o una batalla famosa | total=88
@@ -874,6 +1703,162 @@ Guerra de la Independencia Española
 Guerra del Brasil
 Guerra Federal
 Guerra de los Mil Días
+Guerras de independencia hispanoamericanas | Guerra de la Independencia
+Guerra de Independencia Argentina
+Guerra Gaucha
+Batalla de Arroyo Grande | Arroyo Grande
+Batalla de India Muerta | India Muerta
+Batalla de Carpintería | Carpintería
+Batalla de Guayabos | Guayabos
+Batalla de Tupambaé | Tupambaé
+Revolución de las Lanzas
+Revolución del Quebracho
+Revolución de 1904 | Guerra de 1904, Revolución de Saravia
+Batalla del Cerrito | Cerrito de la Victoria
+Sitio de Montevideo
+Defensa de Paysandú | Sitio de Paysandú
+Batalla de Catalán | Catalán
+Batalla de Rincón | Rincón
+Batalla de Suipacha | Suipacha
+Batalla de Huaqui | Huaqui
+Batalla de Vilcapugio | Vilcapugio
+Batalla de Ayohuma | Ayohuma
+Batalla de Tacuarí | Tacuarí
+Batalla de Paraguarí | Paraguarí
+Batalla de Cancha Rayada | Cancha Rayada
+Vuelta de Obligado | Batalla de la Vuelta de Obligado
+Conquista del Desierto
+Batalla de Curupayty | Curupayty, Curupaytí
+Batalla de Tuyutí | Tuyutí
+Batalla de Acosta Ñu | Acosta Ñu
+Batalla del Riachuelo | Riachuelo
+Batalla de Cerro Corá | Cerro Corá
+Batalla de Yatay | Yatay
+Batalla de Pozo de Vargas
+Invasiones inglesas
+Reconquista de Buenos Aires
+Defensa de Buenos Aires
+Batalla de Pradera del Ganso | Goose Green
+Batalla de Monte Longdon
+Batalla de Rancagua | Rancagua
+Combate naval de Iquique | Iquique
+Combate de Angamos | Angamos
+Batalla de Arica
+Revolución mexicana
+Guerra de Reforma
+Guerra de los Pasteles
+Guerra de Estados Unidos-México | Intervención estadounidense en México
+Batalla de Chapultepec | Chapultepec
+Batalla de Celaya
+Guerra de los Diez Años
+Guerra de Independencia cubana
+Bahía de Cochinos | Playa Girón
+Revolución cubana
+Batalla del Pantano de Vargas | Pantano de Vargas
+Batalla de Las Queseras del Medio
+Guerra del Fútbol | Guerra de las 100 horas
+Guerra civil de El Salvador
+Revolución sandinista
+Guerra de los Farrapos | Revolución Farroupilha
+Guerra de Canudos
+Batalla de Boquerón
+Guerra del Cenepa
+Batalla de Tours
+Batalla de Crécy | Crécy
+Batalla de Bannockburn | Bannockburn
+Batalla de Bosworth | Bosworth
+Sitio de Orleans | Orleans
+Sitio de Viena
+Batalla de Viena
+Caída de Constantinopla | Sitio de Constantinopla
+Batalla de Hattin | Hattin
+Batalla de Manzikert | Manzikert
+Batalla de Guadalete | Guadalete
+Batalla de Roncesvalles | Roncesvalles
+Batalla de Stamford Bridge
+Batalla de Pavía | Pavía
+Batalla de Rocroi | Rocroi
+Batalla de San Quintín | San Quintín
+Armada Invencible
+Batalla de Poltava | Poltava
+Batalla de Leipzig | Batalla de las Naciones
+Batalla de Borodino | Borodino
+Batalla de Bailén | Bailén
+Sitio de Zaragoza
+Batalla de Solferino | Solferino
+Batalla de Sedán | Sedán
+Guerra franco-prusiana
+Guerra de los Balcanes | Guerras balcánicas
+Guerra de Sucesión Austríaca
+Guerra de los Siete Años
+Guerra de los Ochenta Años
+Guerras de religión
+Guerra civil inglesa
+Guerras Médicas
+Guerra del Peloponeso
+Guerra de las Galias | Guerras de las Galias
+Batalla de Salamina | Salamina
+Batalla de Platea | Platea
+Batalla de Gaugamela | Gaugamela
+Batalla de Issos | Issos
+Batalla de Farsalia | Farsalia
+Batalla de Filipos | Filipos
+Batalla del Puente Milvio | Puente Milvio
+Batalla de Adrianópolis | Adrianópolis
+Batalla de los Campos Cataláunicos | Campos Cataláunicos
+Batalla del bosque de Teutoburgo | Teutoburgo
+Batalla de Kadesh | Kadesh, Qadesh
+Batalla de Megido | Megido
+Sitio de Masada | Masada
+Sitio de Numancia | Numancia
+Guerra civil rusa
+Guerra de Invierno
+Guerra civil china
+Guerra sino-japonesa
+Guerra de Argelia
+Guerra de Indochina
+Guerra Irán-Irak
+Guerra de Kosovo
+Guerra de Chechenia
+Guerras yugoslavas | Guerra de Yugoslavia
+Guerra del Congo
+Guerra de Biafra
+Guerra de Gaza | Guerra Israel-Hamás
+Guerra del Líbano
+Crisis de Suez | Guerra de Suez
+Ofensiva del Tet
+Batalla de Dien Bien Phu | Dien Bien Phu
+Sitio de Leningrado | Batalla de Leningrado
+Batalla de Moscú
+Operación Barbarroja
+Batalla del Atlántico
+Batalla de Montecassino | Montecassino
+Batalla del Golfo de Leyte | Golfo de Leyte
+Batalla del Mar del Coral | Mar del Coral
+Batalla de Jutlandia | Jutlandia
+Batalla de Ypres | Ypres
+Batalla de Caporetto | Caporetto
+Batalla de Passchendaele | Passchendaele
+Batalla de Bajmut | Bajmut, Bakhmut
+Batalla de Mariúpol | Mariúpol
+Batalla de Mogadiscio
+Guerra de independencia de Israel
+Guerra de independencia de México
+Guerra de independencia de Brasil
+Guerra de independencia de Chile
+Guerra de independencia del Perú
+Guerra de independencia de Venezuela
+Guerra hispano-estadounidense
+Guerra del Rif
+Guerra de Abisinia
+Guerra Civil Griega
+Batalla de Quebracho Herrado
+Batalla de Caaguazú
+Batalla de Vences
+Batalla de Pago Largo
+Batalla de Sauce Grande
+Batalla de Cañada de Gómez
+Batalla de San Carlos
 ~ Guerra de las Galaxias, Star Wars, La Guerra de los Mundos, Guerra de almohadas
 
 ? civilizaciones | Nombrá una civilización antigua o un pueblo originario | total=88
@@ -881,13 +1866,13 @@ Egipcios | Antiguo Egipto, Egipto
 Romanos | Roma, Imperio Romano
 Griegos | Antigua Grecia, Grecia
 Mayas
-Aztecas | Mexicas
-Incas
+Aztecas | Mexicas, Imperio azteca
+Incas | Imperio inca, Tahuantinsuyo
 Charrúas
 Guaraníes
 Sumerios | Mesopotamia, Mesopotámicos
 Fenicios
-Persas
+Persas | Imperio persa
 Babilonios
 Asirios
 Vikingos
@@ -910,8 +1895,8 @@ Minoicos
 Micénicos
 Hititas
 Hunos
-Mongoles
-Bizantinos
+Mongoles | Imperio mongol
+Bizantinos | Imperio bizantino
 Selk'nam | Onas
 Tehuelches
 Diaguitas
@@ -973,6 +1958,163 @@ Tracios
 Dacios
 Normandos
 Sajones
+Anasazi | Pueblo ancestral
+Chichimecas
+Tlaxcaltecas
+Huastecos
+Taironas
+Quimbayas
+Cañaris
+Shuar | Jíbaros
+Wari | Huari
+Chachapoyas
+Lambayeque | Sicán
+Urus
+Guaycurúes
+Mocovíes
+Abipones
+Pilagás
+Chiriguanos | Avá guaraní
+Omaguacas | Humahuacas
+Atacameños | Atacamas
+Sanavirones
+Ranqueles
+Pampas
+Puelches
+Yaganes | Yámanas
+Kawésqar | Alacalufes
+Chonos
+Aónikenk
+Picunches
+Pehuenches
+Huilliches
+Changos
+Chiquitanos
+Tupinambás | Tupí
+Arahuacos | Arawak
+Yanomami
+Amorreos
+Arameos
+Cananeos
+Urartu
+Frigios
+Troyanos
+Aqueos
+Dorios
+Jonios
+Espartanos
+Atenienses
+Macedonios
+Ilirios
+Samnitas
+Latinos
+Sabinos
+Celtíberos
+Lusitanos
+Tartessos | Turdetanos
+Cántabros
+Astures
+Vascones
+Galaicos
+Bretones
+Pictos
+Escotos
+Anglos
+Jutos
+Francos
+Lombardos | Longobardos
+Burgundios
+Suevos
+Alanos
+Ávaros
+Jázaros
+Magiares
+Eslavos
+Varegos
+Sármatas
+Cimerios
+Tocarios
+Kushanos
+Imperio Maurya | Mauryas
+Imperio Gupta | Guptas
+Drávidas
+Indoarios | Arios
+Dinastía Shang | Shang
+Dinastía Zhou | Zhou
+Dinastía Han | Han
+Dinastía Qin | Qin
+Ainu
+Cultura Jōmon | Jōmon, Jomon
+Árabes
+Beduinos
+Bereberes | Amazigh
+Tuaregs
+Sasánidas
+Aqueménidas
+Seléucidas
+Hicsos
+Pueblos del mar
+Meroe
+Imperio de Malí | Malí
+Imperio de Ghana
+Songhai
+Reino de Benín
+Yorubas
+Zulúes
+Bantúes
+Masáis
+San | Bosquimanos
+Khoikhoi
+Dogones
+Ashanti
+Garamantes
+Númidas
+Púnicos
+Cultura Lapita | Lapita
+Melanesios
+Micronesios
+Papúes
+Cheyenes
+Lakotas
+Hopis
+Zunis
+Algonquinos
+Hurones
+Shawnees
+Seminolas
+Pies Negros
+Mohawks
+Ojibwe | Chippewa
+Cree
+Tlingit
+Haida
+Aleutianos
+Huicholes | Wixárikas
+Yaquis
+Tarahumaras | Rarámuris
+Otomíes
+Siboneyes
+Arachanes
+Constructores de cerritos | Cerriteros
+Imperio Kanem-Bornu
+Kaingang
+Wayúu
+Emberá
+Misquitos
+Garífunas
+Lencas
+Pipiles
+Kunas | Gunas
+Ngäbe
+Mixes
+Zoques
+Tzotziles
+Tzeltales
+Quichés | K'iche'
+Kaqchikeles
+Mames
+Q'eqchi'
+Nahuas
 ~ Atlantes, Atlántida, Klingons, Elfos
 
 ? papas | Nombrá un papa (de cualquier época) | total=88
@@ -1039,6 +2181,208 @@ Sixto II
 Esteban I
 Dámaso I
 Anacleto
+Pablo II
+Julio III
+Inocencio VI
+Silvestre III
+León VIII
+Pascual I
+Eugenio II
+Valentín
+Esteban III
+Esteban IV
+Adeodato II
+Pío III
+Pío VIII
+León III
+León IV
+León IX
+Gregorio II
+Gregorio III
+Gregorio IX
+Gregorio X
+Gregorio XII
+Inocencio I
+Inocencio IV
+Inocencio XII
+Inocencio XIII
+Clemente IV
+Clemente V
+Clemente VI
+Clemente VIII
+Clemente IX
+Clemente X
+Clemente XII
+Clemente XIII
+Benedicto XI
+Benedicto XII
+Benedicto XIII
+Benedicto IX
+Urbano IV
+Urbano V
+Juan XII
+Juan XXI
+Sergio III
+Formoso
+Esteban VI
+Marcelino
+Marcelo I
+Ponciano
+Fabián
+Cornelio
+Cayo
+Eutiquiano
+Sixto I
+Sixto III
+Hilario
+Simplicio
+Gelasio I
+Félix III
+Félix IV
+Anastasio II
+Símaco
+Hormisdas
+Juan I
+Juan II
+Bonifacio II
+Agapito I
+Silverio
+Vigilio
+Pelagio I
+Pelagio II
+Nicolás I
+Adriano I
+Adriano IV
+Alejandro III
+Alejandro VII
+Alejandro VIII
+Pascual II
+Eugenio III
+Eugenio IV
+Honorio III
+Nicolás III
+Nicolás IV
+Martín I
+Calixto I
+Calixto II
+Zacarías
+Esteban II
+Pablo I
+Bonifacio I
+León II
+Agatón
+Evaristo
+Alejandro I
+Telesforo
+Higinio
+Pío I
+Aniceto
+Sotero
+Eleuterio
+Víctor I
+Ceferino
+Urbano I
+Antero
+Lucio I
+Dionisio
+Félix I
+Eusebio
+Milcíades
+Marcos
+Julio I
+Liberio
+Siricio
+Anastasio I
+Zósimo
+Celestino I
+Benedicto I
+Juan III
+Sabiniano
+Bonifacio III
+Bonifacio IV
+Adeodato I
+Bonifacio V
+Honorio I
+Severino
+Juan IV
+Teodoro I
+Eugenio I
+Vitaliano
+Dono
+Benedicto II
+Juan V
+Conón
+Sergio I
+Juan VI
+Juan VII
+Sisinio
+Constantino I
+Gregorio IV
+Sergio II
+Benedicto III
+Adriano II
+Marino I
+Adriano III
+Esteban V
+Bonifacio VI
+Romano
+Teodoro II
+Juan IX
+Benedicto IV
+León V
+Anastasio III
+Landón
+Juan X
+León VI
+Esteban VII
+Juan XI
+León VII
+Esteban VIII
+Marino II
+Agapito II
+Benedicto V
+Juan XIII
+Benedicto VI
+Benedicto VII
+Juan XIV
+Juan XV
+Gregorio V
+Silvestre II
+Juan XVII
+Juan XVIII
+Sergio IV
+Benedicto VIII
+Juan XIX
+Gregorio VI
+Clemente II
+Dámaso II
+Víctor II
+Esteban IX
+Nicolás II
+Alejandro II
+Víctor III
+Gelasio II
+Honorio II
+Inocencio II
+Celestino II
+Lucio II
+Anastasio IV
+Lucio III
+Urbano III
+Gregorio VIII
+Clemente III
+Celestino III
+Honorio IV
+Celestino IV
+Alejandro IV
+Inocencio V
+Adriano V
+Martín IV
+Urbano VII
+Gregorio XIV
+Inocencio IX
+León XI
+Inocencio VII
 ~ Juan Pablo III, Pío XIII, León XV, Benedicto XVII, Juan XXIV, Pablo VII, Francisco II, Papa Noel, Lutero, Martín Lutero
 
 ? santos | Nombrá un santo o una santa | total=88 | strip=San ;Santa ;Santo
@@ -1054,19 +2398,19 @@ San Juan Bautista | San Juan
 San Jorge
 San Patricio
 San Valentín
-San Nicolás
+San Nicolás | San Nicolás de Bari
 San Cayetano
 San Antonio | San Antonio de Padua
 Santa Bárbara
 San Expedito
 Santa Rita
 San Judas Tadeo
-San Benito
-San Agustín
+San Benito | San Benito de Nursia
+San Agustín | San Agustín de Hipona
 Santo Tomás de Aquino
 San Ignacio de Loyola
 San Francisco Javier
-Santa Clara
+Santa Clara | Santa Clara de Asís
 Santa Lucía
 Santa Cecilia
 San Sebastián
@@ -1078,12 +2422,12 @@ Santa Juana de Arco | Juana de Arco
 San Miguel Arcángel | San Miguel
 San Gabriel Arcángel | San Gabriel
 San Rafael Arcángel | San Rafael
-San Isidro Labrador | San Isidro
+San Isidro Labrador | San Isidro, San Isidro de Madrid
 San Roque
 San Blas
 San Antonio Abad
 San Jerónimo
-San Esteban
+San Esteban | San Esteban protomártir
 Santa Mónica
 Santa Catalina
 Santa Inés
@@ -1093,7 +2437,7 @@ San Marcos
 San Lucas
 San Mateo
 San Juan Evangelista
-San Andrés
+San Andrés | San Andrés Apóstol
 San Bartolomé
 Santiago Apóstol | Santiago
 San Felipe
@@ -1109,9 +2453,9 @@ Cura Brochero | Santo Cura Brochero
 San Carlos Borromeo
 San Vicente de Paúl
 San Francisco de Sales
-San Gregorio
-San Bernardo
-San Alfonso
+San Gregorio | San Gregorio Magno
+San Bernardo | San Bernardo de Claraval
+San Alfonso | San Alfonso María de Ligorio
 Santa Eulalia
 Santa Elena
 Santa Margarita
@@ -1123,12 +2467,140 @@ San Matías
 San Silvestre
 San Damián
 San Cosme
-San Fernando
-San Luis
+San Fernando | San Fernando III
+San Luis | San Luis IX
 San Pío X
 San Juan XXIII
 San Pablo VI
 San Óscar Romero | Monseñor Romero
 San Carlo Acutis | Carlo Acutis
 San José Gregorio Hernández | José Gregorio Hernández
+San Martín de Tours
+San Ambrosio
+San Basilio
+San Atanasio
+San Juan Crisóstomo
+San Bonifacio
+Santa Hildegarda | Hildegarda de Bingen
+Santa Escolástica
+San Isidoro de Sevilla
+San Ildefonso
+San Millán
+Santo Domingo de Guzmán | Santo Domingo
+Santo Domingo Savio
+San Antonio María Claret
+San Juan de la Cruz
+San Pedro Claver
+San Luis Gonzaga
+San Juan Nepomuceno
+San Wenceslao
+Santa Isabel de Hungría
+Santa Eduviges
+San Juan Diego
+Santa Mariana de Jesús
+San Francisco Solano
+San Roque González
+San Héctor Valdivielso
+Santa Laura Montoya | Madre Laura
+San Alberto Hurtado | Padre Hurtado
+Santa Teresa de los Andes
+Hermano Pedro | San Pedro de San José Betancur
+San Felipe de Jesús
+Santo Toribio de Mogrovejo
+San Juan Macías
+Mama Antula | Santa Mama Antula, María Antonia de Paz y Figueroa
+Santa Gemma Galgani
+Santa Bernardita | Bernadette
+Cura de Ars | San Juan María Vianney
+Santa Teresa Benedicta de la Cruz | Edith Stein
+San Maximiliano Kolbe | Maximiliano Kolbe
+San Josemaría Escrivá | Escrivá de Balaguer
+San Juan de Dios
+San Camilo de Lelis
+San Felipe Neri
+San Pascual Baylón
+San Diego de Alcalá
+San Gerardo
+San Dimas
+San Longinos
+Santa Verónica
+Santa Marta
+Santa María Magdalena
+San Simeón
+San Policarpo
+San Ignacio de Antioquía
+San Justino
+San Ireneo
+San Cipriano
+Santa Perpetua
+Santa Felicidad
+Santa Águeda
+Santa Úrsula
+Santa Apolonia
+San Vicente Ferrer
+San Vicente mártir
+San Pantaleón
+San Cono
+Santa Josefina Bakhita
+Santa Catalina Labouré
+San José Sánchez del Río
+San Junípero Serra
+Santa Kateri Tekakwitha
+San Damián de Molokai
+Santa Gianna Beretta Molla
+San Charbel
+San Bruno
+San Norberto
+San Bernardino de Siena
+San Pedro Nolasco
+San Raimundo de Peñafort
+Santa Rosalía
+Santa Rosa de Viterbo
+Santa Margarita María Alacoque
+Santa Juana de Chantal
+Santa Luisa de Marillac
+San Juan Bautista de La Salle
+San Pedro Canisio
+San Roberto Belarmino
+San Pablo de la Cruz
+San Gabriel de la Dolorosa
+San Juan Eudes
+San Luis María Grignion de Montfort
+San Marcelino Champagnat
+San Pedro Julián Eymard
+Santa Ángela de Mérici
+Santa Brígida de Irlanda
+San Columba
+San David de Gales
+San Lázaro
+San Francisco de Paula
+San Casimiro
+San Estanislao
+San Adalberto
+San Ladislao
+San Esteban de Hungría
+San Olaf
+San Canuto
+San Erico
+San Eduardo el Confesor
+Santo Tomás Moro
+San Juan Fisher
+Santo Tomás Becket
+San Agustín de Canterbury
+San Beda
+San Anselmo
+San Buenaventura
+San Alberto Magno
+San Juan Damasceno
+San Cirilo
+San Metodio
+San Gregorio Nacianceno
+San Gregorio de Nisa
+San Efrén
+San Hilario
+San León Magno
+San Pedro Damián
+San Pedro Crisólogo
+San Lorenzo de Brindis
+San Francisco Caracciolo
 ~ Papá Noel, Santa Claus, San Nadie

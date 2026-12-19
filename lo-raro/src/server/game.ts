@@ -21,7 +21,7 @@ import { answersById, compiledFor, getDaySet } from './days';
 import { HttpError } from './http';
 import type { AnswerRow, DayStats, PlayRow, Store } from './store/types';
 
-const LIMIT_MS = RULES.secondsPerQuestion * 1000;
+export const LIMIT_MS = RULES.secondsPerQuestion * 1000;
 const MISS_PENALTY_MS = RULES.missPenaltySec * 1000;
 
 /* ───────────────────────── helpers ───────────────────────── */
@@ -51,7 +51,7 @@ export interface AttemptOpts {
   pass?: boolean;
 }
 
-type Decision =
+export type Decision =
   | { kind: 'accept'; match: Extract<MatchResult, { ok: true }> }
   | { kind: 'retry'; match: MatchResult; suggestion: string | null }
   | { kind: 'close'; match: MatchResult | null };
@@ -64,7 +64,7 @@ type Decision =
  * - con el tiempo cumplido (o si se pasa) ya no hay reintento: una parecida se
  *   acepta sin preguntar y el resto vale 0.
  */
-function decide(q: BankQuestion, text: string, timeUp: boolean, pass: boolean): Decision {
+export function decide(q: BankQuestion, text: string, timeUp: boolean, pass: boolean): Decision {
   if (pass) return { kind: 'close', match: null };
   if (!text) return timeUp ? { kind: 'close', match: null } : { kind: 'retry', match: { ok: false, reason: 'empty' }, suggestion: null };
   const m = matchAnswer(compiledFor(q), text);
@@ -78,13 +78,13 @@ function decide(q: BankQuestion, text: string, timeUp: boolean, pass: boolean): 
  * Mecha que quema un intento que no se aceptó: los que no están en la lista
  * cuestan; vacío, «¿Quisiste decir…?» o ambiguo (vale para dos), no.
  */
-function missPenalty(d: Extract<Decision, { kind: 'retry' }>): number {
+export function missPenalty(d: Extract<Decision, { kind: 'retry' }>): number {
   if (d.suggestion || d.match.ok) return 0;
   return d.match.reason === 'nomatch' || d.match.reason === 'decoy' ? MISS_PENALTY_MS : 0;
 }
 
 /** Puntúa una respuesta aceptada con los datos del día. */
-async function evaluate(
+export async function evaluate(
   q: BankQuestion,
   m: Extract<MatchResult, { ok: true }>,
   getCounts: (answerId: string) => Promise<{ players: number; count: number }>,
@@ -104,7 +104,7 @@ async function evaluate(
   };
 }
 
-const NO_OUTCOME = { answerId: null, level: 0, points: 0, share: null, fuzzy: false, estimated: false } as const;
+export const NO_OUTCOME = { answerId: null, level: 0, points: 0, share: null, fuzzy: false, estimated: false } as const;
 
 function reveal(
   q: BankQuestion,
@@ -153,7 +153,7 @@ function reveal(
   };
 }
 
-function missingResult(q: BankQuestion, index: number): AnswerResult {
+export function missingResult(q: BankQuestion, index: number): AnswerResult {
   return {
     index,
     prompt: q.prompt,
@@ -414,8 +414,8 @@ export async function practiceAnswer(
 }
 
 /**
- * Corrige un intento sin partida guardada (práctica y modo ilimitado): el reloj es
- * del cliente («final» dice que se acabó la mecha) y no se guarda nada.
+ * Corrige un intento sin partida guardada (modo práctica): el reloj es del
+ * cliente («final» dice que se acabó la mecha) y no se guarda nada.
  * `loadStats` da los conteos con los que se calcula la rareza.
  */
 export async function freeAnswer(

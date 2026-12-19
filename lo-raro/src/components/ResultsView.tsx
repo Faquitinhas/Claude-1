@@ -127,7 +127,11 @@ export function ResultsView({
         )}
         {unlimited && (
           <p className="mt-2 text-xs text-ash">
-            En el modo ilimitado la rareza es la estimada y no cuenta para la racha ni para el juego del día.
+            En el modo ilimitado la rareza es la estimada. Con cuenta, cada partida suma metros a tus rankings de la
+            semana y el histórico (no a la racha ni al del día).{' '}
+            <Link href="/ranking?tipo=ilimitado" className="font-semibold text-lamp underline underline-offset-2">
+              Ver el ranking
+            </Link>
           </p>
         )}
       </section>
@@ -140,8 +144,8 @@ export function ResultsView({
           <p className="chip border border-amatista/40 bg-amatista/10 text-[#dcc4ff]">∞ Modo ilimitado</p>
           <p className="mt-2 font-display text-xl text-bone">¿Te quedaste con ganas de cavar?</p>
           <p className="mt-1 text-sm text-dust">
-            Jugá todas las partidas que quieras con preguntas de todo el archivo. Probalo {UNLIMITED.trialHours / 24}{' '}
-            días gratis.
+            Jugá todas las partidas que quieras con preguntas de todo el archivo: cada una suma metros en el ranking.
+            Probalo {UNLIMITED.trialHours / 24} días gratis.
           </p>
           <p className="mt-3 font-semibold text-lamp group-hover:underline">Probar el modo ilimitado →</p>
         </Link>

@@ -3,9 +3,19 @@ import { describe, expect, it } from 'vitest';
 import { RULES } from '@/config';
 import { BANK } from '@/data/bank';
 import { getResults, getToday, nextQuestion, submitAnswer } from '@/server/game';
-import { openPlay, PLAY_COOKIE, PlayCookieSync, sealPlay } from '@/server/play-cookie';
+import {
+  openPlay,
+  openRoundCookie,
+  PLAY_COOKIE,
+  PlayCookieSync,
+  ROUND_COOKIE,
+  RoundCookieSync,
+  sealPlay,
+  sealRound,
+} from '@/server/play-cookie';
 import { MemoryStore } from '@/server/store/memory';
 import type { PlaySnapshot } from '@/server/store/types';
+import { nextRoundQuestion, startRound, unlimitedAnswer } from '@/server/unlimited';
 
 const T0 = new Date('2026-12-18T15:00:00Z');
 const PLAYER = '0c7d3a52-4b1e-4f7a-a1d2-3e4f5a6b7c8d';
@@ -165,5 +175,63 @@ describe('partida que salta entre instancias', () => {
     expect(res.data.items).toHaveLength(RULES.questionsPerDay);
     expect(res.data.score).toBeGreaterThan(0);
     expect(res.data.items.every((it) => it.points > 0)).toBe(true);
+  });
+});
+
+/* ───────────── partida ilimitada sin base ───────────── */
+
+async function callRound<T>(store: MemoryStore, cookie: string | undefined, fn: () => Promise<T>) {
+  const req = new NextRequest('https://lo-raro.test/api/ilimitado/next', {
+    headers: cookie ? { cookie: `${ROUND_COOKIE}=${cookie}` } : {},
+  });
+  const sync = new RoundCookieSync(store, PLAYER);
+  sync.restore(req);
+  const data = await fn();
+  const res = NextResponse.json({});
+  sync.save(res);
+  return { data, cookie: res.cookies.get(ROUND_COOKIE)?.value ?? cookie };
+}
+
+describe('partida ilimitada en la cookie', () => {
+  it('se cifra, y si la tocan o es de otro jugador no sirve', async () => {
+    const store = new MemoryStore();
+    const r = await startRound(store, PLAYER, [], T0);
+    const snap = store.exportRound(PLAYER)!;
+    expect(snap.id).toBe(r.round);
+    const token = sealRound(snap);
+    expect(token).not.toContain(snap.questions[0]);
+    expect(openRoundCookie(token, PLAYER)).toEqual(snap);
+    expect(openRoundCookie(token, '1c7d3a52-4b1e-4f7a-a1d2-3e4f5a6b7c8d')).toBeNull();
+    const bytes = Buffer.from(token, 'base64url');
+    bytes[bytes.length - 1] ^= 1;
+    expect(openRoundCookie(bytes.toString('base64url'), PLAYER)).toBeNull();
+    // La cookie de la partida del día no sirve como partida ilimitada (y al revés).
+    expect(openRoundCookie(sealPlay(snapshot()), PLAYER)).toBeNull();
+    expect(openPlay(token, PLAYER)).toBeNull();
+  });
+
+  it('sigue donde quedó aunque cada llamada caiga en otra instancia, y no se puede rebobinar', async () => {
+    let t = T0.getTime();
+    const a = new MemoryStore();
+    const started = await callRound(a, undefined, () => startRound(a, PLAYER, [], new Date(t)));
+    if (started.data.type !== 'question') throw new Error('debería servir una pregunta');
+    const id = started.data.round;
+    const before = started.cookie;
+    t += 2000;
+    const b = new MemoryStore();
+    const answered = await callRound(b, before, () =>
+      unlimitedAnswer(b, PLAYER, id, 0, '', { pass: true }, new Date(t)),
+    );
+    expect(answered.data.type).toBe('result');
+    t += 500;
+    const c = new MemoryStore();
+    const next = await callRound(c, answered.cookie, () => nextRoundQuestion(c, PLAYER, id, new Date(t)));
+    expect(next.data.type === 'question' && next.data.question.index).toBe(1);
+
+    // En la misma instancia, la cookie vieja (de antes de responder) no vuelve atrás.
+    t += 500;
+    await expect(
+      callRound(b, before, () => unlimitedAnswer(b, PLAYER, id, 0, 'Oro', {}, new Date(t))),
+    ).rejects.toThrow(/ya pasó/);
   });
 });

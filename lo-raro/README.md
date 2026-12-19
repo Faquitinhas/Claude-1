@@ -17,7 +17,8 @@ sonido, que se apaga con el parlante del encabezado.
 - Extras: racha de días seguidos, modo práctica con días anteriores, efectos de sonido (sintetizados con Web Audio,
   sin archivos) y un panel `/admin` para cargar preguntas.
 - **Modo ilimitado** (`/ilimitado`): partidas sin límite con preguntas al azar de todo el banco. Se prueba gratis 2 días
-  y se desbloquea para siempre con un **pago único de US$ 2 por PayPal** (sección 9).
+  y se desbloquea para siempre con un **pago único de US$ 2 por PayPal** (sección 9). Las partidas ilimitadas se
+  juegan en el servidor y **suman a los rankings** de la semana y el histórico, y tienen su propio ranking.
 
 > El nombre es provisorio. Se cambia en un solo lugar: `GAME.name` en [`src/config.ts`](src/config.ts).
 
@@ -265,7 +266,7 @@ nombres en otro idioma). Lo que escribe el jugador se compara así (ver [`src/li
 5. **Cualquier cosa no cuenta.** Lo que no está en la lista vale 0, y la tolerancia es para errores de tipeo, no para
    cambiar de palabra (ver [`src/lib/known-words.ts`](src/lib/known-words.ts)):
    - una **palabra real distinta** no se «corrige» hacia una respuesta: «perro» no es «Cerro» mal escrito, «tierra»
-     no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~18.800 respuestas
+     no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~34.000 respuestas
      del banco o en una lista de palabras comunes, muletillas y nombres. Sí se aceptan el plural o singular
      («tijeras» → Tijera) y la letra doble («pero» → Perro);
    - si una palabra de la respuesta coincide tal cual, el error en la otra se perdona («puerro vallarta» → Puerto
@@ -299,7 +300,7 @@ de los errores de tipeo comunes se siguen aceptando.
 
 ## 7. El banco de preguntas
 
-- **30 días × 7 preguntas = 210 preguntas** y unas 18.800 respuestas válidas (mínimo 30 por pregunta).
+- **30 días × 7 preguntas = 210 preguntas** y unas 34.000 respuestas válidas (mínimo 30 por pregunta).
 - 11 categorías: Geografía, Uruguay, Deportes, Música, Cine y TV, Comida, Naturaleza, Ciencia, Historia, Cultura y
   Cosas. Nunca se repite categoría en un mismo día.
 - **El banco se repite en ciclo**: el día 31 vuelve el set 1. Los días cargados desde el admin tienen prioridad.
@@ -373,8 +374,15 @@ No se pueden editar días pasados, ni el día de hoy si alguien ya empezó a jug
 En `/ilimitado` se juega todo lo que uno quiera: cada partida son 7 preguntas al azar de todo el banco, una por
 categoría, con las mismas reglas (mecha, reintentos, «¿Quisiste decir…?», niveles). Nunca salen las preguntas del día,
 así nadie ve antes sus respuestas, y se evitan las que el jugador vio hace poco. Como no hay «gente del día» con quien
-compararse, la rareza es la **estimada** (la del arranque en frío). No cuenta para la racha ni para el juego diario. El
-récord y la cantidad de partidas se guardan en el navegador.
+compararse, la rareza es la **estimada** (la del arranque en frío). No cuenta para la racha ni para el juego diario.
+
+**La partida vive en el servidor**, igual que la del día ([`src/server/unlimited.ts`](src/server/unlimited.ts), tabla
+`unlimited_rounds`): `POST /api/ilimitado` la crea con sus 7 preguntas, `POST /api/ilimitado/next` entrega la
+siguiente (recién ahí arranca su reloj, en el servidor) y `POST /api/ilimitado/answer` valida y suma. El navegador
+nunca ve la pregunta siguiente antes de tiempo ni las respuestas válidas, y no puede tocar el puntaje ni el tiempo.
+Por eso las partidas ilimitadas **cuentan para los rankings** (sección 10). El récord y la cantidad de partidas salen
+de la base (y se recuerdan también en el navegador). Sin base de datos, la partida va sellada en una cookie cifrada
+(`lr_round`) y no hay rankings.
 
 **Acceso** (precio, horas de prueba y preguntas por partida en `UNLIMITED`, [`src/config.ts`](src/config.ts)):
 
@@ -440,14 +448,16 @@ página de cuenta y el ranking dicen «muy pronto» y el juego anda igual.
   coma) lo tienen desbloqueado sin pagar, en cualquier dispositivo donde entren con esa cuenta. No se guarda en ningún
   pase: si sacás el nombre de la lista (y volvés a publicar), se termina el regalo.
 
-**Los rankings** (`/ranking`), solo con partidas terminadas del juego del día (la práctica y el ilimitado no suman):
+**Los rankings** (`/ranking`). Suman las excavaciones del día y las **partidas del modo ilimitado** (cada partida
+ilimitada cuenta desde que respondiste la primera pregunta). La práctica no suma.
 
 | Ranking | Qué cuenta | Desempate |
 |---|---|---|
-| Del día | Metros de la excavación de hoy (o de ayer) | Terminó antes |
-| De la semana | Suma de lunes a domingo (hora de Montevideo) | Mejor día |
-| Histórico | Suma de todos los días | Mejor día |
-| Rachas | Días seguidos terminando la excavación; sigue viva si jugaste hoy o ayer | Mejor racha, días jugados |
+| Del día | Metros de la excavación de hoy (o de ayer); solo el juego del día | Terminó antes |
+| De la semana | Suma de lunes a domingo (hora de Montevideo): días + partidas ilimitadas | Mejor partida |
+| Histórico | Suma de todo: días + partidas ilimitadas | Mejor partida |
+| Ilimitado | La mejor partida ilimitada de siempre (muestra cuántas jugaste) | Suma de todas tus partidas ilimitadas |
+| Rachas | Días seguidos terminando la excavación del día; sigue viva si jugaste hoy o ayer | Mejor racha, días jugados |
 
 Se muestran los primeros 50 (`RANKING.size` en `src/config.ts`) y, si no entrás, tu puesto aparte. Los empates
 comparten puesto. Al terminar la excavación, los resultados muestran tu puesto del día o te invitan a crear la cuenta.
@@ -472,8 +482,9 @@ comparten puesto. Al terminar la excavación, los resultados muestran tu puesto 
   limita las partidas nuevas por IP por hora, contra quien borra las cookies para jugar de nuevo. Los límites están en
   `RATE_LIMITS` (`src/config.ts`).
 - Las IPs se guardan **hasheadas**, nunca en claro.
-- **Modo ilimitado**: el pase de acceso y cada partida van firmados con HMAC; las preguntas de la partida no se pueden
-  cambiar y la partida vence a las 2 horas. Las claves de PayPal viven solo en el servidor y el desbloqueo depende de
+- **Modo ilimitado**: el pase de acceso va firmado con HMAC. Cada partida se guarda en el servidor (o sellada y
+  cifrada en una cookie si no hay base) con sus preguntas, su reloj y su puntaje: el navegador no los puede cambiar.
+  La partida vence a las 2 horas. Las claves de PayPal viven solo en el servidor y el desbloqueo depende de
   lo que responde la API de PayPal, nunca de lo que diga el navegador.
 - **Cuentas**: la contraseña y el código de recuperación se guardan con **scrypt** (nunca en claro). La sesión es una
   cookie `httpOnly` firmada que se valida contra la base en cada pedido; cambiar la contraseña o recuperar la cuenta
@@ -505,7 +516,7 @@ lo-raro/
 │   │   ├── practica/          Modo práctica (lista y [day])
 │   │   ├── ilimitado/         Modo ilimitado (prueba, pago, partidas)
 │   │   ├── cuenta/            Entrar, crear cuenta, recuperar, cambiar contraseña
-│   │   ├── ranking/           Rankings del día, semana, histórico y rachas
+│   │   ├── ranking/           Rankings del día, semana, histórico, ilimitado y rachas
 │   │   ├── admin/             Panel admin
 │   │   └── api/               today · play/* · practice · ilimitado · pro/* (acceso y PayPal) · cuenta/* · ranking · admin/*
 │   ├── components/            UI: escena de la mina, mecha, tarjetas, resultados, admin

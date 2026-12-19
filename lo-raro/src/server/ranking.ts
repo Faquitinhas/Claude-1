@@ -7,7 +7,7 @@ import { HttpError } from './http';
 import type { Store } from './store';
 import type { AccountRow, RankingEntry } from './store/types';
 
-export const RANKING_KINDS: RankingKind[] = ['dia', 'semana', 'historico', 'rachas'];
+export const RANKING_KINDS: RankingKind[] = ['dia', 'semana', 'historico', 'rachas', 'ilimitado'];
 
 export function isRankingKind(v: unknown): v is RankingKind {
   return typeof v === 'string' && (RANKING_KINDS as string[]).includes(v);
@@ -23,6 +23,7 @@ export function rankingRange(kind: RankingKind, today: DayKey, day?: DayKey | nu
     case 'semana':
       return { from: weekStart(today), to: today };
     case 'historico':
+    case 'ilimitado':
       return { from: RULES.launchDate < today ? RULES.launchDate : today, to: today };
     case 'rachas':
       return { from: today, to: today };
@@ -61,6 +62,7 @@ export async function getRanking(
     username: e.username,
     value: e.value,
     days: e.days,
+    rounds: e.rounds,
     best: e.best,
     me: e.accountId === me,
   });

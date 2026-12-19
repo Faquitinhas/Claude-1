@@ -12,13 +12,13 @@ Cenicienta
 La Bella y la Bestia
 Coco
 Buscando a Nemo | Nemo
-Monsters, Inc. | Monsters Inc, Monsters Incorporated
+Monsters, Inc. | Monsters Inc, Monsters Incorporated, Monstruos S.A.
 Los Increíbles | Los Increíbles 2, Increíbles
 Up | Up: Una Aventura de Altura
 Cars | Cars 2, Cars 3
 Ratatouille
 Wall-E | Wall E
-Intensamente | Intensamente 2, Inside Out
+Intensamente | Intensamente 2, Inside Out, Inside Out 2
 Moana | Moana 2
 Enredados | Rapunzel
 Mulán
@@ -34,20 +34,20 @@ Peter Pan
 Alicia en el País de las Maravillas
 La Bella Durmiente
 La Dama y el Vagabundo
-101 Dálmatas | Ciento Un Dálmatas, 101 dalmatas
+101 Dálmatas | Ciento Un Dálmatas, 101 dalmatas, La noche de las narices frías
 El Libro de la Selva
 Robin Hood
 Los Aristogatos
 Fantasía
 Bichos | Bichos: Una Aventura en Miniatura
-Valiente
+Valiente | Brave
 Zootopia | Zootopia 2
 Encanto
 Big Hero 6 | Grandes Héroes
-Ralph, el Demoledor | Ralph el Demoledor, Wifi Ralph
-Bolt
+Ralph, el Demoledor | Ralph el Demoledor, Wifi Ralph, Ralph rompe Internet
+Bolt | Volt
 La Princesa y el Sapo | Tiana y el Sapo
-Las Locuras del Emperador
+Las Locuras del Emperador | El emperador y sus locuras
 Atlantis | Atlantis: El Imperio Perdido
 El Planeta del Tesoro
 Hermano Oso
@@ -62,17 +62,36 @@ Red | Turning Red
 Lightyear
 Monsters University | Universidad de Monstruos
 Buscando a Dory | Dory
-Un Gran Dinosaurio
+Un Gran Dinosaurio | The Good Dinosaur
 Dinosaurio
-El Caldero Mágico
+El Caldero Mágico | Taron y el caldero mágico
 Oliver y su Pandilla
 Winnie Pooh | Las Aventuras de Winnie Pooh
 Bernardo y Bianca | Los Rescatadores
-El Zorro y el Sabueso
+El Zorro y el Sabueso | Tod y Toby
 Basil, el Ratón Superdetective | Basil
-La Espada en la Piedra
+La Espada en la Piedra | La espada en la roca
 Fantasía 2000
 Elio
+Saludos Amigos
+Los tres caballeros
+Música maestro | Make Mine Music
+Diversión y fantasía | Fun and Fancy Free
+Tiempo de melodía | Melody Time
+La leyenda de Sleepy Hollow y el señor Sapo | Las aventuras de Ichabod y el señor Sapo
+Bernardo y Bianca en Cangurolandia | Bernardo y Bianca en Australia
+Mi encuentro con los Robinson | La familia del futuro, Los Robinson
+Descubriendo a los Robinsons
+Winnie the Pooh
+Strange World | Mundo extraño
+Pesadilla antes de Navidad | El extraño mundo de Jack
+James y el durazno gigante
+¿Quién engañó a Roger Rabbit?
+Planes | Aviones
+Planes 2 | Aviones 2
+Tinker Bell
+Frankenweenie
+Hoppers
 ~ Shrek, Madagascar, Kung Fu Panda, Mi Villano Favorito, Minions, La Era del Hielo, Anastasia, Spirit, Cómo Entrenar a tu Dragón
 
 ? personajes-simpson | Nombrá un personaje de Los Simpson | total=92
@@ -87,52 +106,52 @@ Señor Burns | Sr. Burns, Burns, Montgomery Burns
 Smithers | Waylon Smithers
 Moe | Moe Szyslak
 Barney | Barney Gómez, Barney Gumble
-Apu
+Apu | Apu Nahasapeemapetilon
 Krusty | Krusty el Payaso
-Milhouse
+Milhouse | Milhouse Van Houten
 Nelson | Nelson Muntz
 Ralph | Ralph Wiggum, Ralph Gorgory
-Jefe Gorgory | Gorgory, Jefe Wiggum
+Jefe Gorgory | Gorgory, Jefe Wiggum, Clancy Wiggum
 Director Skinner | Skinner, Seymour Skinner
 Edna Krabappel | Edna, Krabappel
-Patty
-Selma
-Otto
-Willie | Jardinero Willie
-Lenny
-Carl
-Doctor Hibbert | Dr. Hibbert
-Doctor Nick | Dr. Nick, Dr. Nick Riviera
+Patty | Patty Bouvier
+Selma | Selma Bouvier
+Otto | Otto Mann
+Willie | Jardinero Willie, Willie el escocés
+Lenny | Lenny Leonard
+Carl | Carl Carlson
+Doctor Hibbert | Dr. Hibbert, Julius Hibbert
+Doctor Nick | Dr. Nick, Dr. Nick Riviera, Doctor Nick Riviera, Nick Riviera
 Troy McClure
 Bob Patiño | Actor Secundario Bob, Sideshow Bob
-Tipo de la Tienda de Historietas | Comic Book Guy
+Tipo de la Tienda de Historietas | Comic Book Guy, Sujeto de las historietas
 Martin | Martin Prince
 Todd Flanders | Todd
 Rod Flanders | Rod
 Maude Flanders | Maude
-Reverendo Alegría | Reverendo Lovejoy, Lovejoy
-Helen Alegría | Helen Lovejoy
+Reverendo Alegría | Reverendo Lovejoy, Lovejoy, Alegría
+Helen Alegría | Helen Lovejoy, Helena Alegría
 Kent Brockman
-Tomy y Daly | Rasca y Pica, Itchy y Scratchy
+Tomy y Daly | Rasca y Pica, Itchy y Scratchy, Pica y Rasca, Pica, Rasca
 Hans Topo | Hans Moleman, Juan Topo
 Lionel Hutz
-Gil
+Gil | Gil Gunderson
 Cletus
 Tony el Gordo | Fat Tony, Gordo Tony
 Serpiente | Snake
 Kang y Kodos | Kang, Kodos
 Profesor Frink | Frink
-Ayudante de Santa | Santa's Little Helper
+Ayudante de Santa | Santa's Little Helper, Huesos
 Bola de Nieve | Snowball
 Superintendente Chalmers | Chalmers
 Mona Simpson | Abuela Simpson
-Duffman
+Duffman | Hombre Duff
 Lou
 Eddie
-Jimbo
+Jimbo | Jimbo Jones
 Kearney
 Dolph
-Sherri y Terri
+Sherri y Terri | Sherri, Terri
 Luann Van Houten | Luann
 Kirk Van Houten | Kirk
 Herb Powell | Herbert Powell, Tío Herb
@@ -140,10 +159,10 @@ McBain | Rainier Wolfcastle
 Jasper
 Arnie Pie
 Disco Stu
-Loca de los Gatos | Señora de los Gatos
+Loca de los Gatos | Señora de los Gatos, Señora loca de los gatos, Eleanor Abernathy
 Abejorro | Hombre Abeja, Bumblebee Man
 Manjula
-Doris | Señora del Comedor
+Doris | Señora del Comedor, Lunchlady Doris
 Señor Largo | Sr. Largo, Dewey Largo
 Uter
 Wendell
@@ -156,7 +175,7 @@ Plopper | Spider-Cerdo, Cerdo Araña
 Brandine
 Lewis
 Hombre Abejorro
-Capitán McCallister | El capitán
+Capitán McCallister | El capitán, Capitán
 Cookie Kwan
 Lindsey Naegle
 Allison Taylor
@@ -164,19 +183,19 @@ Lurleen Lumpkin
 Mindy Simmons
 Frank Grimes | Grimey
 Hank Scorpio
-Johnny Tightlips
+Johnny Tightlips | Johnny Labios Apretados
 Sanjay
-Hombre Radioactivo
+Hombre Radioactivo | Radioactive Man
 Fallout Boy
 Poochie
 Roger Meyers Jr.
 Jacqueline Bouvier
 Hugo Simpson
 Señor Bergstrom
-Señorita Hoover | Elizabeth Hoover
+Señorita Hoover | Elizabeth Hoover, Señora Hoover, Maestra Hoover
 Chef Luigi | Luigi
 Akira
-Sideshow Mel | Mel
+Sideshow Mel | Mel, Mel Patiño
 Artie Ziff
 Larry Burns
 Señora Muntz
@@ -196,6 +215,30 @@ Mapple | Steve Mobbs
 Ms. Botz | Niñera Bandida
 Shary Bobbins
 Dr. Marvin Monroe
+Cecil Patiño | Sideshow Cecil
+Arnie Pye
+Alcalde Diamante | Joe Quimby, Quimby
+Señor Teeny
+Jacques
+Señora Glick
+Viejo judío | Old Jewish Man
+Profesor Lombardo
+Ling Bouvier
+Legs y Louie | Legs, Louie
+Herman
+Marvin Monroe | Doctor Marvin Monroe
+Blinky | Pez de tres ojos
+Rex Banner
+Lucius Sweet
+Sherry Bobbins
+Brunella Pommelhorst
+Raphael
+Bernice Hibbert
+Sarah Wiggum
+Gunter y Ernst
+Princesa Kashmir
+Jub-Jub
+Pinchy
 ~ Peter Griffin, Stewie, Bob Esponja
 
 ? personajes-harry-potter | Nombrá un personaje de Harry Potter | total=92
@@ -222,22 +265,22 @@ Remus Lupin | Lupin, Remus
 Cedric Diggory | Cedric
 Cho Chang
 Gilderoy Lockhart | Lockhart
-Hedwig
+Hedwig | Hedwig la lechuza
 Peter Pettigrew | Colagusano, Pettigrew
 Arthur Weasley
 Molly Weasley
 Percy Weasley | Percy
-Bill Weasley
-Charlie Weasley
+Bill Weasley | Bill
+Charlie Weasley | Charlie
 Nymphadora Tonks | Tonks
 Ojoloco Moody | Alastor Moody, Moody, Ojo Loco
 Kingsley Shacklebolt | Kingsley
 Argus Filch | Filch
 Señora Norris
-Madame Pomfrey | Pomfrey
-Profesor Flitwick | Flitwick
-Profesora Sprout | Sprout
-Quirrell | Profesor Quirrell
+Madame Pomfrey | Pomfrey, Poppy Pomfrey
+Profesor Flitwick | Flitwick, Filius Flitwick
+Profesora Sprout | Sprout, Pomona Sprout
+Quirrell | Profesor Quirrell, Quirinus Quirrell
 Horace Slughorn | Slughorn
 Sybill Trelawney | Trelawney
 Fawkes
@@ -246,12 +289,12 @@ Crookshanks
 Scabbers
 Nagini
 Aragog
-Fluffy
+Fluffy | Fofo
 Dudley Dursley | Dudley
 Vernon Dursley | Tío Vernon
 Petunia Dursley | Tía Petunia
-Myrtle la Llorona | Myrtle
-Nick Casi Decapitado | Nick
+Myrtle la Llorona | Myrtle, Moaning Myrtle
+Nick Casi Decapitado | Nick, Nick Casi Sin Cabeza
 Peeves
 Kreacher
 Gellert Grindelwald | Grindelwald
@@ -265,17 +308,17 @@ Rita Skeeter
 Seamus Finnigan | Seamus
 Dean Thomas
 Lavender Brown
-Crabbe
-Goyle
-Pansy Parkinson
-Narcissa Malfoy
-Fenrir Greyback
-Ollivander
+Crabbe | Vincent Crabbe
+Goyle | Gregory Goyle
+Pansy Parkinson | Pansy
+Narcissa Malfoy | Narcissa
+Fenrir Greyback | Greyback
+Ollivander | Garrick Ollivander
 Griphook
 Teddy Lupin
 Albus Severus Potter
-Newt Scamander
-Madame Hooch
+Newt Scamander | Newt
+Madame Hooch | Rolanda Hooch
 Aberforth Dumbledore | Aberforth
 Godric Gryffindor
 Salazar Slytherin
@@ -289,9 +332,97 @@ Colin Creevey
 Winky
 Firenze
 Grawp
-Dama Gris
+Dama Gris | Helena Ravenclaw
 Barón Sanguinario
 Fraile Gordo
+Scorpius Malfoy
+James Sirius Potter
+Lily Luna Potter
+Rose Weasley
+Hugo Weasley
+Amos Diggory
+Norberto | Norbert
+Rodolphus Lestrange
+Barty Crouch Jr.
+Cuthbert Binns | Binns
+Aurora Sinistra
+Charity Burbage
+Bane
+Madame Maxime
+Igor Karkaroff | Karkaroff
+Gabrielle Delacour
+Rufus Scrimgeour
+Pius Thicknesse
+Ariana Dumbledore
+Kendra Dumbledore
+Bathilda Bagshot
+Marge Dursley | Tía Marge
+Arabella Figg | Señora Figg
+Mundungus Fletcher | Dung
+Parvati Patil
+Padma Patil
+Katie Bell
+Angelina Johnson
+Dennis Creevey
+Ernie Macmillan
+Justin Finch-Fletchley
+Zacharias Smith
+Michael Corner
+Terry Boot
+Marietta Edgecombe
+Romilda Vane
+Cormac McLaggen
+Blaise Zabini
+Theodore Nott
+Marcus Flint
+Nicolas Flamel
+Regulus Black
+Walburga Black
+Andrómeda Tonks
+Ted Tonks
+Antonin Dolohov
+Augustus Rookwood
+Yaxley | Corban Yaxley
+Alecto Carrow
+Amycus Carrow
+Walden Macnair
+Thorfinn Rowle
+Ludo Bagman
+Bertha Jorkins
+Frank Longbottom
+Alice Longbottom
+Augusta Longbottom
+Stan Shunpike
+Ernie Prang
+Tom el cantinero
+Madam Malkin
+Florean Fortescue
+Madame Rosmerta
+Tina Goldstein
+Queenie Goldstein
+Jacob Kowalski
+Credence Barebone
+Leta Lestrange
+Theseus Scamander
+Delphini | Delphi
+Merope Gaunt
+Marvolo Gaunt
+Morfin Gaunt
+Hepzibah Smith
+Hokey
+Dedalus Diggle
+Elphias Doge
+Hestia Jones
+Sturgis Podmore
+Emmeline Vance
+Mafalda Hopkirk
+Bob Ogden
+Trevor
+Errol
+Hermes
+Pigwidgeon
+Fang | Fang el perro
+Hocicos | Snuffles
 ~ Gandalf, Frodo, Merlín
 
 ? personajes-marvel | Nombrá un personaje de Marvel (héroe o villano) | total=90
@@ -301,15 +432,15 @@ Capitán América | Capitan America, Steve Rogers
 Thor
 Hulk | Bruce Banner
 Viuda Negra | Black Widow, Natasha Romanoff
-Wolverine | Logan
+Wolverine | Logan, Lobezno
 Thanos
 Loki
-Deadpool
+Deadpool | Wade Wilson
 Doctor Strange | Doctor Extraño
 Pantera Negra | Black Panther, T'Challa
 Ojo de Halcón | Hawkeye, Clint Barton
-Hombre Hormiga | Ant-Man, Antman
-Bruja Escarlata | Scarlet Witch, Wanda
+Hombre Hormiga | Ant-Man, Antman, Scott Lang
+Bruja Escarlata | Scarlet Witch, Wanda, Wanda Maximoff
 Visión
 Star-Lord | Star Lord, Peter Quill
 Groot
@@ -320,69 +451,69 @@ Capitana Marvel | Captain Marvel, Carol Danvers
 Magneto
 Profesor X | Charles Xavier, Profesor Xavier
 Tormenta | Storm
-Cíclope | Cyclops
+Cíclope | Cyclops, Scott Summers
 Jean Grey | Fénix
 Mística | Mystique
 Pícara | Rogue
 Gambito | Gambit
-Venom
-Duende Verde | Green Goblin
-Doctor Octopus | Doc Ock, Dr. Octopus
+Venom | Eddie Brock
+Duende Verde | Green Goblin, Norman Osborn
+Doctor Octopus | Doc Ock, Dr. Octopus, Otto Octavius
 Nick Fury
 Falcon | Halcón, Sam Wilson
-Soldado de Invierno | Winter Soldier, Bucky
-Daredevil
-Punisher | Castigador
-Motorista Fantasma | Ghost Rider, Vengador Fantasma
+Soldado de Invierno | Winter Soldier, Bucky, Soldado del Invierno, Bucky Barnes
+Daredevil | Matt Murdock
+Punisher | Castigador, Frank Castle
+Motorista Fantasma | Ghost Rider, Vengador Fantasma, Johnny Blaze
 Estela Plateada | Silver Surfer
 Mr. Fantástico | Reed Richards
 Mujer Invisible | Sue Storm
 Antorcha Humana | Johnny Storm
 La Cosa | Ben Grimm
-Doctor Doom | Doctor Muerte
+Doctor Doom | Doctor Muerte, Victor von Doom
 Ultron
 Cráneo Rojo | Red Skull
 Galactus
 Mephisto
 Kang | Kang el Conquistador
-Avispa | Wasp
+Avispa | Wasp, Janet van Dyne, Hope van Dyne
 Shang-Chi
 Caballero Luna | Moon Knight
 Ms. Marvel | Kamala Khan
-She-Hulk | Hulka
+She-Hulk | Hulka, Jennifer Walters
 Blade
 Nebula
 Mantis
 Yondu
-Howard el Pato
-Kraven
+Howard el Pato | Howard the Duck
+Kraven | Kraven el Cazador
 Mysterio
 Electro
 Hombre de Arena | Sandman
 Buitre | Vulture
 Lagarto | Lizard
-Rhino
+Rhino | Rino
 Carnage | Matanza
 Juggernaut
 Dientes de Sable | Sabretooth
-Bestia | Beast
+Bestia | Beast, Hank McCoy
 Hombre de Hielo | Iceman
 Rondador Nocturno | Nightcrawler
 Coloso | Colossus
 Cable
 Elektra
-Kingpin
+Kingpin | Wilson Fisk
 Hela
-Mercurio | Quicksilver
-Máquina de Guerra | War Machine
+Mercurio | Quicksilver, Pietro Maximoff
+Máquina de Guerra | War Machine, James Rhodes
 Pepper Potts
-Mary Jane
+Mary Jane | Mary Jane Watson
 Tía May
 Miles Morales
-Gwen Stacy | Spider-Gwen
+Gwen Stacy | Spider-Gwen, Ghost-Spider
 Luke Cage
 Jessica Jones
-Iron Fist | Puño de Hierro
+Iron Fist | Puño de Hierro, Danny Rand
 Namor
 Adam Warlock
 Odín
@@ -392,53 +523,185 @@ Silver Sable
 Taskmaster
 Thunderbolt Ross
 Ego
-Ronan
+Ronan | Ronan el Acusador
 Kingo
+Escorpión | Scorpion
+Shocker
+Black Cat | Gata Negra, Felicia Hardy
+Tío Ben
+J. Jonah Jameson | Jonah Jameson
+Ángel | Arcángel
+Kitty Pryde | Shadowcat
+Júbilo | Jubilee
+Apocalipsis | Apocalypse
+Mister Siniestro
+Domino
+X-23 | Laura Kinney
+Emma Frost
+Psylocke
+Bishop
+Havok
+Polaris
+Sapo | Toad
+Pyro
+Avalancha
+Omega Red
+Sebastian Shaw
+Centinelas
+Los 4 Fantásticos | Cuatro Fantásticos
+Surtur
+Frigga
+Valquiria
+Sif
+Los Tres Guerreros
+Korg
+Maria Hill
+Phil Coulson | Coulson
+Peggy Carter | Agente Carter
+Sharon Carter
+Barón Zemo | Zemo
+Crossbones
+Yellowjacket
+Whiplash | Látigo
+Mandarín
+Aldrich Killian
+Obadiah Stane | Iron Monger
+Happy Hogan
+Wong
+Ancestral | Ancient One
+Dormammu
+Mordo
+Kaecilius
+America Chavez
+Clea
+Killmonger | Erik Killmonger
+Shuri
+Okoye
+M'Baku
+Ulysses Klaue
+Nakia
+Ramonda
+Valentina Allegra de Fontaine
+Yelena Belova
+Red Guardian | Guardián Rojo
+Kate Bishop
+Agatha Harkness
+Arishem
+Sersi
+Ikaris
+Thena
+Makkari
+Druig
+Gilgamesh
+Phastos
+Sprite
+Ajak
+Blackheart
+Morbius
+Silk
+Spider-Woman | Mujer Araña
+Madame Web
+Nova
+Quasar
+Beta Ray Bill
+Hércules
+Absorbing Man | Hombre Absorbente
+Abominación | Abomination
+Líder | The Leader
+Hulk Rojo
+Skaar
+Amadeus Cho
+Squirrel Girl | Chica Ardilla
+Moon Girl
+Devil Dinosaur
+Cosmo
+Thunderbolts
+Sentry
+U.S. Agent | John Walker
+Mancha | The Spot
+Prowler | Merodeador
+Hobgoblin | Duende
+Jackal | Chacal
+Tombstone
+Hammerhead
+Mister Negativo
+Silvermane
+Morlun
+Annihilus
+Super-Skrull
+Skrulls
+Kree
+Talos
+Korath
+Proxima Midnight
+Corvus Glaive
+Ebony Maw | Fauces de Ébano
+Cull Obsidian
+Dar-Benn
+Monica Rambeau
+Echo
+Hit-Monkey
+M.O.D.O.K. | MODOK
+Blizzard
+Jocasta
+Doctor Voodoo | Brother Voodoo
+Man-Thing | Hombre Cosa
+Werewolf by Night | Hombre Lobo
+Elsa Bloodstone
+Dracula
+Black Bolt | Rayo Negro
+Medusa
+Karnak
+Gorgon
+Crystal
+Lockjaw
+Maximus
+Inhumanos
 ~ Batman, Superman, Mujer Maravilla, Flash, Aquaman, Guasón
 
 ? personajes-dc | Nombrá un personaje de DC Comics (héroe o villano) | total=90
 Batman | Bruce Wayne
 Superman | Clark Kent, Kal-El
 Mujer Maravilla | Wonder Woman, Diana Prince
-Guasón | Joker
+Guasón | Joker, El Guasón
 Flash | Barry Allen
 Aquaman
-Linterna Verde | Green Lantern, Hal Jordan
-Robin
-Batichica | Batgirl
-Gatúbela | Catwoman
+Linterna Verde | Green Lantern, Hal Jordan, John Stewart
+Robin | Dick Grayson, Jason Todd, Tim Drake
+Batichica | Batgirl, Barbara Gordon
+Gatúbela | Catwoman, Selina Kyle
 Harley Quinn
 Lex Luthor | Luthor
-Pingüino | Penguin, El Pingüino
-Acertijo | Riddler, El Acertijo
-Dos Caras | Two-Face
+Pingüino | Penguin, El Pingüino, Oswald Cobblepot
+Acertijo | Riddler, El Acertijo, Enigma
+Dos Caras | Two-Face, Harvey Dent
 Bane
 Hiedra Venenosa | Poison Ivy
 Espantapájaros | Scarecrow
 Señor Frío | Mr. Freeze
-Alfred
-Comisionado Gordon | Gordon, Jim Gordon
+Alfred | Alfred Pennyworth
+Comisionado Gordon | Gordon, Jim Gordon, James Gordon
 Lois Lane
-Supergirl
-Cyborg
+Supergirl | Kara Zor-El
+Cyborg | Victor Stone
 Shazam | Capitán Marvel
 Darkseid
 Brainiac
-Doomsday
+Doomsday | Juicio Final
 General Zod | Zod
-Deathstroke
+Deathstroke | Slade
 Ra's al Ghul
 Nightwing
-Detective Marciano | Martian Manhunter
-Flecha Verde | Green Arrow
-Hawkman | Halcón
+Detective Marciano | Martian Manhunter, J'onn J'onzz
+Flecha Verde | Green Arrow, Oliver Queen
+Hawkman | Halcón, Hombre Halcón
 Constantine | John Constantine
 Raven | Cuervo
-Starfire
+Starfire | Estelar
 Chico Bestia | Beast Boy
 Canario Negro | Black Canary
 Blue Beetle | Escarabajo Azul
-Átomo | Atom
+Átomo | Atom, Ray Palmer
 Sinestro
 Black Adam
 Peacemaker | Pacificador
@@ -447,27 +710,27 @@ Perry White
 Krypto
 Lobo
 Swamp Thing | La Cosa del Pantano
-Static
-Plastic Man | Hombre Plástico
-Flash Reverso | Reverse Flash
+Static | Static Shock
+Plastic Man | Hombre Plástico, Hombre Elástico
+Flash Reverso | Reverse Flash, Eobard Thawne
 Capitán Frío | Captain Cold
 Killer Croc
-Sombrerero Loco
+Sombrerero Loco | Mad Hatter
 Clayface | Cara de Barro
 Bizarro
 Jóvenes Titanes | Teen Titans
 Batwoman
-Mujer Halcón | Hawkgirl
+Mujer Halcón | Hawkgirl, Chica Halcón
 Zatanna
-Doctor Fate
+Doctor Fate | Doctor Destino
 Red Hood | Capucha Roja
 Damian Wayne
 Talia al Ghul
 Hugo Strange
 Mongul
 Metallo
-Parásito
-Toyman
+Parásito | Parasite
+Toyman | Juguetero
 Cheetah | Chita
 Ares
 Black Manta | Manta Negra
@@ -477,15 +740,138 @@ Kid Flash
 Wally West
 Stargirl
 Booster Gold
-Spectre
+Spectre | Espectro
 Amanda Waller
 Rick Flag
 Capitán Bumerang | Captain Boomerang
 King Shark
 Polka-Dot Man
 Bloodsport
-Gorilla Grodd | Grodd
+Gorilla Grodd | Grodd, Gorila Grodd
 Mxyzptlk | Señor Mxyzptlk
+Superboy | Conner Kent
+Oráculo | Oracle
+Lucius Fox
+Deadshot
+Ventrílocuo
+Zsasz | Victor Zsasz
+Black Mask | Máscara Negra
+Firefly
+Lana Lang
+Jonathan Kent
+Martha Kent
+Jor-El
+Lara
+Parademonios
+Steppenwolf
+Mr. Mxyzptlk
+Steve Trevor
+Hipólita
+Circe
+Giganta
+Zoom
+Heat Wave | Onda Térmica
+Mirror Master | Maestro de los Espejos
+Weather Wizard
+Trickster | Embaucador
+Iris West
+Parallax
+Atrocitus
+Kilowog
+Guy Gardner
+Kyle Rayner
+Ocean Master | Amo del Océano
+Doctor Sivana
+Mary Marvel
+Firestorm
+Brother Blood
+Trigon
+Etrigan
+Sandman | Morfeo
+Muerte
+Elongated Man
+Vixen
+Huntress | Cazadora
+Katana
+Capitán Boomerang
+El Diablo
+Enchantress | Encantadora
+Ratcatcher
+Escuadrón Suicida | Suicide Squad
+Liga de la Justicia | Justice League
+Legión de Super-Héroes
+Saturn Girl
+Cosmic Boy
+Brainiac 5
+Mr. Terrific
+Wildcat
+Starman
+Jay Garrick
+Alan Scott
+Sociedad de la Justicia
+Doctor Manhattan
+Rorschach
+Ozymandias
+Comediante
+Búho Nocturno | Nite Owl
+Espectro de Seda | Silk Spectre
+V | V de Vendetta
+Jonah Hex
+Sgt. Rock
+Metamorfo | Metamorpho
+Red Tornado
+Doctor Luz
+Cheshire
+Bronze Tiger
+Lady Shiva
+Cassandra Cain
+Stephanie Brown | Spoiler
+Ace el Bati-Sabueso | Ace
+Bat-Mite
+Calendar Man | Hombre Calendario
+KGBeast
+Man-Bat | Hombre Murciélago
+Court of Owls | Corte de los Búhos
+Azrael
+Hush
+Punchline
+Red X
+Kid Eternity
+Captain Atom | Capitán Átomo
+Power Girl
+Wonder Girl
+Donna Troy
+Artemis
+Aqualad
+Tempest
+Speedy | Arsenal
+Hawk y Dove
+Etta Candy
+Maxwell Lord
+Granny Goodness
+Mister Miracle
+Big Barda
+Orion
+Kalibak
+Desaad
+Eclipso
+Anti-Monitor
+Monitor
+Nekron
+Larfleeze
+Saint Walker
+Indigo-1
+Star Sapphire | Zafiro Estelar
+Carol Ferris
+Guardianes del Universo
+Dex-Starr
+Cyborg Superman
+Superman Prime
+Steel | Acero
+Eradicator
+Zatara
+Savitar
+Godspeed
 ~ Spider-Man, Iron Man, Hulk, Thor, Capitán América, Thanos
 
 ? personajes-star-wars | Nombrá un personaje de Star Wars | total=90
@@ -497,18 +883,18 @@ Princesa Leia | Leia, Leia Organa
 Chewbacca | Chewie
 R2-D2 | R2D2, Arturito
 C-3PO | C3PO, Citripio
-Obi-Wan Kenobi | Obi-Wan, Obi Wan, Kenobi
+Obi-Wan Kenobi | Obi-Wan, Obi Wan, Kenobi, Ben Kenobi
 Palpatine | Emperador Palpatine, Darth Sidious, Emperador
-Darth Maul
+Darth Maul | Maul
 Boba Fett
 Jabba el Hutt | Jabba
 Grogu | Baby Yoda
-Mandaloriano | Mando, Din Djarin
-Padmé Amidala | Padmé, Amidala
+Mandaloriano | Mando, Din Djarin, El Mandaloriano
+Padmé Amidala | Padmé, Amidala, Reina Amidala
 Lando Calrissian | Lando
 Qui-Gon Jinn | Qui-Gon
 Mace Windu
-Conde Dooku | Dooku
+Conde Dooku | Dooku, Darth Tyranus
 General Grievous | Grievous
 Jar Jar Binks | Jar Jar
 Rey
@@ -519,13 +905,13 @@ BB-8 | BB8
 Ahsoka Tano | Ahsoka
 Jango Fett
 Stormtrooper | Soldado imperial, Soldado de asalto
-Ewok
+Ewok | Ewoks
 Wicket
 Almirante Ackbar | Ackbar
-Wedge Antilles
+Wedge Antilles | Wedge
 Greedo
 Gran Moff Tarkin | Tarkin
-Snoke
+Snoke | Líder Supremo Snoke
 Capitana Phasma | Phasma
 Rose Tico
 Cassian Andor | Andor
@@ -540,14 +926,14 @@ Beru Lars | Tía Beru
 Nien Nunb
 Bossk
 IG-88
-Krennic
+Krennic | Orson Krennic
 Ezra Bridger
 Kanan Jarrus
 Hera Syndulla
 Sabine Wren
-Thrawn
+Thrawn | Gran Almirante Thrawn
 Cad Bane
-Bo-Katan
+Bo-Katan | Bo-Katan Kryze
 Moff Gideon
 Fennec Shand
 Cara Dune
@@ -556,12 +942,12 @@ Rancor
 Sarlacc
 Tauntaun
 Wampa
-Porg
-Jawa
-Moradores de las Arenas | Tusken
+Porg | Porgs
+Jawa | Jawas
+Moradores de las Arenas | Tusken, Incursores Tusken
 Darth Plagueis
-Darth Revan
-Asajj Ventress
+Darth Revan | Revan
+Asajj Ventress | Ventress
 Capitán Rex | Rex
 Kit Fisto
 Plo Koon
@@ -576,6 +962,128 @@ D-O
 Chirrut Îmwe
 Baze Malbus
 Bodhi Rook
+Biggs Darklighter
+Boss Nass
+Cliegg Lars
+General Hux | Hux
+Maz Kanata
+Vice Almirante Holdo | Holdo
+DJ
+Galen Erso
+Kuiil
+IG-11
+Comandante Cody | Cody
+Savage Opress
+Hondo Ohnaka
+Zeb Orrelios
+Chopper
+Gran Inquisidor
+Segunda Hermana
+Tercera Hermana | Reva
+Cal Kestis
+BD-1
+Aayla Secura
+Shaak Ti
+Luminara Unduli
+Barriss Offee
+Yaddle
+Depa Billaba
+Saesee Tiin
+Agen Kolar
+Even Piell
+Nute Gunray
+Wat Tambor
+Poggle el Menor
+Jocasta Nu
+Zam Wesell
+Tion Medon
+Sly Moore
+Mas Amedda
+Bib Fortuna
+Salacious Crumb
+Max Rebo
+Sy Snootles
+Oola
+Dewback
+Bantha
+Dengar
+4-LOM
+Zuckuss
+Lobot
+Porkins
+Bistan
+Admiral Piett | Almirante Piett
+Almirante Ozzel
+General Veers
+Mara Jade
+Darth Bane
+Starkiller | Galen Marek
+Quinlan Vos
+Omega
+Hunter
+Wrecker
+Tech
+Crosshair
+Echo
+Fives
+Doctor Aphra
+Vel Sartha
+Luthen Rael
+Dedra Meero
+Syril Karn
+Kino Loy
+Maarva Andor
+Bix Caleen
+B2EMO
+Baylan Skoll
+Shin Hati
+Morgan Elsbeth
+Sol | Maestro Sol
+Mae
+Osha
+Qimir | El Extraño
+Vernestra Rwoh
+Jod Na Nawood
+Wim
+Neel
+Fern
+KB
+SM-33
+Dryden Vos
+Qi'ra
+Tobias Beckett | Beckett
+L3-37
+Enfys Nest
+Val
+Rio Durant
+Allegiant General Pryde | General Pryde
+Jannah
+Lor San Tekka
+Unkar Plutt
+Teedo
+Ochi
+Vulptex
+Fathiers
+Rathtar
+Happabore
+Blurrg
+Loth-cat
+Purrgil
+Mynock
+Exogorth | Babosa espacial
+Dianoga
+Acklay
+Nexu
+Reek
+Opee
+Sando Aqua Monster
+Kaadu
+Eopie
+Ronto
+Varactyl | Boga
+Wookiee | Wookie
+Tarfful
+Krrsantan
 ~ Spock, Capitán Kirk, Darth Ventura
 
 ? pokemon-primera-generacion | Nombrá un Pokémon de la primera generación (los 151 originales) | total=92
@@ -732,26 +1240,26 @@ Dragonite
 ~ Togepi, Pichu, Lucario, Chikorita, Cyndaquil, Totodile, Umbreon, Espeon, Lugia, Ho-Oh, Greninja, Mimikyu
 
 ? dragon-ball | Nombrá un personaje de Dragon Ball | total=90
-Goku | Son Goku, Kakaroto
+Goku | Son Goku, Kakaroto, Kakarotto
 Vegeta
 Gohan | Son Gohan
-Piccolo
+Piccolo | Piccoro, Pikoro
 Krilin | Krillin
 Freezer | Freeza, Frieza
 Cell
 Majin Boo | Majin Buu, Boo, Buu
 Bulma
 Trunks
-Goten
-Mr. Satán | Mister Satán, Satán
-Maestro Roshi | Roshi, Kame Sennin, Duende Tortuga
+Goten | Son Goten
+Mr. Satán | Mister Satán, Satán, Hércules
+Maestro Roshi | Roshi, Kame Sennin, Duende Tortuga, Muten Roshi
 Yamcha
 Ten Shin Han | Tenshinhan, Ten
-Chaos | Chiaotzu
+Chaos | Chiaotzu, Chaoz
 Milk | Chi-Chi, ChiChi
 Videl
-Androide 18 | Número 18, A18
-Androide 17 | Número 17, A17
+Androide 18 | Número 18, A18, Lazuli
+Androide 17 | Número 17, A17, Lapis
 Androide 16 | Número 16
 Raditz
 Nappa
@@ -779,25 +1287,25 @@ Vegito | Vegetto
 Gogeta
 Zarbon
 Dodoria
-Ginyu | Capitán Ginyu
+Ginyu | Capitán Ginyu, Fuerzas Especiales Ginyu
 Recoome
 Jeice
 Burter
 Guldo
 Cooler
 Paikuhan
-Androide 19
+Androide 19 | Número 19
 Doctor Gero | Dr. Gero, Androide 20
 Babidi
 Dabura
-Supremo Kaiosama | Kaioshin
+Supremo Kaiosama | Kaioshin, Supremo Kaio-shin, Shin
 Kibito
 Pilaf | Emperador Pilaf
 Mai
 Shu
-Lunch
+Lunch | Launch
 Tao Pai Pai
-Arale
+Arale | Arale Norimaki
 Granola
 Champa
 Vados
@@ -817,12 +1325,100 @@ Omega Shenron
 Gamma 1
 Gamma 2
 Moro
+Porunga
+Gine
+Rey Vegeta
+Tarble
+Paragus
+King Cold | Rey Cold
+Androide 13
+Androide 14
+Androide 15
+Cell Jr.
+Bibidi
+Kibitoshin
+Viejo Kaio-shin
+Rey Enma | Enma Daio
+Bubbles
+Gregory
+Zeno | Zen-Oh
+Gran Sacerdote
+Dyspo
+Fused Zamasu | Zamasu fusionado
+Trunks del futuro
+Gas
+Monaka
+Frost
+Botamo
+Magetta
+Sorbet
+Tagoma
+Shisami
+Super 17
+Nuova Shenron
+Eis Shenron
+Haze Shenron
+Gohan del futuro
+Giru
+Ejército de la Patrulla Roja | Patrulla Roja, Red Ribbon
+General Blue
+General White
+Comandante Red
+Staff Officer Black
+Sargento Metálico
+Androide 8 | Octavio, Hatchan
+Grulla | Ermitaño Grulla, Tsuru Sennin
+Upa
+Bora
+Senbei Norimaki
+Baba Uranai | Uranai Baba
+Rey Piccolo | Piccolo Daimaō
+Tambourine
+Cymbal
+Drum
+Piano
+Dr. Wheelo
+Slug
+Bojack
+Hildegarn
+Bio-Broly
+Dr. Hedo
+Magenta
+Cell Max
+Nam
+Bacterian
+Ranfan
+Giran
+Jackie Chun
+Ox-Satan | Ox-King, Rey Gyuma
+Nube Voladora | Kinton
+Abo y Kado
+Bergamo
+Lavender
+Basil
+Ribrianne
+Kakunsa
+Glorio
+Gomah
+Degesu
+Neva
+Panzy
+Arinsu
+Fu
+Hearts
+Cumber
+Oren
+Kamin
+Chamel
+Towa
+Mira
+Demigra
 ~ Naruto, Sasuke, Luffy, Seiya, Pikachu
 
 ? chespirito | Nombrá un personaje de Chespirito (El Chavo, El Chapulín y compañía) | total=88
-El Chavo | Chavo, Chavo del 8, El Chavo del Ocho
+El Chavo | Chavo, Chavo del 8, El Chavo del Ocho, El Chavo del 8, Chavito
 Quico | Kiko
-Don Ramón | Ramón
+Don Ramón | Ramón, Seu Madruga
 Doña Florinda | Florinda
 Profesor Jirafales | Jirafales, Maestro Longaniza
 La Chilindrina | Chilindrina
@@ -875,11 +1471,11 @@ Olaf
 Anna
 Daisy | Pata Daisy
 Tío Rico | Rico McPato, Scrooge
-Hugo, Paco y Luis | Hugo Paco y Luis
-Chip y Dale
+Hugo, Paco y Luis | Hugo Paco y Luis, Hugo, Paco, Luis
+Chip y Dale | Chip
 Aurora | Bella Durmiente
 Bella
-Jasmín | Jazmín
+Jasmín | Jazmín, Jasmine
 Pocahontas
 Mulán
 Tiana
@@ -893,7 +1489,7 @@ Pumba
 Nala
 Rafiki
 Aladdín | Aladino
-Genio
+Genio | Genio de la lámpara
 Jafar
 Abú
 Bestia
@@ -910,10 +1506,10 @@ Pepe Grillo
 Geppetto
 Dumbo
 Bambi
-Tambor
+Tambor | Thumper
 Flor
 Alicia
-Sombrerero Loco
+Sombrerero Loco | Sombrerero
 Conejo Blanco
 Gato de Cheshire | Gato Risón
 Reina de Corazones
@@ -933,9 +1529,9 @@ Frollo
 Úrsula
 Sebastián
 Flounder
-Maléfica
+Maléfica | Maleficent
 Cruella de Vil | Cruella
-Madrastra
+Madrastra | Lady Tremaine
 Hada Madrina
 Mowgli
 Baloo
@@ -944,11 +1540,11 @@ Shere Khan
 Kaa
 Rey Louie
 Robin Hood
-Dama
-Vagabundo
+Dama | Reina
+Vagabundo | Golfo
 Gruñón
 Tontín
-Sabio
+Sabio | Doc
 Feliz
 Dormilón
 Mudito
@@ -956,12 +1552,12 @@ Tímido
 Mirabel
 Bruno
 Maui
-Judy Hopps
-Nick Wilde
+Judy Hopps | Judy
+Nick Wilde | Nick
 Baymax
-Ralph
-Vanellope
-Flynn Rider
+Ralph | Ralph el demoledor
+Vanellope | Vanellope von Schweetz
+Flynn Rider | Eugene
 Pascal
 Maximus
 Kristoff
@@ -970,20 +1566,229 @@ Hans
 Kuzco
 Yzma
 Kronk
-Gus Gus | Jaq y Gus
+Gus Gus | Jaq y Gus, Jaq, Gus
 Mushu
 Pegaso
 Rey Tritón | Tritón
 Madame Mim
 Merlín
 Arquímedes
+Pete | Pedro el Malo
+Clarabella
+Horacio
+Ludwig Von Pato | Ludovico Von Pato
+Reina Malvada | Bruja de Blancanieves, Reina de Blancanieves
+Siete enanitos | Enanitos
+Estornudo | Estornudón
+Príncipe Florián
+Anastasia
+Drizella | Griselda
+Lucifer
+Príncipe Encantador
+Príncipe Felipe
+Flora, Fauna y Primavera | Flora, Fauna, Primavera
+Scuttle
+Príncipe Eric | Eric
+Flotsam y Jetsam
+LeFou
+Chip la taza | Chip Potts
+Iago
+Rajah
+Alfombra mágica | Alfombra
+Sultán
+Zazú
+Sarabi
+Shenzi, Banzai y Ed | Hienas
+Kiara
+Kovu
+Zira
+John Smith
+Meeko
+Flit
+Abuela Sauce
+Ratcliffe | Gobernador Ratcliffe
+Febo
+Víctor, Hugo y Laverne | Gárgolas
+Phil | Filoctetes
+Pena y Pánico | Pena, Pánico
+Zeus
+Hera
+Cri-Kee | Grillo de la suerte
+Shan Yu
+Li Shang | Capitán Shang
+Khan
+Kerchak
+Kala
+Terk
+Tantor
+Clayton
+Sabor
+Pacha
+Nani
+Jumba
+Pleakley
+David Kawena
+Capitán Gantu
+Kida
+Milo Thatch
+Rourke
+Jim Hawkins
+Silver | John Silver
+B.E.N.
+Morph
+Kenai
+Koda
+Madre Gothel
+Naveen | Príncipe Naveen
+Dr. Facilier | Hombre Sombra
+Louis
+Ray
+Mamá Odie
+Félix | Repara-Félix Jr.
+Sargento Calhoun
+Rey Candy | Turbo
+Oaken
+Bruni
+Nokk
+Hiro
+Tadashi
+GoGo
+Honey Lemon
+Wasabi
+Fred
+Yokai
+Jefe Bogo
+Flash | Flash el perezoso
+Bellwether
+Leodore Lionheart | Alcalde Leonzález
+Clawhauser
+Finnick
+Gazelle
+Tamatoa
+Te Fiti
+Te Kā
+Heihei
+Pua
+Abuela Tala
+Isabela
+Luisa
+Pepa
+Camilo
+Dolores
+Abuela Alma
+Antonio
+Félix Madrigal
+Agustín
+Julieta
+Raya
+Sisu
+Namaari
+Tuk Tuk
+Asha
+Valentino
+Rey Magnífico
+Hada Azul
+Figaro
+Cleo
+Honrado Juan | Juan Honrado
+Gedeón
+Strómboli
+Timoteo
+Señora Jumbo
+Faline
+Gran Príncipe
+Liebre de Marzo
+Oruga
+Tweedledee y Tweedledum | Tararí y Tarará
+Smee
+Cocodrilo | Tic-Tac
+Nana
+Tiger Lily
+Niños perdidos
+Si y Am
+Pongo
+Perdita
+Jasper y Horacio
+Coronel Hathi
+Arturo | Wart
+Madam Mim
+Duquesa
+O'Malley | Thomas O'Malley
+Marie
+Toulouse
+Berlioz
+Edgar
+Little John | Pequeño Juan
+Príncipe Juan
+Sir Hiss
+Sheriff de Nottingham
+Lady Marian
+Fraile Tuck
+Bernardo
+Bianca
+Penny
+Madame Medusa
+Orville
+Tod
+Toby
+Amos Slade
+Basil
+Doctor Dawson
+Ratigan
+Oliver
+Dodger
+Fagin
+Sykes
+Georgette
+Taron
+Eilonwy
+Gurgi
+Rey del Mal | Horned King
+Conejo
+Búho
+Cangu | Kanga
+Rito | Roo
+Christopher Robin
+Bolt
+Mittens
+Rhino
+Chicken Little
+Abby Mallard
+Runt
+Dinosaurio Aladar | Aladar
+Lewis
+Wilbur Robinson
+Hombre del Sombrero
+Mr. Toad | Señor Sapo
+Ichabod Crane
+Jinete sin cabeza
+Pepe Carioca | José Carioca
+Panchito Pistoles
+Aracuán
+Willie la ballena
+Peter | Pedro y el lobo
+Yen Sid
+Chernabog
+Hyacinth Hippo | Hipopótamo
+Ben Ali Gator
+Gyro Gearloose | Ungenio Tarconi
+Magica De Spell | Mágica De Hechizo
+Chicos Malos | Beagle Boys
+Abuela Pato
+Gus Goose
+Darkwing Duck | Pato Darkwing
+Launchpad | Zigzag McKuak
+Webby | Webbigail
+Max | Max Goof
+PJ
+Roxanne
 ~ Woody, Buzz Lightyear, Nemo, Rayo McQueen, Sulley, Mike Wazowski, Shrek, Burro
 
 ? super-mario | Nombrá un personaje de los juegos de Super Mario | total=88
 Mario
 Luigi
 Princesa Peach | Peach
-Bowser
+Bowser | Rey Koopa
 Yoshi
 Toad
 Donkey Kong
@@ -1003,8 +1808,8 @@ Toadette
 Bill Bala | Bullet Bill
 Planta Piraña | Piranha Plant
 Chomp Cadenas | Chain Chomp
-Blooper
-Hermano Martillo | Hammer Bro
+Blooper | Bloopers
+Hermano Martillo | Hammer Bro, Hermanos Martillo
 Huesitos | Dry Bones
 Thwomp
 Cheep Cheep
@@ -1021,7 +1826,7 @@ Nabbit
 Cappy
 Rey Boo | King Boo
 Petey Piraña
-Profesor Fesor | Profesor E. Gadd, E. Gadd
+Profesor Fesor | Profesor E. Gadd, E. Gadd, Professor E. Gadd
 Toadsworth | Toad Sabio
 Funky Kong
 Cranky Kong
@@ -1030,19 +1835,19 @@ Bob-omb | Bob omb
 Spiny
 Pokey
 Monty Mole | Topo Monty
-Lumas
+Lumas | Luma
 Kamek
 Polari
 Fawful
 Bowletta
 Captain Toad | Capitán Toad
-Baby Mario | Bebé Mario
-Baby Luigi | Bebé Luigi
+Baby Mario | Bebé Mario, Mario Bebé
+Baby Luigi | Bebé Luigi, Luigi Bebé
 Rey Bob-omb | King Bob-omb
-Koopalings
+Koopalings | Koopa Kids
 Magikoopa
 Whomp
-Bebé Peach | Baby Peach
+Bebé Peach | Baby Peach, Peach Bebé
 Mario de metal | Metal Mario
 Dry Bowser
 Pianta
@@ -1052,6 +1857,80 @@ Wart
 King K. Rool
 Polterpup
 Lubba
+Morton Koopa Jr.
+Wendy O. Koopa
+Paratroopa
+Banzai Bill
+Boomerang Bro
+Fire Bro
+Petey Piranha
+Rocky Wrench
+Buzzy Beetle
+Spike
+Mechakoopa
+Fuzzy
+Swoop
+Cheep Chomp
+Torpedo Ted
+Urchin
+Sledge Bro
+Toad azul
+Toad amarillo
+Candy Kong
+Kiddy Kong
+Tiara
+Broodals
+Madame Broode
+Cackletta
+Dimentio
+Count Bleck
+Kammy Koopa
+Goombella
+Kooper
+Bombette
+Parakarry
+Bow
+Watt
+Sushie
+Lakilester
+Geno
+Mallow
+Smithy
+Big Boo
+Foreman Spike
+Mouser
+Tryclyde
+Fryguy
+Clawgrip
+Ninji
+Pidgit
+Snifit
+Phanto
+Bob-omb Buddy
+Chargin' Chuck
+Kamella
+Noki
+Yoshi Bebé
+Daisy Bebé
+Rosalina Bebé
+Pink Gold Peach
+Cat Peach
+Spike Top
+Grrrol
+Thwimp
+Amp
+Bully
+Cosmic Mario
+Mega Goomba
+Goombrat
+Galoomba
+Paragoomba
+Prince Florian
+Talking Flowers | Flores parlantes
+Poplin
+Prince Peasley
+Starlow
+Dr. Mario | Doctor Mario
 ~ Link, Zelda, Sonic, Pac-Man, Kirby, Pikachu
 
 ? cuentos-clasicos | Nombrá un cuento infantil clásico | total=88
@@ -1068,7 +1947,7 @@ Ricitos de Oro | Ricitos de Oro y los Tres Osos, Los Tres Osos
 La Sirenita
 El Patito Feo
 Rapunzel
-Jack y las Habichuelas Mágicas | Jack y los Frijoles Mágicos, Las Habichuelas Mágicas
+Jack y las Habichuelas Mágicas | Jack y los Frijoles Mágicos, Las Habichuelas Mágicas, Juan y las habichuelas mágicas
 Alicia en el País de las Maravillas
 Peter Pan
 Aladino | Aladino y la Lámpara Maravillosa, Aladdín
@@ -1080,17 +1959,17 @@ La Ratita Presumida
 Los Músicos de Bremen
 Pedro y el Lobo
 El Traje Nuevo del Emperador
-La Princesa y el Guisante | La Princesa y el Garbanzo
+La Princesa y el Guisante | La Princesa y el Garbanzo, La princesa y la arveja
 La Reina de las Nieves
 Pulgarcita
-La Liebre y la Tortuga
+La Liebre y la Tortuga | La tortuga y la liebre
 La Cigarra y la Hormiga
 El Pastorcito Mentiroso
 El Lobo y los Siete Cabritos | Los Siete Cabritos
 El Principito
 Las Zapatillas Rojas
 Rumpelstiltskin
-El Príncipe Rana | El Rey Rana, La Rana y el Príncipe
+El Príncipe Rana | El Rey Rana, La Rana y el Príncipe, La princesa y el sapo
 Simbad el Marino | Simbad
 La Lechera
 El Ruiseñor
@@ -1109,7 +1988,7 @@ Piel de Asno
 El Zapatero y los Duendes | Los duendes y el zapatero
 Blancanieves y Rosarroja
 Las Doce Princesas Bailarinas | Los Doce Príncipes Bailarines
-La Sopa de Piedra
+La Sopa de Piedra | Sopa de piedras
 El Ratón de Campo y el Ratón de Ciudad
 El León y el Ratón
 La Zorra y las Uvas
@@ -1132,7 +2011,7 @@ El libro de la selva
 Garbancito
 Los viajes de Gulliver
 El cascanueces
-El hombre de jengibre | Hombre de jengibre
+El hombre de jengibre | Hombre de jengibre, El hombrecito de jengibre
 El enano narizotas
 La olla mágica
 La pastora y el deshollinador
@@ -1151,7 +2030,7 @@ Los cuentos de las mil y una noches | Las mil y una noches
 El sapo y la princesa
 Tío Tigre y Tío Conejo
 El burro flautista | El burrito y la flauta
-Ratoncito Pérez
+Ratoncito Pérez | El ratón Pérez
 Cuento de la buena pipa
 La zorra y el cuervo
 El perro y su reflejo
@@ -1165,8 +2044,36 @@ Bambi
 El conejo de terciopelo
 Donde viven los monstruos
 El grúfalo
-La oruga muy hambrienta
+La oruga muy hambrienta | La pequeña oruga glotona
 Los tres bandidos
+Blancanieves y Rojaflor
+El fantasma de Canterville
+Cuento de Navidad
+La flor de lirolay
+La oca de oro
+Hans el afortunado
+Hermanito y hermanita
+Peter Rabbit | Perico el conejo travieso
+Cuentos de la selva
+La gama ciega
+Historia de dos cachorros de coatí y de dos cachorros de hombre
+El monstruo de colores
+Elmer
+Choco encuentra una mamá
+Adivina cuánto te quiero
+El pez arcoíris
+Los tres cabritos | Los tres chivitos
+El rey Midas
+Sapo y Sepo
+El nabo gigante
+Chicken Little | Pollito Tito
+El zorro y la cigüeña
+Los tres deseos
+Juan el tonto
+Vasilisa la bella
+Baba Yaga
+Pedro Urdemales
+Juan Bobo
 ~ Harry Potter, Shrek, Frozen
 
 ? historietas | Nombrá una historieta o tira cómica (que no sea de superhéroes) | total=88
@@ -1190,17 +2097,17 @@ Boogie el Aceitoso | Boogie
 Mortadelo y Filemón | Mortadelo
 Lucky Luke
 Popeye
-Olafo el Amargado | Hägar el Horrible
-Daniel el Travieso | Dennis el Travieso
+Olafo el Amargado | Hägar el Horrible, Olafo
+Daniel el Travieso | Dennis el Travieso, Dennis the Menace
 Archie
 Dilbert
 Lorenzo y Pepita | Blondie
 Little Nemo | Pequeño Nemo
 Corto Maltés
 Spirou
-Los Pitufos
+Los Pitufos | Pitufos
 Mandrake el Mago | Mandrake
-El Fantasma
+El Fantasma | The Phantom
 Flash Gordon
 Dick Tracy
 Príncipe Valiente
@@ -1217,7 +2124,7 @@ Las Puertitas del Sr. López
 Patoruzito
 Mampato
 Mutts
-Educando a Papá | Bringing Up Father
+Educando a Papá | Bringing Up Father, Pancho y Ramona
 Baby Blues
 Zits
 Superlópez
@@ -1241,12 +2148,110 @@ Ernie Pike
 Sargento Kirk
 Las Aventuras del Negro Raúl | El Negro Raúl
 Clara de Noche
+Beetle Bailey | Recluta Beetle
+Krazy Kat
+Mort Cinder
+Yo, Matías
+Las puertitas del señor López
+Alvar Mayor
+Anteojito
+Oaky
+El Pibe Cerebro
+Upa
+13, Rue del Percebe
+El Jabato
+Anacleto, agente secreto | Anacleto
+Carpanta
+Las hermanas Gilda
+Rompetechos
+El botones Sacarino | Sacarino
+Doña Urraca
+Pepe Gotera y Otilio
+Esther y su mundo
+Barbarella
+Blake y Mortimer
+Gaston Lagaffe | Tomás el Gafe
+Iznogud
+Achille Talon
+Boule y Bill
+Le Petit Spirou
+Thorgal
+Blueberry
+XIII
+Largo Winch
+Doraemon
+Sailor Moon
+Death Note
+Ataque a los titanes | Shingeki no Kyojin
+Mazinger Z
+Arale | Dr. Slump
+Ranma ½ | Ranma
+Detective Conan
+Slam Dunk
+Captain Tsubasa | Supercampeones, Oliver y Benji
+Berserk
+Jojo's Bizarre Adventure | Jojo
+Chainsaw Man
+Fullmetal Alchemist
+Demon Slayer | Kimetsu no Yaiba
+Jujutsu Kaisen
+Hunter x Hunter
+Bleach
+Saint Seiya | Los Caballeros del Zodíaco
+Turma da Mônica | Mónica y sus amigos
+Chico Bento
+Cebolinha
+Pererê
+Diabolik
+Dylan Dog
+Tex
+Zagor
+Lupo Alberto
+Cocco Bill
+Alan Ford
+The Far Side | El lado oscuro
+Pearls Before Swine
+Non Sequitur
+Doonesbury
+Bloom County
+Andy Capp
+Richie Rich | Ricky Ricón
+Casper
+Little Lulu | La pequeña Lulú
+Cathy
+For Better or For Worse
+Cyanide & Happiness
+xkcd
+Scott Pilgrim
+The Walking Dead
+Saga
+Ghost World
+Love and Rockets
+Fun Home
+Blankets
+Habibi
+Las aventuras de Fritz el gato | Fritz el gato
+Mr. Natural
+Los Supermachos
+Los Agachados
+La Familia Burrón
+Memín Pinguín
+Kalimán
+Pancho Talero
+Pepe Sánchez
+Bárbara
+Cazador
+Las Chicas de Divito | Chicas de Divito
+Lindor Covas
+Mendieta
+Don Nicola
+Los Bonaerenses
 ~ Quino, Fontanarrosa, Hergé, Batman, Superman, Spider-Man
 
 ? villanos | Nombrá un villano de película, serie o dibujito | total=90
-Darth Vader
+Darth Vader | Vader
 Guasón | Joker
-Voldemort
+Voldemort | Lord Voldemort
 Thanos
 Scar
 Úrsula
@@ -1258,7 +2263,7 @@ Freddy Krueger | Freddy
 Jason | Jason Voorhees
 Chucky
 Michael Myers
-Pennywise | Eso
+Pennywise | Eso, It
 Drácula
 Lex Luthor
 Magneto
@@ -1270,7 +2275,7 @@ Hades
 Gastón
 Capitán Garfio
 Reina Malvada | Reina Malvada de Blancanieves, Bruja de Blancanieves
-Madrastra
+Madrastra | Lady Tremaine
 Shere Khan
 Frollo
 Gollum
@@ -1278,9 +2283,9 @@ Sauron
 Saruman
 Anton Chigurh
 Norman Bates
-Leatherface
-Ghostface
-Terminator
+Leatherface | Cara de cuero
+Ghostface | Scream
+Terminator | T-800
 Agente Smith
 Hans Gruber
 Bane
@@ -1295,8 +2300,8 @@ Skeletor
 Gargamel
 Doctor Maligno | Dr. Evil
 Lord Farquaad | Farquaad
-Síndrome
-Sid
+Síndrome | Syndrome
+Sid | Sid Phillips
 Lotso
 Randall
 Hopper
@@ -1306,20 +2311,20 @@ Doctor Facilier
 Hans
 Annabelle
 El Grinch | Grinch
-Pierre Nodoyuna | Pierre
+Pierre Nodoyuna | Pierre, Dick Dastardly
 Patán
 Plankton
 Mojo Jojo
 Doctor Doom | Doctor Muerte
 General Zod
 Kylo Ren
-Freezer
+Freezer | Freeza
 Cell
 Majin Boo
 Gru
 Vector
 Megamente
-Rey Candy
+Rey Candy | Turbo
 Lord Shen
 Tai Lung
 Zurg | Emperador Zurg
@@ -1333,8 +2338,8 @@ Señor Burns
 Mumm-Ra
 Destructor | Shredder
 Krang
-Doctor Claw | Doctor Garra
-Medusa
+Doctor Claw | Doctor Garra, Dr. Claw
+Medusa | Madame Medusa
 Lucifer
 Coyote
 Hiedra Venenosa
@@ -1342,13 +2347,131 @@ Pinhead
 Samara
 Regan
 Damien
-Tiburón
-Alien
+Tiburón | Jaws
+Alien | Xenomorfo
 Predator | Depredador
-Rey Joffrey | Joffrey
-Rey de la Noche
-Ramsay Bolton
+Rey Joffrey | Joffrey, Joffrey Baratheon
+Rey de la Noche | Night King
+Ramsay Bolton | Ramsay
 Negan
+Jigsaw
+Jack Torrance
+Candyman
+T-1000
+Skynet
+HAL 9000 | HAL
+Acertijo
+Gatúbela
+Zod
+Darkseid
+Red Skull | Cráneo Rojo
+Kingpin
+Galactus
+Hela
+Killmonger
+Conde Dooku
+General Grievous
+Jabba el Hutt
+Boba Fett
+Smaug
+Rey Brujo de Angmar | Rey Brujo
+Bellatrix Lestrange
+Draco Malfoy
+Lucius Malfoy
+Grindelwald
+Hans Landa
+Amon Göth
+Gordon Gekko
+Tony Montana
+Keyser Söze
+O-Ren Ishii
+Elle Driver
+Enfermera Ratched | Ratched
+Annie Wilkes
+Patrick Bateman
+Alex DeLarge | Alex
+Frank Booth
+Cersei Lannister | Cersei
+Walter White | Heisenberg
+Gustavo Fring | Gus Fring
+Tuco Salamanca
+El Gobernador
+Homelander | Patriota
+Vecna
+Demogorgon
+Profesor Moriarty | Moriarty
+Mr. Hyde | Hyde
+Yzma
+Dr. Facilier
+Ratigan
+Clayton
+Shan Yu
+Ratcliffe
+Príncipe Juan
+Sheriff de Nottingham
+Rey del Mal
+Stinky Pete | Oloroso Pete
+Charles Muntz
+Chick Hicks
+Señor Waternoose
+Te Kā
+Tamatoa
+Rey Magnífico
+Bellwether
+Príncipe Encantador
+Hada Madrina
+Rumpelstiltskin
+Kai
+Ganondorf | Ganon
+Dr. Eggman | Robotnik, Doctor Robotnik
+King K. Rool
+Sephiroth
+Equipo Rocket | Team Rocket, Jessie y James
+Giovanni
+Orochimaru
+Madara Uchiha | Madara
+Pain
+Aizen
+Light Yagami | Kira
+Dio Brando | Dio
+Muzan Kibutsuji | Muzan
+Sukuna
+HIM
+Doofenshmirtz | Dr. Doofenshmirtz
+Megatron
+Starscream
+Cobra Commander
+Pedro el Malo | Pete
+Hordak
+Aku
+Count Olaf | Conde Olaf
+Bowser Jr.
+Bob Patiño
+Biff Tannen | Biff
+Kaa
+Zira
+Davy Jones
+Barbossa | Héctor Barbossa
+Capitán Salazar
+Coronel Quaritch | Quaritch
+Magua
+Bill el Carnicero | Bill Cutting
+Calvin Candie
+Commodus | Cómodo
+Mrs. Coulter
+Jadis | Bruja Blanca
+Bruja Mala del Oeste | Bruja del Oeste
+Gremlins
+Stripe
+Lord Business
+Dr. Robotnik
+M. Bison
+Shao Kahn
+Shang Tsung
+Albert Wesker | Wesker
+Nemesis
+Mother Brain
+Dr. Wily
 ~ Batman, Superman, Spider-Man, Harry Potter, Luke Skywalker
 
 ? personajes-toy-story | Nombrá un personaje de Toy Story | total=88
@@ -1358,18 +2481,18 @@ Jessie
 Rex
 Hamm | Jamón, Chanchito
 Slinky | Perro Slinky
-Señor Cara de Papa | Sr. Cara de Papa, Mr. Potato, Señor Papa
+Señor Cara de Papa | Sr. Cara de Papa, Mr. Potato, Señor Papa, Señor Patata
 Señora Cara de Papa | Sra. Cara de Papa, Mrs. Potato
-Andy
-Sid
-Lotso | Lotso Abrazos
+Andy | Andy Davis
+Sid | Sid Phillips
+Lotso | Lotso Abrazos, Lotso Huggin' Bear, Oso Lotso
 Bo Peep | Betty
-Marcianitos | Aliens, Los Marcianitos
-Sargento | Soldados Verdes, Soldaditos
+Marcianitos | Aliens, Los Marcianitos, Marcianos
+Sargento | Soldados Verdes, Soldaditos, Soldaditos verdes
 Ken
 Barbie
 Tiro al Blanco | Bullseye
-Oloroso Pete | Stinky Pete, Pete el Apestoso
+Oloroso Pete | Stinky Pete, Pete el Apestoso, Capataz
 Zurg | Emperador Zurg
 Forky
 Gabby Gabby
@@ -1381,27 +2504,27 @@ Trixie
 Buttercup
 Señor Pricklepants
 Dolly
-Chuckles
+Chuckles | Chuckles el payaso
 Bonnie
-Molly
+Molly | Molly Davis
 Al | Al McWhiggin
-Wheezy
+Wheezy | Resoplidos
 Rocky
 Lenny
-Señor Deletreo | Mr. Spell
-Etch | Pizarra Mágica
+Señor Deletreo | Mr. Spell, Señor Spell
+Etch | Pizarra Mágica, Etch A Sketch
 Scud
 Bebote | Big Baby
 Chunk
 Sparks
 Twitch
-Stretch
-Hannah
+Stretch | Estirada
+Hannah | Hannah Phillips
 Combat Carl
 Cabeza de Bebé | Babyface, Bebé araña
 Mono de los Platillos | Mono
-Señor Tiburón
-Monos de Barril | Barril de Monos
+Señor Tiburón | Tiburón
+Monos de Barril | Barril de Monos, Monos
 Totoro
 Mamá de Andy
 Harmony
@@ -1410,12 +2533,24 @@ Tour Guide Barbie
 Teléfono parlanchín | Chatter Telephone
 Señor Púas | Mr. Pricklepants
 Guisantes | Peas-in-a-Pod
-RC
+RC | Auto RC
 Rocky Gibraltar
 Buster
 Izzy Hawthorne
 Sox
-Mutantes
+Mutantes | Mutantes de Sid
+Emily
+Mike | Mr. Mike
+Billy, Goat y Gruff | Ovejas de Bo Peep
+Janie
+Legs
+Pterodáctilo
+Knifey
+Tinny | Tin Toy
+Mo Morrison
+Alisha Hawthorne
+Darby Steel
+Comandante Burnside
 ~ Nemo, Rayo McQueen, Sulley, Mike Wazowski, Wall-E
 
 ? actores-rioplatenses | Nombrá un actor o una actriz de Argentina o de Uruguay | total=90
@@ -1427,7 +2562,7 @@ Natalia Oreiro
 Susana Giménez | Susana
 Mirtha Legrand
 Moria Casán | Moria
-Luis Brandoni | Beto Brandoni
+Luis Brandoni | Beto Brandoni, Brandoni
 Federico Luppi | Luppi
 Héctor Alterio | Alterio
 Cecilia Roth
@@ -1451,7 +2586,7 @@ Joaquín Furriel | Furriel
 Peter Lanzani | Lanzani
 Luisana Lopilato
 Lali Espósito | Lali
-China Suárez
+China Suárez | Eugenia Suárez
 Juan Minujín | Minujín
 Rodrigo de la Serna
 Gastón Pauls
@@ -1478,7 +2613,7 @@ Antonio Gasalla | Gasalla
 Enrique Pinti | Pinti
 Fernán Mirás
 Esteban Lamothe
-Chino Darín
+Chino Darín | Ricardo Darín Jr.
 Valeria Bertuccelli
 Inés Estévez
 Cecilia Dopazo
@@ -1496,7 +2631,7 @@ Jorge Esmoris
 Carlos Perciavalle
 Enrique Almada
 Ricardo Espalter
-Eduardo D'Angelo
+Eduardo D'Angelo | D'Angelo
 Margarita Musto
 Mirella Pascual
 Andrés Pazos
@@ -1517,11 +2652,110 @@ Jorge Marrale
 Hugo Arana
 Juan Leyrado
 Marcelo Mazzarello
-Sofía Gala
+Sofía Gala | Sofía Gala Castiglione
 Leticia Brédice
 Juana Viale
 Martina Gusmán
 Rafael Spregelburd
+Alfredo Alcón
+Pepe Biondi
+Carlitos Balá | Balá
+Juan Carlos Calabró
+Tato Bores
+Juan Carlos Altavista | Minguito
+Julieta Zylberberg
+Luis Luque
+Fabio Alberti
+Mike Amigorena
+Gonzalo Heredia
+Paola Barrientos
+Andrea Pietra
+Mónica Ayos
+Araceli González
+Thelma Biral
+Graciela Dufau
+Dora Baret
+Luisina Brando
+Soledad Silveyra
+Rodolfo Bebán
+Claudio García Satur
+Raúl Taibo
+Héctor Bidonde
+Lito Cruz
+Patricio Contreras
+Marcos Mundstock
+Guillermo Arengo
+Néstor Guzzini
+Gabriela Acher
+Raimundo Soto
+Berugo Carámbula | Berugo
+Mercedes Lambre
+Brenda Asnicar
+Agustina Cherri
+Emilia Attias
+Nicolás Vázquez
+Benjamín Rojas
+Felipe Colombo
+Camila Bordonaba
+Mariano Torre
+Rita Cortese
+Mirta Busnelli
+Cristina Banegas
+Leonor Benedetto
+María Leal
+Marilina Ross
+Marta Bianchi
+Ana María Campoy
+Alicia Bruzzo
+Zulma Faiad
+Libertad Leblanc
+Graciela Alfano
+Nélida Lobato
+Hugo del Carril
+Pepe Arias
+Enrique Muiño
+Francisco Petrone
+Arturo García Buhr
+Zully Moreno
+Mecha Ortiz
+Amelia Bence
+Delia Garcés
+Fanny Navarro
+Lolita Torres
+Malvina Pastorino
+Analía Gadé
+Narciso Ibáñez Menta
+Alberto de Mendoza
+Jorge Salcedo
+Leonardo Favio
+Mario Pasik
+Carlos Calvo
+Pablo Cedrón
+Daniel Fanego
+Juan Gil Navarro
+Rodrigo Noya
+Jorgelina Aruzzi
+Mercedes Funes
+Malena Solda
+Mía Maestro
+Martín Piroyansky
+Rafael Ferro
+Alberto Ajaka
+Alfonso Tort
+Germán Palacios
+Boy Olmi
+Mario Alarcón
+Leonor Manso
+Javier Portales
+Tristán | Tristán Díaz Ocampo
+Mario Sapag
+Jorge Luz
+Rolo Puente
+Beatriz Salomón
+Adriana Brodsky
+Ethel Rojo
+Roberto Jones
+Fernando Siro
 ~ Benjamín Vicuña, Penélope Cruz, Antonio Banderas, Gael García Bernal
 
 ? sagas | Nombrá una saga de películas | total=90
@@ -1551,7 +2785,7 @@ Transformers
 El Juego del Miedo | Saw
 Scream
 Rambo
-Duro de Matar
+Duro de Matar | Die Hard, Jungla de cristal
 Mad Max
 Batman
 Spider-Man | El Hombre Araña
@@ -1562,7 +2796,7 @@ Cars
 Los Increíbles
 John Wick
 Destino Final
-El Conjuro
+El Conjuro | Expediente Warren
 Halloween
 Viernes 13
 Pesadilla en la Calle Elm | Pesadilla, Freddy Krueger
@@ -1572,10 +2806,10 @@ Mi Pobre Angelito | Solo en Casa
 Locademia de Policía | Loca Academia de Policía
 Arma Mortal
 La Gran Estafa | Ocean's Eleven
-Hombres de Negro | Men in Black
+Hombres de Negro | Men in Black, MIB
 Los Cazafantasmas
 El Planeta de los Simios
-Dune
+Dune | Duna
 Avatar
 Divergente
 Maze Runner | Correr o Morir
@@ -1584,7 +2818,7 @@ Las Crónicas de Narnia | Narnia
 Hotel Transylvania
 Cómo Entrenar a tu Dragón
 Frozen
-Bourne
+Bourne | Jason Bourne
 Austin Powers
 Scary Movie | Una Película de Miedo
 American Pie
@@ -1602,9 +2836,9 @@ Tiburón
 Gremlins
 Star Trek
 Mujer Maravilla
-Spider-Verse
+Spider-Verse | Spider-Man: un nuevo universo
 Superman
-Los Indestructibles
+Los Indestructibles | Expendables
 Deadpool
 Guardianes de la Galaxia
 Capitán América
@@ -1613,10 +2847,105 @@ Thor
 Mamma Mia
 Paddington
 Ted
-Taken | Búsqueda Implacable
+Taken | Búsqueda Implacable, Venganza
 Insidious | La Noche del Demonio
 La Purga
 El Exorcista
+Depredador | Predator
+Creed
+Annabelle
+It | Eso
+Hellraiser
+La noche de los muertos vivientes
+¿Qué pasó ayer? | The Hangover
+Los Fockers
+Ace Ventura
+Pokémon
+Dragon Ball
+Monsters, Inc.
+El rey león
+Buscando a Nemo
+Intensamente
+Ralph el demoledor
+Stuart Little
+Babe
+Beethoven
+Free Willy
+Rush Hour | Una pareja explosiva
+Taxi
+Transporter | El transportador
+Bridget Jones
+El diario de la princesa
+High School Musical
+Cincuenta sombras | 50 sombras de Grey
+After
+A todos los chicos de los que me enamoré
+El stand de los besos
+Una noche en el museo
+La momia
+El rey escorpión
+Tron
+Kill Bill
+Robocop
+Equalizer | El justiciero
+Sherlock Holmes
+Kingsman
+Pacific Rim
+Cloverfield
+Los Ángeles de Charlie
+Escuadrón suicida
+Aquaman
+Liga de la Justicia
+Venom
+Pitch Perfect | Notas perfectas
+Step Up | Ella baila sola
+Magic Mike
+El código Da Vinci | Robert Langdon
+La búsqueda | National Treasure
+Cementerio de animales
+El aro | The Ring
+La maldición | The Grudge
+Wrong Turn | Camino hacia el terror
+Hostel
+Jeepers Creepers
+Cube
+REC
+Evil Dead | Posesión infernal
+Ip Man
+Los locos Addams | Familia Addams
+Los Pitufos
+Alvin y las ardillas
+Lego | La gran aventura Lego
+Angry Birds
+Sonic
+Super Mario Bros
+Five Nights at Freddy's
+Mortal Kombat
+Street Fighter
+Tomb Raider
+Hitman
+Silent Hill
+Barbie
+Frankenstein
+Drácula
+El hombre invisible
+Tremors | Temblores
+Leprechaun
+Critters
+Puppet Master
+Sinister | Siniestro
+Smile | Sonríe
+Un lugar en silencio
+28 días después | Exterminio
+La profecía | The Omen
+Poltergeist
+Amityville
+La monja
+Terrifier
+Megalodón
+Sharknado
+Piraña
+Anaconda
 ~ Titanic, Forrest Gump
 
 ? series-animadas | Nombrá una serie animada (un dibujito) | total=90
@@ -1627,7 +2956,7 @@ South Park
 Futurama
 Dragon Ball | Dragon Ball Z, Dragon Ball Super, DBZ
 Pokémon
-Los Picapiedras | Picapiedras
+Los Picapiedras | Picapiedras, Los Picapiedra
 Tom y Jerry
 Scooby-Doo
 Los Supersónicos
@@ -1636,7 +2965,7 @@ El Laboratorio de Dexter | Dexter
 Johnny Bravo
 Coraje, el Perro Cobarde | Coraje
 Hora de Aventura
-Rick y Morty
+Rick y Morty | Rick and Morty
 Phineas y Ferb
 Ben 10
 Avatar: La Leyenda de Aang | Avatar
@@ -1650,7 +2979,7 @@ Doug
 Los Pitufos
 Heidi
 Candy Candy
-Los Caballeros del Zodíaco | Caballeros del Zodiaco
+Los Caballeros del Zodíaco | Caballeros del Zodiaco, Saint Seiya
 Sailor Moon
 Naruto
 One Piece
@@ -1658,26 +2987,26 @@ Death Note
 Ataque a los Titanes | Shingeki no Kyojin
 Pinky y Cerebro
 Animaniacs
-Tiny Toons
-Looney Tunes
-El Pájaro Loco
+Tiny Toons | Tiny Toon Adventures
+Looney Tunes | Los Looney Tunes
+El Pájaro Loco | Pájaro Loco
 La Pantera Rosa
-Thundercats
-He-Man
-Transformers
+Thundercats | Los felinos cósmicos
+He-Man | He-Man y los amos del universo
+Transformers | Los Transformers
 Las Tortugas Ninja | Tortugas Ninja
 Gárgolas | Gargoyles
 X-Men
 Batman: La Serie Animada
 Liga de la Justicia
-Los Jóvenes Titanes | Teen Titans
+Los Jóvenes Titanes | Teen Titans, Jóvenes titanes
 Gravity Falls
 Steven Universe
 Un Show Más | Regular Show
 El Increíble Mundo de Gumball | Gumball
 Bob's Burgers
 Ed, Edd y Eddy
-KND: Los Chicos del Barrio | KND
+KND: Los Chicos del Barrio | KND, Los chicos del barrio
 Mansión Foster
 Kim Possible
 Pucca
@@ -1685,24 +3014,24 @@ Doraemon
 Dora la Exploradora | Dora
 Pocoyó
 Masha y el Oso
-Patrulla Canina | Paw Patrol
+Patrulla Canina | Paw Patrol, Patrulla de cachorros
 Miraculous | Ladybug
-Los Backyardigans
+Los Backyardigans | Backyardigans
 BoJack Horseman
 Archer
 Big Mouth
 Los Autos Locos
-Don Gato
+Don Gato | Don Gato y su pandilla
 Popeye
-Inspector Gadget
+Inspector Gadget | Inspector Truquini
 Los Snorkels
 Los Osos Cariñositos
-Capitán Tsubasa | Supercampeones, Super Campeones, Oliver y Benji
+Capitán Tsubasa | Supercampeones, Super Campeones, Oliver y Benji, Captain Tsubasa
 Mazinger Z
 Meteoro
 Marco
 Remi
-Sakura Card Captor
+Sakura Card Captor | Sakura
 Digimon
 Yu-Gi-Oh!
 Beyblade
@@ -1710,8 +3039,8 @@ Bakugan
 Hamtaro
 Daria
 Beavis y Butt-Head
-Los Thornberrys
-CatDog
+Los Thornberrys | Los Thornberry
+CatDog | Gatoperro
 La Vaca y el Pollito
 Hey Duggee
 El Show de Ren y Stimpy | Ren y Stimpy
@@ -1720,19 +3049,19 @@ Over the Garden Wall
 Arcane
 Soy la Ardilla
 Danny Phantom
-La leyenda de Korra
+La leyenda de Korra | Korra
 Bob el constructor
 Caillou
 Arthur
 Franklin
 Clifford
-La casa de Mickey Mouse
-Doctora Juguetes
-Escandalosos
-Los Cazafantasmas
-Garfield
+La casa de Mickey Mouse | Mickey Mouse Clubhouse
+Doctora Juguetes | Doc McStuffins
+Escandalosos | We Bare Bears
+Los Cazafantasmas | Los verdaderos cazafantasmas
+Garfield | Garfield y sus amigos
 Betty Boop
-Los osos Gummi
+Los osos Gummi | Gummi Bears
 Chip y Dale
 Patoaventuras | DuckTales
 La pequeña Lulú
@@ -1742,7 +3071,7 @@ Desencanto
 Castlevania
 Invencible | Invincible
 Hazbin Hotel
-El Chavo animado
+El Chavo animado | El Chavo
 Hijitus
 Las aventuras de Tintín | Tintín
 Astérix
@@ -1754,7 +3083,7 @@ David el gnomo
 La abeja Maya
 Inuyasha
 Ranma ½ | Ranma
-Evangelion
+Evangelion | Neon Genesis Evangelion
 Kimetsu no Yaiba | Demon Slayer
 Jujutsu Kaisen
 My Hero Academia | Boku no Hero
@@ -1781,11 +3110,11 @@ Samurai Jack
 El campamento de Lazlo
 Kick Buttowski
 Atomic Betty
-Totally Spies | Spies
+Totally Spies | Spies, Espías sin límites, Tres espías sin límites
 Código Lyoko
 W.I.T.C.H.
 Winx
-Recess | La pandilla
+Recess | La pandilla, La hora del recreo
 Pepper Ann
 Lilo y Stitch
 Kuzco
@@ -1793,7 +3122,7 @@ Hércules
 Timón y Pumba
 Aladdín
 Bonkers
-Darkwing Duck
+Darkwing Duck | Pato Darkwing
 Goof Troop | La tropa Goofy
 The Owl House | La casa búho
 Amphibia
@@ -1809,33 +3138,125 @@ COPS
 G.I. Joe
 M.A.S.K.
 Jem
-Mi pequeño pony
+Mi pequeño pony | My Little Pony
 Rainbow Brite
 Strawberry Shortcake | Frutillita
 Las Trillizas | Las tres mellizas
 Oggy y las cucarachas
 Larva
-Shaun el cordero
+Shaun el cordero | La oveja Shaun
 Wallace y Gromit
 Pingu
 Los Moomin
 Barbapapá
+Vaca y Pollito
+Soy la comadreja
+Generador Rex
+Ahh! Monstruos | Aaahh!!! Monstruos reales
+Rescatadores | Chip y Dale al rescate
+TaleSpin | Aventureros del aire
+Lilo y Stitch: la serie
+Big City Greens
+Go Diego Go
+Thomas y sus amigos | Thomas
+El autobús mágico
+El oso Yogui | Yogui
+Pierre Nodoyuna y Patán | El escuadrón diabólico
+Robotech
+Alvin y las ardillas
+Snoopy
+Los Muppet Babies | Muppet Babies
+Los Ositos Cariñositos
+Dragon Ball GT
+Spy x Family
+Hunter x Hunter
+Chainsaw Man
+Superman: la serie animada
+Teen Titans Go!
+X-Men: la serie animada
+Spider-Man: la serie animada
+Los cuatro fantásticos
+Ninjago
+Mafalda
+Calabozos y dragones
+Tom y Jerry Kids
+Las aventuras de Jackie Chan
+Kid vs. Kat
+Winx Club | Las Winx
+Martin Mystery
+Code Lyoko
+Ulises 31
+Érase una vez el hombre
+Vickie el vikingo
+Mortadelo y Filemón
+Sonic el erizo | Sonic
+Mega Man
+Super Mario Bros. Super Show | Super Mario
+Kirby
+Johnny Test
+Fanboy y Chum Chum
+T.U.F.F. Puppy
+Los pingüinos de Madagascar
+Zamba | La asombrosa excursión de Zamba
+Anteojito y Antifaz
+Las aventuras de Hijitus
+Sofía la primera | Princesita Sofía
+PJ Masks | Héroes en pijamas
+Cocomelon
+Ben y Holly
+Octonautas
+Blaze y los Monster Machines | Blaze
+Super Wings
+Robocar Poli
+Tayo
+Bubble Guppies
+Peg + Cat
+Daniel Tigre
+Little Einsteins
+Babar
+Madeline
+Rolie Polie Olie
+Maisy
+Timmy Time
+Doki
+Curioso George | Jorge el curioso
+Martha habla
+Word Girl
+Cyberchase
+Liberty's Kids
+Sagwa
+Dragon Tales | Dragones
+Jakers
+Toot y Puddle
+Wonder Pets | Mascotas maravilla
+Yo Gabba Gabba
+Max y Ruby
+Kipper
+Los Hermanos Koala
+Noddy
+Postman Pat | El cartero Pat
+Fireman Sam | Sam el bombero
+Charlie y Lola
+Angelina Ballerina
+Franny's Feet
+Little Bear | Osito
+Rupert
 ~ Plaza Sésamo, Chiquititas, Los Power Rangers
 
 ? senor-anillos | Nombrá un personaje de El Señor de los Anillos o de El Hobbit | total=88
 Frodo | Frodo Bolsón
-Gandalf | Gandalf el Gris, Gandalf el Blanco
+Gandalf | Gandalf el Gris, Gandalf el Blanco, Mithrandir
 Gollum | Sméagol
-Aragorn | Trancos
+Aragorn | Trancos, Elessar
 Legolas
-Sam | Samsagaz, Samsagaz Gamyi
+Sam | Samsagaz, Samsagaz Gamyi, Sam Gamyi
 Bilbo | Bilbo Bolsón
 Gimli
 Sauron
 Saruman
 Boromir
-Merry
-Pippin
+Merry | Meriadoc Brandigamo
+Pippin | Peregrin Tuk
 Arwen
 Elrond
 Galadriel
@@ -1855,7 +3276,7 @@ Celeborn
 Haldir
 Ella-Laraña | Shelob
 Radagast
-Bardo | Bard el Arquero
+Bardo | Bard el Arquero, Bardo el Arquero
 Thranduil
 Tauriel
 Azog
@@ -1885,7 +3306,7 @@ Bolg
 Gwaihir
 Goldberry | Baya de Oro
 Hamfast Gamyi
-Lobelia
+Lobelia | Lobelia Sacovilla-Bolsón
 Déagol
 Grishnákh
 Shagrat
@@ -1896,7 +3317,7 @@ Imrahil
 Beregond
 Bergil
 Ioreth
-Morgoth
+Morgoth | Melkor
 Celebrimbor
 Halbarad
 Elladan
@@ -1905,6 +3326,66 @@ Gil-galad
 Thingol
 Lúthien
 Beren
+Círdan
+Anárion
+Boca de Sauron
+Durin
+Bolgo
+Rey Trasgo | Gran Trasgo
+Dáin
+Thrór
+Thráin
+Alfrid
+Amo de la Ciudad del Lago
+Rosie Coto
+Otho Sacovilla-Bolsón
+Gaffer | Ham Gamyi
+Granjero Maggot
+Cebadilla Mantecona | Barliman Butterbur
+Bill el poni
+Fatty Bolger
+Lotho
+Ted Arenas
+Bill Helechal
+Gamelin
+Théodred
+Ghân-buri-Ghân
+Quickbeam | Ramaviva
+Ungoliant
+Túrin Turambar
+Fëanor
+Fingolfin
+Melian
+Eärendil
+Elwing
+Míriel
+Elros
+Tar-Míriel
+Ar-Pharazôn
+Annatar
+Halbrand
+Durin IV
+Disa
+Nori Pieligera
+Poppy
+El Extraño
+Adar
+Arondir
+Bronwyn
+Theo
+Kemen
+Waldreg
+Estrid
+Narvi
+Bert, Tom y William | Trolls
+Huorns
+Ents
+Mûmakil | Olifante
+Wargos | Huargo
+Huargos
+Uruk-hai
+Orcos
+Trasgos
 ~ Harry Potter, Dumbledore, Merlín
 
 ? looney-tunes | Nombrá un personaje de los Looney Tunes | total=86
@@ -1912,7 +3393,7 @@ Bugs Bunny | Bugs
 Pato Lucas | Lucas, Daffy, Daffy Duck
 Piolín | Tweety
 Silvestre | Sylvester
-Porky
+Porky | Porky Pig
 Correcaminos | Road Runner
 Coyote | Wile E. Coyote
 Taz | Demonio de Tasmania
@@ -1931,10 +3412,10 @@ Perro Barnyard | Barnyard Dawg, Perro del corral
 Héctor | Héctor el Bulldog
 Marc Antony
 Pussyfoot
-Ralph Wolf | Ralph el lobo
+Ralph Wolf | Ralph el lobo, Ralph E. Wolf
 Sam Sheepdog | Sam el perro ovejero, Perro ovejero
 Beaky Buzzard
-Cecil la Tortuga | Cecil
+Cecil la Tortuga | Cecil, Cecil Turtle
 Hubie y Bertie
 Charlie Dog | Charlie el perro
 Slowpoke Rodríguez
@@ -1951,7 +3432,7 @@ Petunia Pig | Petunia
 Sniffles
 Bosko
 Penelope Pussycat | Penélope
-Instant Martians
+Instant Martians | Marcianos instantáneos
 Cool Cat
 Claude el gato | Claude Cat
 Melissa Duck
@@ -1960,4 +3441,34 @@ Toro el toro
 Merlin el ratón mágico
 Baby Looney Tunes
 Tiny Toons | Buster Bunny, Babs Bunny, Plucky Duck
+Silvestre Jr. | Sylvester Junior
+Conrad el gato
+Spike y Chester | Spike, Chester
+Goofy Gophers | Mac y Tosh
+Ralph Phillips
+Count Bloodcount | Conde Bloodcount
+Blacque Jacque Shellacque
+Egghead | Cabeza de huevo
+Inki
+Foxy
+Buddy
+Honey
+Duck Dodgers
+Cadete espacial | Porky el cadete espacial
+Agente K-9
+Abominable Snowman | Abominable hombre de las nieves
+Bunny y Claude
+The Crusher | El Triturador
+Tina Russo
+Hamton
+Montana Max
+Elmyra
+Dizzy Devil
+Furrball
+Shirley the Loon
+Fifi La Fume
+Gogo Dodo
+Sweetie Pie
+Willoughby
+Egghead Jr.
 ~ Mickey Mouse, Pato Donald, Tom, Jerry, Pájaro Loco, Pantera Rosa

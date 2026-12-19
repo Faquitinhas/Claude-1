@@ -15,15 +15,16 @@ const TABS: { kind: RankingKind; label: string }[] = [
   { kind: 'semana', label: 'Semana' },
   { kind: 'historico', label: 'Histórico' },
   { kind: 'rachas', label: 'Rachas' },
+  { kind: 'ilimitado', label: 'Ilimitado' },
 ];
 
 const meters = (points: number) => formatMeters(points * RULES.metersPerPoint);
 
 function isKind(v: string | null): v is RankingKind {
-  return v === 'dia' || v === 'semana' || v === 'historico' || v === 'rachas';
+  return v === 'dia' || v === 'semana' || v === 'historico' || v === 'rachas' || v === 'ilimitado';
 }
 
-/** Página /ranking: del día (o de ayer), de la semana, histórico y rachas. */
+/** Página /ranking: del día (o de ayer), de la semana, histórico, rachas e ilimitado. */
 export function RankingApp() {
   const [kind, setKind] = useState<RankingKind | null>(null);
   const [yesterday, setYesterday] = useState(false);
@@ -77,7 +78,7 @@ export function RankingApp() {
         <h1 className="font-display text-3xl text-bone">Ranking</h1>
       </div>
 
-      <div role="tablist" aria-label="Tipo de ranking" className="mt-5 grid grid-cols-4 gap-1 rounded-xl bg-black/30 p-1">
+      <div role="tablist" aria-label="Tipo de ranking" className="mt-5 grid grid-cols-5 gap-1 rounded-xl bg-black/30 p-1">
         {TABS.map((t) => (
           <button
             key={t.kind}
@@ -88,7 +89,7 @@ export function RankingApp() {
               setKind(t.kind);
               setYesterday(false);
             }}
-            className={`rounded-lg px-1 py-2 text-sm font-bold ${kind === t.kind ? 'bg-lamp text-night' : 'text-dust hover:text-bone'}`}
+            className={`rounded-lg px-0.5 py-2 text-[13px] font-bold sm:text-sm ${kind === t.kind ? 'bg-lamp text-night' : 'text-dust hover:text-bone'}`}
           >
             {t.label}
           </button>
@@ -115,9 +116,11 @@ function rangeLabel(d: RankingPayload, yesterday: boolean): string {
     case 'semana':
       return `Semana del lunes ${formatDayLong(d.from!).replace(/^\S+ /, '')} al domingo ${formatDayLong(addDays(d.from!, 6)).replace(/^\S+ /, '')}`;
     case 'historico':
-      return 'Todos los metros cavados desde el primer día';
+      return 'Todos los metros cavados desde el primer día, en la excavación del día y en el modo ilimitado';
     case 'rachas':
       return 'Días seguidos terminando la excavación. La racha sigue viva si jugaste hoy o ayer.';
+    case 'ilimitado':
+      return 'La partida más honda de cada minero en el modo ilimitado';
   }
 }
 
@@ -177,7 +180,9 @@ function Board({
               : 'Todavía nadie con cuenta terminó la excavación de hoy. ¡Estrenalo vos!'
             : data.kind === 'rachas'
               ? 'Nadie tiene una racha viva todavía.'
-              : 'Todavía no hay metros cavados acá.'}
+              : data.kind === 'ilimitado'
+                ? 'Todavía nadie con cuenta jugó el modo ilimitado.'
+                : 'Todavía no hay metros cavados acá.'}
         </p>
       ) : (
         <ol className="mt-4 space-y-1.5" aria-label="Posiciones">
@@ -205,14 +210,30 @@ function Board({
 
 const MEDAL = ['text-lamp', 'text-pedregullo', 'text-cobre'];
 
+const plural = (n: number, one: string, many: string) => `${formatInt(n)} ${n === 1 ? one : many}`;
+
+/** Lo que va debajo del nombre en cada fila. */
+function subLine(row: RankingRow, kind: RankingKind): string {
+  switch (kind) {
+    case 'dia':
+      return `${formatInt(row.value)} pts`;
+    case 'rachas':
+      return `mejor: ${plural(row.best, 'día', 'días')}`;
+    case 'ilimitado':
+      return `${plural(row.rounds, 'partida', 'partidas')} · en total ${meters(row.best)}`;
+    default: {
+      const parts: string[] = [];
+      if (row.days) parts.push(plural(row.days, 'día', 'días'));
+      if (row.rounds) parts.push(`${plural(row.rounds, 'partida', 'partidas')} ∞`);
+      parts.push(`mejor ${meters(row.best)}`);
+      return parts.join(' · ');
+    }
+  }
+}
+
 function Row({ row, kind }: { row: RankingRow; kind: RankingKind }) {
-  const main = kind === 'rachas' ? `${row.value} ${row.value === 1 ? 'día' : 'días'}` : meters(row.value);
-  const sub =
-    kind === 'dia'
-      ? `${formatInt(row.value)} pts`
-      : kind === 'rachas'
-        ? `mejor: ${row.best} ${row.best === 1 ? 'día' : 'días'}`
-        : `${row.days} ${row.days === 1 ? 'día' : 'días'} · mejor ${meters(row.best)}`;
+  const main = kind === 'rachas' ? plural(row.value, 'día', 'días') : meters(row.value);
+  const sub = subLine(row, kind);
   return (
     <li
       aria-current={row.me ? 'true' : undefined}
@@ -258,11 +279,23 @@ function JoinCard() {
 
 function NotRankedYet({ kind, yesterday }: { kind: RankingKind; yesterday: boolean }) {
   if (kind === 'dia' && yesterday) return null;
+  if (kind === 'ilimitado') {
+    return (
+      <p className="mt-4 rounded-xl border border-seam bg-black/30 p-3 text-sm text-dust">
+        Todavía no apareces: jugá una partida del modo ilimitado y entrás.{' '}
+        <Link href="/ilimitado" className="font-semibold text-lamp underline underline-offset-2">
+          Ir al modo ilimitado
+        </Link>
+      </p>
+    );
+  }
   return (
     <p className="mt-4 rounded-xl border border-seam bg-black/30 p-3 text-sm text-dust">
       {kind === 'rachas'
         ? 'Terminá la excavación de hoy para arrancar tu racha.'
-        : 'Todavía no apareces: terminá la excavación de hoy y entrás.'}{' '}
+        : kind === 'dia'
+          ? 'Todavía no apareces: terminá la excavación de hoy y entrás.'
+          : 'Todavía no apareces: terminá la excavación de hoy (o una partida ilimitada) y entrás.'}{' '}
       <Link href="/" className="font-semibold text-lamp underline underline-offset-2">
         Ir a cavar
       </Link>

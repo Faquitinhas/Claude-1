@@ -118,11 +118,15 @@ export interface AccountListRow {
   lastDay: DayKey | null;
 }
 
-export type RankingKind = 'dia' | 'semana' | 'historico' | 'rachas';
+export type RankingKind = 'dia' | 'semana' | 'historico' | 'rachas' | 'ilimitado';
 
 export interface RankingQuery {
   kind: RankingKind;
-  /** Rango de días (inclusive). En «rachas» se usa solo `to` (hoy). */
+  /**
+   * Rango de días (inclusive). En «rachas» se usa solo `to` (hoy).
+   * «semana» e «historico» suman la del día y las partidas ilimitadas del rango;
+   * «ilimitado» toma la mejor partida ilimitada del rango.
+   */
   from: DayKey;
   to: DayKey;
   limit: number;
@@ -135,11 +139,13 @@ export interface RankingEntry {
   rank: number;
   accountId: string;
   username: string;
-  /** Puntaje del día · suma del rango · racha vigente. */
+  /** Puntaje del día · suma del rango · racha vigente · mejor partida ilimitada. */
   value: number;
   /** Días jugados en el rango (en rachas: días jugados en total). */
   days: number;
-  /** Mejor puntaje de un día · mejor racha. */
+  /** Partidas ilimitadas jugadas en el rango (en «dia» y «rachas», 0). */
+  rounds: number;
+  /** Mejor partida (del día o ilimitada) · mejor racha · en «ilimitado», el total de sus partidas. */
   best: number;
 }
 
@@ -148,6 +154,47 @@ export interface RankingResult {
   me: RankingEntry | null;
   /** Cuántas cuentas hay en este ranking. */
   total: number;
+}
+
+/* ───────────────────────── modo ilimitado ───────────────────────── */
+
+/** Partida del modo ilimitado. Cuenta para los rankings cuando respondió al menos una. */
+export interface RoundRow {
+  id: string;
+  playerId: string;
+  /** Día en que empezó. */
+  day: DayKey;
+  /** Ids de las preguntas (del banco), en orden. */
+  questions: string[];
+  currentIndex: number;
+  servedAt: Date | null;
+  score: number;
+  /** Nivel de cada pregunta ya respondida (0 = pozo seco). */
+  levels: number[];
+  startedAt: Date;
+  finishedAt: Date | null;
+}
+
+export type NewRound = Pick<RoundRow, 'id' | 'playerId' | 'day' | 'questions' | 'startedAt'>;
+
+export type RoundPatch = Partial<Pick<RoundRow, 'currentIndex' | 'servedAt' | 'score' | 'levels' | 'finishedAt'>>;
+
+/** Partida ilimitada tal como viaja en la cookie (modo sin base). */
+export interface RoundSnapshot extends RoundRow {
+  rev: number;
+}
+
+export interface RoundTx {
+  /** La partida, leída con bloqueo. */
+  round: RoundRow;
+  update(patch: RoundPatch): Promise<void>;
+}
+
+export interface RoundRecord {
+  /** Partidas que cuentan (respondió al menos una pregunta). */
+  rounds: number;
+  /** Mejor puntaje de una partida. */
+  best: number;
 }
 
 /** Operaciones dentro de una transacción con la partida bloqueada. */
@@ -197,12 +244,24 @@ export interface Store {
   deleteAccount(id: string): Promise<void>;
   /**
    * Pasa a la cuenta las partidas de un jugador anónimo, salvo las de los días que
-   * la cuenta ya jugó. Devuelve cuántas pasó.
+   * la cuenta ya jugó (las ilimitadas pasan todas). Devuelve cuántas del día pasó.
    */
   adoptPlays(fromPlayerId: string, accountId: string): Promise<number>;
   getRanking(query: RankingQuery): Promise<RankingResult>;
   /** Panel admin: cuentas cuyo nombre empieza con `search` (vacío = las últimas). */
   listAccounts(search: string, limit: number): Promise<AccountListRow[]>;
+
+  // Modo ilimitado
+  /**
+   * Crea una partida ilimitada. Antes cierra las que el jugador dejó abiertas: las
+   * que no llegó a responder se borran; el resto queda terminada con lo que sumó.
+   */
+  createRound(round: NewRound): Promise<RoundRow>;
+  getRound(id: string): Promise<RoundRow | null>;
+  withRoundLock<T>(id: string, fn: (tx: RoundTx) => Promise<T>): Promise<T>;
+  /** Preguntas de las últimas `rounds` partidas del jugador (para no repetirlas). */
+  recentRoundQuestions(playerId: string, rounds: number): Promise<string[]>;
+  roundRecord(playerId: string): Promise<RoundRecord>;
 
   /** Suma 1 al contador de la ventana y devuelve el valor nuevo. */
   hitRateLimit(key: string, windowSec: number, now: Date): Promise<number>;

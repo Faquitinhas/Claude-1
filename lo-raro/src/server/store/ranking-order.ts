@@ -6,8 +6,9 @@ import type { RankingEntry, RankingKind, RankingResult } from './types';
  * (postgres.ts arma el mismo ORDER BY en SQL; un test compara los dos).
  *
  * - dia:                 puntaje ↓, terminó antes ↑, nombre ↑
- * - semana / historico:  suma ↓, mejor día ↓, nombre ↑
+ * - semana / historico:  suma ↓, mejor partida ↓, nombre ↑
  * - rachas:              racha vigente ↓, mejor racha ↓, días jugados ↓, nombre ↑
+ * - ilimitado:           mejor partida ↓, total ilimitado ↓, nombre ↑
  *
  * El puesto se comparte en los empates de `value` (1, 2, 2, 4…).
  */
@@ -17,6 +18,7 @@ export interface RankCandidate {
   usernameKey: string;
   value: number;
   days: number;
+  rounds: number;
   best: number;
   /** En «dia»: cuándo terminó la partida (ms). En el resto no se usa. */
   firstDone: number;
@@ -27,6 +29,7 @@ export const SQL_ORDER: Record<RankingKind, string> = {
   semana: 'value desc, best desc, username_key collate "C" asc',
   historico: 'value desc, best desc, username_key collate "C" asc',
   rachas: 'value desc, best desc, days desc, username_key collate "C" asc',
+  ilimitado: 'value desc, best desc, username_key collate "C" asc',
 };
 
 const byKey = (a: RankCandidate, b: RankCandidate) =>
@@ -55,7 +58,15 @@ export function finishRanking(
       rank = i + 1;
       prev = c.value;
     }
-    return { rank, accountId: c.accountId, username: c.username, value: c.value, days: c.days, best: c.best };
+    return {
+      rank,
+      accountId: c.accountId,
+      username: c.username,
+      value: c.value,
+      days: c.days,
+      rounds: c.rounds,
+      best: c.best,
+    };
   });
   return {
     rows: entries.slice(0, limit),

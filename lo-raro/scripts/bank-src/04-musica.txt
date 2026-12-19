@@ -79,6 +79,37 @@ Pez
 Don Cornelio y la Zona
 Los Encargados
 Suárez
+La Máquina de Hacer Pájaros
+Polifemo
+Arco Iris
+Los Caballeros de la Quema
+Peligrosos Gorriones
+Juana la Loca
+Horcas
+Tren Loco
+El Bordo
+Nonpalidece
+Indios
+Estelares
+Los Natas
+Ella es Tan Cargosa
+A.N.I.M.A.L. | Animal
+Los Jóvenes Pordioseros | Jóvenes Pordioseros
+Flema
+Expulsados
+El Otro Yo
+Bulldog
+Cadena Perpetua
+Los Visitantes
+Fricción
+Suéter
+Memphis la Blusera | Memphis
+La Mississippi
+Crucis
+Los Beatniks
+Viuda e Hijas de Roque Enroll
+Zas
+Pequeña Orquesta Reincidentes
 ~ El Cuarteto de Nos, La Vela Puerca, Buitres, Queen
 
 ? canciones-beatles | Nombrá una canción de The Beatles | total=90
@@ -165,6 +196,134 @@ Happiness Is a Warm Gun
 Hey Bulldog
 Free as a Bird
 Now and Then
+And Your Bird Can Sing
+I'm Only Sleeping
+For No One
+She Said She Said
+Doctor Robert
+Love You To
+I Want to Tell You
+Getting Better
+Fixing a Hole
+She's Leaving Home
+Being for the Benefit of Mr. Kite!
+Within You Without You
+When I'm Sixty-Four
+Lovely Rita
+Good Morning Good Morning
+The Fool on the Hill
+Flying
+Blue Jay Way
+Your Mother Should Know
+Baby, You're a Rich Man
+The Inner Light
+Glass Onion
+Wild Honey Pie
+The Continuing Story of Bungalow Bill | Bungalow Bill
+I'm So Tired
+Piggies
+Don't Pass Me By
+Why Don't We Do It in the Road?
+I Will
+Yer Blues
+Everybody's Got Something to Hide Except Me and My Monkey
+Sexy Sadie
+Long, Long, Long
+Revolution 1
+Honey Pie
+Savoy Truffle
+Cry Baby Cry
+Revolution 9
+Good Night
+Only a Northern Song
+All Together Now
+It's All Too Much
+Old Brown Shoe
+Two of Us
+Dig a Pony
+I've Got a Feeling
+One After 909
+For You Blue
+Dig It
+Maggie Mae
+I Me Mine
+I Want You (She's So Heavy) | I Want You
+You Never Give Me Your Money
+Sun King
+Mean Mr. Mustard
+Polythene Pam
+She Came In Through the Bathroom Window
+The End
+Her Majesty
+P.S. I Love You
+Thank You Girl
+Misery
+Anna (Go to Him) | Anna
+Chains
+Boys
+Ask Me Why
+Baby It's You
+Do You Want to Know a Secret
+A Taste of Honey
+There's a Place
+It Won't Be Long
+All I've Got to Do
+Don't Bother Me
+Little Child
+Please Mister Postman
+Roll Over Beethoven
+Hold Me Tight
+You Really Got a Hold on Me
+I Wanna Be Your Man
+Devil in Her Heart
+Not a Second Time
+Money (That's What I Want) | Money
+This Boy
+I'm Happy Just to Dance with You
+Tell Me Why
+Any Time at All
+I'll Cry Instead
+When I Get Home
+You Can't Do That
+I'll Be Back
+She's a Woman
+I'm a Loser
+Baby's in Black
+Rock and Roll Music
+Mr. Moonlight
+Kansas City
+Words of Love
+Honey Don't
+Every Little Thing
+I Don't Want to Spoil the Party
+What You're Doing
+Everybody's Trying to Be My Baby
+The Night Before
+I Need You
+Another Girl
+You're Going to Lose That Girl
+Act Naturally
+It's Only Love
+You Like Me Too Much
+Tell Me What You See
+I've Just Seen a Face
+Dizzy Miss Lizzy
+Yes It Is
+I'm Down
+You Won't See Me
+Think for Yourself
+The Word
+What Goes On
+I'm Looking Through You
+Wait
+If I Needed Someone
+Run for Your Life
+Bad Boy
+Slow Down
+Matchbox
+Long Tall Sally
+I Call Your Name
+Real Love
 ~ Imagine, Live and Let Die, My Sweet Lord, Give Peace a Chance, Woman, Jealous Guy
 
 ? canciones-queen | Nombrá una canción de Queen | total=90
@@ -190,7 +349,7 @@ Innuendo
 Too Much Love Will Kill You
 Friends Will Be Friends
 Princes of the Universe
-Flash
+Flash | Flash's Theme
 These Are the Days of Our Lives
 You're My Best Friend
 Seven Seas of Rhye
@@ -257,7 +416,55 @@ March of the Black Queen | The March of the Black Queen
 Doing All Right
 Great King Rat
 Father to Son
-Machines
+Machines | Machines (Or 'Back to Humans')
+The Invisible Man
+No-One but You
+Sweet Lady
+Seaside Rendezvous
+The Night Comes Down
+Funny How Love Is
+She Makes Me
+Tenement Funster
+Flick of the Wrist
+Misfire
+Dear Friends
+You Take My Breath Away
+Long Away
+The Millionaire Waltz
+Drowse
+White Man
+All Dead, All Dead
+Sleeping on the Sidewalk
+Get Down, Make Love
+Who Needs You
+My Melancholy Blues
+Fight from the Inside
+Dreamer's Ball
+Dead on Time
+In Only Seven Days
+Leaving Home Ain't Easy
+More of That Jazz
+Let Me Entertain You
+Need Your Loving Tonight
+Rock It (Prime Jive) | Rock It
+Sail Away Sweet Sister
+Coming Soon
+Dancer
+Action This Day
+Put Out the Fire
+Life Is Real
+Cool Cat
+Party
+Khashoggi's Ship
+My Baby Does Me
+Delilah
+The Hitman
+Don't Try So Hard
+Lost Opportunity
+Vultan's Theme
+Football Fight
+The Hero
+Ming's Theme
 ~ Barcelona, The Great Pretender, Living on My Own, Mr. Bad Guy
 
 ? canciones-soda | Nombrá una canción de Soda Stereo | total=88
@@ -266,7 +473,7 @@ Persiana Americana
 Nada Personal
 Prófugos
 Cuando Pase el Temblor
-En la Ciudad de la Furia | Ciudad de la Furia
+En la Ciudad de la Furia | Ciudad de la Furia, La ciudad de la furia
 Té para Tres
 Trátame Suavemente
 Sobredosis de TV
@@ -325,6 +532,11 @@ Langostas
 En el borde
 No existes
 Ecos
+Zona de promesas
+Juegos de seducción
+Por qué no puedo ser del jet-set
+Coleccionista
+Texturas
 ~ Crimen, Puente, Adiós, Lago en el Cielo, Bocanada, Fuerza Natural
 
 ? canciones-michael-jackson | Nombrá una canción de Michael Jackson (solo o con los Jackson 5) | total=90
@@ -346,7 +558,7 @@ Dirty Diana
 The Way You Make Me Feel
 Wanna Be Startin' Somethin'
 Human Nature
-P.Y.T. | PYT, Pretty Young Thing
+P.Y.T. | PYT, Pretty Young Thing, P.Y.T. (Pretty Young Thing)
 Off the Wall
 Jam
 Scream
@@ -447,6 +659,13 @@ Loving You
 Blue Gangsta
 (I Like) The Way You Love Me
 Much Too Soon
+One More Chance
+This Place Hotel
+Heartbreaker
+Lost Children
+Don't Walk Away
+Break of Dawn
+2000 Watts
 ~ Imagine, Like a Prayer, Purple Rain
 
 ? canciones-charly | Nombrá una canción de Charly García (solista, Sui Generis o Serú Girán) | total=88
@@ -465,7 +684,7 @@ Peperina
 Desarma y Sangra
 Eiti Leda
 Viernes 3 AM
-Canción de Alicia en el País
+Canción de Alicia en el País | Alicia en el país
 Mientras Miro las Nuevas Olas
 Pasajera en Trance
 Raros Peinados Nuevos
@@ -473,13 +692,13 @@ Promesas sobre el Bidet
 Me Siento Mejor
 Fanky
 Bancate ese Defecto
-Plateado sobre Plateado
+Plateado sobre Plateado | Plateado sobre plateado (Huellas en el mar)
 Instituciones
 Aprendizaje
 Confesiones de Invierno
 Bienvenidos al Tren
-Mr. Jones
-Natalio Ruiz | Natalio Ruiz, el Hombrecito del Sombrero Gris
+Mr. Jones | Mr. Jones o Pequeña semblanza de una familia tipo americana
+Natalio Ruiz | Natalio Ruiz, el Hombrecito del Sombrero Gris, Natalio Ruiz, el hombrecito del sombrero gris
 Música de Fondo para Cualquier Fiesta Animada
 Cuando Ya Me Empiece a Quedar Solo
 Quizás Porque
@@ -519,6 +738,22 @@ Fax U
 Rock and Roll Yo
 El Día que Apagaron la Luz
 Pubis Angelical
+Llorando en el espejo
+Bubulina
+Grasa de las capitales
+Perro andaluz
+San Francisco y el lobo
+Ella adivinó
+Cuchillos
+Canción de 2 x 3
+Tango en segunda
+Nos veremos otra vez
+Total interferencia
+El aguante
+Parte de la religión
+Siempre es difícil volver a casa
+El fantasma de Canterville
+Las increíbles aventuras del señor Tijeras
 ~ Mañana en el Abasto, Muchacha (Ojos de Papel), Muchacha Ojos de Papel, Seguir Viviendo sin Tu Amor
 
 ? canciones-abba | Nombrá una canción de ABBA | total=90
@@ -598,6 +833,26 @@ Keep an Eye on Dan
 I Can Be That Woman
 Ode to Freedom
 La reina del baile
+Tropical Loveland
+Intermezzo No. 1
+When I Kissed the Teacher
+I'm a Marionette
+Lovers (Live a Little Longer)
+As Good as New
+If It Wasn't for the Nights
+The King Has Lost His Crown
+I Let the Music Speak
+He Is Your Brother
+Love Isn't Easy (But It Sure Is Hard Enough)
+Another Town, Another Train
+Suzy-Hang-Around
+What About Livingstone
+Gonna Sing You My Lovesong
+Dance (While the Music Still Goes On)
+Conociéndome, conociéndote
+Dame! Dame! Dame!
+No hay a quien culpar
+Se me está escapando
 ~ Grease, YMCA, Stayin' Alive
 
 ? canciones-shakira | Nombrá una canción de Shakira | total=90
@@ -617,7 +872,7 @@ Loca
 She Wolf | Loba
 Chantaje
 La Bicicleta
-Bzrp Music Sessions Vol. 53 | Music Sessions 53, Session 53, Shakira Bzrp
+Bzrp Music Sessions Vol. 53 | Music Sessions 53, Session 53, Shakira Bzrp, BZRP 53
 TQG
 Te Felicito
 Acróstico
@@ -633,7 +888,7 @@ Can't Remember to Forget You
 Try Everything
 Gitana | Gypsy
 Addicted to You
-La La La | Dare
+La La La | Dare, La La La (Brazil 2014), Dare (La La La)
 Rabiosa
 Me Enamoré
 Perro Fiel
@@ -648,7 +903,7 @@ Octavo Día
 Día de Enero
 Did It Again | Lo Hecho Está Hecho
 Empire
-Dónde Estás Corazón
+Dónde Estás Corazón | Dónde estás, corazón
 Antes de las Seis
 El Jefe
 Última
@@ -691,6 +946,19 @@ Ciega
 Ready for the Good Times
 Comme moi
 Toneladas
+Pies descalzos, sueños blancos
+Te aviso, te anuncio (Tango) | Te aviso, te anuncio
+Nunca me acuerdo de olvidarte
+Día especial
+Obtener un sí
+Timor
+Costume Makes the Clothes
+The One
+Rules
+Poem to a Horse
+Eyes Like Yours
+Que vuelvas
+Quiero
 ~ Bailando, Despacito, Livin' la Vida Loca, Mi Gente
 
 ? instrumentos | Nombrá un instrumento musical | total=90
@@ -702,7 +970,7 @@ Bajo
 Flauta
 Saxofón | Saxo
 Trompeta
-Tambor | Tamboril
+Tambor | Tamboril, Tambor de candombe
 Bombo
 Arpa
 Acordeón
@@ -730,15 +998,15 @@ Quena
 Sikus | Zampoña, Siku
 Cajón | Cajón peruano
 Bongó | Bongós
-Congas | Conga
-Timbal | Timbales
+Congas | Conga, Tumbadoras
+Timbal | Timbales, Timpani
 Castañuelas
 Banjo
 Mandolina
 Sitar
 Viola
 Flauta dulce
-Flauta traversa
+Flauta traversa | Flauta travesera
 Melódica
 Sintetizador
 Guitarra eléctrica
@@ -767,7 +1035,7 @@ Flautín | Piccolo
 Corno inglés
 Clavecín | Clavicémbalo
 Armonio
-Steel drum | Tambor metálico
+Steel drum | Tambor metálico, Tambor de acero
 Pandero
 Silbato
 Ocarina
@@ -777,7 +1045,7 @@ Shamisen
 Balalaica
 Zanfona
 Tabla
-Djembé
+Djembé | Yembé
 Caja
 Matraca
 Piano de cola
@@ -785,10 +1053,10 @@ Celesta
 Tímpano | Timbales sinfónicos
 Berimbau
 Cuatro
-Glockenspiel
+Glockenspiel | Metalófono
 Clavicordio
 Salterio
-Fliscorno
+Fliscorno | Flugelhorn
 Bugle
 Eufonio | Bombardino
 Saxo tenor
@@ -797,7 +1065,7 @@ Saxo barítono
 Saxo soprano
 Clarinete bajo
 Contrafagot
-Guitarra criolla | Guitarra española
+Guitarra criolla | Guitarra española, Guitarra clásica
 Guitarra acústica
 Bajo eléctrico
 Contrabajo eléctrico
@@ -814,11 +1082,11 @@ Tambor piano
 Tambor chico
 Tambores de candombe | Candombe
 Tom
-Hi-hat
+Hi-hat | Charleston
 Bombo de batería
 Acordeón a piano
 Concertina
-Órgano Hammond
+Órgano Hammond | Hammond
 Piano vertical
 Pianola
 Caja de música
@@ -830,7 +1098,7 @@ Palo de lluvia
 Shakuhachi
 Taiko
 Bouzouki
-Dulcimer
+Dulcimer | Dulcémele
 Hang | Hang drum
 Arpa de boca | Birimbao
 Charrasca
@@ -840,6 +1108,61 @@ Erke
 Caja chayera
 Chajchas
 Teponaztli
+Darbuka
+Campanas tubulares
+Tam-tam
+Pipa
+Guzheng
+Gaita escocesa
+Mbira
+Balalaika
+Oud
+Kora
+Espineta
+Pandeiro
+Caxixi
+Bodhrán
+Nyckelharpa
+Handpan
+Shofar
+Cuerno
+Caracola
+Trutruka
+Kultrún
+Tarka
+Bombo murguero
+Arpa jarocha
+Quijada de burro
+Cucharas
+Sintetizador modular
+Caja de ritmos
+Sampler
+Tornamesa | Bandeja, Tocadiscos
+Melotrón | Mellotron
+Clavinet
+Piano eléctrico | Rhodes
+Órgano de tubos
+Acordeón de botones
+Cornamusa
+Dulzaina
+Txalaparta
+Alboka
+Chirimía
+Bajo sexto
+Viola da gamba
+Rabel
+Guitarra de doce cuerdas
+Guitarra resonadora | Dobro
+Lap steel | Guitarra steel
+Pedal steel
+Autoharp
+Hurdy-gurdy
+Sheng
+Duduk
+Zurna
+Ney
+Santur
+Kanun
 
 ? generos-musicales | Nombrá un género musical | total=90
 Rock
@@ -849,7 +1172,7 @@ Tango
 Reggaetón
 Jazz
 Candombe
-Folklore
+Folklore | Folclore
 Salsa
 Murga
 Blues
@@ -884,7 +1207,7 @@ Zamba
 Chacarera
 Ska
 Grunge
-Indie
+Indie | Indie rock
 K-pop
 Dubstep
 Trance
@@ -907,7 +1230,7 @@ Pagode
 Sertanejo
 Tango electrónico
 Chill out
-New age
+New age | Música new age
 Emo
 Hardcore
 Rock progresivo
@@ -931,7 +1254,7 @@ Canto popular
 Cumbia plancha
 Cumbia cheta
 Rock nacional
-Tropical
+Tropical | Música tropical
 EDM
 Bluegrass
 Rock alternativo
@@ -954,12 +1277,12 @@ Norteño
 Banda
 Champeta
 Bomba
-Son
+Son | Son cubano
 Trova
 Nueva trova
 Surf rock
 Big band
-Jazz fusión
+Jazz fusión | Fusión
 Smooth jazz
 J-pop
 City pop
@@ -985,7 +1308,7 @@ Música experimental
 Noise
 Free jazz
 Acid jazz
-Funk carioca
+Funk carioca | Baile funk
 Tropicália
 Música andina
 Tonada
@@ -1071,6 +1394,81 @@ Saya
 Morenada
 Chamarrita
 World music | Música del mundo
+Malambo
+Vidala
+Baguala
+Carnavalito
+Choro
+Frevo
+Mambo
+Chachachá
+Rumba
+Timba
+Dub
+Rocksteady
+Calipso
+Soca
+Kompa
+Porro
+Cumbia norteña
+Tejano
+Huapango
+Son jarocho
+Dixieland
+Ragtime
+Folk
+Americana
+Dance
+Garage
+Copla
+Mazurca
+Afrobeats
+Soukous
+Mbalax
+Gnawa
+Bachata urbana
+Cachengue
+Guaracha argentina
+Cumbia uruguaya | Plancha
+Cumbia colombiana
+Neofolklore
+Balada romántica
+Canción melódica
+Villancico
+Himno
+Jingle
+Semba
+Gqom
+Amapiano
+Cumbia rebajada
+Música criolla
+Vals peruano | Vals criollo
+Marinera
+Festejo
+Tondero
+Rasguido doble
+Polca paraguaya
+Guarania
+Gato
+Escondido
+Estilo
+Cifra
+Triunfo
+Pericón
+Música litoraleña | Litoraleña
+Canto con caja
+Copla del norte
+Caporales
+Diablada
+Tinku
+Música llanera
+Pasillo
+Sanjuanito
+Bambuco
+Currulao
+Merengue típico
+Gaita zuliana
+Mento
 ~ Guitarra, Piano
 
 ? cumbia | Nombrá un cantante o un grupo de cumbia | total=88
@@ -1083,7 +1481,7 @@ La Nueva Luna | Nueva Luna
 Los Charros
 Ráfaga
 Grupo Néctar | Néctar
-Pibes Chorros
+Pibes Chorros | Los Pibes Chorros
 Los Wachiturros | Wachiturros
 Agapornis
 Márama
@@ -1144,6 +1542,53 @@ Jambao
 Banda XXI
 Los Sultanes
 Pala Ancha
+La Base Musical
+Sergio Torres
+Los Leales
+Karicia
+Grupo Sombras
+Los Askis
+Rigo Tovar
+Los Shapis
+Chacalón
+Armonía 10
+Corazón Serrano
+Hermanos Yaipén
+Juaneco y su Combo
+Lucho Bermúdez
+Pacho Galán
+Andrés Landero
+Aniceto Molina
+Los Corraleros de Majagual
+Los Hispanos
+Los Graduados
+Fruko y sus Tesos
+Rodolfo Aicardi
+Gustavo Quintero
+Pastor López
+A.B. Quintanilla
+Los Kumbia All Starz
+La Sonora Santanera
+Rayito Colombiano
+Los Player's
+La Liga del Sueño
+Los Dutchos
+Grupo Toppaz
+Grupo Kaneda
+Meta Guacha
+Nene Malo
+Pablo Lescano
+Siete Lunas
+Agrupación Marilyn
+Los Lirios
+Grupo Play
+Alcides
+Cachumba
+Grupo Alegría
+La Delio Valdez
+Bomba Estéreo
+Sidestepper
+Systema Solar
 ~ Daddy Yankee, Bad Bunny, Shakira
 
 ? bailes | Nombrá un baile o una danza | total=88
@@ -1169,7 +1614,7 @@ Mambo
 Pasodoble
 Chacarera
 Zamba
-Pericón
+Pericón | Pericón nacional
 Milonga
 Swing
 Lindy hop
@@ -1180,7 +1625,7 @@ Jota
 Sevillanas
 Danza árabe | Danza del vientre
 Kizomba
-Twerk
+Twerk | Twerking
 Tap | Claqué
 Jazz | Danza jazz
 Danza contemporánea
@@ -1197,7 +1642,7 @@ Haka
 Vogue
 Pogo
 Tarantela
-Minué
+Minué | Minueto
 Polonesa
 Mazurca
 Gato
@@ -1207,7 +1652,7 @@ Carnavalito
 Cuarteto
 Frevo
 Capoeira
-Danza irlandesa
+Danza irlandesa | Riverdance
 Bolero
 Krump
 Shuffle
@@ -1235,7 +1680,7 @@ Son jarocho
 Gavota
 Bollywood
 Kathak
-Bharatanatyam
+Bharatanatyam | Danza india
 Boogie-woogie
 Madison
 Locking
@@ -1295,7 +1740,7 @@ Alegrías
 Tanguillo
 Rumba flamenca
 Bachata sensual
-Rueda de casino
+Rueda de casino | Casino
 Salsa en línea
 West coast swing
 Balboa
@@ -1323,11 +1768,58 @@ Festejo
 Landó
 Zamacueca
 Sanjuanero
-Danza azteca
+Danza azteca | Danza mexica
 Conchero
 Polka norteña
 Huapango
 Danza de los voladores | Voladores de Papantla
+Cumbia colombiana
+Son
+Hustle
+Disco
+Krumping
+Voguing
+Danza clásica
+Semba
+Kuduro
+Line dance | Baile en línea
+Square dance
+Clogging
+Giga | Jig
+Zarabanda
+Pavana
+Hopak
+Kazachok
+Czardas
+Tobas
+Kullawada
+Llamerada
+Cueca boliviana
+Vallenato
+Champeta
+Calipso
+Limbo
+Ketchup | Aserejé
+La bamba
+Cha cha slide
+Danza de la lluvia
+Tango canyengue | Canyengue
+Tango salón
+Cumbia villera
+Robot
+Slam
+Danza aérea
+Danza butoh | Butoh
+Muiñeira
+Aurresku
+Timba
+Cakewalk
+Ländler
+Vals inglés
+Rumba cubana
+Guaguancó
+Yambú
+Palito
 
 ? compositores-clasicos | Nombrá un compositor de música clásica | total=88
 Wolfgang Amadeus Mozart | Mozart
@@ -1346,7 +1838,7 @@ Joseph Haydn | Haydn
 Franz Schubert | Schubert
 Johannes Brahms | Brahms
 Franz Liszt | Liszt
-Gioachino Rossini | Rossini
+Gioachino Rossini | Rossini, Gioacchino Rossini
 Georges Bizet | Bizet
 Felix Mendelssohn | Mendelssohn
 Maurice Ravel | Ravel
@@ -1378,7 +1870,7 @@ Henry Purcell | Purcell
 Isaac Albéniz | Albéniz
 Manuel de Falla | Falla
 Enrique Granados | Granados
-Joaquín Rodrigo
+Joaquín Rodrigo | Rodrigo
 Heitor Villa-Lobos | Villa-Lobos
 Alberto Ginastera | Ginastera
 Astor Piazzolla | Piazzolla
@@ -1399,20 +1891,113 @@ Carl Maria von Weber | Weber
 Gustav Holst | Holst
 Aaron Copland | Copland
 Leonard Bernstein | Bernstein
-Samuel Barber
+Samuel Barber | Barber
 John Cage | Cage
 Arvo Pärt | Pärt
 Clara Schumann
 Fanny Mendelssohn
 Hildegard von Bingen | Hildegarda de Bingen
-Alexander Borodin | Borodin
+Alexander Borodin | Borodin, Aleksandr Borodín
 Léo Delibes | Delibes
 Pietro Mascagni | Mascagni
+Mijaíl Glinka | Glinka
+Jules Massenet | Massenet
+Charles Gounod | Gounod
+César Franck
+Ruggero Leoncavallo | Leoncavallo
+Ottorino Respighi | Respighi
+Alessandro Scarlatti
+Giovanni Battista Pergolesi | Pergolesi
+Luigi Boccherini | Boccherini
+Giovanni Pierluigi da Palestrina | Palestrina
+Ralph Vaughan Williams | Vaughan Williams
+Benjamin Britten | Britten
+Dietrich Buxtehude | Buxtehude
+Max Bruch
+Alban Berg
+Anton Webern | Webern
+Paul Hindemith | Hindemith
+Zoltán Kodály | Kodály
+Leoš Janáček | Janacek
+Bedřich Smetana | Smetana
+Carl Nielsen
+Pablo de Sarasate | Sarasate
+Carlos Chávez
+Silvestre Revueltas | Revueltas
+Manuel Ponce
+Steve Reich
+John Williams
+Ennio Morricone | Morricone
+Hans Zimmer
+Olivier Messiaen | Messiaen
+Pierre Boulez | Boulez
+Karlheinz Stockhausen | Stockhausen
+Francis Poulenc | Poulenc
+Darius Milhaud | Milhaud
+Arthur Honegger | Honegger
+Jean-Philippe Rameau | Rameau
+François Couperin | Couperin
+Jean-Baptiste Lully | Lully
+Marc-Antoine Charpentier | Charpentier
+Guillaume de Machaut
+Josquin des Prez
+Thomas Tallis
+William Byrd
+John Dowland
+Alexander Scriabin | Scriabin
+Anton Rubinstein
+Aleksandr Glazunov
+Mili Balákirev
+César Cui
+Aram Jachaturián | Khachaturian
+Alfred Schnittke
+Sofia Gubaidulina
+Krzysztof Penderecki | Penderecki
+Henryk Górecki | Gorecki
+Witold Lutosławski | Lutoslawski
+Karol Szymanowski
+Ernesto Lecuona | Lecuona
+Alberto Williams
+Carlos Guastavino | Guastavino
+Leo Brouwer | Brouwer
+Agustín Barrios | Mangoré
+Francisco Tárrega | Tárrega
+Fernando Sor
+Mauro Giuliani
+Ludovico Einaudi | Einaudi
+Yann Tiersen
+Max Richter
+Michael Nyman
+Engelbert Humperdinck
+Franz von Suppé
+Adolphe Adam
+Amilcare Ponchielli
+Umberto Giordano
+Francesco Cilea
+Arrigo Boito
+Ferruccio Busoni
+Luigi Nono
+Luciano Berio
+György Ligeti | Ligeti
+Iannis Xenakis | Xenakis
+Edgard Varèse | Varese
+Charles Ives
+Scott Joplin
+John Adams
+Morton Feldman
+Lili Boulanger
+Nadia Boulanger
+Cécile Chaminade
+Amy Beach
+Ethel Smyth
+Barbara Strozzi
+Francesca Caccini
+Alma Mahler
 
 ? rock-internacional | Nombrá una banda de rock que NO sea de Argentina ni de Uruguay | total=90
 The Beatles | Beatles
 Queen
-The Rolling Stones | Rolling Stones, Los Rolling
+The Rolling Stones | Rolling Stones, Los Rolling, Los Rolling Stones
 Led Zeppelin
 Pink Floyd
 AC/DC | ACDC
@@ -1500,6 +2085,260 @@ Jethro Tull
 The Velvet Underground
 Stone Temple Pilots
 Audioslave
+Anthrax
+Sepultura
+Sum 41
+Joy Division
+New Order
+Depeche Mode
+King Crimson
+Emerson, Lake & Palmer
+Boston
+Styx
+Foreigner
+REO Speedwagon
+The Kinks
+The Animals
+The Yardbirds
+Jimi Hendrix Experience
+The Byrds
+Lynyrd Skynyrd
+ZZ Top
+Thin Lizzy
+Status Quo
+Electric Light Orchestra | ELO
+Roxy Music
+T. Rex
+Kaiser Chiefs
+Keane
+Snow Patrol
+Travis
+Placebo
+Suede
+Pulp
+The Verve
+Stereophonics
+Manic Street Preachers
+Bloc Party
+Interpol
+Yeah Yeah Yeahs
+The Black Keys
+Arcade Fire
+OneRepublic
+Maroon 5
+Paramore
+My Chemical Romance
+Fall Out Boy
+Panic! at the Disco
+Nightwish
+Within Temptation
+Avenged Sevenfold
+Bullet for My Valentine
+Disturbed
+Papa Roach
+Three Days Grace
+Breaking Benjamin
+Nickelback
+Creed
+3 Doors Down
+Matchbox Twenty
+Goo Goo Dolls
+Third Eye Blind
+Smashing Pumpkins
+Rage Against the Machine
+Queens of the Stone Age
+Tool
+A Perfect Circle
+Deftones
+Incubus
+Jane's Addiction
+Faith No More
+Sonic Youth
+Pixies
+Talking Heads
+Television
+Blondie
+The Pretenders
+The Stooges
+MC5
+New York Dolls
+The Cranberries
+INXS
+Midnight Oil
+Men at Work
+Crowded House
+Silverchair
+Wolfmother
+Tame Impala
+Jet
+Airbourne
+Jaguares
+Molotov
+El Tri
+La Ley
+Aterciopelados
+Los Bunkers
+Mägo de Oz
+Platero y Tú
+Barón Rojo
+Los Suaves
+Marea
+Los Planetas
+Vetusta Morla
+Love of Lesbian
+Los Secretos
+Radio Futura
+Duncan Dhu
+Los Enemigos
+Loquillo y Los Trogloditas
+Siniestro Total
+La Polla Records
+Ska-P
+Leño
+Triana
+Sôber
+Dover
+Legião Urbana
+Titãs
+Os Paralamas do Sucesso | Paralamas
+Capital Inicial
+Skank
+Charlie Brown Jr.
+Raimundos
+Os Mutantes | Mutantes
+Barão Vermelho
+Ultraje a Rigor
+Engenheiros do Hawaii
+Angra
+Kreator
+Helloween
+Blind Guardian
+Accept
+Edguy
+Gamma Ray
+Stratovarius
+Sonata Arctica
+HammerFall
+Opeth
+Dream Theater
+Mastodon
+Gojira
+Ghost
+Children of Bodom
+In Flames
+Arch Enemy
+Dimmu Borgir
+Mayhem
+Bathory
+Venom
+Cannibal Corpse
+Death
+Morbid Angel
+Obituary
+Testament
+Exodus
+Overkill
+Dio
+Rainbow
+Uriah Heep
+Saxon
+Twisted Sister
+Poison
+Skid Row
+Ratt
+Cinderella
+Warrant
+Survivor
+Heart
+The Runaways
+Joan Jett & the Blackhearts
+The Bangles
+The Go-Go's
+L7
+Hole
+Garbage
+No Doubt
+Sublime
+311
+Bad Religion
+NOFX
+Rancid
+Social Distortion
+Misfits
+Dead Kennedys
+Black Flag
+Minor Threat
+Fugazi
+Bad Brains
+Dropkick Murphys
+Flogging Molly
+The Pogues
+Mumford & Sons
+The Lumineers
+Vampire Weekend
+MGMT
+Phoenix
+Two Door Cinema Club
+Foster the People
+Cage the Elephant
+Greta Van Fleet
+Royal Blood
+Nothing but Thieves
+Bring Me the Horizon
+Sleep Token
+Twenty One Pilots
+The 1975
+Wet Leg
+Fontaines D.C.
+IDLES
+Black Country, New Road
+Gorillaz
+Kasabian
+The Libertines
+Editors
+Elbow
+Doves
+Embrace
+Ash
+Feeder
+Bush
+Live
+Collective Soul
+Counting Crows
+Hootie & the Blowfish
+Toad the Wet Sprocket
+Gin Blossoms
+Spin Doctors
+Blind Melon
+Candlebox
+Hoobastank
+Staind
+Godsmack
+Sevendust
+Mudvayne
+Static-X
+Drowning Pool
+P.O.D.
+Trapt
+Seether
+Shinedown
+Halestorm
+Alter Bridge
+Chevelle
+Thirty Seconds to Mars
+The Used
+Thursday
+Taking Back Sunday
+Jimmy Eat World
+Dashboard Confessional
+Good Charlotte
+Simple Plan
+All Time Low
+New Found Glory
+Yellowcard
+Story of the Year
+Billy Talent
+Alexisonfire
 ~ Soda Stereo, Los Redondos, No Te Va Gustar, La Vela Puerca, El Cuarteto de Nos, Divididos, Los Piojos
 
 ? urbano | Nombrá un artista de reggaetón, trap o música urbana | total=90
@@ -1579,6 +2418,108 @@ Brray
 Cosculluela
 Kevvo
 Alemán
+Seven Kayne
+La Joaqui
+Dillom
+Milo J
+Natanael Cano
+Junior H
+Fuerza Regida
+Grupo Frontera
+Eslabón Armado
+Sky Rompiendo
+Alexis & Fido
+Calle 13
+Residente
+Vico C
+Tito El Bambino
+Bad Gyal
+Morad
+Saiko
+Omar Courtz
+Sebastián Yatra
+Camilo
+Kali Uchis
+Tokischa
+El Alfa
+Ludmilla
+MC Kevinho
+Drake
+Kanye West | Ye
+Eminem
+Jay-Z
+Kendrick Lamar
+Travis Scott
+Post Malone
+Lil Wayne
+Nicki Minaj
+Cardi B
+Megan Thee Stallion
+Doja Cat
+Future
+21 Savage
+Lil Baby
+Young Thug
+Gunna
+Playboi Carti
+Lil Uzi Vert
+XXXTentacion
+Juice WRLD
+Pop Smoke
+Tyler, the Creator
+A$AP Rocky
+J. Cole
+Snoop Dogg
+Dr. Dre
+50 Cent
+Tupac | 2Pac
+The Notorious B.I.G. | Biggie
+Ice Cube
+Missy Elliott
+Lauryn Hill
+Kid Cudi
+Childish Gambino
+Chance the Rapper
+Mac Miller
+Lil Nas X
+Jack Harlow
+Central Cee
+Stormzy
+Dave
+Skepta
+Ice Spice
+SZA
+The Weeknd
+Frank Ocean
+Chris Brown
+Usher
+Rihanna
+Beyoncé
+Akon
+Sean Paul
+Pitbull
+Shaggy
+Busta Rhymes
+Ludacris
+Nelly
+T.I.
+Callejero Fino
+Alan Gomez
+Rei
+Cris MJ
+Pailita
+Jere Klein
+Marcianeke
+Polimá Westcoast
+Standly
+Pablo Chill-E
+Young Cister
+Akapellah
+Micro TDH
+Danny Ocean
+Nacho
+Chyno Miranda
+Sfera Ebbasta
 ~ Shakira, Ricky Martin, Enrique Iglesias
 
 ? cantantes-mujeres | Nombrá una cantante mujer (de cualquier país y estilo) | total=90
@@ -1622,7 +2563,7 @@ Barbra Streisand
 Édith Piaf
 Shania Twain
 Avril Lavigne
-Pink
+Pink | P!nk
 Kylie Minogue
 Alicia Keys
 Nicki Minaj
@@ -1675,6 +2616,212 @@ Dolores O'Riordan
 Bebe
 Lola Índigo
 Aitana
+Demi Lovato
+Etta James
+Kelly Clarkson
+Lorde
+Ellie Goulding
+Rita Ora
+Jessie J
+Halsey
+Alanis Morissette
+Enya
+Gwen Stefani
+Fergie
+Kesha
+Camila Cabello
+La India
+Selena | Selena Quintanilla
+Yuri
+Lucero
+Ana Gabriel
+Ana Torroja
+Alaska
+Ely Guerra
+Lila Downs
+Chavela Vargas
+Lupita D'Alessio
+Daniela Romo
+Mina
+Mireille Mathieu
+Dalida
+Françoise Hardy
+Nana Mouskouri
+Zaz
+Tita Merello
+Libertad Lamarque
+Susana Rinaldi
+Sandra Mihanovich
+Marilina Ross
+Cazzu
+Natti Natasha
+Maria Bethânia
+Astrud Gilberto
+Daniela Mercury
+Xuxa
+Lágrima Ríos
+Estela Magnone
+Luana
+Karen Souza
+Gilda
+Ángela Leiva
+Karina | Karina la Princesita
+Lía Crucet
+Gladys la Bomba Tucumana | Gladys
+Julieta Rada
+Ángela Aguilar
+Jenni Rivera
+Ivy Queen
+Young Miko
+Bad Gyal
+Amaia
+Ana Mena
+Rozalén
+Vanesa Martín
+Malú
+India Martínez
+Pastora Soler
+Nathy Peluso
+La Joaqui
+Kali Uchis
+Tokischa
+Greeicy
+Paty Cantú
+Ha*Ash
+Sasha Sokol
+Danna Paola
+Anahí
+Dulce María
+Maite Perroni
+Ednita Nazario
+Olga Tañón
+Myriam Hernández
+Denise Rosenthal
+Cecilia
+Ana Belén
+Massiel
+Marisol
+Jeanette
+Luz Casal
+Christina Rosenvinge
+Mala Rodríguez
+Ludmilla
+Iza
+Yma Sumac
+Susana Baca
+Eva Ayllón
+Isabel Parra
+Totó la Momposina
+La Lupe
+Omara Portuondo
+Albita
+Kate Bush
+Stevie Nicks
+Patti Smith
+Debbie Harry
+Joan Jett
+Chrissie Hynde
+Annie Lennox
+Siouxsie Sioux
+Grace Jones
+Gloria Gaynor
+Janet Jackson
+Mary J. Blige
+Lauryn Hill
+Erykah Badu
+Toni Braxton
+Brandy
+Monica
+Aaliyah
+Missy Elliott
+Ciara
+Kelly Rowland
+Jennifer Hudson
+Joss Stone
+Duffy
+Florence Welch
+Lily Allen
+Marina
+Charli XCX
+Chappell Roan
+Tate McRae
+Ava Max
+Bebe Rexha
+Meghan Trainor
+Anne-Marie
+Zara Larsson
+Tove Lo
+Robyn
+Agnetha Fältskog
+Anni-Frid Lyngstad
+Joni Mitchell
+Joan Baez
+Carole King
+Linda Ronstadt
+Emmylou Harris
+Patsy Cline
+Loretta Lynn
+Reba McEntire
+Carrie Underwood
+Miranda Lambert
+Kacey Musgraves
+Jessie Ware
+Rosé
+Lisa
+Jennie
+IU
+BoA
+Hikaru Utada
+Faye Wong
+Teresa Teng
+Lata Mangeshkar
+Asha Bhosle
+Shreya Ghoshal
+Umm Kulthum
+Fairuz
+Cesária Évora
+Miriam Makeba
+Angélique Kidjo
+Tems
+Ayra Starr
+Yemi Alade
+Sade
+Tracy Chapman
+Natasha Bedingfield
+Dido
+Katie Melua
+Amy Lee
+Hayley Williams
+Tarja Turunen
+Doro Pesch
+Lzzy Hale
+Courtney Love
+Shirley Manson
+Bonnie Tyler
+Kim Wilde
+Sandra
+Samantha Fox
+Sabrina Salerno
+Laura Branigan
+Belinda Carlisle
+Olivia Newton-John
+Debbie Gibson
+Tiffany
+Paula Abdul
+Vanessa Paradis
+Mylène Farmer
+Indila
+Angèle
+Aya Nakamura
+Christine and the Queens
+Elisa
+Giorgia
+Emma Marrone
+Alessandra Amoroso
+Annalisa
+Ornella Vanoni
+Patty Pravo
+Milva
 ~ Freddie Mercury, Michael Jackson, Bad Bunny
 
 ? tangos | Nombrá un tango (la canción) | total=88
@@ -1706,7 +2853,7 @@ Desencuentro
 Silencio
 Che Bandoneón
 La Última Curda
-Gricel
+Gricel | Grisel
 Nada
 Café de los Angelitos
 Madreselva
@@ -1751,20 +2898,108 @@ Invierno Porteño
 Los Pájaros Perdidos
 Zum
 Fuga y Misterio
+Golondrinas
+Soledad
+Lejana tierra mía
+Chorra
+Cuartito azul
+Fumando espero
+Danzarín
+Pensalo bien
+Vida mía
+Torrente
+María
+Taconeando
+Bahía Blanca
+Comme il faut
+Inspiración
+Derecho viejo
+Don Agustín Bardi
+El Marne
+Responso
+Otoño porteño
+Primavera porteña
+Muerte del ángel
+Milonga del ángel
+Vuelvo al Sur
+Siempre se vuelve a Buenos Aires
+El entrerriano
+Nueve de julio
+Shusheta
+El once
+Felicia
+La casita de mis viejos
+Silbando
+Pa' que bailen los muchachos
+Corrientes y Esmeralda
+Afiches
+Garúa
+Romance de barrio
+Paciencia
+Al mundo le falta un tornillo
+Qué vachaché
+Victoria
+Cafetín de Buenos Aires
+Canción desesperada
+Martirio
+Tormenta
+Infamia
+Yuyo verde
+Los cosos de al lao
+Zorro gris
+Duelo criollo
+Malevaje
+Seguí mi consejo
+Viejo smoking
+Lunes
+A la gran muñeca
+La violeta
+Ventanita de arrabal
+Puente Alsina
+Nunca más
+Ninguna
+Pasional
+Remembranza
+En esta tarde gris
+Absurdo
+El adiós
+Tristezas de la calle Corrientes
+Del barrio de las latas
+Patético
+Charlemos
+Así se baila el tango
+Ojos negros
+El amanecer
+El pañuelito
+Rawson
+Mala junta
+Pico blanco
+Chique
+Bien pulenta
+El internado
+La trampera
+Recuerdos de bohemia
+El esquinazo
+La cachila
+Ronda de ases
+Re fa si
+Nocturna
+Mi refugio
+Corralera
 
 ? canciones-infantiles | Nombrá una canción infantil | total=88
 Arroz con Leche
 Los Pollitos Dicen | Los Pollitos
 Estrellita | Estrellita ¿Dónde Estás?, Brilla Brilla Estrellita
-La Vaca Lechera
+La Vaca Lechera | Tengo una vaca lechera
 El Patio de Mi Casa
 Cumpleaños Feliz | Feliz Cumpleaños
 Debajo de un Botón
 Manuelita | Manuelita la Tortuga
 El Barquito Chiquitito | Había una Vez un Barquito Chiquitito
-Un Elefante se Balanceaba | Los Elefantes
+Un Elefante se Balanceaba | Los Elefantes, Un elefante
 Pin Pon | Pin Pon es un Muñeco
-Witzi Witzi Araña | La Araña Pequeñita, Arañita
+Witzi Witzi Araña | La Araña Pequeñita, Arañita, Incy Wincy araña
 Sana Sana | Sana Sana Colita de Rana
 Aserrín, Aserrán | Aserrín Aserrán
 Tengo una Muñeca Vestida de Azul | Tengo una Muñeca
@@ -1782,10 +3017,10 @@ Canción para Tomar el Té
 Hola Don Pepito
 Cinco Lobitos
 La Gallina Turuleca
-Baby Shark
+Baby Shark | Tiburón bebé
 Cabeza, Hombros, Rodillas y Pies | Cabeza Hombros Rodillas y Pies
 Soy una Taza
-Chu Chu Ua
+Chu Chu Ua | Chuchuwa
 El Sapo Pepe
 Mi Barba Tiene Tres Pelos
 Señora Vaca
@@ -1806,7 +3041,7 @@ Marcha de Osías
 La Mar Estaba Serena
 Los Cochinitos
 Un Barquito de Cáscara de Nuez
-El Payaso Plim Plim
+El Payaso Plim Plim | Plim Plim
 Había una vez un barco chiquitito | El barco chiquitito
 Las ruedas del autobús | Las ruedas del colectivo
 Canción del jacarandá | El jacarandá
@@ -1832,4 +3067,43 @@ La pájara pinta
 Doña Ana no está aquí | Doña Ana
 Tengo una hormiguita en la patita
 Vamos a la cama
+En un bosque de la China
+A la víbora de la mar
+Cinco ratoncitos
+Sal de ahí chivita chivita | La chivita
+Pase misí, pase misá | Pase misí
+El Twist del Mono Liso
+Bate bate chocolate
+Tortita de manteca
+Los cinco lobitos
+La patita Lulú | Patita Lulú
+Mi burrito sabanero | El burrito sabanero
+Los peces en el río
+Campana sobre campana
+Noche de paz
+Navidad, Navidad
+Feliz Navidad
+El tamborilero
+Jingle Bells
+Cinco monitos
+Sapito Glo Glo Glo
+Los días de la semana
+Canción del abecedario | El abecedario
+Las vocales
+A guardar
+El tallarín
+Caracol col col | Caracol, caracol
+Canción para bañar la luna
+El sapo no se lava el pie | El sapo
+Caballito blanco
+Señora Santa Ana
+Mi pollito amarillo
+Un ratón vaquero
+Te quiero yo | Te quiero yo y tú a mí
+Duerme negrito
+La muñeca fea
+La lechuza
+Dormite niñito
+Mariposita
+Ronda de los conejos
 ~ Despacito, La Cumparsita

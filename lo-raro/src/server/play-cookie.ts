@@ -4,7 +4,7 @@ import type { NextRequest, NextResponse } from 'next/server';
 import { todayKey, type DayKey } from '@/lib/time';
 import { appSecret } from './secret';
 import type { MemoryStore } from './store/memory';
-import type { AnswerRow, PlaySnapshot } from './store/types';
+import type { AnswerRow, PlaySnapshot, RoundSnapshot } from './store/types';
 
 /**
  * Modo «sin base»: en producción sin Postgres, la partida de cada jugador viaja
@@ -21,7 +21,10 @@ import type { AnswerRow, PlaySnapshot } from './store/types';
  * rareza usa la estimación de arranque más lo que vio cada instancia.
  */
 export const PLAY_COOKIE = 'lr_play';
+/** Partida ilimitada en curso (también cifrada; solo en el modo sin base). */
+export const ROUND_COOKIE = 'lr_round';
 const AAD = Buffer.from('lr_play:v1');
+const ROUND_AAD = Buffer.from('lr_round:v1');
 const MAX_TOKEN = 6000;
 
 type PackedAnswer = [
@@ -110,32 +113,103 @@ function unpack(p: Packed): PlaySnapshot {
   };
 }
 
-/** Cifra la partida para la cookie. */
-export function sealPlay(snap: PlaySnapshot): string {
+function seal(value: unknown, aad: Buffer): string {
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', key(), iv);
-  cipher.setAAD(AAD);
-  const body = Buffer.concat([cipher.update(JSON.stringify(pack(snap)), 'utf8'), cipher.final()]);
+  cipher.setAAD(aad);
+  const body = Buffer.concat([cipher.update(JSON.stringify(value), 'utf8'), cipher.final()]);
   return Buffer.concat([iv, cipher.getAuthTag(), body]).toString('base64url');
 }
 
-/** Descifra la cookie. Si está tocada, es de otro jugador o no se entiende → null. */
-export function openPlay(token: string | null | undefined, playerId: string): PlaySnapshot | null {
+/** Descifra; si está tocado o no se entiende → null. */
+function unseal(token: string | null | undefined, aad: Buffer): unknown {
   if (!token || token.length > MAX_TOKEN) return null;
   try {
     const buf = Buffer.from(token, 'base64url');
     if (buf.length < 29) return null;
     const decipher = createDecipheriv('aes-256-gcm', key(), buf.subarray(0, 12));
-    decipher.setAAD(AAD);
+    decipher.setAAD(aad);
     decipher.setAuthTag(buf.subarray(12, 28));
-    const json = Buffer.concat([decipher.update(buf.subarray(28)), decipher.final()]).toString('utf8');
-    const packed = JSON.parse(json) as Packed;
-    if (packed?.v !== 1 || packed.p !== playerId || !Array.isArray(packed.a)) return null;
+    return JSON.parse(Buffer.concat([decipher.update(buf.subarray(28)), decipher.final()]).toString('utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/** Cifra la partida para la cookie. */
+export function sealPlay(snap: PlaySnapshot): string {
+  return seal(pack(snap), AAD);
+}
+
+/** Descifra la cookie. Si está tocada, es de otro jugador o no se entiende → null. */
+export function openPlay(token: string | null | undefined, playerId: string): PlaySnapshot | null {
+  const packed = unseal(token, AAD) as Packed | null;
+  if (packed?.v !== 1 || packed.p !== playerId || !Array.isArray(packed.a)) return null;
+  try {
     return unpack(packed);
   } catch {
     return null;
   }
 }
+
+interface PackedRound {
+  v: 1;
+  id: string;
+  p: string;
+  d: DayKey;
+  q: string[];
+  i: number;
+  s: number | null;
+  sc: number;
+  l: number[];
+  st: number;
+  f: number | null;
+  r: number;
+}
+
+export function sealRound(snap: RoundSnapshot): string {
+  const packed: PackedRound = {
+    v: 1,
+    id: snap.id,
+    p: snap.playerId,
+    d: snap.day,
+    q: snap.questions,
+    i: snap.currentIndex,
+    s: ms(snap.servedAt),
+    sc: snap.score,
+    l: snap.levels,
+    st: snap.startedAt.getTime(),
+    f: ms(snap.finishedAt),
+    r: snap.rev,
+  };
+  return seal(packed, ROUND_AAD);
+}
+
+export function openRoundCookie(token: string | null | undefined, playerId: string): RoundSnapshot | null {
+  const p = unseal(token, ROUND_AAD) as PackedRound | null;
+  if (p?.v !== 1 || p.p !== playerId || !Array.isArray(p.q) || !Array.isArray(p.l)) return null;
+  return {
+    id: String(p.id),
+    playerId: p.p,
+    day: p.d,
+    questions: p.q.map(String),
+    currentIndex: Number(p.i),
+    servedAt: date(p.s),
+    score: Number(p.sc),
+    levels: p.l.map(Number),
+    startedAt: new Date(p.st),
+    finishedAt: date(p.f),
+    rev: Number(p.r),
+  };
+}
+
+const cookieOptions = (maxAge: number) => ({
+  httpOnly: true,
+  sameSite: 'lax' as const,
+  secure: process.env.NODE_ENV === 'production',
+  path: '/',
+  maxAge,
+});
 
 /**
  * Sincroniza la partida entre la cookie y la memoria de esta instancia durante
@@ -162,12 +236,28 @@ export class PlayCookieSync {
       (prev ? this.store.exportPlay(this.playerId, prev.day) : null);
     if (!snap) return;
     if (prev && prev.day === snap.day && prev.rev === snap.rev) return;
-    res.cookies.set(PLAY_COOKIE, sealPlay(snap), {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      path: '/',
-      maxAge: 60 * 60 * 24 * 3,
-    });
+    res.cookies.set(PLAY_COOKIE, sealPlay(snap), cookieOptions(60 * 60 * 24 * 3));
+  }
+}
+
+/** Lo mismo para la última partida ilimitada del jugador (modo sin base). */
+export class RoundCookieSync {
+  private fromCookie: RoundSnapshot | null = null;
+
+  constructor(
+    private readonly store: MemoryStore,
+    private readonly playerId: string,
+  ) {}
+
+  restore(req: NextRequest): void {
+    this.fromCookie = openRoundCookie(req.cookies.get(ROUND_COOKIE)?.value, this.playerId);
+    if (this.fromCookie) this.store.importRound(this.fromCookie);
+  }
+
+  save(res: NextResponse): void {
+    const snap = this.store.exportRound(this.playerId);
+    const prev = this.fromCookie;
+    if (!snap || (prev && prev.id === snap.id && prev.rev === snap.rev)) return;
+    res.cookies.set(ROUND_COOKIE, sealRound(snap), cookieOptions(60 * 60 * 6));
   }
 }

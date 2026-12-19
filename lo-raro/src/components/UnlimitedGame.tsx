@@ -6,16 +6,18 @@ import { RULES, UNLIMITED } from '@/config';
 import type {
   AccessPayload,
   CheckoutPayload,
-  PracticeAnswerPayload,
-  UnlimitedRoundPayload,
+  UnlimitedAnswerPayload,
+  UnlimitedNextPayload,
+  UnlimitedRecord,
 } from '@/lib/api-types';
 import { api, ApiError } from '@/lib/client/api';
 import { sfx } from '@/lib/client/sound';
 import { formatInt } from '@/lib/format';
+import { pointsToMeters } from '@/lib/levels';
 import { CountUp } from './bits';
 import { MineScene } from './MineScene';
 import { ResultsView } from './ResultsView';
-import { RoundStage, useRound, type SendAttempt } from './round';
+import { RoundStage, useRound, type SendAttempt, type Served, type ServeQuestion } from './round';
 import { SiteHeader } from './SiteHeader';
 
 /* ───────────────────────── estadísticas locales ───────────────────────── */
@@ -44,6 +46,12 @@ function readStats(): LocalStats {
   } catch {
     return EMPTY_STATS;
   }
+}
+
+/** Lo que guarda el servidor le gana a lo de este navegador (si jugaste en otro, por ejemplo). */
+function withRecord(s: LocalStats, record: UnlimitedRecord | undefined): LocalStats {
+  if (!record) return s;
+  return { ...s, rounds: Math.max(s.rounds, record.rounds), best: Math.max(s.best, pointsToMeters(record.best)) };
 }
 
 function writeStats(s: LocalStats): void {
@@ -96,14 +104,19 @@ export function UnlimitedGame() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const [busy, setBusy] = useState<Busy>(null);
   const [stats, setStats] = useState<LocalStats>(EMPTY_STATS);
-  const [questions, setQuestions] = useState<UnlimitedRoundPayload['questions']>([]);
   const [finished, setFinished] = useState<{ round: number; best: number } | null>(null);
-  const roundToken = useRef<string | null>(null);
+  const roundId = useRef<string | null>(null);
+  /** Preguntas que salieron en esta partida (para no repetirlas en las próximas). */
+  const seen = useRef<string[]>([]);
+  /** Lo que dice el servidor al terminar la partida. */
+  const record = useRef<UnlimitedRecord | undefined>(undefined);
   const booted = useRef(false);
 
   const loadAccess = useCallback(async () => {
     try {
-      setAccess(await api<AccessPayload>('/api/pro'));
+      const a = await api<AccessPayload>('/api/pro');
+      setAccess(a);
+      setStats((s) => withRecord(s, a.record));
     } catch (err) {
       setNotice({ tone: 'error', text: (err as Error).message });
     }
@@ -139,28 +152,47 @@ export function UnlimitedGame() {
     })();
   }, [loadAccess]);
 
-  const send = useCallback<SendAttempt>(
-    (index, text, opts) =>
-      api<PracticeAnswerPayload>('/api/ilimitado/answer', {
-        method: 'POST',
-        body: { round: roundToken.current, index, answer: text, ...opts },
-      }),
-    [],
+  /** Lo que mandó el servidor, en el formato de la ronda. */
+  const toServed = useCallback((r: UnlimitedNextPayload): Served => {
+    roundId.current = r.round;
+    if (r.type === 'question') {
+      if (!seen.current.includes(r.question.id)) seen.current.push(r.question.id);
+      const { index, prompt, category, remainingMs } = r.question;
+      return { type: 'question', index, prompt, category, remainingMs };
+    }
+    return r.type === 'expired' ? { type: 'expired', result: r.result } : { type: 'finished' };
+  }, []);
+
+  const serve = useCallback<ServeQuestion>(
+    async () =>
+      toServed(
+        await api<UnlimitedNextPayload>('/api/ilimitado/next', { method: 'POST', body: { round: roundId.current } }),
+      ),
+    [toServed],
   );
+  const send = useCallback<SendAttempt>(async (index, text, opts) => {
+    const r = await api<UnlimitedAnswerPayload>('/api/ilimitado/answer', {
+      method: 'POST',
+      body: { round: roundId.current, index, answer: text, ...opts },
+    });
+    if (r.type === 'result' && r.record) record.current = r.record;
+    return r;
+  }, []);
   const onError = useCallback((err: Error) => {
     setNotice({ tone: 'error', text: err.message });
     setPhase('hub');
   }, []);
-  const round = useRound(send, onError);
+  const round = useRound(send, onError, serve);
 
   async function newRound() {
     setBusy('round');
     try {
-      const r = await api<UnlimitedRoundPayload>('/api/ilimitado', { method: 'POST', body: { recent: stats.recent } });
-      roundToken.current = r.round;
-      setQuestions(r.questions);
+      const r = await api<UnlimitedNextPayload>('/api/ilimitado', { method: 'POST', body: { recent: stats.recent } });
+      seen.current = [];
+      record.current = undefined;
+      const first = toServed(r);
       setNotice(null);
-      round.start();
+      round.start(first);
       setPhase('playing');
       window.scrollTo({ top: 0 });
     } catch (err) {
@@ -174,13 +206,15 @@ export function UnlimitedGame() {
 
   function finishRound() {
     const depth = round.depth;
-    const next: LocalStats = {
-      rounds: stats.rounds + 1,
-      best: Math.max(stats.best, depth),
-      recent: [...stats.recent.filter((id) => !questions.some((q) => q.id === id)), ...questions.map((q) => q.id)].slice(
-        -MAX_RECENT,
-      ),
-    };
+    const ids = seen.current;
+    const next: LocalStats = withRecord(
+      {
+        rounds: stats.rounds + 1,
+        best: Math.max(stats.best, depth),
+        recent: [...stats.recent.filter((id) => !ids.includes(id)), ...ids].slice(-MAX_RECENT),
+      },
+      record.current,
+    );
     writeStats(next);
     setStats(next);
     setFinished({ round: next.rounds, best: next.best });
@@ -303,8 +337,8 @@ export function UnlimitedGame() {
         {phase === 'playing' && (
           <RoundStage
             round={round}
-            questions={questions}
-            note="Modo ilimitado: no cuenta para la racha ni para el juego del día."
+            total={UNLIMITED.questionsPerRound}
+            note="Modo ilimitado: suma metros a tus rankings de la semana y el histórico (no a la racha)."
             estimateNote="(según lo que suele responder la gente)"
             onFinish={finishRound}
           />
@@ -342,7 +376,7 @@ function Perks() {
       <li>⛏️ Todas las partidas que quieras, cuando quieras.</li>
       <li>🗺️ {RULES.questionsPerDay} preguntas al azar de todo el archivo (nunca las del día).</li>
       <li>⏱️ Las mismas reglas: {RULES.secondsPerQuestion} segundos, cada error quema {RULES.missPenaltySec} y los mismos niveles.</li>
-      <li>🏆 Tu récord personal de profundidad.</li>
+      <li>🏆 Cada partida suma metros en los rankings de la semana y el histórico, y la mejor compite en el ranking del modo ilimitado.</li>
     </ul>
   );
 }
@@ -552,7 +586,11 @@ function PlayHub({
       )}
 
       <p className="mt-5 text-xs text-ash">
-        La excavación del día sigue siendo una sola y es la que cuenta para la racha.{' '}
+        Con cuenta, cada partida suma metros en los rankings de la semana y el histórico, y la mejor entra al{' '}
+        <Link href="/ranking?tipo=ilimitado" className="underline underline-offset-2 hover:text-bone">
+          ranking del modo ilimitado
+        </Link>
+        . La excavación del día sigue siendo una sola y es la que cuenta para la racha.{' '}
         <Link href="/" className="underline underline-offset-2 hover:text-bone">
           Ir a la de hoy
         </Link>

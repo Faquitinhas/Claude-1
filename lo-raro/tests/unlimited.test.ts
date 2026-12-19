@@ -1,6 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RULES, UNLIMITED } from '@/config';
 import { BANK } from '@/data/bank';
+import type { UnlimitedNextPayload } from '@/lib/api-types';
+import { blendedShare, levelForShare } from '@/lib/levels';
 import { _resetPayPalForTests, captureOrder, cleanCode, createOrder, getPaidCapture, PendingPayment } from '@/server/paypal';
 import {
   accessPayload,
@@ -13,7 +16,9 @@ import {
   verifyPass,
 } from '@/server/pro';
 import { MemoryStore } from '@/server/store/memory';
-import { openRound, pickRound, signRound, startRound, unlimitedAnswer } from '@/server/unlimited';
+import { applySchema, createSql, PostgresStore } from '@/server/store/postgres';
+import type { Store } from '@/server/store/types';
+import { nextRoundQuestion, pickRound, startRound, unlimitedAnswer } from '@/server/unlimited';
 
 const T0 = new Date('2026-12-18T15:00:00Z');
 const HOUR = 60 * 60 * 1000;
@@ -112,53 +117,174 @@ describe('partidas ilimitadas', () => {
     expect(pickRound({ exclude: today, recent: everything })).toHaveLength(UNLIMITED.questionsPerRound);
   });
 
-  it('el token de partida no se puede tocar y vence', () => {
-    const ids = BANK[3].questions.map((q) => q.id);
-    const token = signRound(ids, T0.getTime());
-    expect(openRound(token, T0.getTime()).map((q) => q.id)).toEqual(ids);
-    const [v, , sig] = token.split('.');
-    const other = Buffer.from(JSON.stringify({ q: BANK[0].questions.map((q) => q.id), t: T0.getTime(), n: 'x' })).toString(
-      'base64url',
-    );
-    expect(() => openRound(`${v}.${other}.${sig}`, T0.getTime())).toThrow(/no es válida/);
-    expect(() => openRound(token, T0.getTime() + UNLIMITED.roundTtlMinutes * 60_000 + 1)).toThrow(/vieja/);
-    expect(() => openRound(42, T0.getTime())).toThrow();
+});
+
+/* ───────────── partidas guardadas, contra los dos almacenamientos ───────────── */
+
+/** Ids estables con forma de UUID. */
+function uid(name: string): string {
+  const h = createHash('sha1').update(name).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+const PG_URL = process.env.TEST_DATABASE_URL;
+const schema = `lr_unl_${process.pid}`;
+const pgAdmin = PG_URL ? createSql(PG_URL) : null;
+const pgSql = PG_URL ? createSql(`${PG_URL}${PG_URL.includes('?') ? '&' : '?'}search_path=${schema}`) : null;
+
+beforeAll(async () => {
+  if (!pgAdmin || !pgSql) return;
+  await pgAdmin.unsafe(`drop schema if exists ${schema} cascade; create schema ${schema}`);
+  await applySchema(pgSql);
+});
+afterAll(async () => {
+  await pgAdmin?.unsafe(`drop schema if exists ${schema} cascade`);
+  await pgSql?.end();
+  await pgAdmin?.end();
+});
+
+const backends: [string, () => Promise<Store>][] = [['memoria', async () => new MemoryStore()]];
+if (pgSql) {
+  backends.push([
+    'postgres',
+    async () => {
+      await pgSql.unsafe('truncate unlimited_rounds, plays, custom_days restart identity cascade');
+      return new PostgresStore(pgSql);
+    },
+  ]);
+}
+
+const LIMIT = RULES.secondsPerQuestion * 1000;
+const PENALTY = RULES.missPenaltySec * 1000;
+const at = (ms: number) => new Date(T0.getTime() + ms);
+const ALL_QUESTIONS = BANK.flatMap((s) => s.questions);
+const byId = (id: string) => ALL_QUESTIONS.find((q) => q.id === id)!;
+
+/** Nivel de una respuesta sin jugadores con quienes comparar (solo la estimación). */
+const estimatedLevel = (pop: number) => levelForShare(blendedShare({ count: 0, players: 0, popPct: pop }));
+
+function asQuestion(r: UnlimitedNextPayload) {
+  if (r.type !== 'question') throw new Error(`esperaba una pregunta y vino ${r.type}`);
+  return r;
+}
+
+describe.each(backends)('partidas ilimitadas guardadas: %s', (_name, makeStore) => {
+  let store: Store;
+  const me = uid('jugador-ilimitado');
+  const other = uid('otro-jugador');
+  beforeEach(async () => {
+    store = await makeStore();
   });
 
-  it('startRound no manda respuestas y respeta el día', async () => {
-    const store = new MemoryStore();
-    const r = await startRound(store, ['basura', 42], T0);
+  it('empieza sirviendo la primera pregunta, sin respuestas y nunca las de hoy', async () => {
+    const r = asQuestion(await startRound(store, me, ['basura', 42], T0));
     expect(JSON.stringify(r)).not.toMatch(/"answers"|"aliases"|"pop"/);
-    expect(r.questions).toHaveLength(UNLIMITED.questionsPerRound);
+    expect(r.question).toMatchObject({ index: 0, total: UNLIMITED.questionsPerRound, remainingMs: LIMIT });
+    const saved = (await store.getRound(r.round))!;
+    expect(saved).toMatchObject({ playerId: me, day: '2026-12-18', currentIndex: 0, score: 0, levels: [] });
+    expect(saved.servedAt?.getTime()).toBe(T0.getTime());
+    expect(saved.questions[0]).toBe(r.question.id);
     // T0 es el día 1: le toca el set 1.
     const todayIds = new Set(BANK[0].questions.map((q) => q.id));
-    expect(r.questions.some((q) => todayIds.has(q.id))).toBe(false);
+    expect(saved.questions.some((id) => todayIds.has(id))).toBe(false);
+    expect(new Set(saved.questions.map((id) => byId(id).category)).size).toBe(saved.questions.length);
   });
 
-  it('corrige con reintentos y rareza estimada', async () => {
-    const qs = BANK[4].questions;
-    const token = signRound(
-      qs.map((q) => q.id),
-      T0.getTime(),
-    );
-    const q = qs[0];
-    const miss = await unlimitedAnswer(token, 0, 'zzqqxx', {}, T0);
-    // No está en la lista: avisa y le dice al cliente cuánta mecha quemar.
-    expect(miss).toEqual({ type: 'retry', raw: 'zzqqxx', suggestion: null, penaltyMs: RULES.missPenaltySec * 1000 });
+  it('el reloj es del servidor: los errores queman mecha y los aciertos suman', async () => {
+    const r = asQuestion(await startRound(store, me, [], T0));
+    const q = byId(r.question.id);
 
-    const best = [...q.answers].sort((a, b) => b.pop - a.pop)[0];
+    const miss = await unlimitedAnswer(store, me, r.round, 0, 'zzqqxx', {}, at(1000));
+    expect(miss).toEqual({ type: 'retry', raw: 'zzqqxx', suggestion: null, penaltyMs: PENALTY, score: 0 });
+    // Si recarga, la mecha que le queda ya descuenta el error.
+    const again = asQuestion(await nextRoundQuestion(store, me, r.round, at(2000)));
+    expect(again.question.remainingMs).toBe(LIMIT - 2000 - PENALTY);
+
     const rare = [...q.answers].sort((a, b) => a.pop - b.pop)[0];
-    const r = await unlimitedAnswer(token, 0, rare.text, {}, T0);
-    if (r.type !== 'result') throw new Error('debería cerrar');
-    expect(r.result.valid).toBe(true);
-    expect(r.result.estimated).toBe(true);
-    expect(r.result.share).toBeCloseTo(rare.pop / 100, 5);
-    expect(r.result.shareNow).toBeNull();
-    expect(r.result.mostGiven?.text).toBe(best.text);
+    const res = await unlimitedAnswer(store, me, r.round, 0, rare.text, {}, at(3000));
+    if (res.type !== 'result') throw new Error('debería cerrar');
+    const level = estimatedLevel(rare.pop);
+    expect(res.result).toMatchObject({ valid: true, level: level.id, points: level.points, estimated: true, shareNow: null });
+    expect(res.result.share).toBeCloseTo(rare.pop / 100, 5);
+    expect(res).toMatchObject({ score: level.points, finished: false });
+    expect(res.record).toBeUndefined();
+    const saved = (await store.getRound(r.round))!;
+    expect(saved).toMatchObject({ currentIndex: 1, score: level.points, levels: [level.id], servedAt: null });
 
-    const passed = await unlimitedAnswer(token, 1, '', { pass: true }, T0);
-    expect(passed.type === 'result' && passed.result.points).toBe(0);
-    await expect(unlimitedAnswer(token, 9, 'x', {}, T0)).rejects.toThrow(/inválida/);
+    // No se puede volver a responder ni saltear el reloj.
+    await expect(unlimitedAnswer(store, me, r.round, 0, rare.text, {}, at(3500))).rejects.toThrow(/ya pasó/);
+    await expect(unlimitedAnswer(store, me, r.round, 1, 'x', {}, at(3500))).rejects.toThrow(/Primero pedí/);
+    await expect(unlimitedAnswer(store, me, r.round, 9, 'x', {}, at(3500))).rejects.toThrow(/inválida/);
+  });
+
+  it('la pregunta que no se responde a tiempo vale 0, y la respuesta tardía no se corrige', async () => {
+    const r = asQuestion(await startRound(store, me, [], T0));
+    const late = LIMIT + RULES.graceMs + 1;
+    const expired = await nextRoundQuestion(store, me, r.round, at(late));
+    expect(expired).toMatchObject({ type: 'expired', finished: false, result: { index: 0, points: 0, timedOut: true } });
+
+    const q1 = asQuestion(await nextRoundQuestion(store, me, r.round, at(late + 10)));
+    expect(q1.question).toMatchObject({ index: 1, remainingMs: LIMIT });
+    const best = [...byId(q1.question.id).answers].sort((a, b) => a.pop - b.pop)[0];
+    const res = await unlimitedAnswer(store, me, r.round, 1, best.text, {}, at(late + 10 + late));
+    expect(res).toMatchObject({ type: 'result', result: { points: 0, timedOut: true }, score: 0 });
+  });
+
+  it('solo la juega su dueño', async () => {
+    const r = asQuestion(await startRound(store, me, [], T0));
+    await expect(unlimitedAnswer(store, other, r.round, 0, 'x', {}, T0)).rejects.toThrow(/no existe/);
+    await expect(nextRoundQuestion(store, other, r.round, T0)).rejects.toThrow(/no existe/);
+    await expect(nextRoundQuestion(store, me, 'no-es-un-id', T0)).rejects.toThrow(/no existe/);
+    await expect(nextRoundQuestion(store, me, uid('inexistente'), T0)).rejects.toThrow(/no existe/);
+  });
+
+  it('al terminar devuelve el récord; empezar otra cierra la que quedó abierta', async () => {
+    let r = asQuestion(await startRound(store, me, [], T0));
+    const top = [...byId(r.question.id).answers].sort((a, b) => b.pop - a.pop)[0];
+    let t = 1000;
+    let last = await unlimitedAnswer(store, me, r.round, 0, top.text, {}, at(t));
+    for (let i = 1; i < UNLIMITED.questionsPerRound; i++) {
+      asQuestion(await nextRoundQuestion(store, me, r.round, at((t += 100))));
+      last = await unlimitedAnswer(store, me, r.round, i, '', { pass: true }, at((t += 100)));
+    }
+    if (last.type !== 'result') throw new Error('debería cerrar');
+    const pts = estimatedLevel(top.pop).points;
+    expect(last).toMatchObject({ finished: true, score: pts, record: { rounds: 1, best: pts } });
+    expect((await store.getRound(r.round))!.finishedAt).not.toBeNull();
+    expect(await nextRoundQuestion(store, me, r.round, at((t += 100)))).toMatchObject({ type: 'finished', score: pts });
+
+    // Una que empezó y respondió algo, si arranca otra, queda terminada con lo que sumó.
+    r = asQuestion(await startRound(store, me, [], at((t += 100))));
+    await unlimitedAnswer(store, me, r.round, 0, '', { pass: true }, at((t += 100)));
+    const abandoned = r.round;
+    // Y una que no llegó a responder se borra.
+    const unanswered = asQuestion(await startRound(store, me, [], at((t += 100)))).round;
+    await startRound(store, me, [], at((t += 100)));
+    expect((await store.getRound(abandoned))!.finishedAt).not.toBeNull();
+    expect(await store.getRound(unanswered)).toBeNull();
+    expect(await store.roundRecord(me)).toEqual({ rounds: 2, best: pts });
+    expect(await store.roundRecord(other)).toEqual({ rounds: 0, best: 0 });
+  });
+
+  it('no repite las preguntas de las últimas partidas del jugador', async () => {
+    const seen = new Set<string>();
+    for (let i = 0; i < 8; i++) {
+      const r = asQuestion(await startRound(store, me, [], at(i * 60_000)));
+      for (const id of (await store.getRound(r.round))!.questions) {
+        expect(seen.has(id)).toBe(false);
+        seen.add(id);
+      }
+      // Responde una para que la partida cuente (las vacías se borran al empezar otra).
+      await unlimitedAnswer(store, me, r.round, 0, '', { pass: true }, at(i * 60_000 + 500));
+    }
+  });
+
+  it('vence si queda abierta demasiado tiempo', async () => {
+    const r = asQuestion(await startRound(store, me, [], T0));
+    await unlimitedAnswer(store, me, r.round, 0, '', { pass: true }, at(500));
+    await expect(
+      nextRoundQuestion(store, me, r.round, at(UNLIMITED.roundTtlMinutes * 60_000 + 1)),
+    ).rejects.toThrow(/vieja/);
   });
 });
 

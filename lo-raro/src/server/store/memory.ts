@@ -16,6 +16,11 @@ import type {
   RejectedRow,
   RankingQuery,
   RankingResult,
+  NewRound,
+  RoundRecord,
+  RoundRow,
+  RoundSnapshot,
+  RoundTx,
   ScoreSummary,
   Store,
 } from './types';
@@ -44,6 +49,8 @@ export class MemoryStore implements Store {
   private revs = new Map<string, number>(); // playId → cambios
   private accounts = new Map<string, AccountRow>(); // id → cuenta
   private accountKeys = new Map<string, string>(); // username_key → id
+  private rounds = new Map<string, RoundRow>(); // id → partida ilimitada
+  private roundRevs = new Map<string, number>(); // id → cambios
 
   private touch(playId: string) {
     this.revs.set(playId, (this.revs.get(playId) ?? 0) + 1);
@@ -80,14 +87,24 @@ export class MemoryStore implements Store {
     return m ? [...m.values()].sort((a, b) => a.qIndex - b.qIndex).map(clone) : [];
   }
 
-  async withPlayLock<T>(playId: string, fn: (tx: PlayTx) => Promise<T>): Promise<T> {
-    const prev = this.locks.get(playId) ?? Promise.resolve();
+  /** Corre `fn` de a uno por clave (como el SELECT … FOR UPDATE de Postgres). */
+  private async locked<T>(key: string, fn: () => Promise<T>): Promise<T> {
+    const prev = this.locks.get(key) ?? Promise.resolve();
     let release!: () => void;
     const mine = new Promise<void>((r) => (release = r));
     const chain = prev.then(() => mine);
-    this.locks.set(playId, chain);
+    this.locks.set(key, chain);
     await prev;
     try {
+      return await fn();
+    } finally {
+      release();
+      if (this.locks.get(key) === chain) this.locks.delete(key);
+    }
+  }
+
+  async withPlayLock<T>(playId: string, fn: (tx: PlayTx) => Promise<T>): Promise<T> {
+    return this.locked(`p:${playId}`, async () => {
       const play = this.plays.get(playId);
       if (!play) throw new Error('Partida inexistente');
       const tx: PlayTx = {
@@ -127,11 +144,8 @@ export class MemoryStore implements Store {
           this.touch(playId);
         },
       };
-      return await fn(tx);
-    } finally {
-      release();
-      if (this.locks.get(playId) === chain) this.locks.delete(playId);
-    }
+      return fn(tx);
+    });
   }
 
   /** Copia de la partida de un jugador, para guardarla en la cookie. */
@@ -242,6 +256,95 @@ export class MemoryStore implements Store {
     return rows.sort((a, b) => a.qIndex - b.qIndex || b.count - a.count);
   }
 
+  /* ───────────── modo ilimitado ───────────── */
+
+  private touchRound(id: string) {
+    this.roundRevs.set(id, (this.roundRevs.get(id) ?? 0) + 1);
+  }
+
+  async createRound(r: NewRound): Promise<RoundRow> {
+    for (const [id, open] of this.rounds) {
+      if (open.playerId !== r.playerId || open.finishedAt) continue;
+      if (open.currentIndex === 0) {
+        this.rounds.delete(id);
+        this.roundRevs.delete(id);
+      } else {
+        open.finishedAt = r.startedAt;
+        open.servedAt = null;
+        this.touchRound(id);
+      }
+    }
+    const row: RoundRow = {
+      ...clone(r),
+      currentIndex: 0,
+      servedAt: null,
+      score: 0,
+      levels: [],
+      finishedAt: null,
+    };
+    this.rounds.set(r.id, row);
+    this.touchRound(r.id);
+    return clone(row);
+  }
+
+  async getRound(id: string): Promise<RoundRow | null> {
+    const r = this.rounds.get(id);
+    return r ? clone(r) : null;
+  }
+
+  async withRoundLock<T>(id: string, fn: (tx: RoundTx) => Promise<T>): Promise<T> {
+    return this.locked(`r:${id}`, async () => {
+      const round = this.rounds.get(id);
+      if (!round) throw new Error('Partida inexistente');
+      return fn({
+        round: clone(round),
+        update: async (patch) => {
+          Object.assign(round, clone(patch));
+          this.touchRound(id);
+        },
+      });
+    });
+  }
+
+  async recentRoundQuestions(playerId: string, rounds: number): Promise<string[]> {
+    return [...this.rounds.values()]
+      .filter((r) => r.playerId === playerId)
+      .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime())
+      .slice(0, rounds)
+      .flatMap((r) => r.questions);
+  }
+
+  async roundRecord(playerId: string): Promise<RoundRecord> {
+    let rounds = 0;
+    let best = 0;
+    for (const r of this.rounds.values()) {
+      if (r.playerId !== playerId || r.currentIndex === 0) continue;
+      rounds++;
+      best = Math.max(best, r.score);
+    }
+    return { rounds, best };
+  }
+
+  /** La última partida ilimitada del jugador, para guardarla en la cookie (modo sin base). */
+  exportRound(playerId: string): RoundSnapshot | null {
+    let last: RoundRow | null = null;
+    for (const r of this.rounds.values()) {
+      if (r.playerId === playerId && (!last || r.startedAt > last.startedAt)) last = r;
+    }
+    return last ? clone({ ...last, rev: this.roundRevs.get(last.id) ?? 0 }) : null;
+  }
+
+  /** Carga una partida que vino en la cookie, si acá no está o la de acá es más vieja. */
+  importRound(snap: RoundSnapshot): boolean {
+    if ((this.roundRevs.get(snap.id) ?? -1) >= snap.rev) return false;
+    const { rev, ...row } = clone(snap);
+    const current = this.rounds.get(row.id);
+    if (current) Object.assign(current, row);
+    else this.rounds.set(row.id, row);
+    this.roundRevs.set(row.id, rev);
+    return true;
+  }
+
   /* ───────────── cuentas ───────────── */
 
   async createAccount(a: NewAccount): Promise<boolean> {
@@ -302,22 +405,36 @@ export class MemoryStore implements Store {
       this.touch(id);
       moved++;
     }
+    for (const [id, r] of this.rounds) {
+      if (r.playerId !== fromPlayerId) continue;
+      r.playerId = accountId;
+      this.touchRound(id);
+    }
     return moved;
   }
 
   async getRanking(q: RankingQuery): Promise<RankingResult> {
-    const byAccount = new Map<string, PlayRow[]>();
+    const ranked = (playerId: string) => {
+      const a = this.accounts.get(playerId);
+      return a && !a.hidden ? a : null;
+    };
+    const byAccount = new Map<string, { plays: PlayRow[]; rounds: RoundRow[] }>();
+    const entry = (id: string) => {
+      let e = byAccount.get(id);
+      if (!e) byAccount.set(id, (e = { plays: [], rounds: [] }));
+      return e;
+    };
     for (const p of this.plays.values()) {
-      const a = this.accounts.get(p.playerId);
-      if (!a || a.hidden || !p.finishedAt) continue;
-      let list = byAccount.get(a.id);
-      if (!list) byAccount.set(a.id, (list = []));
-      list.push(p);
+      if (p.finishedAt && ranked(p.playerId)) entry(p.playerId).plays.push(p);
     }
+    for (const r of this.rounds.values()) {
+      if (r.currentIndex > 0 && ranked(r.playerId)) entry(r.playerId).rounds.push(r);
+    }
+    const inRange = (d: DayKey) => d >= q.from && d <= q.to;
     const candidates: RankCandidate[] = [];
-    for (const [id, plays] of byAccount) {
+    for (const [id, { plays, rounds }] of byAccount) {
       const a = this.accounts.get(id)!;
-      const base = { accountId: id, username: a.username, usernameKey: a.usernameKey, firstDone: 0 };
+      const base = { accountId: id, username: a.username, usernameKey: a.usernameKey, firstDone: 0, rounds: 0 };
       if (q.kind === 'rachas') {
         const s = streaksOf(
           plays.map((p) => p.day),
@@ -326,14 +443,29 @@ export class MemoryStore implements Store {
         if (s.current > 0) candidates.push({ ...base, value: s.current, best: s.best, days: s.total });
         continue;
       }
-      const inRange = plays.filter((p) => p.day >= q.from && p.day <= q.to);
-      if (!inRange.length) continue;
+      const days = plays.filter((p) => inRange(p.day));
+      const rs = q.kind === 'dia' ? [] : rounds.filter((r) => inRange(r.day));
+      if (q.kind === 'ilimitado') {
+        if (!rs.length) continue;
+        const scores = rs.map((r) => r.score);
+        candidates.push({
+          ...base,
+          value: Math.max(...scores),
+          days: 0,
+          rounds: rs.length,
+          best: scores.reduce((t, x) => t + x, 0),
+        });
+        continue;
+      }
+      if (!days.length && !rs.length) continue;
+      const scores = [...days.map((p) => p.score), ...rs.map((r) => r.score)];
       candidates.push({
         ...base,
-        value: inRange.reduce((t, p) => t + p.score, 0),
-        days: inRange.length,
-        best: Math.max(...inRange.map((p) => p.score)),
-        firstDone: Math.min(...inRange.map((p) => p.finishedAt!.getTime())),
+        value: scores.reduce((t, x) => t + x, 0),
+        days: days.length,
+        rounds: rs.length,
+        best: Math.max(...scores),
+        firstDone: Math.min(...days.map((p) => p.finishedAt!.getTime())),
       });
     }
     return finishRanking(q.kind, candidates, q.limit, q.me);

@@ -16,6 +16,11 @@ import type {
   RejectedRow,
   RankingQuery,
   RankingResult,
+  NewRound,
+  RoundPatch,
+  RoundRecord,
+  RoundRow,
+  RoundTx,
   ScoreSummary,
   Store,
 } from './types';
@@ -83,6 +88,43 @@ function toAccount(r: AccountDb): AccountRow {
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+interface RoundDb {
+  id: string;
+  player_id: string;
+  day: string;
+  questions: unknown;
+  current_index: number;
+  served_at: Date | null;
+  score: number;
+  levels: unknown;
+  started_at: Date;
+  finished_at: Date | null;
+}
+
+const ROUND_COLUMNS =
+  'id::text as id, player_id::text as player_id, day::text as day, questions, current_index, served_at, score, levels, started_at, finished_at';
+
+/** jsonb llega ya parseado, salvo con algunos poolers que lo mandan como texto. */
+function jsonArray<T>(v: unknown): T[] {
+  const parsed = typeof v === 'string' ? (JSON.parse(v) as unknown) : v;
+  return Array.isArray(parsed) ? (parsed as T[]) : [];
+}
+
+function toRound(r: RoundDb): RoundRow {
+  return {
+    id: r.id,
+    playerId: r.player_id,
+    day: r.day,
+    questions: jsonArray<string>(r.questions).map(String),
+    currentIndex: Number(r.current_index),
+    servedAt: r.served_at,
+    score: Number(r.score),
+    levels: jsonArray<number>(r.levels).map(Number),
+    startedAt: r.started_at,
+    finishedAt: r.finished_at,
+  };
+}
 
 const PLAY_COLUMNS = 'id, player_id, day::text as day, current_index, served_at, score, started_at, finished_at';
 
@@ -356,6 +398,104 @@ export class PostgresStore implements Store {
     return rows.map((r) => ({ qIndex: Number(r.q_index), normalized: r.normalized, count: Number(r.count) }));
   }
 
+  /* ───────────── modo ilimitado ───────────── */
+
+  async createRound(r: NewRound): Promise<RoundRow> {
+    const rows = await this.sql.begin(async (sql) => {
+      // Las que dejó abiertas: sin responder se borran; el resto queda terminada.
+      await sql.unsafe(
+        'delete from unlimited_rounds where player_id = $1::uuid and finished_at is null and current_index = 0',
+        [r.playerId],
+      );
+      await sql.unsafe(
+        `update unlimited_rounds set finished_at = $2, served_at = null
+         where player_id = $1::uuid and finished_at is null`,
+        [r.playerId, r.startedAt],
+      );
+      return sql.unsafe<RoundDb[]>(
+        `insert into unlimited_rounds (id, player_id, day, questions, started_at)
+         values ($1::uuid, $2::uuid, $3::date, $4::jsonb, $5)
+         returning ${ROUND_COLUMNS}`,
+        [r.id, r.playerId, r.day, JSON.stringify(r.questions), r.startedAt],
+      );
+    });
+    if (Math.random() < 0.02) {
+      // Limpieza ocasional: partidas abandonadas sin ninguna respuesta.
+      this.sql`
+        delete from unlimited_rounds
+        where current_index = 0 and started_at < now() - interval '1 day'`.catch(() => {});
+    }
+    return toRound((rows as unknown as RoundDb[])[0]);
+  }
+
+  async getRound(id: string): Promise<RoundRow | null> {
+    if (!UUID_RE.test(id)) return null;
+    const rows = await this.sql.unsafe<RoundDb[]>(
+      `select ${ROUND_COLUMNS} from unlimited_rounds where id = $1::uuid`,
+      [id],
+    );
+    return rows[0] ? toRound(rows[0]) : null;
+  }
+
+  async withRoundLock<T>(id: string, fn: (tx: RoundTx) => Promise<T>): Promise<T> {
+    const result = await this.sql.begin(async (sql) => {
+      const rows = await sql.unsafe<RoundDb[]>(
+        `select ${ROUND_COLUMNS} from unlimited_rounds where id = $1::uuid for update`,
+        [id],
+      );
+      if (!rows[0]) throw new Error('Partida inexistente');
+      const tx: RoundTx = {
+        round: toRound(rows[0]),
+        update: async (patch: RoundPatch) => {
+          const has = (k: keyof RoundPatch) => patch[k] !== undefined;
+          await sql.unsafe(
+            `update unlimited_rounds set
+               current_index = case when $2::boolean then $3::smallint else current_index end,
+               served_at     = case when $4::boolean then $5::timestamptz else served_at end,
+               score         = case when $6::boolean then $7::int else score end,
+               levels        = case when $8::boolean then $9::jsonb else levels end,
+               finished_at   = case when $10::boolean then $11::timestamptz else finished_at end
+             where id = $1::uuid`,
+            [
+              id,
+              has('currentIndex'),
+              patch.currentIndex ?? null,
+              has('servedAt'),
+              patch.servedAt ?? null,
+              has('score'),
+              patch.score ?? null,
+              has('levels'),
+              patch.levels ? JSON.stringify(patch.levels) : null,
+              has('finishedAt'),
+              patch.finishedAt ?? null,
+            ],
+          );
+        },
+      };
+      return { value: await fn(tx) };
+    });
+    return (result as { value: T }).value;
+  }
+
+  async recentRoundQuestions(playerId: string, rounds: number): Promise<string[]> {
+    if (!UUID_RE.test(playerId)) return [];
+    const rows = await this.sql.unsafe<{ questions: unknown }[]>(
+      `select questions from unlimited_rounds where player_id = $1::uuid order by started_at desc limit $2`,
+      [playerId, rounds],
+    );
+    return rows.flatMap((r) => jsonArray<string>(r.questions).map(String));
+  }
+
+  async roundRecord(playerId: string): Promise<RoundRecord> {
+    if (!UUID_RE.test(playerId)) return { rounds: 0, best: 0 };
+    const [r] = await this.sql.unsafe<{ rounds: number; best: number }[]>(
+      `select count(*)::int as rounds, coalesce(max(score), 0)::int as best
+       from unlimited_rounds where player_id = $1::uuid and current_index > 0`,
+      [playerId],
+    );
+    return { rounds: Number(r?.rounds ?? 0), best: Number(r?.best ?? 0) };
+  }
+
   /* ───────────── cuentas ───────────── */
 
   async createAccount(a: NewAccount): Promise<boolean> {
@@ -433,6 +573,11 @@ export class PostgresStore implements Store {
 
   async adoptPlays(fromPlayerId: string, accountId: string): Promise<number> {
     if (fromPlayerId === accountId || !UUID_RE.test(fromPlayerId) || !UUID_RE.test(accountId)) return 0;
+    // Las ilimitadas no chocan con nada: pasan todas.
+    await this.sql.unsafe('update unlimited_rounds set player_id = $2::uuid where player_id = $1::uuid', [
+      fromPlayerId,
+      accountId,
+    ]);
     try {
       const rows = await this.sql.unsafe(
         `update plays set player_id = $2::uuid
@@ -467,6 +612,7 @@ export class PostgresStore implements Store {
           select i.id, a.username, a.username_key,
                  coalesce(max(i.len) filter (where i.last >= $1::date - 1), 0)::int as value,
                  sum(i.len)::int as days,
+                 0::int as rounds,
                  max(i.len)::int as best,
                  null::timestamptz as first_done
           from islands i join accounts a on a.id = i.id
@@ -474,20 +620,57 @@ export class PostgresStore implements Store {
           having coalesce(max(i.len) filter (where i.last >= $1::date - 1), 0) > 0
         )`;
       params = [q.to, q.limit, me];
-    } else {
+    } else if (q.kind === 'ilimitado') {
       agg = `
         with agg as (
           select a.id, a.username, a.username_key,
-                 sum(p.score)::int as value, count(*)::int as days, max(p.score)::int as best,
-                 min(p.finished_at) as first_done
-          from plays p join accounts a on a.id = p.player_id
-          where p.finished_at is not null and not a.hidden and p.day between $1::date and $4::date
+                 max(r.score)::int as value, 0::int as days, count(*)::int as rounds,
+                 sum(r.score)::int as best, null::timestamptz as first_done
+          from unlimited_rounds r join accounts a on a.id = r.player_id
+          where r.current_index > 0 and not a.hidden and r.day between $1::date and $4::date
+          group by a.id, a.username, a.username_key
+        )`;
+      params = [q.from, q.limit, me, q.to];
+    } else {
+      // El del día suma solo la excavación del día; semana e histórico, también las ilimitadas.
+      const rounds =
+        q.kind === 'dia'
+          ? ''
+          : `union all
+             select r.player_id, r.score, false, null
+             from unlimited_rounds r
+             where r.current_index > 0 and r.day between $1::date and $4::date`;
+      agg = `
+        with games as (
+          select p.player_id, p.score, true as daily, p.finished_at
+          from plays p
+          where p.finished_at is not null and p.day between $1::date and $4::date
+          ${rounds}
+        ), agg as (
+          select a.id, a.username, a.username_key,
+                 sum(g.score)::int as value,
+                 count(*) filter (where g.daily)::int as days,
+                 count(*) filter (where not g.daily)::int as rounds,
+                 max(g.score)::int as best,
+                 min(g.finished_at) as first_done
+          from games g join accounts a on a.id = g.player_id
+          where not a.hidden
           group by a.id, a.username, a.username_key
         )`;
       params = [q.from, q.limit, me, q.to];
     }
     const rows = await this.sql.unsafe<
-      { id: string; username: string; value: number; days: number; best: number; rank: number; pos: number; total: number }[]
+      {
+        id: string;
+        username: string;
+        value: number;
+        days: number;
+        rounds: number;
+        best: number;
+        rank: number;
+        pos: number;
+        total: number;
+      }[]
     >(
       `${agg}, ranked as (
          select agg.*,
@@ -496,7 +679,7 @@ export class PostgresStore implements Store {
                 count(*) over ()::int as total
          from agg
        )
-       select id::text as id, username, value, days, best, rank, pos, total from ranked
+       select id::text as id, username, value, days, rounds, best, rank, pos, total from ranked
        where pos <= $2 or id = $3::uuid
        order by pos`,
       params,
@@ -507,6 +690,7 @@ export class PostgresStore implements Store {
       username: r.username,
       value: Number(r.value),
       days: Number(r.days),
+      rounds: Number(r.rounds),
       best: Number(r.best),
     });
     const mine = me ? rows.find((r) => r.id === me) : undefined;

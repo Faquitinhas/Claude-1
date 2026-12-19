@@ -125,19 +125,19 @@ Oganesón | Oganesson
 ? huesos | Nombrá un hueso del cuerpo humano | total=88
 Fémur
 Tibia
-Peroné
+Peroné | Fíbula
 Cráneo
 Húmero
 Radio
-Cúbito
+Cúbito | Ulna
 Costilla | Costillas
 Vértebra | Vértebras, Columna, Columna vertebral
 Clavícula
 Omóplato | Escápula
 Pelvis | Cadera, Hueso de la cadera
-Rótula
+Rótula | Patela
 Esternón
-Mandíbula
+Mandíbula | Maxilar inferior, Quijada
 Falange | Falanges
 Coxis
 Sacro
@@ -179,7 +179,7 @@ Ganchoso
 Cuboides
 Navicular
 Cuneiforme | Cuneiformes
-Cornete
+Cornete | Concha nasal
 Sesamoideo
 Falangeta
 Falangina
@@ -191,6 +191,18 @@ Manubrio
 Apófisis xifoides | Xifoides
 Costillas flotantes
 Hueso hioides
+Huesecillos del oído
+Costillas verdaderas
+Costillas falsas
+Hueso wormiano
+Cuneiforme medial
+Cuneiforme intermedio
+Cuneiforme lateral
+Sesamoideos
+Vértebra torácica
+Vértebra cervical
+Vértebra lumbar
+Coxal | Hueso coxal
 ~ Bíceps, Cartílago, Tendón, Músculo, Diente
 
 ? partes-cuerpo | Nombrá una parte del cuerpo humano | total=88
@@ -202,7 +214,7 @@ Pie
 Ojo | Ojos
 Nariz
 Boca
-Oreja | Orejas
+Oreja | Orejas, Pabellón auricular
 Dedo | Dedos
 Rodilla
 Codo
@@ -240,7 +252,7 @@ Pantorrilla | Gemelo, Gemelos
 Axila | Sobaco
 Nuca
 Garganta
-Piel
+Piel | Cutis
 Hueso | Huesos
 Músculo
 Vena
@@ -281,7 +293,7 @@ Esqueleto
 Sangre
 Bíceps
 Tríceps
-Mandíbula
+Mandíbula | Quijada
 Antebrazo
 Diafragma
 Faringe
@@ -321,11 +333,118 @@ Fosas nasales
 Entrecejo
 Papada
 Hoyuelo
+Dedo índice
+Dedo medio | Dedo mayor, Dedo del medio, Mayor
+Espinilla | Canilla
+Ganglio
+Médula espinal
+Médula ósea
+Cerebelo
+Bulbo raquídeo
+Hipotálamo
+Hipófisis
+Tálamo
+Hipocampo
+Corteza cerebral
+Neurona
+Tronco encefálico
+Glándula pineal
+Glándulas suprarrenales | Suprarrenales
+Timo
+Duodeno
+Colon
+Recto
+Ano
+Íleon
+Yeyuno
+Ciego
+Intestino delgado
+Intestino grueso
+Vesícula biliar
+Uréter
+Aorta
+Vena cava
+Ventrículo
+Aurícula
+Válvula mitral
+Bronquio | Bronquios
+Bronquiolo
+Alvéolo | Alvéolos
+Pleura
+Epiglotis
+Cuerdas vocales
+Nuez de Adán | Nuez, Manzana de Adán
+Esfínter
+Glóbulo rojo | Glóbulos rojos
+Glóbulo blanco | Glóbulos blancos
+Plaqueta | Plaquetas
+Lagrimal
+Cristalino
+Esclerótica
+Nervio óptico
+Cóclea | Caracol del oído
+Fémur
+Tibia
+Peroné
+Húmero
+Cúbito
+Pelvis
+Coxis
+Vértebra
+Clítoris
+Escroto
+Vulva
+Trompas de Falopio
+Placenta
+Prepucio
+Glande
+Muela del juicio
+Colmillo
+Incisivo
+Premolar
+Esmalte dental
+Maxilar
+Moflete
+Fontanela | Mollera
+Cuero cabelludo
+Tórax
+Torso
+Tronco
+Busto
+Corva
+Menisco
+Ligamento
+Ligamento cruzado
+Poro | Poros
+Folículo
+Vello
+Dermis
+Epidermis
+Adenoides
+Mucosa
+Oído interno
+Oído medio
+Trompa de Eustaquio
+Tabique nasal | Tabique
+Senos paranasales
+Glándulas salivales
+Papilas gustativas
+Entrepierna
+Pubis
+Dorso
+Vesículas seminales
+Arterias coronarias
+Hueco poplíteo
+Yema del dedo | Yemas
+Tendón de Aquiles
+Cuello uterino
+Endometrio
+Areola
 ~ Alma, Corazón de melón
 
 ? sistema-solar | Nombrá un planeta, una luna u otro cuerpo del sistema solar | total=90
 Sol
-Tierra
+Tierra | Planeta Tierra
 Marte
 Júpiter
 Saturno
@@ -339,21 +458,21 @@ Ceres
 Europa
 Titán
 Ío | Io
-Ganímedes
-Fobos
+Ganímedes | Ganymede
+Fobos | Phobos
 Deimos
-Calisto
-Encélado
+Calisto | Callisto
+Encélado | Enceladus
 Tritón
-Caronte
+Caronte | Charon
 Eris
 Haumea
 Makemake
 Mimas
-Rea
-Japeto
+Rea | Rhea
+Japeto | Iapetus
 Dione
-Tetis
+Tetis | Tethys
 Miranda
 Titania
 Oberón
@@ -394,100 +513,202 @@ Despina
 Náyade
 Talasa
 Nix
-Hidra
-Cerbero
-Estigia
+Hidra | Hydra
+Cerbero | Kerberos
+Estigia | Styx
+Quaoar
+Orcus
+Gonggong
+Varuna
+Ixión
+Salacia
+Disnomia | Dysnomia
+Hiiaka
+Namaka
+Weywot
+Vanth
+Himalia
+Elara
+Pasífae
+Sinope
+Carme
+Ananké
+Leda
+Lisitea
+Adrastea
+Helena
+Telesto
+Calipso
+Atlas
+Pan
+Dafnis
+Ymir
+Paaliaq
+Tarvos
+Siarnaq
+Cordelia
+Ofelia
+Bianca
+Crésida
+Desdémona
+Julieta
+Porcia
+Rosalinda
+Belinda
+Perdita
+Cupido
+Mab
+Sícorax | Sycorax
+Calibán
+Próspero
+Setebos
+Trínculo
+Halimede
+Sao
+Laomedeia
+Psámate
+Neso
+Hipocampo
+Astrea
+Hebe
+Iris
+Flora
+Psique | Psyche
+Ida
+Dáctilo
+Gaspra
+Mathilde
+Lutecia
+Didymos
+Dimorphos
+Cleopatra
+Eunomia
+Interamnia
+Davida
+Toutatis
+Faetón | Phaethon
+Quirón
+Cariclo | Chariklo
+Folo
+Oumuamua
+Cometa Encke | Encke
+Cometa Tempel 1 | Tempel 1
+Cometa Wild 2 | Wild 2
+Cometa Churyumov-Gerasimenko | Churyumov-Gerasimenko, 67P
+Cometa Swift-Tuttle | Swift-Tuttle
+Cometa Hyakutake | Hyakutake
+Cometa NEOWISE | NEOWISE
+Cometa Tsuchinshan-ATLAS | Tsuchinshan-ATLAS
+Cometa McNaught | McNaught
+Cometa Lovejoy | Lovejoy
+Cometa ISON | ISON
+Cometa Biela | Biela
+Cometa Holmes | Holmes
+Cometa Tempel-Tuttle | Tempel-Tuttle
+Cometa Pons-Brooks | Pons-Brooks
+Cometa Kohoutek | Kohoutek
+Cometa West
+Cometa Ikeya-Seki | Ikeya-Seki
+Anillos de Saturno
+Asteroides troyanos | Troyanos
 ~ Estrella Polar, Sirio, Alfa Centauri, Andrómeda, Vía Láctea, Orión
 
 ? constelaciones | Nombrá una constelación o un signo del zodíaco | total=90
-Escorpio | Escorpión
-Leo
-Aries
-Tauro
-Géminis
-Cáncer
+Escorpio | Escorpión, Scorpius, Scorpio
+Leo | León
+Aries | Carnero
+Tauro | Taurus
+Géminis | Gemini
+Cáncer | Cangrejo
 Virgo
-Libra
-Sagitario
-Capricornio
-Acuario
-Piscis
-Osa Mayor
-Cruz del Sur
-Orión | Las Tres Marías, Tres Marías
-Osa Menor
-Casiopea
+Libra | Balanza
+Sagitario | Sagittarius
+Capricornio | Capricornus
+Acuario | Aquarius
+Piscis | Peces
+Osa Mayor | Ursa Major, Carro, Gran Carro, Cazo
+Cruz del Sur | Crux, Cruz
+Orión | Las Tres Marías, Tres Marías, Cinturón de Orión
+Osa Menor | Ursa Minor, Carro menor
+Casiopea | Cassiopeia
 Andrómeda
-Pegaso
-Perseo
-Can Mayor
-Can Menor
-Centauro
+Pegaso | Pegasus
+Perseo | Perseus
+Can Mayor | Canis Major
+Can Menor | Canis Minor
+Centauro | Centaurus
 Hércules
-Dragón
-Lira
-Cisne
-Águila
-Hidra
-Fénix
-Tucán
+Dragón | Draco
+Lira | Lyra
+Cisne | Cygnus, Cruz del Norte
+Águila | Aquila
+Hidra | Hydra
+Fénix | Phoenix
+Tucán | Tucana
 Pavo
-Cefeo
+Cefeo | Cepheus
 Auriga | Cochero
-Boyero
-Corona Boreal
-Ofiuco | Serpentario
-Delfín
-Lobo
-Ballena
-Erídano
-Liebre
-Paloma
-Unicornio
-Lince
-Jirafa
-Camaleón
-Mosca
-Telescopio
-Microscopio
-Brújula
-Reloj
-Escultor
-Grulla
-Pez Volador
-Triángulo
+Boyero | Boötes, Bootes
+Corona Boreal | Corona Borealis
+Ofiuco | Serpentario, Ophiuchus
+Delfín | Delphinus
+Lobo | Lupus
+Ballena | Cetus
+Erídano | Eridanus
+Liebre | Lepus
+Paloma | Columba
+Unicornio | Monoceros
+Lince | Lynx
+Jirafa | Camelopardalis
+Camaleón | Chamaeleon
+Mosca | Musca
+Telescopio | Telescopium
+Microscopio | Microscopium
+Brújula | Pyxis
+Reloj | Horologium
+Escultor | Sculptor
+Grulla | Grus
+Pez Volador | Volans
+Triángulo | Triangulum
 Flecha | Sagita
-Cuervo
-Copa
-Lagarto
-Zorra
-Escudo
+Cuervo | Corvus
+Copa | Crater
+Lagarto | Lacerta
+Zorra | Vulpecula, Zorrita
+Escudo | Scutum
 Altar | Ara
-Corona Austral
+Corona Austral | Corona Australis
 Quilla | Carina
 Vela
-Popa
-Octante
-Mesa
-Retículo
-Pintor
+Popa | Puppis
+Octante | Octans
+Mesa | Mensa
+Retículo | Reticulum
+Pintor | Pictor
 Dorado
-Cabellera de Berenice
-Leo Menor
-Sextante
-Triángulo Austral
-Indio
-Ave del Paraíso
-Máquina Neumática
-Compás
-Regla
-Horno
-Cincel
-Caballo Menor
-Pez Austral
-Perros de Caza | Lebreles
-Serpiente
-Pléyades | Siete Cabritas
+Cabellera de Berenice | Coma Berenices
+Leo Menor | Leo Minor
+Sextante | Sextans
+Triángulo Austral | Triangulum Australe
+Indio | Indus
+Ave del Paraíso | Apus
+Máquina Neumática | Antlia
+Compás | Circinus
+Regla | Norma
+Horno | Fornax
+Cincel | Caelum
+Caballo Menor | Equuleus
+Pez Austral | Piscis Austrinus
+Perros de Caza | Lebreles, Canes Venatici
+Serpiente | Serpens
+Pléyades | Siete Cabritas, Siete Hermanas, Las Siete Hermanas
+Hidra macho | Hydrus, Hidra austral
+Navío Argos | Argo Navis, Argo
+Híades | Hyades
+Triángulo de verano
+Triángulo de invierno
+Gran Cuadrado de Pegaso
+Falsa Cruz
 ~ Vía Láctea, Sol, Luna, Marte
 
 ? piedras | Nombrá una piedra preciosa, semipreciosa o un mineral | total=90
@@ -507,11 +728,11 @@ Perla
 Granate
 Aguamarina
 Jaspe
-Ónix
+Ónix | Ónice
 Obsidiana
 Malaquita
 Lapislázuli
-Citrino
+Citrino | Cuarzo citrino
 Turmalina
 Peridoto
 Tanzanita
@@ -532,13 +753,13 @@ Yeso
 Grafito
 Halita | Sal gema
 Azurita
-Rodocrosita
+Rodocrosita | Rosa del Inca
 Sodalita
 Labradorita
 Alejandrita
 Espinela
 Berilo
-Circón
+Circón | Zircón
 Crisoberilo
 Morganita
 Kunzita
@@ -546,9 +767,9 @@ Amazonita
 Calcedonia
 Selenita
 Galena
-Magnetita
+Magnetita | Piedra imán
 Bauxita
-Esfalerita
+Esfalerita | Blenda
 Cinabrio
 Corindón
 Olivino
@@ -560,7 +781,7 @@ Aragonito
 Geoda
 Cuarzo blanco | Cristal de roca
 Ópalo de fuego
-Turmalina negra
+Turmalina negra | Chorlo
 Rodonita
 Crisocola
 Charoíta
@@ -569,7 +790,7 @@ Larimar
 Ametrino
 Heliotropo
 Unakita
-Iolita
+Iolita | Cordierita
 Kyanita | Cianita
 Diópsido
 Andalucita
@@ -578,6 +799,143 @@ Serpentina
 Esteatita
 Jadeíta
 Nefrita
+Biotita
+Moscovita
+Anfíbol
+Hornblenda
+Piroxeno
+Augita
+Plagioclasa
+Albita
+Anortita
+Microclina
+Nefelina
+Leucita
+Zeolita
+Clorita
+Caolinita | Caolín
+Montmorillonita
+Vermiculita
+Amianto | Asbesto
+Crisotilo
+Wollastonita
+Epidota
+Zoisita
+Estaurolita
+Sillimanita
+Titanita | Esfena
+Rutilo
+Anatasa
+Casiterita
+Cromita
+Ilmenita
+Goethita
+Limonita
+Siderita
+Smithsonita
+Cerusita
+Anglesita
+Dioptasa
+Variscita
+Calcopirita
+Bornita
+Covelina
+Calcocita
+Cuprita
+Cobre nativo
+Oro nativo
+Plata nativa
+Azufre
+Molibdenita
+Estibina
+Rejalgar
+Oropimente
+Arsenopirita
+Marcasita
+Pirrotina
+Pentlandita
+Silvina
+Anhidrita
+Celestina
+Magnesita
+Monacita
+Wolframita
+Scheelita
+Uraninita | Pechblenda
+Autunita
+Carnotita
+Bórax
+Ulexita
+Colemanita
+Trona
+Salitre | Nitratina
+Espodumena
+Lepidolita
+Petalita
+Heliodoro
+Goshenita
+Bixbita | Berilo rojo
+Crisoprasa
+Prasiolita
+Aventurina
+Cuarzo rutilado
+Ojo de gato
+Ojo de halcón
+Sardónice
+Sardo
+Pietersita
+Ópalo negro
+Hialita
+Rodolita
+Almandino
+Piropo
+Espesartina
+Grosularia
+Tsavorita
+Demantoide
+Andradita
+Uvarovita
+Hessonita
+Zafiro estrella
+Rubí estrella
+Padparadscha
+Turmalina paraíba | Paraíba
+Rubelita
+Indicolita
+Benitoita
+Taaffeíta
+Painita
+Grandidierita
+Musgravita
+Jeremejevita
+Serendibita
+Azabache
+Nácar
+Piedra de sol
+Lazurita
+Hauyna
+Sugilita
+Serafinita
+Ágata de fuego
+Ágata musgo
+Howlita
+Rosa del desierto
+Cuarzo lechoso
+Tectita
+Pedernal | Sílex
+Quiastolita
+Enstatita
+Hiperstena
+Forsterita
+Fayalita
+Ágata de Botswana
+Jaspe oceánico
+Obsidiana nevada
+Obsidiana arcoíris
+Diamante negro
+Topacio azul
+Topacio imperial
+Amatista uruguaya
 ~ Kryptonita, Oro, Plata, Cemento, Ladrillo
 
 ? metales | Nombrá un metal o una aleación | total=88
@@ -643,7 +1001,7 @@ Acero al carbono
 Acero galvanizado | Galvanizado
 Bronce de aluminio
 Cuproníquel
-Plata 925 | Plata ley 925
+Plata 925 | Plata ley 925, Plata esterlina
 Tantalio
 Renio
 Hafnio
@@ -691,6 +1049,53 @@ Bronce de campana
 Vellón
 Similor
 Tumbaga
+Acero damasco | Acero de Damasco
+Acero quirúrgico
+Acero corten
+Acero dulce
+Acero rápido
+Hierro forjado
+Arrabio
+Bronce fosforoso
+Metal de Babbitt | Babbitt
+Oro amarillo
+Oricalco | Orichalcum
+Permalloy
+Mumetal | Mu-metal
+Kovar
+Hastelloy
+Elinvar
+Manganina
+Metal Muntz
+Ferroníquel
+Ferromanganeso
+Ferrocromo
+Ferrosilicio
+Aleación de titanio
+Seaborgio
+Rutherfordio
+Dubnio
+Bohrio
+Hasio
+Meitnerio
+Darmstadtio
+Roentgenio
+Copernicio
+Nihonio
+Flerovio
+Moscovio
+Livermorio
+Einstenio
+Fermio
+Mendelevio
+Nobelio
+Laurencio | Lawrencio
+Californio
+Berkelio
+Hierro dulce
+Bronce de cañón
+Latón naval
+Metal blanco
 ~ Plástico, Madera, Vidrio, Diamante, Kryptonita
 
 ? figuras | Nombrá una figura geométrica (plana o con volumen) | total=88
@@ -742,14 +1147,14 @@ Cardioide
 Lemniscata
 Elipsoide
 Cuboctaedro
-Hemisferio | Semiesfera
+Hemisferio | Semiesfera, Media esfera
 Corona circular | Anillo
 Sector circular
-Tronco de cono
+Tronco de cono | Cono truncado
 Ortoedro
 Circunferencia
 Hexaedro
-Pentagrama
+Pentagrama | Estrella de cinco puntas
 Rectángulo áureo
 Cruz
 Corazón
@@ -764,12 +1169,74 @@ Tronco de pirámide
 Teseracto | Hipercubo
 Cinta de Möbius | Banda de Möbius
 Botella de Klein
-Hexagrama
+Hexagrama | Estrella de David
 Lúnula
 Cuboide
 Prisma triangular
 Prisma hexagonal
 Pirámide cuadrangular
+Trapecio isósceles
+Trapecio rectángulo
+Trapecio escaleno
+Triángulo obtusángulo
+Triángulo acutángulo
+Tridecágono
+Tetradecágono
+Pentadecágono
+Hexadecágono
+Icoságono
+Hectágono
+Quiliágono
+Miriágono
+Heptagrama
+Octagrama
+Decagrama
+Eneagrama
+Catenaria
+Cicloide
+Epicicloide
+Hipocicloide
+Astroide
+Rosa polar
+Ovoide
+Esferoide
+Toroide
+Vesica piscis
+Triángulo de Reuleaux
+Arbelos
+Prisma pentagonal
+Prisma rectangular
+Prisma cuadrangular
+Pirámide triangular
+Pirámide pentagonal
+Pirámide hexagonal
+Bipirámide
+Trapezoedro
+Romboedro
+Rombododecaedro
+Icosidodecaedro
+Tetraedro truncado
+Cubo truncado
+Octaedro truncado
+Icosaedro truncado
+Dodecaedro truncado
+Rombicuboctaedro
+Cubo romo
+Cuña
+Zona esférica
+Huso esférico
+Segmento circular
+Copo de nieve de Koch | Copo de Koch
+Triángulo de Sierpinski
+Esponja de Menger
+Polígono estrellado
+Espiral de Arquímedes
+Espiral áurea
+Espiral logarítmica
+Cuarto de círculo
+Prisma octogonal
+Cono oblicuo
+Cilindro oblicuo
 ~ Línea, Punto, Ángulo, Recta, Segmento
 
 ? unidades | Nombrá una unidad de medida | total=88
@@ -783,9 +1250,9 @@ Milímetro
 Segundo
 Minuto
 Hora
-Grado | Grado Celsius, Celsius, Centígrado
-Kelvin
-Fahrenheit
+Grado | Grado Celsius, Celsius, Centígrado, Grado centígrado
+Kelvin | Grado Kelvin
+Fahrenheit | Grado Fahrenheit
 Pulgada
 Pie
 Yarda
@@ -862,12 +1329,122 @@ Mach
 Barril
 Acre
 Furlong
-Brazada
-Palmo
+Brazada | Braza
+Palmo | Cuarta
 Codo
 Cucharada
 Taza
 Pizca
+Microgramo
+Nanogramo
+Megatón
+Kilotón
+Tonelada corta
+Stone
+Grano
+Dracma
+Onza troy
+Picómetro
+Femtómetro | Fermi
+Cadena
+Toesa
+Jeme | Geme
+Paso
+Estadio
+Cable
+Punto tipográfico
+Píxel
+Área
+Centiárea
+Kilómetro cuadrado
+Centímetro cuadrado
+Fanega
+Suerte de estancia
+Centímetro cúbico | cc, Cm3
+Decilitro
+Onza líquida
+Cuarto de galón
+Cucharadita
+Gota
+Pie tablar
+Milisegundo
+Microsegundo
+Nanosegundo
+Lustro
+Bienio
+Trienio
+Cuatrimestre
+Semestre
+Trimestre
+Bimestre
+Quincena
+Rankine
+Réaumur
+Dina
+Kilopondio | Kilogramo fuerza
+Libra fuerza
+Ergio
+Electronvoltio | eV
+Kilocaloría
+BTU
+Termia
+Kilovatio | kW
+Megavatio
+Caballo de vapor | CV
+Milímetro de mercurio | mmHg
+Torr
+PSI
+Hectopascal
+Milibar
+Faradio | Farad
+Henrio | Henry
+Siemens
+Voltamperio
+Miliamperio
+Kilovoltio
+Amperio hora
+Miliamperio hora | mAh
+Gauss
+Maxwell
+Oersted
+Dioptría
+Curie
+Röntgen
+Rad
+Rem
+Petabyte
+Exabyte
+Zettabyte
+Yottabyte
+Nibble
+Kibibyte
+Baudio
+Megabit
+Kilohercio
+Megahercio
+Gigahercio
+Revoluciones por minuto | RPM
+Estereorradián
+Minuto de arco
+Segundo de arco
+Katal
+Dalton
+Unidad de masa atómica
+Metro por segundo
+Kilómetro por litro
+Pulgada cúbica
+Pie cuadrado
+Pie cúbico
+Milla cuadrada
+Yarda cúbica
+Cuadra cuadrada
+Partes por millón | ppm
+Porcentaje | Por ciento
+Vatio hora | Watt hora, Wh
+Segundo luz
+Minuto luz
+Mes lunar
+Legua marina
 ~ Termómetro, Regla, Balanza, Reloj
 
 ? cientificos | Nombrá un científico o una científica (real) | total=90
@@ -973,6 +1550,209 @@ Edmond Halley | Halley
 Christiaan Huygens | Huygens
 Benjamin Franklin
 Alfred Nobel | Nobel
+Rachel Carson
+Dorothy Hodgkin
+Chien-Shiung Wu
+Vera Rubin
+Henrietta Leavitt
+Cecilia Payne
+Jocelyn Bell Burnell
+Grace Hopper
+Margaret Hamilton
+Mary Anning
+Caroline Herschel
+William Herschel | Herschel
+Annie Jump Cannon
+Irène Joliot-Curie
+Pierre Curie
+Rosalyn Yalow
+Gertrude Elion
+Rita Levi-Montalcini
+Françoise Barré-Sinoussi
+Jennifer Doudna
+Emmanuelle Charpentier
+Katalin Karikó | Karikó
+Tu Youyou
+Elizabeth Blackburn
+Donna Strickland
+Andrea Ghez
+Maryam Mirzakhani
+Sophie Germain
+Émilie du Châtelet
+Mary Somerville
+Cecilia Grierson
+Paulina Luisi
+Carlos Chagas
+Oswaldo Cruz
+César Lattes
+Eduardo Holmberg
+Salvador Mazza
+Luis Agote
+Juan Vucetich
+Manuel Sadosky
+Juan Maldacena | Maldacena
+Gabriel Rabinovich
+Andrea Gamarnik
+Alberto Kornblihtt
+Diego Golombek
+Adrián Paenza | Paenza
+Luis Caffarelli
+Alberto Calderón
+Enrique Gaviola
+Mario Bunge
+José Luis Massera | Massera
+Rodolfo Gambini
+Rodolfo Tálice
+Dámaso Antonio Larrañaga | Larrañaga
+José Arechavaleta | Arechavaleta
+Lev Landau | Landau
+Andréi Sájarov | Sájarov, Sakharov
+Konstantín Tsiolkovski | Tsiolkovski
+Serguéi Koroliov | Koroliov
+Wernher von Braun | Von Braun
+Robert Goddard
+Edward Teller
+Leo Szilard
+Hans Bethe
+John Bardeen
+Arthur Compton
+Robert Millikan
+Albert Michelson
+Hendrik Lorentz | Lorentz
+Max Born
+Louis de Broglie | De Broglie
+Satyendra Nath Bose
+C. V. Raman | Raman
+Subrahmanyan Chandrasekhar | Chandrasekhar
+Murray Gell-Mann
+Steven Weinberg
+Abdus Salam
+Kip Thorne
+Roger Penrose | Penrose
+Brian Greene
+Michio Kaku
+Lisa Randall
+Edward Witten
+Georges Lemaître | Lemaître
+Fred Hoyle
+Arthur Eddington | Eddington
+Karl Schwarzschild
+Henri Poincaré | Poincaré
+Joseph Fourier | Fourier
+Pierre-Simon Laplace | Laplace
+Joseph-Louis Lagrange | Lagrange
+Évariste Galois | Galois
+Bernhard Riemann | Riemann
+David Hilbert | Hilbert
+Georg Cantor | Cantor
+Henri Becquerel | Becquerel
+Wilhelm Röntgen | Röntgen
+Guglielmo Marconi | Marconi
+Alexander Graham Bell | Graham Bell
+Samuel Morse
+James Watt
+Hans Christian Ørsted | Oersted
+Charles-Augustin de Coulomb | Coulomb
+Evangelista Torricelli | Torricelli
+Anders Celsius | Celsius
+Daniel Gabriel Fahrenheit | Fahrenheit
+Daniel Bernoulli | Bernoulli
+Christian Doppler | Doppler
+Ludwig Boltzmann | Boltzmann
+Rudolf Clausius
+Sadi Carnot | Carnot
+Josiah Willard Gibbs | Gibbs
+Gustav Kirchhoff | Kirchhoff
+Robert Bunsen | Bunsen
+Joseph Priestley | Priestley
+Henry Cavendish | Cavendish
+Humphry Davy
+Jöns Jacob Berzelius | Berzelius
+Friedrich Wöhler
+Justus von Liebig
+August Kekulé | Kekulé
+Svante Arrhenius | Arrhenius
+Fritz Haber
+Otto Hahn
+Glenn Seaborg
+Joseph Louis Gay-Lussac | Gay-Lussac
+Paracelso
+Avicena
+Alhacén | Ibn al-Haytham
+Al-Juarismi
+Anton van Leeuwenhoek | Leeuwenhoek
+Marcello Malpighi | Malpighi
+Joseph Lister | Lister
+Ignaz Semmelweis | Semmelweis
+Rudolf Virchow | Virchow
+Claude Bernard
+Paul Ehrlich
+Camillo Golgi | Golgi
+Jonas Salk | Salk
+Albert Sabin | Sabin
+Christiaan Barnard
+Alfred Russel Wallace | Wallace
+Thomas Huxley
+Ernst Haeckel | Haeckel
+Ernst Mayr
+Thomas Hunt Morgan
+Lynn Margulis
+Konrad Lorenz
+Dian Fossey
+Edward O. Wilson | E. O. Wilson
+Stephen Jay Gould
+Craig Venter
+Kary Mullis
+Frederick Sanger | Sanger
+Hans Krebs | Krebs
+Margarita Salas
+Miguel Servet | Servet
+Jean Piaget | Piaget
+B. F. Skinner | Skinner
+Wilhelm Wundt
+Alfred Wegener | Wegener
+Charles Lyell | Lyell
+James Hutton
+Charles Richter | Richter
+Friedrich Mohs | Mohs
+Hiparco
+Eratóstenes
+Aristarco de Samos | Aristarco
+Giovanni Cassini | Cassini
+Charles Messier | Messier
+Urbain Le Verrier | Le Verrier
+Clyde Tombaugh | Tombaugh
+Gerard Kuiper | Kuiper
+Jan Oort | Oort
+Frank Drake
+Tales de Mileto | Tales
+Diofanto
+Herón de Alejandría | Herón
+Brahmagupta
+Aryabhata
+Pierre de Fermat | Fermat
+John Nash
+Grigori Perelman | Perelman
+Andrew Wiles
+Terence Tao
+Paul Erdős | Erdős, Erdos
+Benoit Mandelbrot | Mandelbrot
+Claude Shannon | Shannon
+Norbert Wiener
+George Boole | Boole
+Charles Babbage | Babbage
+Dennis Ritchie
+Donald Knuth | Knuth
+Edsger Dijkstra | Dijkstra
+John McCarthy
+Geoffrey Hinton | Hinton
+Vint Cerf
+Ramón Carrillo
+Jacques Monod
+Barbara Liskov
+Hipólito Unanue
+Francisco José de Caldas | Caldas
+José Celestino Mutis | Mutis
 ~ Frankenstein, Doc Brown, Rick Sánchez, Sheldon Cooper, Dexter
 
 ? primos | Nombrá un número primo menor que 200 | total=90
@@ -1260,6 +2040,69 @@ Chef
 Shakespeare
 Rockstar
 Emojicode
+Common Lisp
+Emacs Lisp
+Xojo
+PowerBuilder
+MUMPS
+JCL
+REXX
+Zsh
+LaTeX | TeX
+PSeInt
+Maple
+Octave | GNU Octave
+Scilab
+LabVIEW
+Pony
+Red
+Rebol
+Vala
+Cython
+MicroPython
+Ballerina
+Nix
+Idris
+Agda
+Coq | Rocq
+Lean
+Miranda
+Standard ML | ML, SML
+Mercury
+Datalog
+SPARQL
+GraphQL
+Cypher
+XQuery
+XSLT
+Sass | SCSS
+Less
+Boo
+Ceylon
+Jai
+C3
+Pawn
+Squirrel
+AngelScript
+Wren
+Janet
+Fennel
+Hy
+ClojureScript
+Roc
+Unison
+Koka
+AssemblyScript
+Hare
+Small Basic
+QBasic
+Objective-C++
+JScript
+VBScript
+Lingo
+Modula-3
+Texto estructurado | Structured Text
+Q
 ~ Word, Excel, Linux, Windows, Photoshop
 
 ? ciencias | Nombrá una ciencia o una rama de la ciencia | total=88
@@ -1341,15 +2184,125 @@ Petrología
 Metalurgia
 Biofísica
 Bioinformática
-Astrobiología
+Astrobiología | Exobiología
 Ciencia de datos
+Biología marina
+Biología molecular
+Biología celular
+Genómica
+Proteómica
+Geomorfología
+Paleobotánica
+Paleoantropología
+Estratigrafía
+Sedimentología
+Tectónica
+Geoquímica
+Química analítica
+Química inorgánica
+Fisicoquímica
+Electroquímica
+Física de partículas
+Física del estado sólido
+Física teórica
+Mecánica
+Mecánica de fluidos
+Acústica
+Electromagnetismo
+Álgebra
+Geometría
+Aritmética
+Cálculo
+Trigonometría
+Topología
+Lógica
+Teoría de números
+Probabilidad
+Análisis matemático
+Matemática discreta
+Criptografía
+Cibernética
+Inteligencia artificial
+Ciencia de materiales
+Ciencias ambientales | Ciencia ambiental
+Silvicultura
+Zootecnia
+Enología
+Bromatología
+Nutrición
+Kinesiología
+Psiquiatría
+Neurología
+Cardiología
+Dermatología
+Oftalmología
+Pediatría
+Ginecología
+Oncología
+Endocrinología
+Gastroenterología
+Hematología
+Nefrología
+Neumología
+Traumatología
+Urología
+Geriatría
+Radiología
+Patología
+Medicina forense | Medicina legal
+Anestesiología
+Demografía
+Pedagogía
+Ciencias jurídicas
+Politología
+Semiótica
+Filología
+Etnología
+Etnografía
+Egiptología
+Numismática
+Paleografía
+Taxonomía
+Biogeografía
+Fitopatología
+Ficología
+Malacología
+Aracnología
+Cetología
+Mirmecología
+Bacteriología
+Selenología
+Planetología | Ciencias planetarias
+Geodesia
+Nivología
+Dendrocronología
+Paleoclimatología
+Ingeniería genética
+Ciencia cognitiva
+Etnobotánica
+Farmacia
+Criminología
+Hidrografía
+Geología marina
+Ecología marina
+Biomedicina
+Bioética
+Bioestadística
+Econometría
+Psicología social
+Psicopedagogía
+Fonoaudiología
+Cosmografía
+Astrometría
+Espectroscopía
+Física médica
 ~ Astrología, Alquimia, Brujería
 
 ? musculos | Nombrá un músculo | total=86
-Bíceps
-Tríceps
-Cuádriceps
-Abdominales | Abdominal, Recto abdominal
+Bíceps | Bíceps braquial
+Tríceps | Tríceps braquial
+Cuádriceps | Cuádriceps femoral
+Abdominales | Abdominal, Recto abdominal, Recto mayor del abdomen
 Pectoral | Pectorales
 Glúteo | Glúteos, Glúteo mayor
 Gemelos | Gemelo, Gastrocnemio, Pantorrilla
@@ -1358,15 +2311,15 @@ Trapecio
 Dorsal | Dorsales, Dorsal ancho
 Corazón | Miocardio
 Diafragma
-Isquiotibiales | Femoral, Femorales
+Isquiotibiales | Femoral, Femorales, Isquios
 Oblicuos | Oblicuo
 Lengua
 Sóleo
 Aductores | Aductor
 Abductores | Abductor
-Serrato
+Serrato | Serrato anterior
 Masetero
-Esternocleidomastoideo
+Esternocleidomastoideo | Esternocleido
 Sartorio
 Psoas
 Romboides
@@ -1431,8 +2384,8 @@ Músculo estriado
 Músculo cardíaco
 Pectoral mayor
 Dorsal mayor
-Oblicuo externo
-Oblicuo interno
+Oblicuo externo | Oblicuo mayor
+Oblicuo interno | Oblicuo menor
 Iliopsoas
 Pectíneo
 Aductor mayor
@@ -1456,15 +2409,66 @@ Flexor del dedo gordo
 Extensor del dedo gordo
 Plantar
 Abductor del meñique
+Tríceps sural
+Músculo esquelético
+Elevador del párpado
+Corrugador superciliar
+Depresor del ángulo de la boca
+Mentoniano | Borla del mentón
+Elevador del labio superior
+Digástrico
+Milohioideo
+Geniohioideo
+Estilohioideo
+Esternohioideo
+Omohioideo
+Tirohioideo
+Esternotiroideo
+Recto inferior
+Recto medial
+Recto lateral
+Extensor radial del carpo
+Flexor cubital del carpo
+Flexor radial del carpo
+Extensor cubital del carpo
+Pronador redondo
+Pronador cuadrado
+Abductor largo del pulgar
+Extensor largo del pulgar
+Extensor largo de los dedos
+Flexor largo de los dedos
+Peroneo largo
+Peroneo corto
+Obturador interno
+Obturador externo
+Cuadrado femoral
+Elevador del ano
+Coccígeo
+Bulboesponjoso
+Isquiocavernoso
+Subclavio
+Iliocostal
+Longísimo
+Erector del pelo
+Tensor del tímpano
+Geniogloso
+Gemelo interno
+Gemelo externo
+Romboides mayor
+Romboides menor
+Escaleno anterior
+Músculo papilar
+Tensor del velo del paladar
+Constrictor de la faringe
 ~ Hueso, Tendón, Ligamento, Fémur
 
 ? gases | Nombrá un gas | total=88
 Oxígeno
-Dióxido de carbono | CO2, Anhídrido carbónico
+Dióxido de carbono | CO2, Anhídrido carbónico, Gas carbónico
 Nitrógeno
 Hidrógeno
 Helio
-Metano
+Metano | Gas de los pantanos
 Ozono
 Vapor de agua | Vapor
 Neón
@@ -1480,12 +2484,12 @@ Xenón
 Radón
 Flúor
 Óxido nitroso | Gas hilarante
-Dióxido de azufre
-Ácido sulfhídrico | Sulfuro de hidrógeno
+Dióxido de azufre | Anhídrido sulfuroso
+Ácido sulfhídrico | Sulfuro de hidrógeno, Hidrógeno sulfurado
 Etano
 Acetileno
 Etileno
-Freón | CFC
+Freón | CFC, Clorofluorocarbono
 Gas mostaza
 Gas lacrimógeno
 Sarín | Gas sarín
@@ -1493,12 +2497,12 @@ Cianuro de hidrógeno | Ácido cianhídrico
 Fosgeno
 Biogás
 Supergás | Gas licuado, GLP
-Óxido nítrico
+Óxido nítrico | Monóxido de nitrógeno
 Dióxido de nitrógeno
 Hexafluoruro de azufre
 Cloruro de hidrógeno
 Aire
-Propileno
+Propileno | Propeno
 Fluoruro de hidrógeno
 Deuterio
 Isobutano
@@ -1514,9 +2518,31 @@ Gas noble
 Gas de efecto invernadero
 Hidrógeno verde
 Butadieno
-Cloruro de metilo
+Cloruro de metilo | Clorometano
 Formaldehído
 Vapor de mercurio
+Dióxido de cloro
+Ciclopropano
+Buteno
+Metilamina
+Bromuro de metilo | Bromometano
+Tetrafluorometano
+Halón
+Gas de síntesis | Syngas
+Gas de hulla | Gas ciudad, Gas de alumbrado
+Grisú
+GNC | Gas natural comprimido
+GNL | Gas natural licuado
+Seleniuro de hidrógeno
+Bromuro de hidrógeno
+Yoduro de hidrógeno
+Cianógeno
+Germano
+Estibina
+Óxido de etileno
+Trifluoruro de nitrógeno
+Hidrofluorocarbono | HFC
+Refrigerante R134a | R134a, Tetrafluoroetano
 ~ Agua, Petróleo, Nafta, Gasoil, Humo
 
 ? enfermedades | Nombrá una enfermedad | total=90
@@ -1547,8 +2573,8 @@ Cólera
 Lepra
 Peste | Peste bubónica, Peste negra
 Fiebre amarilla
-Alzheimer
-Parkinson
+Alzheimer | Mal de Alzheimer, Enfermedad de Alzheimer
+Parkinson | Mal de Parkinson, Enfermedad de Parkinson
 Hipertensión
 Artritis
 Artrosis
@@ -1566,11 +2592,11 @@ Gastritis
 Úlcera
 Apendicitis
 Cirrosis
-Celiaquía
+Celiaquía | Enfermedad celíaca
 Escarlatina
-Tos convulsa | Tos ferina
+Tos convulsa | Tos ferina, Coqueluche
 Difteria
-Mononucleosis
+Mononucleosis | Enfermedad del beso
 Herpes
 Sífilis
 Gonorrea
@@ -1597,7 +2623,7 @@ Hemofilia
 Distrofia muscular
 Escorbuto
 Raquitismo
-Chagas | Mal de Chagas
+Chagas | Mal de Chagas, Enfermedad de Chagas
 Leishmaniasis
 Hantavirus
 Brucelosis
@@ -1611,7 +2637,7 @@ Gripe aviar
 Bocio
 Depresión
 Esquizofrenia
-Sarna
+Sarna | Escabiosis
 Pediculosis | Piojos
 Resfrío | Resfriado
 Pie de atleta
@@ -1673,7 +2699,7 @@ Cáncer de mama
 Melanoma
 Tumor
 Hipoglucemia
-Colesterol alto | Colesterol
+Colesterol alto | Colesterol, Hipercolesterolemia
 Hígado graso
 Reflujo
 Colon irritable
@@ -1687,12 +2713,189 @@ Caries
 Gingivitis
 Periodontitis
 Verruga
+Quinta enfermedad | Eritema infeccioso
+Roséola
+Enfermedad mano-pie-boca | Boca mano pie
+Impétigo
+Erisipela
+Celulitis
+Tiña
+Pitiriasis
+Oxiuriasis
+Giardiasis
+Amebiasis
+Hidatidosis | Equinococosis, Quiste hidatídico
+Toxocariasis
+Anisakiasis
+Cisticercosis
+Teniasis
+Ascariasis
+Esquistosomiasis
+Filariasis | Elefantiasis
+Oncocercosis | Ceguera de los ríos
+Tracoma
+Enfermedad del sueño | Tripanosomiasis africana
+Fiebre de Lassa
+Fiebre del Nilo occidental
+Fiebre Q
+Fiebre hemorrágica argentina | Mal de los rastrojos
+Marburgo | Fiebre de Marburgo
+Vaca loca | Encefalopatía espongiforme bovina
+Creutzfeldt-Jakob | Enfermedad de Creutzfeldt-Jakob
+Kuru
+Tularemia
+Ántrax | Carbunco
+Legionelosis | Enfermedad del legionario
+Enfermedad de Lyme | Lyme
+Psitacosis
+Herpes zóster | Culebrilla, Zóster
+Citomegalovirus
+Hepatitis D
+Hepatitis E
+Blefaritis
+Uveítis
+Queratitis
+Desprendimiento de retina
+Degeneración macular
+Astigmatismo
+Hipermetropía
+Presbicia | Vista cansada
+Ambliopía | Ojo vago
+Tinnitus | Acúfenos
+Enfermedad de Ménière | Ménière
+Hipoacusia
+Rinitis
+Neumotórax
+Pleuresía | Pleuritis
+Embolia pulmonar
+Silicosis
+Asbestosis
+Neumoconiosis | Pulmón negro
+Sarcoidosis
+Angina de pecho
+Endocarditis
+Miocarditis
+Pericarditis
+Aneurisma
+Arteriosclerosis | Aterosclerosis
+Hipotensión
+Taquicardia
+Bradicardia
+Fibrilación auricular
+Flebitis
+Anemia falciforme
+Talasemia
+Hemocromatosis
+Mieloma múltiple | Mieloma
+Linfoma de Hodgkin
+Sarcoma
+Cáncer de colon
+Cáncer de próstata
+Cáncer de piel
+Cáncer de estómago
+Cáncer de páncreas
+Cáncer de cuello uterino
+Cáncer de tiroides
+Cáncer de hígado
+Cáncer de ovario
+Mesotelioma
+Diabetes tipo 1
+Diabetes tipo 2
+Síndrome metabólico
+Enfermedad de Addison | Addison
+Síndrome de Cushing | Cushing
+Acromegalia
+Gigantismo
+Acondroplasia | Enanismo
+Enfermedad de Graves | Graves
+Tiroiditis de Hashimoto | Hashimoto
+Fenilcetonuria
+Porfiria
+Tay-Sachs
+Enfermedad de Huntington | Huntington, Corea de Huntington
+Síndrome de Down | Trisomía 21
+Síndrome de Turner
+Síndrome de Klinefelter
+Síndrome de Marfan
+Síndrome de Tourette | Tourette
+TOC | Trastorno obsesivo compulsivo
+Estrés postraumático
+Demencia
+Demencia senil
+Miastenia gravis
+Guillain-Barré | Síndrome de Guillain-Barré
+Parálisis de Bell | Parálisis facial
+Neuralgia del trigémino
+Parálisis cerebral
+Hidrocefalia
+Espina bífida
+Neuropatía
+Ataxia
+Distonía
+Cefalea
+Reumatismo
+Artritis reumatoidea | Artritis reumatoide
+Espondilitis anquilosante
+Osteomielitis
+Lordosis
+Cifosis
+Pie plano
+Juanete | Hallux valgus
+Espolón calcáneo
+Fascitis plantar
+Síndrome del túnel carpiano | Túnel carpiano
+Epicondilitis | Codo de tenista
+Hernia de hiato
+Colecistitis
+Cálculos biliares | Piedras en la vesícula
+Peritonitis
+Intolerancia a la lactosa
+Colitis ulcerosa
+Intoxicación alimentaria
+Síndrome urémico hemolítico | SUH
+Nefritis
+Glomerulonefritis
+Pielonefritis
+Prostatitis
+Melasma
+Alopecia
+Dermatitis seborreica
+Hiperhidrosis
+Pénfigo
+Esclerodermia
+Molusco contagioso
+Onicomicosis
+Tricomoniasis
+Linfogranuloma venéreo
+Mioma
+Preeclampsia
+Mastitis
+Golpe de calor | Insolación
+Hipotermia
+Mal de altura | Apunamiento, Soroche, Mal de montaña
+Enfermedad por descompresión | Enfermedad del buzo
+Pelagra
+Beriberi
+Kwashiorkor
+Desnutrición
+Alcoholismo
+Tabaquismo
+Ludopatía
+Bruxismo
+Peste porcina
+Fiebre aftosa
+Moquillo
+Parvovirus
+Anemia ferropénica
+Hernia inguinal
+Hernia umbilical
+Fiebre reumática
 ~ Fiebre, Tos, Dolor de cabeza, Estrés, Vacuna
 
 ? clima | Nombrá un fenómeno del tiempo o del clima | total=88
 Lluvia
 Nieve
-Granizo | Granizada
+Granizo | Granizada, Pedrisco
 Tormenta
 Viento
 Niebla
@@ -1724,7 +2927,7 @@ Calima
 Bruma
 Aurora boreal
 Aurora austral
-El Niño
+El Niño | Fenómeno del Niño
 La Niña
 Frente frío
 Ciclogénesis
@@ -1749,7 +2952,7 @@ Viento blanco
 Rayo globular
 Fuego de San Telmo
 Veranillo de San Juan
-Ola de frío
+Ola de frío | Ola polar
 Microrráfaga
 Tormenta de nieve
 Garúa
@@ -1778,7 +2981,7 @@ Arco iris doble
 Halo solar
 Tormenta de polvo
 Frente cálido
-Ciclón bomba
+Ciclón bomba | Bomba meteorológica
 Alta presión
 Reventón
 Turbonada
@@ -1819,4 +3022,58 @@ Minuano
 Brisa marina
 Brisa de tierra
 Rocío matinal
+Aguacero
+Tormenta de granizo
+Ciclón tropical
+Depresión tropical
+Derecho
+Haboob
+Helada negra
+Helada blanca
+Smog | Neblumo
+Altocúmulos
+Altostratos
+Nimbostratos
+Estratocúmulos
+Cirrocúmulos
+Cirrostratos
+Nube lenticular | Lenticular
+Nubes noctilucentes
+Nube embudo
+Gloria
+Rayo verde
+Duendes | Sprites
+Desertificación
+Canícula
+Sensación térmica
+Isla de calor
+Microclima
+Ciclón subtropical
+Vientos alisios | Alisios
+Brisa de valle
+Brisa de montaña
+Viento catabático
+Viento anabático
+Cierzo
+Terral
+Vientos de Santa Ana | Santa Ana
+Tolvanera | Remolino de polvo, Diablo de polvo
+Lluvia helada
+Nevada
+Nevisca
+Glaciación
+Estación seca
+Estación lluviosa
+Lluvia torrencial
+Precipitación
+Ola de calor marina
+Medicane
+Niebla marina
+Niebla de radiación
+Arcoíris lunar | Arco lunar
+Columna solar
+Halo lunar
+Tempestad
+Lluvia de barro
+Relámpago de calor
 ~ Terremoto, Volcán, Tsunami, Maremoto, Eclipse

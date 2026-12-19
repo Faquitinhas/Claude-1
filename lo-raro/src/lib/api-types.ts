@@ -148,6 +148,8 @@ export interface AccessPayload {
   paypal: boolean;
   /** Pase firmado para guardar en localStorage (viene en todas las respuestas del modo ilimitado). */
   proPass?: string | null;
+  /** Tus partidas ilimitadas guardadas en el servidor (solo en GET /api/pro). */
+  record?: UnlimitedRecord;
 }
 
 export interface CheckoutPayload {
@@ -155,11 +157,40 @@ export interface CheckoutPayload {
   approveUrl: string;
 }
 
-/** Una partida ilimitada: el token firmado viaja con cada respuesta. */
-export interface UnlimitedRoundPayload {
-  round: string;
-  questions: { index: number; id: string; prompt: string; category: string }[];
+/** Pregunta de una partida ilimitada (el reloj lo lleva el servidor, como en la del día). */
+export interface UnlimitedQuestion extends QuestionPayload {
+  /** Id de la pregunta (para no repetirla en las próximas partidas). */
+  id: string;
 }
+
+/**
+ * Empezar una partida ilimitada o pedir la pregunta siguiente. `round` es el id de
+ * la partida: va en cada respuesta.
+ * - `question`: la pregunta, con lo que le queda de mecha.
+ * - `expired`: se le pasó el tiempo a la pregunta que estaba abierta (vale 0).
+ * - `finished`: la partida ya terminó.
+ */
+export type UnlimitedNextPayload =
+  | { type: 'question'; round: string; score: number; question: UnlimitedQuestion }
+  | { type: 'expired'; round: string; score: number; finished: boolean; result: ResultItem }
+  | { type: 'finished'; round: string; score: number };
+
+/** Partidas ilimitadas que cuentan (respondió al menos una) y la mejor. */
+export interface UnlimitedRecord {
+  rounds: number;
+  best: number;
+}
+
+export type UnlimitedAnswerPayload =
+  | {
+      type: 'result';
+      result: ResultItem;
+      score: number;
+      finished: boolean;
+      /** Al terminar la partida: cómo te va en el modo ilimitado. */
+      record?: UnlimitedRecord;
+    }
+  | { type: 'retry'; raw: string; suggestion: string | null; penaltyMs: number; score: number };
 
 export interface UnlimitedAttemptBody extends AttemptBody {
   round: string;
@@ -191,16 +222,21 @@ export interface AuthPayload {
   proPass?: string | null;
 }
 
-export type RankingKind = 'dia' | 'semana' | 'historico' | 'rachas';
+export type RankingKind = 'dia' | 'semana' | 'historico' | 'rachas' | 'ilimitado';
 
 export interface RankingRow {
   rank: number;
   username: string;
-  /** dia: puntos del día · semana/historico: suma de puntos · rachas: días seguidos. */
+  /**
+   * dia: puntos del día · semana/historico: suma de puntos (del día + ilimitadas) ·
+   * rachas: días seguidos · ilimitado: mejor partida ilimitada.
+   */
   value: number;
   /** Días jugados (en el rango; en rachas, en total). */
   days: number;
-  /** Mejor día (puntos) · mejor racha (días). */
+  /** Partidas ilimitadas en el rango. */
+  rounds: number;
+  /** Mejor partida (puntos) · mejor racha (días) · ilimitado: total de puntos ilimitados. */
   best: number;
   me: boolean;
 }

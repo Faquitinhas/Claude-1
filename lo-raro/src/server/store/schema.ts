@@ -103,6 +103,24 @@ create table if not exists accounts (
   created_at       timestamptz not null default now()
 );
 
+-- Partidas del modo ilimitado (7 preguntas al azar). El reloj y el puntaje los
+-- lleva el servidor, igual que en la del día: por eso suman en los rankings de
+-- la semana y el histórico. player_id es el jugador anónimo o la cuenta.
+create table if not exists unlimited_rounds (
+  id             uuid        primary key,
+  player_id      uuid        not null,
+  day            date        not null,                -- día (de Montevideo) en que empezó
+  questions      jsonb       not null,                -- ids de las preguntas, en orden
+  current_index  smallint    not null default 0,      -- próxima pregunta a responder (0..7)
+  served_at      timestamptz,                         -- cuándo se mostró la pregunta actual
+  score          integer     not null default 0,
+  levels         jsonb       not null default '[]',   -- nivel de cada pregunta respondida
+  started_at     timestamptz not null default now(),
+  finished_at    timestamptz
+);
+create index if not exists unlimited_rounds_player_idx on unlimited_rounds (player_id, started_at desc);
+create index if not exists unlimited_rounds_day_idx on unlimited_rounds (day) where current_index > 0;
+
 -- Supabase expone el esquema \`public\` por su API REST con la clave anónima.
 -- Activamos RLS sin políticas para que NADIE pueda leer estas tablas por esa vía
 -- (la app se conecta directo a Postgres con DATABASE_URL, que no pasa por RLS).
@@ -114,6 +132,7 @@ alter table rejected_answers enable row level security;
 alter table custom_days      enable row level security;
 alter table rate_limits      enable row level security;
 alter table accounts         enable row level security;
+alter table unlimited_rounds enable row level security;
 `;
 
 /** Tablas que crea el esquema: si falta alguna, se aplica. */
@@ -126,4 +145,5 @@ export const SCHEMA_TABLES = [
   'custom_days',
   'rate_limits',
   'accounts',
+  'unlimited_rounds',
 ];

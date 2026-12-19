@@ -3,7 +3,7 @@
 
 ? frutas | Nombrá una fruta | total=88
 Manzana
-Banana | Plátano
+Banana | Plátano, Banano
 Naranja
 Pera
 Frutilla | Fresa
@@ -23,8 +23,8 @@ Frambuesa
 Arándano | Blueberry
 Mora | Zarzamora
 Higo
-Damasco | Albaricoque
-Maracuyá | Mburucuyá, Fruta de la pasión
+Damasco | Albaricoque, Chabacano
+Maracuyá | Mburucuyá, Fruta de la pasión, Parchita
 Coco
 Palta | Aguacate
 Granada
@@ -37,39 +37,39 @@ Caqui | Kaki, Persimón
 Níspero
 Kinoto | Kumquat
 Tomate
-Pitaya | Fruta del dragón
-Lichi
-Carambola
+Pitaya | Fruta del dragón, Pitahaya
+Lichi | Litchi
+Carambola | Fruta estrella
 Chirimoya
 Guinda
 Grosella
 Grosella espinosa | Uva espina
 Butiá
-Pitanga
+Pitanga | Ñangapiré
 Arazá
 Guayabo del país | Feijoa
 Tuna | Higo chumbo
 Dátil
-Aceituna
-Physalis | Aguaymanto
+Aceituna | Oliva
+Physalis | Aguaymanto, Uchuva
 Rambután
 Mangostán
 Durián
 Clementina
 Bergamota
 Cidra
-Pepino dulce
+Pepino dulce | Pepino melón
 Zapote
 Guanábana
 Lúcuma
 Tamarindo
 Jaca
 Mamey
-Kiwano
+Kiwano | Melón cornudo
 Quinoto
 Yaca | Jackfruit
 Acerola
-Açaí
+Açaí | Asaí
 Pomarrosa
 Uva moscatel
 Mandarina Ellendale
@@ -77,8 +77,47 @@ Naranja ombligo
 Limón sutil
 Frutilla silvestre
 Cereza negra
-Ciruela pasa
-Uva pasa
+Ciruela pasa | Ciruela seca
+Uva pasa | Pasas de uva
+Breva
+Grosella negra | Casis
+Paraguayo | Durazno chato
+Longan
+Nashi | Pera asiática
+Nance
+Jobo
+Noni
+Camu camu
+Cupuaçu
+Jabuticaba
+Caimito
+Mamoncillo | Mamón chino
+Fruta del pan
+Tangelo
+Yuzu
+Lima kaffir
+Calamansí
+Pomelo rosado
+Higo seco
+Orejones
+Saúco
+Endrina
+Madroño
+Mora blanca
+Uvilla
+Granadilla
+Tumbo | Curuba
+Badea
+Tomate de árbol | Tamarillo
+Naranjilla | Lulo
+Borojó
+Chontaduro
+Sapote negro
+Sapodilla | Chicozapote
+Salak | Fruta serpiente
+Arándano rojo | Cranberry
+Melón rocío de miel
+Plátano macho
 ~ Papa, Zanahoria, Choclo
 
 ? verduras | Nombrá una verdura u hortaliza | total=88
@@ -87,8 +126,8 @@ Tomate
 Lechuga
 Zanahoria
 Cebolla
-Zapallo | Calabaza
-Zapallito
+Zapallo | Calabaza, Auyama
+Zapallito | Zapallito redondo
 Morrón | Pimiento, Pimentón
 Brócoli
 Espinaca
@@ -96,49 +135,49 @@ Acelga
 Pepino
 Berenjena
 Coliflor
-Remolacha
-Choclo | Maíz
-Boniato | Batata
+Remolacha | Betarraga
+Choclo | Maíz, Elote, Mazorca
+Boniato | Batata, Camote
 Ajo
-Repollo
+Repollo | Col
 Apio
 Puerro | Ajo porro
-Rúcula
-Arvejas | Arveja, Guisantes
-Chaucha | Chauchas, Judías verdes
+Rúcula | Rúgula
+Arvejas | Arveja, Guisantes, Guisante, Chícharo
+Chaucha | Chauchas, Judías verdes, Judía verde, Ejote, Vainita, Poroto verde
 Rabanito | Rábano
 Espárrago | Espárragos
 Alcaucil | Alcachofa
 Hinojo
 Nabo
-Zucchini | Calabacín
-Repollitos de Bruselas | Coles de Bruselas
-Kale
+Zucchini | Calabacín, Zapallito italiano
+Repollitos de Bruselas | Coles de Bruselas, Repollito de Bruselas
+Kale | Col rizada
 Radicheta
 Endivia
 Berro
-Cebolla de verdeo | Verdeo
-Champiñón | Hongos, Champiñones
+Cebolla de verdeo | Verdeo, Cebollita de verdeo, Cebolleta
+Champiñón | Hongos, Champiñones, Hongo
 Mandioca | Yuca
 Jengibre
 Palmito
-Ají
+Ají | Chile
 Habas
 Escarola
 Achicoria
-Topinambur
+Topinambur | Alcachofa de Jerusalén
 Colinabo
-Pak choi
-Okra
+Pak choi | Bok choy
+Okra | Quimbombó
 Chirivía
 Cebolla morada
-Cebollín | Ciboulette
-Repollo colorado
+Cebollín | Ciboulette, Cebollino
+Repollo colorado | Lombarda
 Perejil
 Albahaca
 Brotes de soja | Germinados
 Alfalfa
-Chayote
+Chayote | Papa del aire
 Rábano picante
 Daikon
 Cardo
@@ -151,18 +190,96 @@ Jalapeño
 Zanahoria baby
 Salsifí
 Ajo puerro
-Echalote | Chalota
+Echalote | Chalota, Escalonia
 Tomate cherry
 Ruibarbo
-Zapallo anco | Anco
+Zapallo anco | Anco, Calabaza butternut
 Zapallo kabutiá | Kabutiá
-Malanga
+Malanga | Taro
 Verdolaga
+Haba
+Nabiza
+Canónigo
+Lechuga criolla
+Lechuga morada
+Lechuga romana
+Repollo blanco
+Akusay | Col china
+Chile habanero | Habanero
+Ají picante
+Morrón rojo
+Morrón verde
+Morrón amarillo
+Zapallo cabutiá | Cabutiá, Kabocha
+Cayote
+Hongo de pino
+Portobello
+Shiitake
+Gírgola | Hongo ostra
+Trufa
+Brote de soja | Germen de soja
+Brotes de alfalfa
+Jícama
+Oca
+Olluco | Ulluco
+Achira
+Yacón
+Arracacha | Mandioquinha
+Diente de león
+Ortiga
+Quelite
+Chaya
+Romanesco
+Brocolini
+Kohlrabi
+Cebolla blanca
+Tomate perita
+Tomate redondo
+Papa andina
+Papa negra
+Papa colorada
+Batata morada
+Zanahoria morada
+Pepinillo
+Alcaparra
+Tomatillo | Tomate verde
+Nopal
+Flor de calabaza
+Flor de zapallo
+Repollo de Saboya | Col de Milán
+Lechuga iceberg | Lechuga capuchina
+Mizuna
+Tatsoi
+Espinaca de Nueva Zelanda
+Hojas de remolacha
+Grelos
+Borraja
+Apio nabo | Apionabo
+Salicornia
+Algas
+Wakame
+Nori
+Edamame
+Arveja china | Tirabeque
+Maíz morado
+Zapallo de tronco
+Calabacita
+Calabaza bonetera
+Pimiento del piquillo
+Pimiento de padrón
+Guindilla
+Rocoto
+Ají amarillo
+Ají limo
+Ají panca
+Chile poblano | Poblano
+Chile serrano | Serrano
+Chipotle
 ~ Manzana, Banana, Naranja
 
 ? quesos | Nombrá un tipo de queso | total=88 | prefix=Queso 
 Muzzarella | Mozzarella, Muzarela
-Parmesano | Parmigiano
+Parmesano | Parmigiano, Parmigiano Reggiano
 Roquefort
 Dambo | Danbo
 Cheddar
@@ -208,16 +325,16 @@ Idiazábal
 Cabrales
 Tetilla
 Mimolette
-Queso Oaxaca
+Queso Oaxaca | Quesillo
 Tilsit
 Fynbo
 Queso de oveja
-Bocconcini
+Bocconcini | Bocconcino
 Stracchino
 Robiola
 Kashkaval
 Paneer
-Queso Minas
+Queso Minas | Queijo Minas
 Requesón
 Queso de bola
 Cuajada
@@ -230,7 +347,7 @@ Stracciatella
 Queso panela
 Cotija
 Chihuahua
-Queso azul danés
+Queso azul danés | Danablu
 Mahón
 Zamorano
 Torta del Casar
@@ -243,7 +360,7 @@ Pepper Jack
 Colby
 Havarti
 Jarlsberg
-Gjetost
+Gjetost | Brunost
 Requeijão
 Queso de mano
 Queso llanero
@@ -257,13 +374,73 @@ Queso de máquina
 Queso en barra
 Queso para fundir
 Queso suizo
+Majorero
+Pecorino romano
+Montasio
+Castelmagno
+Crescenza
+Fior di latte
+Beaufort
+Morbier
+Munster
+Époisses
+Pont-l'Évêque
+Saint-Paulin
+Saint Nectaire
+Cantal
+Tomme
+Chèvre
+Boursin
+Coulommiers
+Neufchâtel
+Bel Paese
+Leerdammer
+Maasdam
+Tête de Moine
+Vacherin
+Cheshire
+Red Leicester
+Wensleydale
+Double Gloucester
+Lancashire
+Caerphilly
+Queso americano | American cheese
+Panela
+Queso asadero
+Queso costeño
+Queso paipa
+Queso coalho | Queijo coalho
+Catupiry
+Queso criollo
+Queso Goya
+Queso de rallar
+Queso fundido
+Queso para untar
+Queso en hebras
+Labneh
+Queso Kasseri | Kasseri
+Kefalotyri
+Mizithra
+Manouri
+Graviera
+Oscypek
+Bryndza
+Quark
+Tvorog
+Sirene
+Queso Mató | Mató
+Queso de Burgos | Burgos
+Queso Roncal
+Queso Tronchón
+Queso San Simón
+Queso Afuega'l Pitu
 ~ Manteca, Yogur
 
 ? pastas | Nombrá un tipo de pasta | total=88
 Ñoquis | Gnocchi
 Ravioles | Ravioli
 Tallarines | Tallarín
-Spaghetti | Espagueti, Spaghettis, Fideos largos
+Spaghetti | Espagueti, Spaghettis, Fideos largos, Espaguetis
 Lasaña | Lasagna
 Canelones | Cannelloni
 Sorrentinos
@@ -273,20 +450,20 @@ Tirabuzones | Fusilli
 Penne | Mostacholes, Mostachol
 Macarrones
 Tortellini | Tortelines
-Fettuccine | Fetuchini
+Fettuccine | Fetuchini, Fetuccini
 Agnolotti | Agnolottis
 Pappardelle
 Rigatoni
 Tagliatelle | Tagliatelli
 Fideos de arroz
-Cabello de ángel
+Cabello de ángel | Capellini
 Orecchiette
-Linguine
-Caracoles | Conchiglie
+Linguine | Linguini
+Caracoles | Conchiglie, Conchitas
 Coditos
-Dedalitos | Ditalini
+Dedalitos | Ditalini, Fideos dedalitos
 Municiones
-Letritas | Letras, Fideos letras
+Letritas | Letras, Fideos letras, Alfabeto
 Fideos
 Ziti
 Bucatini
@@ -310,7 +487,7 @@ Fideos chinos
 Mezzelune | Medialunas
 Cappellacci
 Caramelle
-Estrellitas | Fideos estrellitas
+Estrellitas | Fideos estrellitas, Stelline
 Nidos | Nidos de fideos
 Calamarata
 Paccheri
@@ -330,6 +507,53 @@ Fideos de soja
 Pasta rellena
 Fideos caseros
 Tallarines verdes | Tallarines de espinaca
+Manicotti
+Fideos de huevo
+Somen
+Lo mein
+Chow mein
+Pad thai
+Fideos instantáneos
+Spätzle
+Pierogi
+Pelmeni
+Vareniki
+Rotini
+Cavatappi
+Casarecce
+Lumache
+Conchiglioni
+Fregola
+Cuscús | Cous cous
+Bigoli
+Maltagliati
+Mezze maniche
+Tortiglioni
+Sedanini
+Ñoquis de papa
+Ñoquis de ricota
+Ñoquis de calabaza
+Ravioles de verdura
+Ravioles de ricota
+Fagottini
+Culurgiones
+Tortelli
+Anolini
+Tajarin
+Pizzoccheri
+Corzetti
+Busiate
+Fideuá
+Fideos semolín | Semolín
+Avemaría | Ave María
+Fideos guiseros
+Tallarín verde
+Pho
+Japchae
+Mee goreng
+Laksa
+Bihun
+Fideos de cristal
 ~ Pastafrola, Pastel, Pizza
 
 ? parrilla | Nombrá algo que se tira a la parrilla | total=88
@@ -340,24 +564,24 @@ Vacío
 Entraña
 Matambre
 Molleja | Mollejas
-Chinchulines | Chinchulín
+Chinchulines | Chinchulín, Chunchules
 Riñón | Riñones
 Pollo
 Bondiola
 Lomo
 Colita de cuadril
-Picaña
-Provoleta
+Picaña | Picanha
+Provoleta | Provolone
 Pamplona
 Morrones | Morrón
 Choclo
 Cebolla
 Papa | Papas
-Boniato
+Boniato | Batata
 Zapallo
 Hamburguesa | Hamburguesas
 Salchicha | Salchichas
-Chuleta | Chuletas
+Chuleta | Chuletas, Costeletas
 Costillas de cerdo | Costilla de cerdo
 Ojo de bife
 Bife de chorizo
@@ -371,7 +595,7 @@ Tripa gorda
 Salchicha parrillera
 Chorizo criollo
 Pescado
-Brochette | Brochettes, Brochet
+Brochette | Brochettes, Brochet, Brochetas
 Verduras
 Hongos
 Berenjena
@@ -383,7 +607,7 @@ Lechón
 Pechito de cerdo
 Matambre de cerdo | Matambrito, Matambrito de cerdo
 Costillar
-Huevo
+Huevo | Huevos a la parrilla
 Pizza
 Pan
 Tapa de cuadril
@@ -434,6 +658,80 @@ Surubí
 Tofu
 Seitán
 Hamburguesa de lentejas
+Bife angosto
+Costillas
+Tapa de asado
+Marucha
+Cabrito
+Chancho | Cerdo
+Solomillo
+Trucha
+Zapallito
+Zucchini
+Champiñones
+Pan con ajo
+Provoleta rellena
+Chorizo bombón
+Morcilla salada
+Chorizo colorado
+Choripán
+Nalga
+Peceto
+Paleta
+Aguja
+Roast beef
+Osobuco
+Tortuguita
+Palomita
+Bola de lomo
+Cuadrada
+Picaña de cerdo
+Cordero patagónico
+T-bone
+Tomahawk
+Bife de costilla
+Fraldinha
+Maminha
+Cupim
+Coração de frango | Corazones de pollo
+Medallones
+Vegetales
+Ananá a la parrilla
+Banana a la parrilla
+Duraznos a la parrilla
+Pizza a la parrilla
+Muslos de pollo
+Pata de cordero
+Paleta de cordero
+Costillas de cordero
+Mollejas de corazón
+Chinchulín de cordero
+Rabo
+Quijada
+Ciervo
+Jabalí
+Avestruz
+Pato
+Conejo
+Liebre
+Codorniz
+Tararira
+Boga
+Pacú
+Brótola
+Merluza
+Abadejo
+Mero
+Atún
+Pez espada
+Sardinas
+Camarones
+Vieiras
+Ostras
+Almejas
+Centolla
+Langosta
+Cangrejo
 ~ Dulce de leche, Helado
 
 ? helados | Nombrá un gusto de helado | total=88 | prefix=Helado de 
@@ -469,10 +767,10 @@ Maracuyá
 Frambuesa
 Café
 Crema rusa
-Marroc
+Marroc | Chocolate Marroc
 Nutella
 Mantecol
-Banana con dulce de leche
+Banana con dulce de leche | Banana
 Chocolate con naranja
 Flan
 Arroz con leche
@@ -484,8 +782,8 @@ Sandía
 Crocante
 Almendrado
 Cereza | Crema cereza
-Avellana
-Cheesecake
+Avellana | Nocciola
+Cheesecake | Torta de queso
 Chicle
 Higos con nueces
 Naranja
@@ -519,7 +817,7 @@ Mocca
 Capuchino
 Leche
 Leche condensada
-Yogur
+Yogur | Yogurt
 Yogur de frutilla
 Malvavisco
 Algodón de azúcar
@@ -528,9 +826,9 @@ Caramelo salado
 Toffee
 Miel
 Maní | Mantequilla de maní
-Ron con pasas
+Ron con pasas | Ron y pasas
 Whisky
-Champagne
+Champagne | Champaña
 Vino
 Sangría
 Mojito
@@ -542,7 +840,7 @@ Bon o Bon
 Ferrero
 Chajá
 Postre chajá
-Sorbete
+Sorbete | Sorbete de limón
 Agua
 Palito
 Bombón helado
@@ -550,24 +848,86 @@ Casata
 Helado frito
 Paleta helada
 Crema helada
+Chocolate con menta
+Dulce de leche con nuez
+Dulce de leche bombón
+Arándanos
+Mora
+Manzana verde
+Higos
+Cheesecake de frutos rojos
+Crema de naranja
+Crema de limón
+Crema de frutilla
+Frutillas con crema
+Ricota
+Ricota con frutos rojos
+Yogur con frutos rojos
+Moka
+Café al whisky
+Malaga
+Brownie
+Torta de chocolate
+Selva negra
+Chocotorta
+Lemon pie
+Toddy
+Tutti frutti
+Cassata
+Spumoni
+Neapolitano | Napolitano
+Gianduia
+Bacio
+Crema catalana
+Leche merengada
+Calabaza
+Butterscotch
+Praliné
+Turrón
+Mantecado
+Vainilla francesa
+Crema de vainilla
+Lavanda
+Rosas
+Albahaca
+Jengibre
+Canela
+Cardamomo
+Miel y nueces
+Queso
+Queso y dulce
+Cabsha
+Chocolate con chile
+Pochoclo | Pororó
+Cereal
+Galletitas
+Brownie con nuez
+Chocolate con pasas
+Frutilla al agua
+Durazno al agua
+Lima
+Limón con jengibre
+Piña colada
+Daiquiri
+Fernet
 ~ Chocolate caliente, Mate
 
 ? postres | Nombrá un postre | total=88
-Flan
+Flan | Flan casero
 Arroz con leche
 Helado
 Tiramisú
 Chajá | Postre chajá
 Panqueques | Panqueque, Panqueques con dulce de leche, Crepes
 Mousse de chocolate | Mousse
-Ensalada de frutas
-Lemon pie
-Cheesecake
+Ensalada de frutas | Macedonia
+Lemon pie | Pie de limón
+Cheesecake | Torta de queso
 Brownie
 Budín de pan
 Torta de chocolate
 Isla flotante
-Crème brûlée | Creme brulee
+Crème brûlée | Creme brulee, Crema quemada
 Martín Fierro | Postre vigilante, Queso y dulce, Vigilante
 Tarta de manzana | Apple pie, Pie de manzana, Torta de manzana
 Selva negra
@@ -578,17 +938,17 @@ Pavlova
 Crema catalana
 Natillas
 Leche asada
-Gelatina
+Gelatina | Jalea
 Torta helada
 Mazamorra
 Ambrosía
 Postre Balcarce
-Charlotte
-Marquise
+Charlotte | Charlota
+Marquise | Marquesa de chocolate
 Chocotorta
 Pastafrola | Pasta frola
 Bizcochuelo
-Crumble
+Crumble | Crumble de manzana
 Soufflé
 Brigadeiro
 Tres leches | Torta tres leches
@@ -603,31 +963,31 @@ Torta de coco
 Cassata
 Baklava
 Mochi
-Strudel
+Strudel | Strudel de manzana
 Bavarois
-Volcán de chocolate
+Volcán de chocolate | Volcán, Coulant
 Copa helada
 Pionono
 Rogel | Torta rogel
 Tarta de ricota | Torta de ricota
 Dulce de leche
 Alfajor
-Torta de frutilla
+Torta de frutilla | Torta de frutillas
 Budín
 Postre de vainilla
 Crema pastelera
 Bombón helado
 Macarons
 Cupcakes
-Donas
-Torta de zanahoria
+Donas | Donuts
+Torta de zanahoria | Carrot cake
 Banana split
 Tarta tatín
-Éclair
+Éclair | Éclairs
 Mil hojas | Milhojas
 Sémola con leche
 Quesillo
-Pastel de nata
+Pastel de nata | Pastéis de nata
 Bombón escocés
 Flan con dulce de leche
 Torta | Pastel
@@ -672,28 +1032,130 @@ Clafoutis
 Fondue de chocolate
 Mousse de maracuyá
 Tartaleta de frutas
+Torrijas
+Tarta de frutilla
+Torta galesa
+Torta Balcarce
+Dulce de membrillo
+Dulce de batata
+Dulce de zapallo
+Manzana asada
+Bananas flambé | Banana flambé
+Zuccotto
+Tarta de Santiago
+Tocino de cielo
+Bienmesabe
+Majarete
+Arequipe
+Cajeta
+Dulce de coco
+Cocada
+Alfajores
+Budín inglés
+Bavaroise
+Postre helado
+Almendrado
+Brownie con helado
+Cookies
+Kunafa | Knafeh
+Halva
+Mochi helado
+Dorayaki
+Daifuku
+Bingsu
+Halo-halo
+Beijinho
+Pudim | Pudín
+Arroz doce
+Pão de ló
+Sagu
+Romeu e Julieta
+Key lime pie
+Pecan pie | Pie de nuez
+Pumpkin pie | Pie de calabaza
+Red velvet
+Tarta de queso vasca
+Banoffee | Banoffee pie
+Sticky toffee pudding
+Eton mess
+Linzer | Linzertorte
+Kaiserschmarrn
+Apfelstrudel
+Kouign-amann
+Mousse de limón
+Mousse de frutilla
+Gelatina con crema
+Postrecito | Serenito
+Mazamorra morada
+Picarones
+Suspiro limeño | Suspiro a la limeña
+Alfajor de maicena
+Capirotada
+Chongos zamoranos
+Jericalla
+Ate
+Cocadas
+Gaznates
+Sopapillas
+Calzones rotos
+Leche nevada
+Mote con huesillo
+Kuchen
+Berliner | Bola de fraile, Berlinesa
+Alfajor santafesino
+Garrapiñada
+Turrón de Jijona | Turrón blando
+Turrón de Alicante | Turrón duro
+Polvorones
+Mantecados
+Roscón de Reyes | Rosca de Reyes
+Pandoro
+Stollen
+Bûche de Noël | Tronco de Navidad
+Yule log
+Torta de cumpleaños
+Torta de bodas
+Torta de crema
+Torta moka
+Torta de naranja
+Torta de nuez
+Torta mármol | Budín marmolado
+Torta invertida
+Torta de banana | Pan de banana
+Tarta de pera
+Tarta de durazno
+Frutillas con chocolate
+Manzanas acarameladas | Manzana de caramelo
+Postre de galletitas
+Charlotte de chocolate
+Delicia de limón
+Copa Melba | Melocotón Melba, Durazno Melba
+Pera Belle Hélène
+Baked Alaska | Omelette noruega
+Profiteroles con chocolate
+Soufflé de chocolate
 ~ Asado, Milanesa
 
 ? tragos | Nombrá un trago o un cóctel (una bebida preparada, no una marca) | total=88
-Fernet con Coca | Fernet con cola, Fernet
+Fernet con Coca | Fernet con cola, Fernet, Fernandito
 Mojito
 Caipirinha | Caipiriña
 Gin tonic
 Daiquiri
 Piña colada
 Margarita
-Cuba libre | Ron con Coca
-Destornillador
+Cuba libre | Ron con Coca, Cubata
+Destornillador | Screwdriver
 Sex on the beach
 Tequila sunrise
 Negroni
 Martini | Dry martini
-Cosmopolitan
+Cosmopolitan | Cosmo
 Aperol spritz | Spritz
 Bloody Mary
-Caipiroska | Caipirosca
+Caipiroska | Caipirosca, Caipivodka
 Medio y medio
-Clericó
+Clericó | Clericot
 Sangría
 Ponche
 Old fashioned
@@ -703,24 +1165,24 @@ Long Island Iced Tea | Long Island
 Pisco sour
 Michelada
 Paloma
-Moscow mule
+Moscow mule | Mula de Moscú
 Ruso blanco | White Russian
 Ruso negro | Black Russian
-Gancia batido | Gancia con limón
-Cynar con pomelo
-Campari con naranja
+Gancia batido | Gancia con limón, Gancia
+Cynar con pomelo | Cynar
+Campari con naranja | Campari
 Tom Collins
 Mint julep
 Kir royal
 Bellini
 Mimosa
-Grasshopper
+Grasshopper | Saltamontes
 Alexander | Brandy Alexander
 Sidecar
 Sazerac
 Espresso martini
 Café irlandés | Irish coffee
-Vino con soda
+Vino con soda | Vino con hielo
 Tinto de verano
 Calimocho | Jesuita, Vino con Coca, Kalimotxo
 Garibaldi
@@ -730,7 +1192,7 @@ Hurricane
 Grappamiel
 Vodka con Speed | Speed con vodka
 Jägerbomb
-Whisky sour
+Whisky sour | Whiskey Sour
 Amaretto sour
 Blue lagoon | Laguna azul
 Clarito
@@ -748,8 +1210,8 @@ Uvita
 Cinzano con soda
 Vermú | Vermut
 Ron con pomelo
-Vodka con jugo | Vodka naranja
-Whisky con soda
+Vodka con jugo | Vodka naranja, Vodka con naranja
+Whisky con soda | Highball
 Whisky con hielo | Whisky on the rocks
 Submarino
 Kamikaze
@@ -777,6 +1239,55 @@ Pornstar martini
 Mojito de maracuyá
 Mojito de frutilla
 Batido de Gancia
+Caña con miel
+Kir
+Dark and Stormy
+John Collins
+Ramos Gin Fizz
+Singapore Sling
+Painkiller
+Blue Hawaiian
+Margarita frozen
+Chelada
+Julep
+Rob Roy
+Boulevardier
+Americano
+Bramble
+Clover Club
+Hanky Panky
+Last Word
+Mary Pickford
+Paper Plane
+Penicillin
+Southside
+Vesper
+Lemon Drop
+Appletini | Apple martini
+Baby Guinness
+Boilermaker
+Vodka tonic
+Ron con naranja
+Whisky con coca
+Vermú con soda
+Guaro sour
+Coquito
+Rompope
+Batida
+Quentão
+Vin chaud | Vino caliente, Glühwein
+Pimm's Cup | Pimm's
+Shandy
+Clara | Clara con limón
+Ferrari | Fernet con Campari
+Blue Margarita
+Tommy's Margarita
+Mezcal tonic
+Mezcalita
+Gin Basil Smash
+Gin Mule
+Rossini
+Wine spritzer
 ~ Coca-Cola, Agua, Cerveza, Vino, Whisky, Vodka
 
 ? especias | Nombrá una especia o una hierba para cocinar | total=88
@@ -798,47 +1309,47 @@ Cúrcuma
 Jengibre
 Ajo en polvo | Ajo
 Menta | Hierbabuena
-Cilantro | Coriandro
+Cilantro | Coriandro, Culantro
 Azafrán
 Vainilla
-Anís
+Anís | Anís verde
 Cardamomo
 Eneldo
 Estragón
 Salvia
 Mostaza en grano | Semillas de mostaza
-Ciboulette | Cebollín
+Ciboulette | Cebollín, Cebollino
 Provenzal
 Cayena | Pimienta de cayena
 Ají picante | Chile
 Hinojo
 Mejorana
-Sésamo
+Sésamo | Ajonjolí
 Garam masala
 Za'atar | Zaatar
 Comino negro
 Pimienta rosa
 Anís estrellado | Badiana
 Fenogreco
-Sumac
+Sumac | Zumaque
 Wasabi
 Rábano picante
-Enebro
-Pimienta de Jamaica
+Enebro | Bayas de enebro
+Pimienta de Jamaica | Pimienta inglesa, Allspice
 Ras el hanout
 Merkén
-Achiote | Annatto
+Achiote | Annatto, Urucum
 Peperoncino
 Cebolla en polvo
 Pimienta blanca
 Pimienta negra
 Ajedrea
 Perifollo
-Cinco especias
+Cinco especias | Cinco especias chinas
 Shichimi
-Citronela | Lemongrass, Hierba limón
+Citronela | Lemongrass, Hierba limón, Cedrón
 Hoja de lima | Lima kaffir
-Melisa
+Melisa | Toronjil
 Ají de color
 Herbes de Provence | Hierbas provenzales
 Alcaparras
@@ -847,7 +1358,7 @@ Chimichurri
 Finas hierbas
 Hierbas de Provenza
 Ajowan
-Levístico
+Levístico | Apio de monte
 Galanga
 Hojas de lima kaffir
 Semillas de apio
@@ -861,7 +1372,58 @@ Tomillo limón
 Condimento para pizza
 Adobo
 Sazonador
-Glutamato
+Glutamato | Glutamato monosódico
+Pimienta verde
+Mostaza en polvo
+Semillas de comino
+Kummel
+Semillas de hinojo
+Semillas de cilantro
+Sal marina
+Sal de ajo
+Sal gruesa
+Sal rosa del Himalaya | Sal rosa
+Sal parrillera
+Ají cacho de cabra
+Chile en polvo
+Chile ancho
+Regaliz
+Tamarindo
+Asafétida
+Amchur
+Hoja de lima kaffir
+Hojas de curry
+Epazote
+Huacatay
+Paico
+Lavanda
+Flor de sal
+Amapola | Semillas de amapola
+Mahlab
+Pimienta larga
+Cubeba
+Macis
+Borraja
+Albahaca morada
+Albahaca tailandesa
+Shiso
+Ajo negro
+Pimentón de la Vera
+Pimentón dulce
+Pimentón picante
+Ají panca
+Cardamomo negro
+Canela en rama
+Canela molida
+Jengibre en polvo
+Polvo de curry
+Berbere
+Baharat
+Dukkah
+Furikake
+Gomasio
+Tajín
+Old Bay
 ~ Sal, Azúcar
 
 ? cervezas | Nombrá una marca de cerveza | total=88
@@ -875,7 +1437,7 @@ Heineken
 Stella Artois | Stella
 Budweiser
 Brahma
-Patagonia
+Patagonia | Cervecería Patagonia
 Andes
 Imperial
 Isenbeck
@@ -952,9 +1514,168 @@ Moretti | Birra Moretti
 Nastro Azzurro
 Kronenbourg | 1664, Kronenbourg 1664
 Desperados
-Delirium
+Delirium | Delirium Tremens
 Brugse Zot
 La Trappe
+Tuborg
+Holsten
+Westmalle
+Rochefort
+Orval
+Kwak
+Jupiler
+Menabrea
+San Miguel
+Estrella Galicia
+Alhambra
+Cruzcampo
+Ámbar
+Voll-Damm
+Pilsner Urquell
+Budweiser Budvar
+Staropramen
+Kozel
+Żywiec
+Tyskie
+Lech
+Okocim
+Baltika
+Mythos
+Suntory
+Singha
+Chang
+Tiger
+Bintang
+Kingfisher
+Cobra
+Victoria Bitter | VB
+Coopers
+Tooheys
+Carlton
+Steinlager
+Castle
+Windhoek
+Tusker
+Star
+Primus
+Red Stripe
+Presidente
+Medalla
+Cusqueña
+Huari
+Poker
+Costeña
+Club | Club Premium
+Torobayo
+Royal Guard
+Dorada
+Negra Modelo
+Indio
+Carta Blanca
+Montejo
+Estrella
+Devassa
+Eisenbahn
+Colorado
+Baden Baden
+Serramalte
+Kaiser
+Regional
+Zulia
+Solera
+Sierra Nevada
+Coors Light
+Bud Light
+Yuengling
+Busch
+Natural Light
+Keystone
+Rolling Rock
+Lagunitas
+Stone
+Goose Island
+Brooklyn Lager | Brooklyn
+Dogfish Head
+Founders
+BrewDog
+Fuller's
+Newcastle Brown Ale | Newcastle
+Boddingtons
+Bass
+Old Speckled Hen
+Tennent's
+Kilkenny
+Smithwick's
+Murphy's
+Beamish
+Harp
+Grimbergen
+Affligem
+Kasteel
+La Chouffe
+Gulden Draak
+Karmeliet | Tripel Karmeliet
+Hertog Jan
+Brand
+Mort Subite
+Lindemans
+Timmermans
+Liefmans
+Paulaner Salvator
+Ayinger
+Augustiner
+Andechs
+Schöfferhofer
+Benediktiner
+Köstritzer
+Radeberger
+Jever
+Veltins
+Oettinger
+Diebels
+Früh Kölsch
+Reissdorf
+Gaffel
+Schlenkerla
+Kapuziner
+Maisel's
+Rothaus
+Tegernseer
+Ursus
+Alhambra Reserva 1925
+Mahou Cinco Estrellas | Cinco Estrellas
+Moritz
+La Virgen
+Keler
+Turia
+Victoria Málaga
+Montseny
+Sagres
+Super Bock
+Unibroue
+Labatt
+Molson
+Moosehead
+Sleeman
+Kokanee
+Alexander Keith's
+Montevideo Brew House
+Birra Bizarra
+Ramona
+Minerva
+Berlina
+Antares
+Gilda
+Peñón del Águila
+Barba Roja
+Blest
+Otro Mundo
+Rabieta
+Szot
+Cuello Negro
+3 Cordilleras | Tres Cordilleras
+BBC | Bogotá Beer Company
+Cerveza Artesanal
 ~ Fernet, Coca-Cola, Gancia
 
 ? comida-rapida | Nombrá una cadena de comida rápida | total=88
@@ -1048,7 +1769,7 @@ Nathan's
 Auntie Anne's
 Cinnabon
 Baskin-Robbins
-Pret A Manger
+Pret A Manger | Pret
 Greggs
 Wimpy
 Quick
@@ -1059,6 +1780,30 @@ Yoshinoya
 CoCo Ichibanya
 Pollo Tropical
 Dean & Dennys
+Buffalo Wild Wings
+Pans & Company
+Rodilla
+Nordsee
+Max Burgers
+Hungry Jack's
+Red Rooster
+Itsu
+Leon
+Spoleto
+China in Box
+Rally's
+Qdoba
+Jersey Mike's
+Firehouse Subs
+Potbelly
+Panera Bread | Panera
+Au Bon Pain
+Jamba Juice | Jamba
+Burger Joint
+Williamsburg
+Pumper Nic
+Lomitón
+Mr. Pretzels
 ~ Coca-Cola, Pepsi, Nestlé
 
 ? cereales-legumbres | Nombrá un cereal o una legumbre | total=86
@@ -1068,45 +1813,45 @@ Maíz
 Avena
 Lentejas | Lenteja
 Garbanzos | Garbanzo
-Porotos | Poroto, Frijoles, Alubias
-Arvejas | Arveja
-Soja
+Porotos | Poroto, Frijoles, Alubias, Frijol, Judía
+Arvejas | Arveja, Guisante, Chícharo
+Soja | Poroto de soja, Soya
 Cebada
 Centeno
-Quinoa
-Habas
+Quinoa | Quinua
+Habas | Haba
 Mijo
 Sorgo
 Alpiste
-Trigo sarraceno
+Trigo sarraceno | Alforfón
 Amaranto
 Chía
-Lupines | Lupino
-Maní
+Lupines | Lupino, Altramuz, Chocho
+Maní | Cacahuate
 Porotos negros
 Porotos de manteca
 Porotos colorados
-Poroto mung | Mung
+Poroto mung | Mung, Frijol mungo, Soja verde
 Arroz integral
 Espelta
 Triticale
 Teff
 Kamut
 Algarroba
-Arveja partida
+Arveja partida | Arvejas secas
 Chauchas
 Edamame
-Azuki | Poroto aduki
+Azuki | Poroto aduki, Aduki
 Tarwi
 Fonio
 Lenteja roja
-Arroz yamaní
+Arroz yamaní | Yamaní
 Arroz salvaje
-Arroz basmati
-Arroz arbóreo
+Arroz basmati | Basmati
+Arroz arbóreo | Arborio
 Arroz jazmín
 Garbanzo negro
-Poroto pallar
+Poroto pallar | Poroto de Lima
 Alfalfa
 Trébol
 Lenteja beluga
@@ -1114,32 +1859,75 @@ Poroto alubia
 Cebada perlada
 Poroto manteca | Poroto de manteca, Pallar
 Tamarindo
-Caupí | Poroto carilla, Frijol de ojo negro
+Caupí | Poroto carilla, Frijol de ojo negro, Poroto tape
 Fenogreco | Alholva
 Maíz pisingallo | Pisingallo
 Trigo burgol | Burgol, Bulgur
 Sémola
 Salvado
+Arroz carnaroli | Carnaroli
+Arroz negro
+Arroz glutinoso
+Freekeh
+Cuscús | Couscous
+Germen de trigo
+Lino | Linaza
+Poroto negro | Frijol negro
+Poroto colorado | Poroto rojo, Frijol rojo
+Poroto blanco | Alubia
+Poroto pinto
+Poroto carioca
+Poroto canario
+Frijol bayo
+Lenteja pardina
+Guandú | Gandul
+Almorta
+Yero
+Maíz morado
+Maíz blanco
+Maíz amarillo
+Maíz pisado
+Mote
+Granola
+Muesli
+Avena arrollada | Copos de avena
+Malta
+Polenta | Harina de maíz
+Trigo candeal
+Trigo duro
+Sorgo blanco
+Canihua
+Kiwicha
+Arroz parbolizado | Parboil
+Arroz largo fino
+Arroz doble carolina | Carolina
+Arroz sushi
+Lenteja verde
+Lenteja amarilla
+Dal
+Chana dal
+Urad dal
+Moong dal
 ~ Pan, Galletitas, Copos de maíz
 
 ? frutos-secos | Nombrá un fruto seco o una semilla que se come | total=86
 Nuez | Nueces
 Almendra | Almendras
-Maní | Cacahuate
+Maní | Cacahuate, Cacahuete
 Avellana | Avellanas
-Castaña de cajú | Cajú, Anacardo, Cashew
+Castaña de cajú | Cajú, Anacardo, Cashew, Marañón
 Pistacho | Pistachos
 Castaña | Castañas
 Pasas de uva | Pasas
 Semillas de girasol | Girasol, Pipas
-Semillas de zapallo | Zapallo
-Chía
+Semillas de zapallo | Zapallo, Pepitas de calabaza, Pipas de calabaza
+Chía | Semillas de chía
 Lino | Semillas de lino, Linaza
-Sésamo
+Sésamo | Ajonjolí
 Piñones | Piñón
-Nuez de Brasil | Castaña de Pará
-Macadamia
-Nuez pecán | Pecán
+Nuez de Brasil | Castaña de Pará, Castaña de Brasil
+Macadamia | Nuez de macadamia
+Nuez pecán | Pecán, Pacana
 Dátil | Dátiles
 Higo seco | Higos secos
 Ciruela pasa | Ciruelas pasas
@@ -1147,7 +1935,7 @@ Orejones | Damasco seco, Orejón
 Coco rallado | Coco
 Quinoa
 Amaranto
-Cáñamo | Semilla de cáñamo
+Cáñamo | Semilla de cáñamo, Semillas de cáñamo
 Semillas de amapola | Amapola
 Arándanos secos | Arándanos deshidratados
 Bellota
@@ -1171,6 +1959,16 @@ Bayas de goji | Goji
 Sacha inchi
 Mijo
 Trigo sarraceno | Alforfón
+Chufa
+Algarroba
+Cacao | Nibs de cacao
+Pili
+Baru
+Maní con chocolate
+Kiwicha
+Piñón de araucaria | Pehuén
+Castaña de agua
+Durazno deshidratado
 ~ Chocolate, Caramelo
 
 ? cafe | Nombrá una forma de tomar café (o una preparación con café) | total=86 | prefix=Café 
@@ -1181,9 +1979,9 @@ Capuchino | Cappuccino
 Latte | Café latte
 Americano | Café americano
 Macchiato | Cortado manchado
-Mocca | Mokaccino, Moka
+Mocca | Mokaccino, Moka, Mocha, Mocaccino
 Ristretto
-Lungo
+Lungo | Café largo
 Doble | Café doble
 Lágrima
 Café irlandés | Irish coffee
@@ -1195,19 +1993,19 @@ Affogato
 Café bombón | Bombón
 Carajillo
 Café turco
-Café vienés
+Café vienés | Vienés
 Café de olla
 Café de filtro | Café filtrado, Café de goteo
-Prensa francesa
-Cafetera italiana
-Instantáneo | Café instantáneo, Nescafé
+Prensa francesa | French press
+Cafetera italiana | Moka italiana
+Instantáneo | Café instantáneo, Nescafé, Café soluble
 Descafeinado
-Café cubano
+Café cubano | Cafecito
 Café con crema
 Café solo
 Iced latte
 Dalgona
-Café en cápsula | Cápsula
+Café en cápsula | Cápsula, Café de cápsula
 Arábica
 Robusta
 Café cortado doble
@@ -1241,6 +2039,44 @@ Café colado
 Tinto
 Pingado
 Café con leche condensada
+Café con miel
+Café con whisky
+Café con coñac
+Cà phê sữa đá | Café vietnamita con hielo
+Café frappé griego
+Freddo espresso
+Freddo cappuccino
+Café marocchino | Marocchino
+Café shakerato | Shakerato
+Café corretto | Corretto
+Café romano | Café con limón
+Café noisette | Noisette
+Café crème
+Black eye
+Manchado | Café manchado
+Leche manchada
+Nespresso
+Pintado
+Perico
+Guayoyo
+Marrón claro
+Marrón oscuro
+Negrito
+Café de puchero
+Café de pota
+Café carioca
+Cafezinho
+Café com leite
+Mazagran
+Einspänner
+Melange
+Café con sal
+Café con huevo
+Café con mantequilla | Bulletproof coffee
+Café de achicoria | Achicoria
+Café de malta | Malta
+Café de cebada
+Café verde
 ~ Té, Mate, Chocolatada
 
 ? infusiones | Nombrá una infusión (té o yuyo para tomar en taza) | total=86 | strip=Té de | prefix=Té de 
@@ -1251,25 +2087,25 @@ Té negro
 Manzanilla | Camomila
 Cedrón | Hierba Luisa
 Boldo
-Menta
+Menta | Hierbabuena
 Tilo
 Peperina
 Té rojo
 Té de jengibre | Jengibre
-Rooibos
-Hibisco | Flor de Jamaica
+Rooibos | Té rojo sudafricano
+Hibisco | Flor de Jamaica, Rosa de Jamaica
 Rosa mosqueta
-Melisa
+Melisa | Toronjil
 Burrito
 Marcela
 Carqueja
 Poleo
-Anís
+Anís | Anís estrellado
 Hinojo
 Lavanda
-Té chai | Chai
+Té chai | Chai, Masala chai, Té masala
 Matcha
-Earl Grey
+Earl Grey | Té Earl Grey
 Té blanco
 Té de limón
 Tomillo
@@ -1279,7 +2115,7 @@ Té de frutos rojos
 Valeriana
 Pasiflora | Pasionaria
 Té de canela | Canela
-Té de coca
+Té de coca | Hoja de coca
 Ortiga
 Diente de león
 Kombucha
@@ -1292,8 +2128,8 @@ Lapacho
 Malva
 Eucalipto
 Salvia
-Jazmín | Té de jazmín
-Oolong | Té oolong
+Jazmín | Té de jazmín, Té jazmín
+Oolong | Té oolong, Té azul
 Pu-erh
 Té de hierbas
 Cardamomo
@@ -1311,18 +2147,18 @@ Tomillo limón
 Guaco
 Yerba mate
 Guayusa
-Té de cebada
+Té de cebada | Mugicha
 Té de jengibre y limón
 Té de cereza
-Sencha
+Sencha | Té Sencha
 Genmaicha
 Kukicha
 Bancha
-Darjeeling
-Assam
-Ceylán
-Té moruno | Té marroquí
-Té helado
+Darjeeling | Té Darjeeling
+Assam | Té Assam
+Ceylán | Té Ceylán
+Té moruno | Té marroquí, Té verde con menta, Té a la menta
+Té helado | Iced tea
 Ginseng
 Moringa
 Equinácea
@@ -1336,14 +2172,61 @@ Té de ajo
 Té de laurel
 Té de orégano
 Té de perejil
+Hierba de San Juan
+Limón y jengibre
+Jengibre y miel
+Guaraná
+Muña
+Lemongrass | Hierba limón, Citronela
+Frambuesa
+Vainilla
+Coco
+Cacao
+Rosas
+Albahaca
+Canela y clavo
+Comino
+Té Lapsang Souchong | Lapsang Souchong
+Té Gyokuro | Gyokuro
+Hojicha
+Té Kombu
+Arroz
+Crisantemo
+Osmanto
+Loto
+Guayaba
+Mango
+Maracuyá
+Piña
+Pera
+Ciruela
+Higo
+Membrillo
+Lima
+Pomelo
+Bergamota
+Mandarina
+Té con leche
+Bubble tea | Té de burbujas, Té de perlas
+Mate de coca
+Chachacoma
+Pata de vaca
+Zarzaparrilla
+Achicoria
+Regaliz
+Saúco
+Sen
+Stevia
+Alfalfa
+Alcachofa
 ~ Café, Chocolatada
 
 ? panaderia | Nombrá algo que se compra en la panadería | total=88
 Bizcochos
 Pan
-Croissant | Medialuna, Medialunas, Croissants
+Croissant | Medialuna, Medialunas, Croissants, Cruasán
 Flauta | Pan francés, Felipe, Felipes
-Pan de molde | Pan lactal
+Pan de molde | Pan lactal, Pan de sándwich
 Galleta | Galletas
 Facturas
 Pan dulce
@@ -1355,7 +2238,7 @@ Cuernitos
 Vigilantes
 Bolas de fraile | Berlinesas
 Cañoncitos | Cañoncitos de dulce de leche
-Palmeritas | Palmeras
+Palmeritas | Palmeras, Orejas
 Libritos
 Pasteles | Pastelitos
 Bombas de crema | Bombas
@@ -1364,11 +2247,11 @@ Rosca
 Bizcochuelo
 Pizza
 Fainá
-Grisines
+Grisines | Grissini
 Galletas marinas
 Pan de campo
 Pan integral
-Baguette
+Baguette | Baguete
 Pan de leche
 Pan de hamburguesa
 Masitas | Masas
@@ -1385,9 +2268,9 @@ Galleta de campaña
 Polvorones
 Pan de maíz
 Pan árabe
-Ciabatta
+Ciabatta | Chabata
 Bagel
-Donas
+Donas | Donuts
 Magdalenas
 Muffins
 Brownie
@@ -1404,7 +2287,7 @@ Pan rallado
 Levadura
 Pan negro
 Pan de centeno
-Pan sin gluten
+Pan sin gluten | Pan sin TACC
 Margaritas
 Pan de queso
 Pan de nueces
@@ -1432,15 +2315,15 @@ Palitos
 Rosca de Pascua
 Torta de chicharrones
 Pan de ajo
-Prepizza
-Tapas de empanada
+Prepizza | Prepizzas
+Tapas de empanada | Tapas
 Masa de tarta
 Refuerzos
 Arrollado
 Pionono
 Panes saborizados
 Pan de semillas
-Focaccia
+Focaccia | Fugazza
 Pan pita
 Bollos
 Bizcochos dulces
@@ -1451,6 +2334,103 @@ Torta de ricota
 Torta de manzana
 Lemon pie
 Pan de anís
+Marraqueta
+Pan de masa madre | Masa madre
+Fugazzeta
+Bizcochos de grasa | Bizcochitos de grasa
+Medialunas de manteca
+Medialunas de grasa
+Torta de fiambre
+Pan con chicharrón | Pan de chicharrones
+Galleta marina
+Tortuga | Pan tortuga
+Mignon | Miñón
+Pan de nuez
+Brioche
+Budín inglés
+Pan de miga
+Tostadas
+Galletitas
+Ensaimada
+Napolitanas
+Caracoles
+Rosquillas
+Biscotti
+Pretzel
+Naan
+Chapati
+Tortillas
+Pan de yuca
+Cuernos
+Trenzas | Trenza
+Plantillas | Vainillas
+Besitos
+Pepas
+Pepitas
+Bizcochitos
+Bizcochitos de queso
+Chips | Pan chip
+Pan sin sal
+Tapas de pascualina
+Pancitos saborizados
+Pan de oliva
+Pan de cebolla
+Pan de tomate
+Rosca de anís
+Hojaldre
+Harina
+Mantecados
+Sobaos
+Rosquillas de anís
+Brownies
+Cookies
+Medialuna rellena
+Medialuna de jamón y queso
+Factura de crema pastelera
+Vigilante de membrillo
+Tortitas de manteca
+Masitas de manteca
+Galletas de avena
+Galletas de miel
+Pan de jengibre
+Panecillos
+Pan blanco
+Pan de pueblo
+Hogaza
+Bollo
+Bollería
+Croissant de chocolate | Pain au chocolat
+Kipfel
+Kringle
+Babka
+Challah | Jalá
+Bialy
+Cinnamon roll | Rollos de canela
+Conchas
+Bolillo
+Telera
+Cemita
+Garibaldi
+Bisquet
+Mantecada
+Cachito
+Pan de jamón
+Golfeado
+Acemita
+Pandebono
+Almojábana
+Cuñapé
+Sonso
+Hallulla
+Coliza
+Dobladita
+Pan amasado
+Sopaipilla
+Pan de huevo
+Pão de queijo
+Sonho
+Broa
+Rosca de coco
 ~ Leche, Manteca
 
 ? platos-internacionales | Nombrá un plato típico de otro país | total=88
@@ -1460,40 +2440,40 @@ Tacos
 Pizza
 Ramen
 Hamburguesa
-Ceviche
+Ceviche | Cebiche
 Lasaña
 Curry
 Feijoada
 Gulash | Goulash
 Hummus
 Falafel
-Kebab
+Kebab | Döner kebab, Doner
 Burrito
 Nachos
 Enchiladas
 Guacamole
-Moussaka
+Moussaka | Musaka
 Fondue
 Risotto
-Tortilla española
+Tortilla española | Tortilla de papas
 Gazpacho
-Quiche
+Quiche | Quiche lorraine
 Ratatouille
 Crêpes
 Fish and chips
 Shawarma
 Pad thai
 Dim sum
-Pato laqueado
+Pato laqueado | Pato pekinés
 Chop suey
-Arroz frito | Chaufa
+Arroz frito | Chaufa, Arroz chino
 Kimchi
 Bibimbap
 Pho
 Tempura
-Borscht
+Borscht | Borsch
 Pierogi
-Chucrut
+Chucrut | Sauerkraut
 Pastel de choclo
 Lomo saltado
 Ajiaco
@@ -1509,22 +2489,22 @@ Haggis
 Cuscús | Couscous
 Tajín
 Biryani
-Pollo tandoori
+Pollo tandoori | Tandoori
 Samosa
 Gyozas | Dumplings
 Arrollado primavera | Rollitos primavera
 Baklava
 Strudel
-Schnitzel
+Schnitzel | Wiener Schnitzel
 Poutine
-Hot dog
+Hot dog | Pancho
 Mac and cheese
 Bacalao a la portuguesa
 Pulpo a la gallega
 Cocido madrileño
 Fabada
 Salchipapas
-Causa limeña
+Causa limeña | Causa
 Anticuchos
 Moqueca
 Pão de queijo
@@ -1544,10 +2524,219 @@ Jambalaya
 Okonomiyaki
 Takoyaki
 Onigiri
-Pasta carbonara | Carbonara
+Pasta carbonara | Carbonara, Spaghetti a la carbonara
 Pesto
 Osobuco | Ossobuco
 Pastel de nata
+Salmorejo
+Croquetas
+Patatas bravas | Papas bravas
+Churros con chocolate
+Bruschetta
+Vitello tonnato | Vitel toné
+Polenta
+Minestrone
+Carpaccio
+Arancini
+Saltimbocca
+Raclette
+Rösti
+Coq au vin
+Bœuf bourguignon
+Croque monsieur
+Soupe à l'oignon | Sopa de cebolla
+Foie gras
+Escargots | Caracoles
+Confit de pato
+Steak tartare
+Nicoise | Ensalada niçoise
+Roast beef
+Shepherd's pie | Pastel del pastor
+Full English | Desayuno inglés
+Pastel de riñón
+Bangers and mash
+Yorkshire pudding
+Irish stew | Guiso irlandés
+Salchicha alemana | Bratwurst, Wurst
+Currywurst
+Codillo | Eisbein
+Stroganoff | Strogonoff
+Pelmeni
+Blinis
+Ensalada rusa
+Shashlik
+Souvlaki
+Gyros
+Tzatziki
+Ensalada griega
+Spanakopita
+Dolmades
+Kibbe | Kebbe
+Tabule | Tabbouleh
+Baba ganoush
+Fattoush
+Mansaf
+Kofta
+Lahmacun
+Pide
+Börek
+Tajine | Tagine
+Harira
+Pastilla
+Shakshuka
+Ful medames
+Koshari
+Injera
+Jollof | Arroz jollof
+Bobotie
+Biltong
+Bunny chow
+Pollo tikka masala | Tikka masala
+Butter chicken | Pollo a la mantequilla
+Dal
+Naan
+Palak paneer
+Vindaloo
+Dosa
+Chana masala
+Korma
+Sashimi
+Teriyaki
+Yakitori
+Gyoza
+Udon
+Tonkatsu
+Katsu curry
+Miso | Sopa de miso
+Donburi
+Sukiyaki
+Shabu-shabu
+Chow mein
+Wantán | Wonton
+Cerdo agridulce
+Pollo kung pao | Kung pao
+Mapo tofu
+Hot pot
+Bao
+Bulgogi
+Tteokbokki
+Japchae
+Samgyeopsal
+Tom yum
+Curry verde
+Som tam
+Banh mi
+Rollitos vietnamitas
+Nasi goreng
+Satay
+Rendang
+Laksa
+Adobo filipino
+Lechón
+Barbacoa | BBQ
+Costillas BBQ
+Pollo frito
+Clam chowder
+Gumbo
+Pastrami
+Bagel con salmón
+Pancakes
+Brownie
+Apple pie
+Burritos
+Quesadillas
+Fajitas
+Chilaquiles
+Tostadas
+Sopes
+Gorditas
+Huevos rancheros
+Chiles en nogada
+Cochinita pibil
+Tacos al pastor
+Birria
+Ají de gallina
+Papa a la huancaína
+Rocoto relleno
+Arroz chaufa
+Tacu tacu
+Pachamanca
+Cuy
+Hallacas
+Cachapa
+Tequeños
+Sancocho
+Empanadas colombianas
+Changua
+Acarajé
+Picanha
+Churrasco
+Vatapá
+Feijão tropeiro
+Pastel
+Cazuela
+Completo
+Porotos con riendas
+Charquicán
+Empanada de pino
+Silpancho
+Pique macho
+Sajta de pollo
+Majadito
+Mbejú
+Vori vori
+Casado
+Baleadas
+Plátanos fritos | Tostones, Patacones
+Moros y cristianos
+Jerk chicken | Pollo jerk
+Pollo jamaiquino
+Ackee and saltfish
+Rice and peas
+Fideuá
+Pisto
+Migas
+Callos
+Rabo de toro
+Cochinillo
+Lacón con grelos
+Bacalao a la vizcaína
+Marmitako
+Pintxos
+Tapas
+Jamón ibérico | Jamón serrano
+Pan con tomate
+Escalivada
+Crema catalana
+Calçots
+Bacalhau | Bacalao
+Francesinha
+Caldo verde
+Arroz de pato
+Smørrebrød
+Gravlax
+Köttbullar | Albóndigas suecas
+Surströmming
+Lutefisk
+Bigos
+Żurek
+Gołąbki
+Cevapcici | Ćevapi
+Sarma
+Burek
+Paprikash
+Langos
+Kürtőskalács
+Pljeskavica
+Mici
+Mămăligă
+Khachapuri
+Khinkali
+Plov
+Manti
+Lagman
+Samsa
+Beshbarmak
 ~ Chivito, Torta frita, Chajá
 
 ? bebidas-sin-alcohol | Nombrá una bebida sin alcohol (una marca o un tipo) | total=88
@@ -1566,14 +2755,14 @@ Red Bull
 Monster
 Té helado | Ice tea
 Licuado | Smoothie
-Chocolatada
+Chocolatada | Leche chocolatada
 Seven Up | 7Up
-Paso de los Toros | Pomelo
+Paso de los Toros | Pomelo, Agua de pomelo
 Tónica | Agua tónica
 Ginger ale
 Pritty
 Nix
-Guaraná
+Guaraná | Guaraná Antarctica
 Inca Kola
 Schweppes
 Mirinda
@@ -1595,7 +2784,7 @@ Mate
 Cindor
 Cocoa
 Submarino
-Tang
+Tang | Jugo en polvo, Jugo Tang
 Clight
 Baggio
 Ades
@@ -1616,7 +2805,7 @@ Kola Real
 Big Cola
 Postobón
 Manaos
-Malta
+Malta | Malta Pony, Pony Malta
 Ayran
 Lassi
 Agua de Jamaica
@@ -1626,10 +2815,10 @@ Chicha morada
 Mate cocido
 Aquarius
 Leche de almendras
-Leche de soja
+Leche de soja | Leche de soya
 Leche de avena
 Kéfir
-Bebida energizante | Energizante
+Bebida energizante | Energizante, Bebida energética
 Bebida isotónica | Isotónica
 Fresh
 Cepita
@@ -1649,40 +2838,131 @@ Fanta Uva
 Fanta Naranja
 Bidú
 Leche cultivada
-Chocolate caliente
+Chocolate caliente | Chocolate
 Capuchino
 Té verde
 Té de manzanilla
 Jugo de uva
 Jugo de ananá
-Jugo de multifruta
+Jugo de multifruta | Multifruta
 Jugo de tomate
 Jugo de zanahoria
 Jugo verde
+Coca-Cola Light | Coca Light
+Colombiana
+Manzana Postobón
+Jarritos
+Sidral Mundet
+Peñafiel
+Topo Chico
+Burn
+Rockstar
+Vitaminwater
+Jugo de pera
+Jugo de frutilla
+Jugo de mango
+Jugo de maracuyá
+Levité
+Licuado de banana
+Licuado de frutilla
+Leche con cacao
+Cacao
+Agua de horchata
+Agua de tamarindo
+Tepache
+Champurrado
+Atole
+Emoliente
+Limonada de menta | Limonada con menta
+Lipton Ice Tea
+Nestea
+Arizona
+Malta Polar
+Kola Román
+Kola Hipinto
+Frescolita
+Chinotto
+Sifón
+Jugo de limón
+Jugo de remolacha
+Jugo detox
+Jugo de apio
+Leche de coco
+Leche de arroz
+Horchata de chufa
+Bubble tea | Té de burbujas
+Granizado
+Frapé
+Slush
+Mosto
+Champagne sin alcohol
+Sangría sin alcohol
+Mojito sin alcohol
+Piña colada sin alcohol
+Shirley Temple
+Virgin Mary
+Root beer
+Cream soda
+Irn-Bru
+Sprite Zero
+Villavicencio
+Eco de los Andes
+Glaciar
+Evian
+Perrier
+San Pellegrino
+Vittel
+Fiji
+Volvic
+Bonaqua
+Dasani
+Aquafina
+Ciel
+Bonafont
+Smartwater
+Guaraná Kuat | Kuat
+Schin
+Fuze Tea
+Hi-C
+Minute Maid
+Tropicana
+Ocean Spray
+Capri-Sun
+Sunny D
+Kool-Aid
+Ribena
+Lucozade
+Vimto
+Orangina
+Doogh
+Sharbat
+Jallab
+Ginger beer
+Sarsaparilla | Zarzaparrilla
 ~ Vino, Cerveza, Fernet, Whisky
 
 ? salsas | Nombrá una salsa o un aderezo | total=86
 Mayonesa
 Ketchup | Kétchup
 Mostaza
-Salsa golf | Golf, Salsa rosa
+Salsa golf | Golf, Salsa rosa, Salsa de mayonesa con ketchup
 Chimichurri
-Salsa de soja | Soja, Salsa de soya
-Salsa blanca | Bechamel
+Salsa de soja | Soja, Salsa de soya, Shoyu
+Salsa blanca | Bechamel, Besamel
 Pesto
 Bolognesa | Salsa bolognesa, Boloñesa
-Salsa de tomate | Filetto, Pomodoro, Salsa filetto
+Salsa de tomate | Filetto, Pomodoro, Salsa filetto, Salsa pomodoro
 Barbacoa | Salsa barbacoa, BBQ
 Tuco
 Caruso | Salsa Caruso
 Salsa criolla
-Salsa tártara
+Salsa tártara | Tártara
 Alioli | Mayonesa de ajo
 Cuatro quesos | Salsa cuatro quesos
-Salsa picante | Picante
+Salsa picante | Picante, Hot sauce
 Tabasco
 Guacamole
-Salsa César | César
+Salsa César | César, Aderezo César
 Vinagreta
 Salsa de yogur
 Tzatziki
@@ -1692,8 +2972,8 @@ Salsa inglesa | Worcestershire
 Salsa holandesa | Holandesa
 Salsa verde
 Pomarola | Salsa pomarola
-Salsa de queso | Cheddar
-Mil islas
+Salsa de queso | Cheddar, Salsa de cheddar
+Mil islas | Thousand Island
 Ranch
 Puttanesca
 Carbonara | Salsa carbonara
@@ -1701,11 +2981,11 @@ Alfredo | Salsa Alfredo
 Salsa de maní | Salsa de cacahuate
 Sriracha
 Chutney
-Mojo
+Mojo | Mojo picón
 Salsa mixta
 Aceite de oliva | Aceite
 Vinagre
-Aceto balsámico | Aceto
+Aceto balsámico | Aceto, Reducción de aceto
 Limón
 Sal
 Salsa de hongos
@@ -1713,12 +2993,12 @@ Salsa parrillera
 Salsa de champiñones
 Salsa portuguesa
 Demi-glace
-Salsa de ajo
-Salsa de mostaza y miel | Mostaza y miel
-Salsa napolitana
+Salsa de ajo | Allioli, Aioli
+Salsa de mostaza y miel | Mostaza y miel, Honey mustard
+Salsa napolitana | Napolitana
 Salsa provenzal | Provenzal
 Salsa de pimienta | Salsa a la pimienta
-Salsa roquefort | Roquefort
+Salsa roquefort | Roquefort, Salsa de queso azul
 Mayonesa de palta
 Salsa de ostras
 Hoisin
@@ -1735,16 +3015,16 @@ Pico de gallo
 Salsa de chocolate
 Dulce de leche
 Salsa de caramelo
-Salsa bearnesa
+Salsa bearnesa | Bearnesa
 Salsa ranch
 Salsa teriyaki
 Salsa mexicana
-Tahini
+Tahini | Tahina
 Hummus
 Raita
 Salsa puttanesca
-Salsa arrabbiata | Arrabiata
-Salsa marinara
+Salsa arrabbiata | Arrabiata, Arrabbiata
+Salsa marinara | Marinara
 Salsa parisienne
 Salsa de palta
 Aderezo
@@ -1753,13 +3033,13 @@ Salsa Perrins
 Salsa de curry
 Salsa tikka masala
 Salsa de cebolla
-Salsa de vino tinto
+Salsa de vino tinto | Salsa al vino
 Salsa de naranja
 Salsa de frutos rojos
-Salsa ponzu
+Salsa ponzu | Ponzu
 Salsa hoisin
-Salsa de chile dulce
-Mostaza Dijon
+Salsa de chile dulce | Sweet chili
+Mostaza Dijon | Dijon
 Mostaza antigua
 Relish
 Salsa de manzana
@@ -1770,6 +3050,73 @@ Salsa de ají
 Salsa de pimientos
 Salsa de atún
 Salsa scarparo
+Salsa amatriciana | Amatriciana
+Salsa de crema
+Salsa Mornay | Mornay
+Salsa velouté | Velouté
+Salsa española
+Mojo verde
+Salsa vizcaína
+Pil pil
+Salsa tonkatsu
+Mayonesa japonesa | Kewpie
+Salsa de sésamo
+Satay
+Curry
+Chutney de mango
+Toum
+Salsa roja
+Salsa verde mexicana
+Salsa de chipotle | Chipotle
+Salsa taquera
+Salsa ranchera
+Salsa de jalapeño
+Ocopa
+Uchucuta
+Llajua
+Pebre
+Salsa de rocoto
+Ají amarillo
+Ají de huacatay
+Salsa de miel
+Salsa de limón
+Salsa de maracuyá
+Salsa de soja dulce | Kecap manis
+Salsa XO
+Salsa de frijoles negros
+Gochujang
+Ssamjang
+Salsa bulgogi
+Doenjang
+Miso
+Salsa de tomate frito | Tomate frito
+Salsa de anchoas
+Bagna cauda
+Salsa de nueces | Salsa de nuez
+Salsa de espinaca
+Salsa de calabaza
+Gravy
+Jugo de carne
+Chimichurri rojo
+Salsa de perejil
+Salsa de vodka
+Salsa de tomate y albahaca
+Salsa de mariscos
+Salsa de cangrejo
+Salsa de berenjenas
+Muhammara
+Baba ganoush
+Salsa de frutas
+Salsa thai
+Salsa de piña
+Mostaza americana
+Salsa Lizano
+Salsa Valentina | Valentina
+Salsa Cholula | Cholula
+Salsa Búfalo | Salsa buffalo
+Salsa de chile habanero
+Salsa de mango
+Ají criollo
 ~ Manteca, Azúcar
 
 ? empanadas | Nombrá un gusto de empanada | total=88 | prefix=Empanada de ;Empanadas de 
@@ -1785,7 +3132,7 @@ Roquefort
 Calabresa
 Panceta y ciruela | Ciruela y panceta
 Espinaca
-Árabe
+Árabe | Empanada árabe
 Salteña
 Tucumana
 Pescado
@@ -1828,7 +3175,7 @@ Cerdo
 Camarones
 Calamar
 Salmón
-Pollo al curry
+Pollo al curry | Curry
 Vegana
 Mondongo
 Matambre
@@ -1872,15 +3219,77 @@ Ternera
 Cheddar
 Bacon y cheddar
 Jamón crudo
+Salchicha
+Santiagueña
+Cordobesa
+Jujeña
+Catamarqueña
+Riojana
+Pabellón
+Dominó
+Queso crema
+Durazno
+Nutella
+Chocolate
+Banana con dulce de leche
+Queso y dulce
+Ciruela
+Pollo con champiñones
+Pollo picante
+Pollo y verdeo
+Carne y huevo
+Garbanzos
+Falafel
+Zapallito
+Morrón
+Brócoli
+Brócoli y queso
+Coliflor
+Zanahoria
+Papa
+Papa y queso
+Huevo y jamón
+Jamón crudo y queso
+Salame
+Cheddar y panceta
+Provolone
+Queso de cabra
+Ricota y espinaca
+Tomate y albahaca
+Pesto
+Choclo cremoso
+Humita picante
+Humita salteña
+Verdeo
+Hongos y queso
+Pollo BBQ
+Cerdo BBQ
+Pulled pork
+Milanesa
+Lengua
+Mariscos a la provenzal
+Langostinos
+Pulpo
+Merluza
+Corvina
+Trucha
+Atún y huevo
+Sardina
+Anchoas
+Camarón y queso
+Centolla
+Cangrejo
+Jaiba
+Ostiones
 ? sandwiches | Nombrá un tipo de sándwich | total=88 | strip=Sándwich de ;Sándwich | prefix=Sándwich de 
 Chivito
 Jamón y queso
-Milanesa al pan | Milanesa
+Milanesa al pan | Milanesa, Sándwich de milanesa, Milanga
 Choripán
 Hamburguesa
 Pancho | Panchos, Hot dog
 Olímpico
-Tostado | Caliente, Sándwich caliente
+Tostado | Caliente, Sándwich caliente, Sándwich tostado
 Sándwich de miga | Miga
 Club sándwich | Club
 Lomito | Sándwich de lomo
@@ -1895,17 +3304,17 @@ Sándwich de tortilla | Tortilla
 Sándwich de mortadela | Mortadela
 Jamón crudo | Crudo
 Vegetariano
-Caprese
+Caprese | Sándwich caprese
 Bauru
 Barros Luco
 Chacarero
 Completo
 Pan con chicharrón
 Torta
-Bocadillo de calamares
+Bocadillo de calamares | Bocata de calamares
 Croque monsieur
 Reuben
-Philly cheesesteak
+Philly cheesesteak | Cheesesteak
 Pastrami
 Panini
 Sándwich de lengua
@@ -1919,13 +3328,13 @@ Sándwich de queso | Queso
 Bagel
 Wrap
 Shawarma
-Kebab
+Kebab | Döner
 Pepito
 Montadito
 Sub
 Sándwich de jamón | Jamón
 Sándwich de pescado
-Sándwich de bife | Bife
+Sándwich de bife | Bife, Sándwich de bife de chorizo
 Sándwich de vacío
 Sándwich de cerdo
 Sándwich de berenjena
@@ -1964,8 +3373,8 @@ Sándwich de pan árabe
 Sándwich de pan negro
 Sándwich triple
 Sándwich de verduras
-Sándwich de rosbif | Rosbif
-Sándwich de mantequilla de maní | Peanut butter
+Sándwich de rosbif | Rosbif, Roast beef
+Sándwich de mantequilla de maní | Peanut butter, PB&J
 Sándwich de Nutella
 Sándwich de dulce de leche
 Monte Cristo
@@ -1974,4 +3383,65 @@ Torta de jamón
 Entraña al pan
 Vacío al pan
 Morcipán
+Entraña
+Salmón
+Queso crema
+Tomate
+Lechuga y tomate
+Mila napo | Milanesa napolitana
+Morcilla
+Salchicha
+Pollo grillé
+Pechuga
+Lechón
+Carne
+Carne mechada
+Piadina
+Focaccia
+Pambazo
+Cemita
+Churrasco
+Lomito completo
+Lomito árabe
+Merluza
+Atún y huevo
+Pollo y queso
+Jamón, queso y tomate
+Jamón, queso y huevo
+Jamón y palta
+Mozzarella
+Provoleta
+Queso brie
+Hongos
+Queso y tomate
+Mantequilla de maní y mermelada
+Banana
+Mermelada
+Jamón y manteca | Jambon-beurre
+Pepino
+Berro
+Huevo y mayonesa
+Egg salad
+Tuna melt
+Grilled cheese | Queso grillado
+Hoagie
+Patty melt
+French dip
+Albóndigas | Meatball sub
+Sándwich Elvis
+Fluffernutter
+Chip butty
+Bacon butty
+Bife a caballo
+Suprema
+Pollo crispy
+Pollo frito
+Mila de pollo
+Pescado frito
+Langostinos
+Cangrejo
+Jamón serrano
+Jamón ibérico
+Queso de cabra
+Lomo de cerdo
 ~ Pizza, Empanada
