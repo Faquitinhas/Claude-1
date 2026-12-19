@@ -1,9 +1,10 @@
 # Lo Raro ⛏️
 
 Trivia diaria con temática de mina: **7 preguntas abiertas por día, 20 segundos cada una**.
-Cualquier respuesta correcta suma, pero **cuanta menos gente haya dicho lo mismo, más hondo cavás**, y los puntos
-crecen mucho de nivel en nivel: lo obvio da 5 puntos y lo rarísimo 1.000. Cada punto son 10 metros. El máximo es
-7.000 puntos: 70.000 metros, siete «¡Lo Raro!» seguidos.
+Cualquier respuesta correcta suma, pero **cuanta menos gente haya dicho lo mismo, más hondo cavás**: lo obvio da
+10 puntos y lo rarísimo 100. Cada punto son 10 metros. El máximo es 700 puntos: 7.000 metros, siete «¡Lo Raro!»
+seguidos. En la mina, en cambio, la diferencia se exagera a propósito: lo obvio apenas mueve el taladro y un
+«¡Lo Raro!» es una **caída libre** de pantalla y media.
 
 Si lo que escribís no está en la lista, te avisa y **podés seguir probando** hasta que se apague la mecha, pero
 **cada error te quema 3 segundos**. Si le erraste por poco, pregunta **«¿Quisiste decir…?»** (eso no quema). Y tiene
@@ -86,7 +87,8 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/loraro_test npm te
 El juego usa Postgres "pelado" con el driver [`postgres`](https://github.com/porsager/postgres), así que anda con
 cualquier Postgres. **Las tablas se crean solas**: la primera vez que el servidor se conecta, se fija si están y, si
 falta alguna, aplica [`db/schema.sql`](db/schema.sql) (con un candado, para que dos instancias no lo hagan a la vez).
-No hace falta correr SQL a mano.
+No hace falta correr SQL a mano. Después se fija si los puntajes guardados están calculados con los puntos por nivel
+de `src/config.ts` y, si no, los recalcula (una sola vez).
 
 La app lee la conexión de `DATABASE_URL` y, si no está, de `POSTGRES_URL`. Así funciona directo con lo que inyectan
 las integraciones de Vercel.
@@ -185,20 +187,26 @@ La rareza de una respuesta es **el porcentaje de jugadores del día que dieron e
 
 | Nivel | La dio… | Puntos | Metros | Emoji al compartir |
 | --- | --- | ---: | ---: | :---: |
-| Puro barro | 20 % o más | 5 | 50 m | 🟫 |
+| Puro barro | 20 % o más | 10 | 100 m | 🟫 |
 | Piedra nomás | 10 % – 20 % | 15 | 150 m | ⬜ |
-| ¡Algo brilla! | 4 % – 10 % | 50 | 500 m | 🟧 |
-| ¡Cristal! | 1 % – 4 % | 150 | 1.500 m | 🟦 |
-| ¡Oro! | 0,2 % – 1 % | 400 | 4.000 m | 🟨 |
-| ¡Lo Raro! | menos de 0,2 % | 1.000 | 10.000 m | 🟪 |
+| ¡Algo brilla! | 4 % – 10 % | 30 | 300 m | 🟧 |
+| ¡Cristal! | 1 % – 4 % | 60 | 600 m | 🟦 |
+| ¡Oro! | 0,2 % – 1 % | 85 | 850 m | 🟨 |
+| ¡Lo Raro! | menos de 0,2 % | 100 | 1.000 m | 🟪 |
 | Pozo seco | inválida, vacía o tarde | 0 | 0 m | ⬛ |
 
 Los nombres son lo que grita el capataz cuando ve lo que sacaste. El último lleva el nombre del juego: si cambiás
 `GAME.name`, cambia solo.
 
-Los puntos son a propósito muy desparejos (cada nivel vale como mínimo el doble que el anterior, y un «¡Lo Raro!»
-vale más que todos los demás juntos): siete respuestas obvias son 35 puntos, una sola rarísima son 1.000. En la mina
-se nota: una respuesta común apenas mueve el taladro y un «¡Lo Raro!» es una pantalla entera de bajada.
+**La animación no es proporcional a los metros.** Cada nivel cae mucho más que el anterior
+([`src/lib/dive.ts`](src/lib/dive.ts), `DIVE_VH`): un «Puro barro» baja la escena 2 % de la pantalla y un
+«¡Lo Raro!» 150 %, aunque en metros sea solo 10 veces más. Desde «¡Algo brilla!» hay líneas de velocidad, piedras que
+pasan para arriba, visión de túnel y viento; desde «¡Cristal!» la llegada es un golpe que sacude la pantalla (y el
+panel), con un fogonazo del color del nivel. Por eso la regla y los carteles de los estratos no dicen metros: los
+metros de verdad los cuenta el marcador.
+
+Si cambiás los puntos por nivel, los puntajes ya guardados se recalculan solos a partir del nivel de cada respuesta
+(la escala con la que están calculados queda anotada en la tabla `app_meta`), así los rankings no mezclan escalas.
 
 Los intervalos incluyen el límite de abajo: con exactamente 10 % es Piedra nomás y con 9,9 % es ¡Algo brilla!. En
 pantalla los porcentajes se **truncan**, así nunca se muestra un número que parezca de otro nivel.

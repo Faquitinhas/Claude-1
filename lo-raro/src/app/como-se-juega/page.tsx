@@ -19,7 +19,7 @@ function H2({ children }: { children: ReactNode }) {
 
 export default function HowToPage() {
   return (
-    <PageShell depth={33000}>
+    <PageShell at={495}>
       <h1 className="font-display text-3xl text-bone sm:text-4xl">Cómo se juega</h1>
       <p className="mt-3 text-[17px] leading-relaxed text-dust">
         Todos los días hay una excavación nueva: <b className="text-bone">{RULES.questionsPerDay} preguntas</b> con
@@ -31,8 +31,8 @@ export default function HowToPage() {
       <H2>Los niveles</H2>
       <p className="mb-4 text-dust">
         El porcentaje es la proporción de jugadores del día que dieron esa misma respuesta. Cada punto son{' '}
-        {RULES.metersPerPoint} metros, y los puntos crecen mucho de un nivel al otro: un solo «
-        {LEVELS[LEVELS.length - 1].name}» vale más que todo el resto de los niveles juntos.
+        {RULES.metersPerPoint} metros. En la mina se nota la diferencia: lo común apenas mueve el taladro y un «
+        {LEVELS[LEVELS.length - 1].name}» es una caída que no termina más.
       </p>
       <div className="overflow-hidden rounded-2xl border border-seam">
         <table className="w-full text-left text-[13px] sm:text-sm">

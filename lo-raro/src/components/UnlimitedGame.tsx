@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { RULES, UNLIMITED } from '@/config';
+import { MAX_DEPTH, RULES, UNLIMITED } from '@/config';
 import type {
   AccessPayload,
   CheckoutPayload,
@@ -12,6 +12,7 @@ import type {
 } from '@/lib/api-types';
 import { api, ApiError } from '@/lib/client/api';
 import { sfx } from '@/lib/client/sound';
+import { diveMsForMeters } from '@/lib/dive';
 import { formatInt } from '@/lib/format';
 import { pointsToMeters } from '@/lib/levels';
 import { CountUp } from './bits';
@@ -22,7 +23,13 @@ import { SiteHeader } from './SiteHeader';
 
 /* ───────────────────────── estadísticas locales ───────────────────────── */
 
-const STATS_KEY = 'loraro:unlimited:v1';
+const STATS_KEY = 'loraro:unlimited:v2';
+/**
+ * La v1 guardaba el récord con la escala de metros grande (hasta 70.000 m):
+ * de ahí se rescatan las partidas jugadas y las preguntas vistas, y el récord
+ * lo vuelve a dar el servidor (ya recalculado).
+ */
+const OLD_STATS_KEY = 'loraro:unlimited:v1';
 const MAX_RECENT = 200;
 
 interface LocalStats {
@@ -36,11 +43,13 @@ const EMPTY_STATS: LocalStats = { rounds: 0, best: 0, recent: [] };
 
 function readStats(): LocalStats {
   try {
-    const raw = JSON.parse(window.localStorage.getItem(STATS_KEY) ?? 'null') as Partial<LocalStats> | null;
+    const current = window.localStorage.getItem(STATS_KEY);
+    const old = current === null ? window.localStorage.getItem(OLD_STATS_KEY) : null;
+    const raw = JSON.parse(current ?? old ?? 'null') as Partial<LocalStats> | null;
     if (!raw) return EMPTY_STATS;
     return {
       rounds: Number.isFinite(raw.rounds) ? Number(raw.rounds) : 0,
-      best: Number.isFinite(raw.best) ? Number(raw.best) : 0,
+      best: old === null && Number.isFinite(raw.best) ? Math.min(MAX_DEPTH, Number(raw.best)) : 0,
       recent: Array.isArray(raw.recent) ? raw.recent.filter((x) => typeof x === 'string').slice(-MAX_RECENT) : [],
     };
   } catch {
@@ -271,14 +280,14 @@ export function UnlimitedGame() {
 
   return (
     <>
-      <MineScene depth={phase === 'hub' ? 0 : round.depth} digging={round.digging} />
+      <MineScene levels={phase === 'hub' ? [] : round.levels} digging={round.digging} />
       <SiteHeader
         compact={inGame}
         right={
           inGame ? (
             <div className="panel flex items-baseline gap-1.5 rounded-xl px-3 py-1.5">
               <span className="chip mr-1 bg-amatista/15 text-[#dcc4ff]">∞</span>
-              <CountUp value={round.depth} className="font-display text-xl text-lamp tabular" />
+              <CountUp value={round.depth} duration={diveMsForMeters} className="font-display text-xl text-lamp tabular" />
               <span className="font-display text-sm text-dust">m</span>
             </div>
           ) : undefined

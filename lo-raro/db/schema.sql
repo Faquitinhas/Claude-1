@@ -114,6 +114,14 @@ create table if not exists unlimited_rounds (
 create index if not exists unlimited_rounds_player_idx on unlimited_rounds (player_id, started_at desc);
 create index if not exists unlimited_rounds_day_idx on unlimited_rounds (day) where current_index > 0;
 
+-- Datos internos de la app. Hoy guarda con qué puntos por nivel están calculados
+-- los puntajes (points_scale): si cambian en config.ts, el servidor recalcula
+-- solo los puntajes guardados a partir del nivel de cada respuesta.
+create table if not exists app_meta (
+  key    text primary key,
+  value  text not null
+);
+
 -- Supabase expone el esquema `public` por su API REST con la clave anónima.
 -- Activamos RLS sin políticas para que NADIE pueda leer estas tablas por esa vía
 -- (la app se conecta directo a Postgres con DATABASE_URL, que no pasa por RLS).
@@ -126,3 +134,4 @@ alter table custom_days      enable row level security;
 alter table rate_limits      enable row level security;
 alter table accounts         enable row level security;
 alter table unlimited_rounds enable row level security;
+alter table app_meta         enable row level security;

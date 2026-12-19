@@ -4,14 +4,7 @@ import { blendedShare, depthTitle, levelById, levelForShare, pointsToMeters } fr
 
 describe('configuración de niveles', () => {
   it('tiene 6 niveles con los puntajes pedidos', () => {
-    expect(LEVELS.map((l) => l.points)).toEqual([5, 15, 50, 150, 400, 1000]);
-  });
-
-  it('cada nivel vale mucho más que el anterior (al menos el doble)', () => {
-    for (let i = 1; i < LEVELS.length; i++) expect(LEVELS[i].points).toBeGreaterThanOrEqual(LEVELS[i - 1].points * 2);
-    // Un solo «¡Lo Raro!» vale más que todos los otros niveles juntos.
-    const others = LEVELS.slice(0, -1).reduce((a, l) => a + l.points, 0);
-    expect(LEVELS[LEVELS.length - 1].points).toBeGreaterThan(others);
+    expect(LEVELS.map((l) => l.points)).toEqual([10, 15, 30, 60, 85, 100]);
   });
 
   it('los umbrales bajan de nivel en nivel y el último es 0', () => {
@@ -21,9 +14,9 @@ describe('configuración de niveles', () => {
     expect(LEVELS[LEVELS.length - 1].minPct).toBe(0);
   });
 
-  it('el máximo es 7.000 puntos y 70.000 m', () => {
-    expect(MAX_SCORE).toBe(7000);
-    expect(MAX_DEPTH).toBe(70_000);
+  it('el máximo es 700 puntos y 7.000 m', () => {
+    expect(MAX_SCORE).toBe(700);
+    expect(MAX_DEPTH).toBe(7000);
     expect(pointsToMeters(345)).toBe(3450);
   });
 });
@@ -114,8 +107,8 @@ describe('depthTitle', () => {
   it('elige el título según los metros', () => {
     expect(depthTitle(0)).toBe('Apenas rasguñaste la superficie');
     expect(depthTitle(1000)).toBe('Pozo de balde');
-    expect(depthTitle(12_300)).toBe('Más hondo que el pozo más hondo del mundo');
-    expect(depthTitle(69_999)).toBe('Nadando en el magma');
-    expect(depthTitle(70_000)).toBe('Hasta el fondo de todo');
+    expect(depthTitle(2999)).toBe('Túnel de verdad');
+    expect(depthTitle(6000)).toBe('Centro de la Tierra');
+    expect(depthTitle(7000)).toBe('Centro de la Tierra');
   });
 });

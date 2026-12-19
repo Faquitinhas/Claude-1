@@ -1,4 +1,5 @@
 import postgres from 'postgres';
+import { LEVELS } from '@/config';
 import type { DaySet } from '@/lib/bank-types';
 import type { DayKey } from '@/lib/time';
 import { SQL_ORDER } from './ranking-order';
@@ -217,6 +218,49 @@ export async function ensureSchema(sql: Sql): Promise<boolean> {
   if (!row || row.missing === 0) return false;
   await applySchema(sql);
   return true;
+}
+
+/** Los puntos de cada nivel, en orden ("10,15,30,60,85,100"). */
+export const POINTS_SCALE = LEVELS.map((l) => l.points).join(',');
+
+/**
+ * Si los puntos por nivel de config.ts cambiaron desde la última vez (o nunca
+ * se anotaron), recalcula los puntajes guardados a partir del nivel de cada
+ * respuesta: así los rankings no mezclan partidas de escalas distintas. Los
+ * puntos de una respuesta son siempre los de su nivel (0 si no tiene), así que
+ * el resultado es exacto. Devuelve true si recalculó.
+ */
+export async function rescoreIfNeeded(sql: Sql): Promise<boolean> {
+  const read = async (q: Sql | postgres.TransactionSql) =>
+    (await q.unsafe<{ value: string }[]>(`select value from app_meta where key = 'points_scale'`))[0]?.value;
+  if ((await read(sql)) === POINTS_SCALE) return false;
+
+  const byLevel = (col: string) =>
+    `case ${col} ${LEVELS.map((l) => `when ${Number(l.id)} then ${Number(l.points)}`).join(' ')} else 0 end`;
+  return sql.begin(async (tx) => {
+    await tx.unsafe(`select pg_advisory_xact_lock(${SCHEMA_LOCK_KEY})`);
+    if ((await read(tx)) === POINTS_SCALE) return false; // otra instancia ya lo hizo
+    await tx.unsafe(`update play_answers set points = ${byLevel('level')} where points <> ${byLevel('level')}`);
+    await tx.unsafe(
+      `update plays p set score = s.total
+         from (select play_id, sum(points)::int as total from play_answers group by play_id) s
+        where s.play_id = p.id and p.score <> s.total`,
+    );
+    await tx.unsafe(
+      `update unlimited_rounds r set score = s.total
+         from (select r2.id, coalesce(sum(${byLevel('x.lvl::int')}), 0)::int as total
+                 from unlimited_rounds r2
+                 left join lateral jsonb_array_elements_text(r2.levels) as x(lvl) on true
+                group by r2.id) s
+        where s.id = r.id and r.score <> s.total`,
+    );
+    await tx.unsafe(
+      `insert into app_meta (key, value) values ('points_scale', $1)
+       on conflict (key) do update set value = excluded.value`,
+      [POINTS_SCALE],
+    );
+    return true;
+  });
 }
 
 export class PostgresStore implements Store {

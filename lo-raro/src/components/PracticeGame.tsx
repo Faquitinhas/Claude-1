@@ -6,6 +6,7 @@ import { GAME, RULES } from '@/config';
 import type { PracticeAnswerPayload, PracticeDay, PracticeSetPayload } from '@/lib/api-types';
 import { api } from '@/lib/client/api';
 import { sfx } from '@/lib/client/sound';
+import { diveMsForMeters } from '@/lib/dive';
 import { formatDayLong, formatDayShort } from '@/lib/time';
 import { CountUp } from './bits';
 import { MineScene } from './MineScene';
@@ -49,14 +50,14 @@ export function PracticeGame({ day }: { day: string }) {
 
   return (
     <>
-      <MineScene depth={round.depth} digging={round.digging} />
+      <MineScene levels={round.levels} digging={round.digging} />
       <SiteHeader
         compact={inGame}
         right={
           inGame ? (
             <div className="panel flex items-baseline gap-1.5 rounded-xl px-3 py-1.5">
               <span className="chip mr-1 bg-cuarzo/15 text-cuarzo">práctica</span>
-              <CountUp value={round.depth} className="font-display text-xl text-lamp tabular" />
+              <CountUp value={round.depth} duration={diveMsForMeters} className="font-display text-xl text-lamp tabular" />
               <span className="font-display text-sm text-dust">m</span>
             </div>
           ) : undefined

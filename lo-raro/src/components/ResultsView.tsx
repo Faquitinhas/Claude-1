@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { GAME, MAX_DEPTH, MAX_SCORE, RARITY, UNLIMITED } from '@/config';
 import type { DaySummary, ResultItem } from '@/lib/api-types';
 import { categoryEmoji } from '@/lib/categories';
+import { diveMsForMeters } from '@/lib/dive';
 import { formatInt, formatShare } from '@/lib/format';
 import { depthTitle, levelById, pointsToMeters } from '@/lib/levels';
 import { normalize } from '@/lib/normalize';
@@ -12,7 +13,6 @@ import { buildShareText } from '@/lib/share';
 import { formatDayLong } from '@/lib/time';
 import { CoreStrip, Countdown, CountUp, LevelChip } from './bits';
 import { LevelIcon } from './LevelIcon';
-import { digMs } from './MineScene';
 import { RankTeaser } from './RankTeaser';
 import { ShareButton } from './ShareButton';
 
@@ -67,7 +67,7 @@ export function ResultsView({
         </p>
         <p className="mt-3 text-sm font-semibold text-dust">Bajaste</p>
         <p className="font-display text-6xl leading-none text-lamp emboss sm:text-7xl">
-          <CountUp value={depth} duration={(m) => 600 + digMs(m)} />
+          <CountUp value={depth} duration={(m) => 600 + diveMsForMeters(m)} />
           <span className="text-3xl"> m</span>
         </p>
         <p className="mt-1 text-sm text-dust tabular">

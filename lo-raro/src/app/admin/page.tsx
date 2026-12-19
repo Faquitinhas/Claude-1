@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <PageShell depth={43000} wide>
+    <PageShell at={645} wide>
       <AdminApp />
     </PageShell>
   );

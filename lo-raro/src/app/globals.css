@@ -92,6 +92,60 @@
   100% { transform: scale(1); opacity: 1; }
 }
 
+/* Caída libre de la mina (ver MineScene) */
+@keyframes streaks {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: var(--streak, 1); }
+  70% { opacity: var(--streak, 1); }
+  100% { transform: translate3d(0, -220vh, 0); opacity: 0; }
+}
+
+@keyframes debris {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 0), -125vh, 0) rotate(320deg); opacity: 0.9; }
+}
+
+/* Dos copias iguales: alternar el nombre reinicia la animación en cada caída. */
+@keyframes quake-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  10% { transform: translate3d(calc(var(--q) * -1), var(--q), 0) scale(1.04); }
+  22% { transform: translate3d(var(--q), calc(var(--q) * -0.7), 0) scale(1.04); }
+  36% { transform: translate3d(calc(var(--q) * -0.6), calc(var(--q) * 0.45), 0) scale(1.035); }
+  52% { transform: translate3d(calc(var(--q) * 0.35), calc(var(--q) * -0.25), 0) scale(1.025); }
+  70% { transform: translate3d(calc(var(--q) * -0.15), calc(var(--q) * 0.1), 0) scale(1.01); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes quake-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  10% { transform: translate3d(calc(var(--q) * -1), var(--q), 0) scale(1.04); }
+  22% { transform: translate3d(var(--q), calc(var(--q) * -0.7), 0) scale(1.04); }
+  36% { transform: translate3d(calc(var(--q) * -0.6), calc(var(--q) * 0.45), 0) scale(1.035); }
+  52% { transform: translate3d(calc(var(--q) * 0.35), calc(var(--q) * -0.25), 0) scale(1.025); }
+  70% { transform: translate3d(calc(var(--q) * -0.15), calc(var(--q) * 0.1), 0) scale(1.01); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes land-flash {
+  0% { opacity: 0; }
+  12% { opacity: var(--flash, 1); }
+  100% { opacity: 0; }
+}
+
+@keyframes land-ring {
+  0% { transform: scale(0.2); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: scale(4.5); opacity: 0; }
+}
+
+@keyframes tunnel-vision {
+  0% { opacity: 0; }
+  30% { opacity: var(--tunnel, 1); }
+  80% { opacity: var(--tunnel, 1); }
+  100% { opacity: 0; }
+}
+
 @keyframes glow-pulse {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--glow, #ffc93d) 55%, transparent); }
   50% { box-shadow: 0 0 0 10px color-mix(in oklab, var(--glow, #ffc93d) 0%, transparent); }

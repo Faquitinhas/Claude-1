@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RankingPage() {
   return (
-    <PageShell depth={24000}>
+    <PageShell at={360}>
       <RankingApp />
     </PageShell>
   );

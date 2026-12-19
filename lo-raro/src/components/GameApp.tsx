@@ -13,13 +13,14 @@ import type {
 } from '@/lib/api-types';
 import { api, ApiError } from '@/lib/client/api';
 import { resultSound, sfx } from '@/lib/client/sound';
+import { diveMsForMeters, levelDiveMs } from '@/lib/dive';
 import { formatInt } from '@/lib/format';
 import { pointsToMeters } from '@/lib/levels';
 import { liveStreak, loadStreak, recordPlayed, saveStreak } from '@/lib/streak';
 import { formatDayLong } from '@/lib/time';
 import { CountUp } from './bits';
 import { LevelLegend } from './LevelLegend';
-import { digMs, MineScene } from './MineScene';
+import { MineScene } from './MineScene';
 import { FeedbackCard, QuestionView, type AttemptOutcome } from './play';
 import { ResultsView } from './ResultsView';
 import { SiteHeader } from './SiteHeader';
@@ -67,11 +68,11 @@ export function GameApp() {
   const [streak, setStreak] = useState<Streak | null>(null);
   const digTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  function dig(points: number) {
-    if (points <= 0) return;
+  function dig(level: number) {
+    if (level <= 0) return;
     setDigging(true);
     if (digTimer.current) clearTimeout(digTimer.current);
-    digTimer.current = setTimeout(() => setDigging(false), digMs(pointsToMeters(points)) + 100);
+    digTimer.current = setTimeout(() => setDigging(false), levelDiveMs(level) + 100);
   }
 
   function fail(err: unknown, retry: Retry) {
@@ -148,7 +149,7 @@ export function GameApp() {
       setScore(r.score);
       if (r.type === 'retry') return r;
       setLevels((l) => l.map((v, i) => (i === index ? r.result.level : v)));
-      dig(r.result.points);
+      dig(r.result.level);
       resultSound(r.result);
       setView({ kind: 'feedback', result: r.result, finished: r.finished });
     } catch (err) {
@@ -185,14 +186,14 @@ export function GameApp() {
 
   return (
     <>
-      <MineScene depth={depth} digging={digging} />
+      <MineScene levels={levels} digging={digging} />
       <SiteHeader
         compact={inGame}
         right={
           inGame ? (
             <div className="panel flex items-baseline gap-1.5 rounded-xl px-3 py-1.5" aria-label="Profundidad">
               <span aria-hidden="true">⛏️</span>
-              <CountUp value={depth} duration={digMs} className="font-display text-xl text-lamp tabular" />
+              <CountUp value={depth} duration={diveMsForMeters} className="font-display text-xl text-lamp tabular" />
               <span className="font-display text-sm text-dust">m</span>
             </div>
           ) : undefined
@@ -234,7 +235,7 @@ export function GameApp() {
             <p className="mx-auto mt-4 max-w-md text-balance text-[17px] leading-snug text-dust">
               {today.totalQuestions} preguntas abiertas, {today.secondsPerQuestion} segundos cada una, y cada error te
               quema {RULES.missPenaltySec}. Lo obvio casi no suma: <b className="text-bone">cuanto menos gente la diga, más
-              hondo cavás</b>, y lo rarísimo te hunde miles de metros.
+              hondo cavás</b>, y lo rarísimo te manda en caída libre.
             </p>
             <div className="mt-5">
               <LevelLegend compact />

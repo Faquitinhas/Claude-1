@@ -35,7 +35,7 @@ export const RULES = {
   missPenaltySec: 3,
   /** Margen que da el servidor por la latencia de la red antes de considerar la respuesta tarde. */
   graceMs: 3000,
-  /** Profundidad = puntos × metrosPorPunto (con 7 «¡Lo Raro!» se bajan 70.000 m). */
+  /** Profundidad = puntos × metrosPorPunto (con 7 «¡Lo Raro!» se bajan 7.000 m). */
   metersPerPoint: 10,
   /** Largo máximo de una respuesta (caracteres). */
   maxAnswerLength: 60,
@@ -93,15 +93,16 @@ export type StartLadder = keyof typeof START_LADDERS;
  * `minPct`: porcentaje mínimo de jugadores que dieron la respuesta para caer en ese nivel.
  * Los intervalos son [minPct, minPct del nivel anterior). El último nivel cubre todo lo que queda.
  *
- *   Puro barro       ≥ 20 %             5 pts →     50 m
- *   Piedra nomás     10 % – 20 %       15 pts →    150 m
- *   ¡Algo brilla!     4 % – 10 %       50 pts →    500 m
- *   ¡Cristal!         1 % –  4 %      150 pts →  1.500 m
- *   ¡Oro!           0,2 % –  1 %      400 pts →  4.000 m
- *   ¡Lo Raro!       < 0,2 %         1.000 pts → 10.000 m
+ *   Puro barro       ≥ 20 %           10 pts →   100 m
+ *   Piedra nomás     10 % – 20 %      15 pts →   150 m
+ *   ¡Algo brilla!     4 % – 10 %      30 pts →   300 m
+ *   ¡Cristal!         1 % –  4 %      60 pts →   600 m
+ *   ¡Oro!           0,2 % –  1 %      85 pts →   850 m
+ *   ¡Lo Raro!       < 0,2 %          100 pts → 1.000 m
  *
- * Los puntos crecen mucho de nivel en nivel: una respuesta rara vale más que
- * varias comunes juntas, y en la mina se nota (cada ¡Lo Raro! es una bajada larga).
+ * La animación de la mina no es proporcional a los metros: cada nivel baja
+ * mucho más que el anterior (ver `dive` y DIVE_VH en MineScene.tsx), así que un
+ * ¡Lo Raro! se ve como una caída enorme aunque sume 1.000 m.
  *
  * Los nombres son lo que grita el capataz cuando ve lo que sacaste. El último
  * lleva el nombre del juego (si cambiás GAME.name, cambia solo).
@@ -112,7 +113,7 @@ export const LEVELS = [
     id: 1,
     key: 'barro',
     name: 'Puro barro',
-    points: 5,
+    points: 10,
     minPct: 20,
     color: '#a0714f',
     ink: '#1c120b',
@@ -134,7 +135,7 @@ export const LEVELS = [
     id: 3,
     key: 'brilla',
     name: '¡Algo brilla!',
-    points: 50,
+    points: 30,
     minPct: 4,
     color: '#e27d3f',
     ink: '#200d03',
@@ -145,7 +146,7 @@ export const LEVELS = [
     id: 4,
     key: 'cristal',
     name: '¡Cristal!',
-    points: 150,
+    points: 60,
     minPct: 1,
     color: '#7fcfff',
     ink: '#04192a',
@@ -156,7 +157,7 @@ export const LEVELS = [
     id: 5,
     key: 'oro',
     name: '¡Oro!',
-    points: 400,
+    points: 85,
     minPct: 0.2,
     color: '#ffc93d',
     ink: '#241a00',
@@ -167,7 +168,7 @@ export const LEVELS = [
     id: 6,
     key: 'raro',
     name: `¡${GAME.name}!`,
-    points: 1000,
+    points: 100,
     minPct: 0,
     color: '#b981ff',
     ink: '#16052e',
@@ -192,13 +193,11 @@ export const NO_LEVEL = {
 export const DEPTH_TITLES = [
   { min: 0, title: 'Apenas rasguñaste la superficie' },
   { min: 1000, title: 'Pozo de balde' },
-  { min: 3000, title: 'Túnel de verdad' },
-  { min: 6000, title: 'Galería profunda' },
-  { min: 12300, title: 'Más hondo que el pozo más hondo del mundo' },
-  { min: 20000, title: 'Veta madre' },
-  { min: 35000, title: 'Atravesaste la corteza' },
-  { min: 50000, title: 'Nadando en el magma' },
-  { min: 70000, title: 'Hasta el fondo de todo' },
+  { min: 2000, title: 'Túnel de verdad' },
+  { min: 3000, title: 'Galería profunda' },
+  { min: 4000, title: 'Veta madre' },
+  { min: 5000, title: 'Cerca del magma' },
+  { min: 6000, title: 'Centro de la Tierra' },
 ] as const;
 
 /** Límites de pedidos por IP / jugador (ventanas fijas). */

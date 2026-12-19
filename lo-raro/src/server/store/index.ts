@@ -1,6 +1,6 @@
 import 'server-only';
 import { getMemoryStore } from './memory';
-import { createSql, ensureSchema, PostgresStore } from './postgres';
+import { createSql, ensureSchema, PostgresStore, rescoreIfNeeded } from './postgres';
 import type { Store } from './types';
 
 let store: Store | undefined;
@@ -48,10 +48,11 @@ function createPostgresStore(url: string): Store {
   if (process.env.DATABASE_AUTO_SCHEMA === '0') return pg;
 
   // Antes de la primera consulta de cada instancia, nos aseguramos de que estén
-  // las tablas. Si falla (base caída), se reintenta en la próxima llamada.
+  // las tablas y de que los puntajes guardados usen los puntos por nivel de
+  // config.ts. Si falla (base caída), se reintenta en la próxima llamada.
   let ready: Promise<unknown> | null = null;
   const init = () =>
-    (ready ??= ensureSchema(sql).catch((err: unknown) => {
+    (ready ??= ensureSchema(sql).then(() => rescoreIfNeeded(sql)).catch((err: unknown) => {
       ready = null;
       throw err;
     }));

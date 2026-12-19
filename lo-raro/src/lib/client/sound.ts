@@ -7,6 +7,9 @@
  * - Si el navegador no tiene Web Audio, todo esto no hace nada.
  */
 
+import { MAX_SCORE } from '@/config';
+import { levelDiveMs } from '@/lib/dive';
+
 const KEY = 'loraro:sound:v1';
 
 let ctx: AudioContext | null = null;
@@ -176,6 +179,22 @@ function clink(c: AudioContext, at: number, vol = 0.12) {
   hiss(c, { at, dur: 0.05, f: 3000, filter: 'bandpass', q: 3, vol: vol * 0.8 });
 }
 
+/**
+ * La caída de la mina (desde ¡Algo brilla! para arriba): viento que baja
+ * mientras dura la bajada de la escena y un golpe sordo al llegar.
+ */
+function fall(c: AudioContext, level: number) {
+  if (level < 3) return;
+  const dur = levelDiveMs(level) / 1000;
+  const vol = [0, 0, 0, 0.05, 0.09, 0.13, 0.17][level] ?? 0.17;
+  hiss(c, { at: 0.05, dur, f: 2600, to: 220, filter: 'bandpass', q: 0.9, vol, attack: dur * 0.45 });
+  tone(c, { f: 60, to: 34, at: 0.05, dur, type: 'sawtooth', vol: vol * 0.25, attack: dur * 0.4 });
+  if (level < 4) return;
+  const land = Math.max(0.2, dur - 0.16);
+  tone(c, { f: 130, to: 38, at: land, dur: 0.55, vol: vol * 2.2 });
+  hiss(c, { at: land, dur: 0.4, f: 700, to: 110, vol: vol * 1.6 });
+}
+
 /** La recompensa de cada nivel, después del taladro. */
 function reward(c: AudioContext, level: number, at: number) {
   switch (level) {
@@ -254,6 +273,7 @@ export const sfx = {
       clink(c, 0.12);
       clink(c, 0.32, 0.1);
       reward(c, level, 0.5);
+      fall(c, level);
     });
   },
 
@@ -274,8 +294,8 @@ export const sfx = {
   fanfare(score: number) {
     play((c) => {
       const notes = [523, 659, 784, 1047];
-      if (score >= 1000) notes.push(1319);
-      if (score >= 3000) notes.push(1568, 2093);
+      if (score >= MAX_SCORE * 0.3) notes.push(1319);
+      if (score >= MAX_SCORE * 0.6) notes.push(1568, 2093);
       notes.forEach((f, i) => {
         const last = i === notes.length - 1;
         tone(c, { f, at: i * 0.11, dur: last ? 0.9 : 0.2, type: 'triangle', vol: 0.12 });

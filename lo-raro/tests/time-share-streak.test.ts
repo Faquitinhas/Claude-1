@@ -52,8 +52,8 @@ describe('texto para compartir', () => {
     const text = buildShareText({ dayNumber: 12, score: 345, levels: [6, 5, 2, 1, 0, 3, 4], streak: 4 });
     expect(text).toContain('#12');
     expect(text).toContain('3.450 m');
-    expect(text).toContain('70.000');
-    expect(text).toContain('345/7.000 pts');
+    expect(text).toContain('de 7.000');
+    expect(text).toContain('345/700 pts');
     expect(text).toContain('🟪🟨⬜🟫⬛🟧🟦');
     expect(text).toContain('🔥 4');
   });

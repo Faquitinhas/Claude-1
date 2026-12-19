@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { SCHEMA_SQL, SCHEMA_TABLES } from '@/server/store/schema';
-import { cleanDatabaseUrl, createSql, ensureSchema } from '@/server/store/postgres';
+import { LEVELS } from '@/config';
+import { cleanDatabaseUrl, createSql, ensureSchema, POINTS_SCALE, rescoreIfNeeded } from '@/server/store/postgres';
 
 describe('esquema embebido', () => {
   it('es copia exacta de db/schema.sql', () => {
@@ -84,5 +85,43 @@ describe.runIf(PG_URL)('creación automática de tablas (postgres)', () => {
       `select count(*)::int as n from pg_tables where schemaname = '${schema}'`,
     );
     expect(again[0].n).toBe(SCHEMA_TABLES.length);
+  });
+
+  it('recalcula los puntajes guardados con otra escala de puntos, una sola vez', async () => {
+    await admin!.unsafe(`drop schema if exists ${schema} cascade; create schema ${schema}`);
+    await ensureSchema(scoped!);
+    expect(await rescoreIfNeeded(scoped!)).toBe(true); // base nueva: anota la escala
+    expect(await rescoreIfNeeded(scoped!)).toBe(false);
+
+    // Partidas guardadas con la escala grande (5/15/50/150/400/1000).
+    const pid = '00000000-0000-4000-8000-000000000001';
+    const [play] = await scoped!.unsafe<{ id: string }[]>(
+      `insert into plays (player_id, day, current_index, score) values ($1, '2026-12-18', 3, 1150) returning id`,
+      [pid],
+    );
+    for (const [q, level, points] of [[0, 6, 1000], [1, 4, 150], [2, 0, 0]]) {
+      await scoped!.unsafe(
+        `insert into play_answers (play_id, q_index, level, points, served_at) values ($1, $2, $3, $4, now())`,
+        [play.id, q, level, points],
+      );
+    }
+    await scoped!.unsafe(
+      `insert into unlimited_rounds (id, player_id, day, questions, current_index, score, levels)
+       values ('00000000-0000-4000-8000-0000000000aa', $1, '2026-12-18', '[]', 3, 1405, '[6, 5, 1]')`,
+      [pid],
+    );
+    await scoped!.unsafe(`update app_meta set value = '5,15,50,150,400,1000' where key = 'points_scale'`);
+
+    expect(await rescoreIfNeeded(scoped!)).toBe(true);
+    const pts = (id: number) => LEVELS.find((l) => l.id === id)!.points;
+    const answers = await scoped!.unsafe<{ points: number }[]>(`select points from play_answers order by q_index`);
+    expect(answers.map((a) => a.points)).toEqual([pts(6), pts(4), 0]);
+    const [p] = await scoped!.unsafe<{ score: number }[]>(`select score from plays`);
+    expect(p.score).toBe(pts(6) + pts(4));
+    const [r] = await scoped!.unsafe<{ score: number }[]>(`select score from unlimited_rounds`);
+    expect(r.score).toBe(pts(6) + pts(5) + pts(1));
+    const [meta] = await scoped!.unsafe<{ value: string }[]>(`select value from app_meta where key = 'points_scale'`);
+    expect(meta.value).toBe(POINTS_SCALE);
+    expect(await rescoreIfNeeded(scoped!)).toBe(false);
   });
 });

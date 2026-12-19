@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PracticePage() {
   return (
-    <PageShell depth={13500}>
+    <PageShell at={202}>
       <p className="chip bg-cuarzo/15 text-cuarzo">Modo práctica</p>
       <h1 className="mt-3 font-display text-3xl text-bone sm:text-4xl">Excavaciones anteriores</h1>
       <p className="mt-2 mb-6 text-dust">

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AccountPage() {
   return (
-    <PageShell depth={6000}>
+    <PageShell at={90}>
       <AccountApp />
     </PageShell>
   );

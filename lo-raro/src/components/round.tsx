@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { RULES } from '@/config';
 import type { PracticeAnswerPayload, ResultItem } from '@/lib/api-types';
 import { resultSound } from '@/lib/client/sound';
+import { levelDiveMs } from '@/lib/dive';
 import { pointsToMeters } from '@/lib/levels';
-import { digMs } from './MineScene';
 import { FeedbackCard, QuestionView, type AttemptOutcome } from './play';
 
 /**
@@ -70,7 +70,7 @@ export function useRound(send: SendAttempt, onError: (err: Error) => void, serve
     if (result.points > 0) {
       setDigging(true);
       if (digTimer.current) clearTimeout(digTimer.current);
-      digTimer.current = setTimeout(() => setDigging(false), digMs(pointsToMeters(result.points)) + 100);
+      digTimer.current = setTimeout(() => setDigging(false), levelDiveMs(result.level) + 100);
     }
     resultSound(result);
     setStep({ kind: 'feedback', result });
@@ -139,7 +139,8 @@ export function useRound(send: SendAttempt, onError: (err: Error) => void, serve
   );
 
   const score = items.reduce((acc, i) => acc + i.points, 0);
-  return { step, items, score, depth: pointsToMeters(score), digging, serving, start, ask, stop, attempt };
+  const levels = items.map((i) => i.level);
+  return { step, items, levels, score, depth: pointsToMeters(score), digging, serving, start, ask, stop, attempt };
 }
 
 export type Round = ReturnType<typeof useRound>;
