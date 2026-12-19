@@ -137,15 +137,19 @@ export function createSql(rawUrl: string): Sql {
   const url = cleanDatabaseUrl(rawUrl);
   const isLocal = /@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url) || url.includes('host=/');
   const hasSslMode = /[?&]sslmode=/.test(url);
-  return postgres(url, {
+  const options: postgres.Options<Record<string, postgres.PostgresType>> = {
     // El pooler de Supabase en modo transacción (puerto 6543) no soporta prepared statements.
     prepare: false,
     max: Number(process.env.DATABASE_POOL_MAX ?? 5),
     idle_timeout: 20,
     connect_timeout: 10,
-    ssl: hasSslMode ? undefined : isLocal ? false : 'require',
     onnotice: () => {},
-  });
+  };
+  // Si la URL trae sslmode, que mande ella. Ojo: postgres.js mira si la clave
+  // `ssl` existe, no su valor, así que `ssl: undefined` lo conecta sin cifrar
+  // (y Neon lo rechaza). Por eso la clave se pone solo cuando hace falta.
+  if (!hasSslMode) options.ssl = isLocal ? false : 'require';
+  return postgres(url, options);
 }
 
 /** Clave del candado que evita que dos instancias apliquen el esquema a la vez. */

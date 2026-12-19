@@ -30,6 +30,21 @@ describe('URL de la base', () => {
     const url = 'postgres://postgres:postgres@localhost:5432/loraro';
     expect(cleanDatabaseUrl(url)).toBe(url);
   });
+
+  it('cifra la conexión a bases remotas (Neon exige SSL)', async () => {
+    const cases: [string, unknown][] = [
+      ['postgresql://u:p@ep-x-pooler.neon.tech/neondb?sslmode=require&channel_binding=require', 'require'],
+      ['postgresql://u:p@ep-x.neon.tech/neondb?sslmode=verify-full', 'verify-full'],
+      ['postgres://u:p@db.example.com:5432/app', 'require'],
+      ['postgres://u:p@db.example.com:5432/app?sslmode=disable', false],
+      ['postgres://postgres:postgres@localhost:5432/loraro', false],
+    ];
+    for (const [url, ssl] of cases) {
+      const sql = createSql(url); // no abre conexiones hasta la primera consulta
+      expect(sql.options.ssl, url).toBe(ssl);
+      await sql.end();
+    }
+  });
 });
 
 /**
