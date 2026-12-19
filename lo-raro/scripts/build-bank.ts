@@ -25,9 +25,9 @@
  *   prefix=Río ;Volcán    agrega como alias el texto con esos prefijos adelante
  *
  * La popularidad estimada (`pop`) y con ella el NIVEL DE ARRANQUE de cada
- * respuesta salen del puesto en la lista, con la escalera de START_LADDERS
- * (config.ts): el 1.º arranca en Puro barro, el 2.º en Piedra nomás, etc.
- * Ver src/lib/estimate.ts.
+ * respuesta salen del puesto en la lista, por proporción (START_LADDERS en
+ * config.ts): el 1.º arranca en Puro barro, el 2.º en Piedra nomás… y solo el
+ * 14 % del final de cada lista arranca en ¡Lo Raro!. Ver src/lib/estimate.ts.
  */
 import fs from 'node:fs';
 import path from 'node:path';

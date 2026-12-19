@@ -613,7 +613,7 @@ Anillos de Saturno
 Asteroides troyanos | Troyanos
 ~ Estrella Polar, Sirio, Alfa Centauri, Andrómeda, Vía Láctea, Orión
 
-? constelaciones | Nombrá una constelación o un signo del zodíaco | total=90
+? constelaciones | Nombrá una constelación o un signo del zodíaco | total=90 | prefix=Constelación de 
 Escorpio | Escorpión, Scorpius, Scorpio
 Leo | León
 Aries | Carnero
@@ -1490,17 +1490,17 @@ Robert Boyle | Boyle
 Amedeo Avogadro | Avogadro
 Alessandro Volta | Volta
 André-Marie Ampère | Ampère
-Georg Ohm
-Heinrich Hertz
+Georg Ohm | Ohm
+Heinrich Hertz | Hertz
 Lord Kelvin | Kelvin
-James Joule | Joule
+James Joule | Joule, James Prescott Joule
 Blaise Pascal | Pascal
 Leonhard Euler | Euler
 Carl Friedrich Gauss | Gauss
 Euclides
 Hipócrates
 Galeno
-Andrés Vesalio | Vesalio
+Andrés Vesalio | Vesalio, Andreas Vesalius
 William Harvey
 Iván Pávlov | Pávlov
 Sigmund Freud | Freud
@@ -1510,7 +1510,7 @@ Fibonacci
 René Descartes | Descartes
 Gottfried Leibniz | Leibniz
 Enrico Fermi | Fermi
-Robert Oppenheimer | Oppenheimer
+Robert Oppenheimer | Oppenheimer, J. Robert Oppenheimer
 John Dalton | Dalton
 Ernest Rutherford | Rutherford
 J. J. Thomson | Thomson
@@ -1523,7 +1523,7 @@ Tycho Brahe
 Ptolomeo
 Alexander von Humboldt | Humboldt
 Jean-Baptiste Lamarck | Lamarck
-Carlos Linneo | Linneo
+Carlos Linneo | Linneo, Carl Linneo
 Georges Cuvier | Cuvier
 Edward Jenner | Jenner
 Robert Koch | Koch
@@ -1554,7 +1554,7 @@ Rachel Carson
 Dorothy Hodgkin
 Chien-Shiung Wu
 Vera Rubin
-Henrietta Leavitt
+Henrietta Leavitt | Henrietta Swan Leavitt
 Cecilia Payne
 Jocelyn Bell Burnell
 Grace Hopper
@@ -1588,7 +1588,7 @@ César Lattes
 Eduardo Holmberg
 Salvador Mazza
 Luis Agote
-Juan Vucetich
+Juan Vucetich | Vucetich
 Manuel Sadosky
 Juan Maldacena | Maldacena
 Gabriel Rabinovich
@@ -1650,7 +1650,7 @@ Wilhelm Röntgen | Röntgen
 Guglielmo Marconi | Marconi
 Alexander Graham Bell | Graham Bell
 Samuel Morse
-James Watt
+James Watt | Watt
 Hans Christian Ørsted | Oersted
 Charles-Augustin de Coulomb | Coulomb
 Evangelista Torricelli | Torricelli
@@ -1680,7 +1680,7 @@ Paracelso
 Avicena
 Alhacén | Ibn al-Haytham
 Al-Juarismi
-Anton van Leeuwenhoek | Leeuwenhoek
+Anton van Leeuwenhoek | Leeuwenhoek, Antonie van Leeuwenhoek
 Marcello Malpighi | Malpighi
 Joseph Lister | Lister
 Ignaz Semmelweis | Semmelweis
@@ -1753,6 +1753,38 @@ Barbara Liskov
 Hipólito Unanue
 Francisco José de Caldas | Caldas
 José Celestino Mutis | Mutis
+Francisco Moreno | Perito Moreno
+Arquitas
+Averroes
+Omar Jayam
+Niels Henrik Abel
+Sofía Kovalévskaya
+Luigi Galvani | Galvani
+Carl Jung | Jung
+Emil von Behring
+Theodosius Dobzhansky
+Alfred Kinsey
+Gerty Cori
+Carl Wilhelm Scheele
+Joseph Black
+Ernst Mach
+Pierre Gassendi
+Jacob Bernoulli
+Noam Chomsky | Chomsky
+Ferdinand de Saussure
+Claude Lévi-Strauss
+Franz Boas
+Margaret Mead
+Bronisław Malinowski
+Gregorio Klimovsky
+Rolando García
+Francisco Javier Muñiz
+Carlos Spegazzini
+Ángel Gallardo
+Domingo Liotta
+Julio Palmaz
+Andrés Carrasco
+Alfredo Lanari
 ~ Frankenstein, Doc Brown, Rick Sánchez, Sheldon Cooper, Dexter
 
 ? primos | Nombrá un número primo menor que 200 | total=90

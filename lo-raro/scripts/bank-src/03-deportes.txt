@@ -173,6 +173,140 @@ Brasiliense
 Gama
 Brusque
 Ferroviária
+Amazonas FC
+Manaus FC
+Nacional de Manaus | Nacional-AM
+Rio Branco de Acre | Rio Branco-AC
+Atlético Acreano
+Moto Club
+River-PI | River de Teresina
+Altos
+Parnahyba
+Ferroviário de Fortaleza | Ferroviário
+Floresta de Fortaleza
+Icasa
+Guarany de Sobral
+Iguatu
+Botafogo-PB | Botafogo de João Pessoa
+Sousa
+ASA de Arapiraca | ASA
+Sergipe
+Itabaiana
+Jacuipense
+Juazeirense
+Bahia de Feira
+Fluminense de Feira
+Vitória da Conquista
+Atlético de Alagoinhas
+Salgueiro
+Retrô
+Central de Caruaru
+Afogados
+Potiguar de Mossoró | Potiguar
+Globo FC
+Tuna Luso
+Águia de Marabá
+Castanhal
+São Raimundo
+Palmas
+Tocantinópolis
+Porto Velho
+Mixto
+Luverdense
+União Rondonópolis
+Comercial de Ribeirão Preto | Comercial
+Paulista de Jundiaí | Paulista
+Oeste
+Água Santa
+São Bernardo
+Juventus da Mooca | Juventus-SP
+Nacional-SP
+Sertãozinho
+Mogi Mirim
+União Barbarense
+Rio Claro
+Velo Clube
+Noroeste
+Marília
+XV de Jaú
+Linense
+Grêmio Prudente
+Barueri
+Portuguesa Santista
+Jabaquara
+Taubaté
+São José dos Campos | São José EC
+Inter de Limeira
+Votuporanguense
+Capivariano
+Francana
+Olaria
+Bonsucesso
+São Cristóvão
+Portuguesa-RJ
+Boavista-RJ | Boavista
+Nova Iguaçu
+Resende
+Americano de Campos | Americano
+Goytacaz
+Friburguense
+Duque de Caxias
+Macaé
+Cabofriense
+Uberlândia
+Uberaba
+Villa Nova-MG | Villa Nova
+Tupi
+Ipatinga
+Caldense
+Democrata
+Boa Esporte
+Athletic Club de São João del-Rei | Athletic-MG
+Patrocinense
+Pouso Alegre
+Maringá
+Cascavel
+Cianorte
+Rio Branco de Paranaguá | Rio Branco-PR
+Toledo
+Azuriz
+Metropolitano
+Marcílio Dias
+Hercílio Luz
+Camboriú
+Concórdia
+Anápolis
+Aparecidense
+Goianésia
+Itumbiara
+CRAC
+Ceilândia
+Real Brasília
+Comercial-MS
+Desportiva Ferroviária | Desportiva
+Rio Branco-ES
+Real Noroeste
+Caxias
+Pelotas
+São José-RS
+Novo Hamburgo
+Aimoré
+Avenida
+Esportivo
+São Luiz
+Guarany de Bagé | Bagé
+Lajeadense
+Veranópolis
+Passo Fundo
+Inter de Santa Maria
+Glória
+Maranhão
+Imperatriz
+Fluminense-PI
+Atlético Cearense
+Trem
+Galvez
+Plácido de Castro
 
 ? clubes-espana | Nombrá un club de fútbol de España | total=90
 Real Madrid | Madrid
@@ -211,7 +345,7 @@ Tenerife
 Huesca
 Recreativo de Huelva | Recreativo
 Numancia
-Hércules
+Hércules | Hércules de Alicante
 Córdoba
 Albacete
 Xerez
@@ -244,6 +378,90 @@ Pontevedra
 Real Jaén | Jaén
 Écija
 Atlético Baleares
+Real Madrid Castilla | Castilla
+Barcelona Atlètic | Barça Atlètic, Barcelona B
+Gimnástica Segoviana | Segoviana
+Real Avilés | Avilés
+Marbella
+Algeciras
+San Fernando
+Linares Deportivo | Linares
+Antequera
+Atlético Sanluqueño | Sanluqueño
+Ceuta | AD Ceuta
+Melilla
+Real Balompédica Linense | Balompédica Linense
+Intercity
+Alcoyano
+Atlético Saguntino | Saguntino
+Tarazona
+Teruel
+Barbastro
+Arenas de Getxo | Arenas Club
+Sestao River | Sestao
+Barakaldo
+Tudelano
+Calahorra
+SD Logroñés
+UD Logroñés
+Zamora CF | Zamora
+Unionistas de Salamanca | Unionistas
+Guijuelo
+Rayo Majadahonda | Majadahonda
+Talavera
+CD Toledo | Toledo
+CD Guadalajara | Guadalajara
+Conquense
+Villanovense
+Cacereño
+Coria
+Don Benito
+Móstoles
+Motril
+Poli Ejido | Polideportivo Ejido
+Lorca
+Águilas
+Yeclano
+Orihuela
+Ontinyent
+Alzira
+Gandía
+La Nucía
+Torrevieja
+Terrassa
+CE Europa | Europa
+Sant Andreu
+L'Hospitalet | Hospitalet
+Badalona
+Figueres
+Palamós
+Reus
+Manresa
+Olot
+Peña Sport
+Constància
+Ibiza | UD Ibiza
+Poblense
+Universidad de Las Palmas
+Coruxo
+Langreo
+Caudal
+Marino de Luanco
+Gimnástica de Torrelavega | Gimnástica Torrelavega
+Palencia
+Real Sociedad B | Sanse
+Bilbao Athletic
+Sevilla Atlético
+Betis Deportivo
+Celta Fortuna
+Atlético Madrileño
+Utebo
+Ebro
+Recreativo Granada
+Atlético Malagueño
+Arenteiro
+Bergantiños
+Villarreal B
 ~ Real
 
 ? clubes-italia | Nombrá un club de fútbol de Italia | total=90
@@ -314,6 +532,78 @@ Casertana
 Juve Stabia
 Taranto
 Lucchese
+Virtus Entella | Entella
+FeralpiSalò
+Pordenone
+Mantova
+Carrarese
+Sambenedettese
+Pistoiese
+Prato
+Rimini
+Ravenna
+Forlì
+Fano
+Gubbio
+Viterbese
+Latina
+Lecco
+Pro Patria
+Pro Sesto
+Legnano
+Varese
+AlbinoLeffe
+Lumezzane
+Fidelis Andria | Andria
+Barletta
+Monopoli
+Potenza
+Matera
+Nocerina
+Paganese
+Turris
+Cavese
+Sorrento
+Siracusa
+Trapani
+Akragas
+Vibonese
+Teramo
+L'Aquila
+Chieti
+Vis Pesaro
+Fermana
+Grosseto
+Pontedera
+Massese
+Sanremese
+Savona
+Casale
+Cuneo
+Biellese
+Trento
+Bassano Virtus | Bassano
+Mestre
+Virtus Verona
+Legnago
+Fiorenzuola
+Imolese
+Santarcangelo
+Campobasso
+Brindisi
+Torres
+Olbia
+Giana Erminio
+Pro Piacenza
+Juventus Next Gen | Juventus U23
+Recanatese
+Sangiuliano
+Arzignano
+Pergolettese
+Renate
+Alcione Milano
+Atalanta U23
+Milan Futuro
 ~ Milano
 
 ? clubes-inglaterra | Nombrá un club del fútbol inglés | total=90
@@ -334,8 +624,8 @@ Southampton
 Crystal Palace
 Fulham
 Wolverhampton | Wolves
-Brighton
-Brentford
+Brighton | Brighton & Hove Albion, Brighton and Hove Albion
+Brentford | Brentford FC
 Bournemouth
 Burnley
 Sunderland
@@ -378,7 +668,7 @@ Peterborough | Peterborough United
 Notts County
 Port Vale
 Stockport | Stockport County
-Leyton Orient
+Leyton Orient | Orient
 Cambridge United
 Oxford United
 MK Dons | Milton Keynes Dons
@@ -398,8 +688,58 @@ Lincoln City
 Salford City
 Burton Albion
 Shrewsbury Town
-Hartlepool United
+Hartlepool United | Hartlepool
 Forest Green Rovers
+Colchester United | Colchester
+Southend United | Southend
+Scunthorpe United | Scunthorpe
+Walsall
+Morecambe
+Fleetwood Town | Fleetwood
+Harrogate Town | Harrogate
+Barrow
+Bromley
+Sutton United
+Crawley Town | Crawley
+Stevenage
+Dagenham & Redbridge | Dagenham
+Yeovil Town | Yeovil
+Torquay United | Torquay
+Chesterfield
+Rochdale
+Bury
+Macclesfield Town | Macclesfield
+FC Halifax Town | Halifax
+York City
+Darlington
+Gateshead
+Scarborough
+Boston United
+Kidderminster Harriers | Kidderminster
+Hereford United | Hereford
+Cheltenham Town | Cheltenham
+Newport County | Newport
+Aldershot Town | Aldershot
+Barnet
+Altrincham
+Chester
+Southport
+Woking
+Maidstone United | Maidstone
+Dover Athletic
+Ebbsfleet United | Ebbsfleet
+Eastleigh
+Solihull Moors | Solihull
+Wealdstone
+Dulwich Hamlet
+Bath City
+Tamworth
+Weymouth
+Hemel Hempstead
+Boreham Wood
+Oxford City
+Sheffield FC
+Corinthian-Casuals
 ~ Manchester, Sheffield
 
 ? clubes-alemania-francia | Nombrá un club de fútbol de Alemania o de Francia | total=90
@@ -414,7 +754,7 @@ Schalke 04 | Schalke
 Hamburgo | Hamburgo SV, Hamburger SV, Hamburg, HSV
 Werder Bremen | Bremen, Werder
 Borussia Mönchengladbach | Mönchengladbach, Gladbach
-Lille
+Lille | LOSC
 Saint-Étienne
 Burdeos | Bordeaux, Girondins de Burdeos
 Nantes
@@ -425,7 +765,7 @@ Wolfsburg | Wolfsburgo
 Colonia | Köln, FC Köln
 Hertha Berlín | Hertha
 Union Berlín | Union Berlin
-Rennes
+Rennes | Stade Rennais
 Niza | Nice
 Lens
 Montpellier
@@ -482,6 +822,86 @@ Dynamo Dresde | Dresde
 Kickers Offenbach
 Magdeburgo | Magdeburg
 Laval
+Sandhausen | SV Sandhausen
+Jahn Regensburg | Regensburg, Ratisbona
+Ingolstadt | FC Ingolstadt
+Unterhaching | SpVgg Unterhaching
+Erzgebirge Aue | Aue
+Hallescher FC | Halle
+Carl Zeiss Jena | Jena
+Rot-Weiss Essen | Essen
+Alemannia Aachen | Aachen, Aquisgrán
+Preußen Münster | Münster
+Wuppertaler SV | Wuppertal
+Rot-Weiß Oberhausen | Oberhausen
+Waldhof Mannheim | Mannheim
+SV Elversberg | Elversberg
+Saarbrücken | 1. FC Saarbrücken
+FSV Frankfurt
+SSV Ulm | Ulm
+Stuttgarter Kickers
+SC Verl | Verl
+VfL Osnabrück | Osnabrück
+VfB Lübeck | Lübeck
+Chemnitzer FC | Chemnitz
+Lokomotive Leipzig | Lok Leipzig
+BFC Dynamo | Dynamo Berlín
+Tennis Borussia Berlin | Tennis Borussia
+Blau-Weiß 90 Berlin | Blau-Weiß Berlin
+Tasmania Berlin
+KFC Uerdingen | Bayer Uerdingen, Uerdingen
+Fortuna Köln | Fortuna Colonia
+Viktoria Köln
+Wattenscheid 09 | Wattenscheid
+FC 08 Homburg | Homburg
+Würzburger Kickers | Würzburg
+Wehen Wiesbaden | Wiesbaden
+Borussia Neunkirchen
+Eintracht Trier | Trier
+TuS Koblenz | Koblenz
+VfR Aalen | Aalen
+Schweinfurt 05 | Schweinfurt
+SV Meppen | Meppen
+SpVgg Bayreuth | Bayreuth
+Kickers Emden
+Vorwärts Berlin
+Quevilly-Rouen | QRM, US Quevilly
+FC Rouen | Rouen
+Rodez
+Pau FC | Pau
+Chamois Niortais | Niort
+Châteauroux | Berrichonne
+Tours
+Orléans
+Dunkerque | USL Dunkerque
+Boulogne
+Annecy
+Concarneau
+Bourg-Péronnas | Bourg-en-Bresse
+Créteil
+Istres
+Arles-Avignon
+Libourne
+Gueugnon
+Martigues
+AS Cannes | Cannes
+Toulon
+Mulhouse
+Racing Club de France | Racing Paris, Matra Racing
+Lyon-Duchère
+Évian Thonon Gaillard | Évian
+Beauvais
+Cherbourg
+Vannes
+Quimper
+Avranches
+Villefranche
+Sète
+Béziers
+Gazélec Ajaccio | Gazélec
+Valence
+Calais
+Stade Briochin | Saint-Brieuc
 ~ Borussia
 
 ? clubes-sudamerica | Nombrá un club de fútbol de Sudamérica que NO sea de Uruguay, Argentina ni Brasil | total=90
@@ -584,6 +1004,117 @@ Deportivo Lara
 Monagas
 Portuguesa FC
 Trujillanos
+Atlético Huila | Huila
+Patriotas Boyacá | Patriotas
+Boyacá Chicó | Chicó
+Jaguares de Córdoba | Jaguares
+Alianza Petrolera
+Fortaleza CEIF
+Llaneros
+Orsomarso
+Cortuluá
+Olmedo
+Orense
+Guayaquil City
+Cumbayá
+Libertad de Loja
+Imbabura
+Manta FC
+Liga de Portoviejo
+Gualaceo
+Deportivo Azogues
+Espoli
+Sport Huancayo
+ADT de Tarma | ADT
+Atlético Grau
+Carlos A. Mannucci | Mannucci
+César Vallejo | Universidad César Vallejo
+UTC Cajamarca | UTC
+Ayacucho FC
+Binacional
+Deportivo Garcilaso
+Comerciantes Unidos
+Los Chankas
+Unión Comercio
+Coronel Bolognesi
+Atlético Chalaco
+José Gálvez
+León de Huánuco
+Colegio Nacional Iquitos | CNI
+Deportivo San Agustín
+Defensor Lima
+Ñublense
+Deportes La Serena | La Serena
+Curicó Unido
+Magallanes
+Deportes Temuco | Temuco
+Unión San Felipe
+Santiago Morning
+Deportes Puerto Montt | Puerto Montt
+Deportes Valdivia
+San Luis de Quillota | San Luis
+Deportes Melipilla | Melipilla
+Barnechea
+Fernández Vial
+Deportes Copiapó | Copiapó
+Deportes Recoleta
+San Marcos de Arica
+Lota Schwager
+Naval de Talcahuano
+Green Cross
+Provincial Osorno
+Trasandino
+Deportes Linares
+Sportivo San Lorenzo
+Deportivo Capiatá
+Independiente de Campo Grande
+Resistencia
+Sportivo 2 de Mayo | 2 de Mayo
+General Caballero
+Guaireña
+Fernando de la Mora
+Deportivo Santaní
+River Plate de Asunción
+Atlántida
+Silvio Pettirossi
+Cerro Corá
+Presidente Hayes
+Sportivo Iteño
+Sportivo Carapeguá
+Universitario de Sucre
+Independiente Petrolero
+Real Santa Cruz
+Real Tomayapo
+Atlético Palmaflor | Palmaflor
+GV San José
+Destroyers
+Petrolero de Yacuiba
+La Paz FC
+Sport Boys Warnes
+Universitario de Vinto
+Fancesa
+Chaco Petrolero
+Mariscal Braun
+Unión Central
+Deportivo Anzoátegui
+Metropolitanos
+UCV FC | Universidad Central de Venezuela
+Academia Puerto Cabello
+Atlético Venezuela
+Aragua FC
+Deportivo Petare | Deportivo Italia
+Llaneros de Guanare
+Zulia FC
+Unión Atlético Maracaibo | UA Maracaibo
+Estudiantes de Caracas
+Hermanos Colmenárez
+Angostura FC
+Rayo Zuliano
+Yaracuyanos
+Robinhood
+Transvaal
+Inter Moengotapoe
+Fruta Conde
 ~ Peñarol, Nacional, Boca, River, Flamengo
 
 ? jugadores-argentina | Nombrá un jugador de la selección argentina de fútbol (actual o histórico) | total=92
@@ -725,6 +1256,107 @@ Leonardo Balerdi | Balerdi
 Giuliano Simeone
 Matías Soulé | Soulé
 Juan Musso
+Pablo Piatti
+Oscar Ustari
+Mariano Andújar
+Agustín Marchesín
+Willy Caballero
+Lucas Martínez Quarta
+Marcos Senesi
+Federico Fazio
+Ramiro Funes Mori
+Rogelio Funes Mori
+Gabriel Mercado
+Mateo Musacchio
+Cristian Pavón
+Lucas Alario
+Darío Benedetto | Pipa Benedetto
+Lucas Ocampos
+Joaquín Correa | Tucu Correa
+Maximiliano Meza
+Eduardo Salvio | Toto Salvio
+Manuel Lanzini
+Erik Lamela
+Gonzalo Martínez | Pity Martínez
+Lucas Pratto | Oso Pratto
+Franco Vázquez | Mudo Vázquez
+Emiliano Rigoni
+Guido Pizarro
+Matías Kranevitter
+Santiago Ascacíbar
+Rodrigo Battaglia
+Rinaldo Martino
+Mario Boyé
+Ernesto Grillo
+Omar Corbatta
+Humberto Maschio
+Antonio Angelillo
+José Sanfilippo
+Luis Artime
+Oscar Más
+Rafael Albrecht
+Jorge Carrascosa
+Marcelo Trobbiani
+Ramón Díaz
+Gabriel Calderón
+Pedro Troglio
+Gustavo Dezotti
+Juan Simón
+Leonardo Rodríguez
+Fernando Cáceres
+Diego Cagna
+Leonardo Astrada
+Juan Esnáider
+José Chamot
+Marcelo Delgado | Chelo Delgado
+Martín Posse
+Diego Placente
+Mauricio Pineda
+Julio Cruz
+Luciano Galletti
+Mariano González
+Luis González | Lucho González
+Santiago Solari
+Andrés D'Alessandro
+Luciano Figueroa
+Fernando Belluschi
+Federico Insúa
+Daniel Montenegro
+Jonás Gutiérrez
+Clemente Rodríguez
+Nicolás Pareja
+Cristian Ansaldi
+Federico Fernández
+José María Basanta
+Hugo Campagnaro
+Augusto Fernández
+Ricardo Álvarez
+Gonzalo Bergessio
+Ignacio Scocco
+Valentín Barco
+Walter Benítez
+Nicolás Domínguez
+Lucas Beltrán
+Javier Pinola
+Sebastián Battaglia
+Carlos Bianchi
+Néstor Fabbri
+Ricardo La Volpe
+Héctor Baley
+Miguel Oviedo
+Rubén Galván
+Omar Larrosa
+Ricardo Villa
+José Daniel Valencia
+Patricio Hernández
+Juan Barbas
+Alberto Márcico
+Claudio Borghi
+Sergio Vázquez
+Guillermo Barros Schelotto
+Rodolfo Arruabarrena
+Hugo Ibarra
+Pablo Cavallero
 ~ Lionel Scaloni, Scaloni, Carlos Bilardo, Bilardo, César Luis Menotti, Menotti
 
 ? jugadores-brasil | Nombrá un jugador de la selección brasileña de fútbol (actual o histórico) | total=92
@@ -870,6 +1502,111 @@ Paulo César Caju
 Dirceu
 Reinaldo
 Roberto Dinamite
+Juninho Paulista
+Kléber
+Júlio Baptista
+Afonso Alves
+Josué
+Mineiro
+Doni
+Heurelho Gomes
+Juan
+Luisão
+Edmílson
+Roque Júnior
+Gustavo Nery
+Cicinho
+Grafite
+Nilmar
+Vágner Love
+Diego Tardelli
+Jô
+Hernanes
+Lucas Leiva
+Lucas Moura
+Bernard
+Leandro Damião
+Jefferson
+Dante
+Luiz Gustavo
+Filipe Luís
+Miranda
+Douglas Costa
+Everton Cebolinha | Cebolinha
+Everton Ribeiro
+Gabigol | Gabriel Barbosa
+Pedro
+Bruno Henrique
+Weverton
+Bremer | Gleison Bremer
+Roger Ibañez
+Wendell
+Guilherme Arana
+Emerson Royal
+Vanderson
+Yan Couto
+Igor Jesus
+Luiz Henrique
+João Gomes
+Bento
+Lucas Beraldo
+Andrey Santos
+Evaristo de Macedo
+Pepe
+Canhoteiro
+Julinho Botelho | Julinho
+Castilho
+Orlando
+De Sordi
+Zózimo
+Jair da Rosa Pinto
+Domingos da Guia
+Baltazar
+Bauer
+Marco Antônio
+Edu
+Dadá Maravilha
+Leivinha
+Luís Pereira
+Marinho Chagas
+Valdomiro
+Nelinho
+Gil
+Luisinho
+Paulo Isidoro
+Casagrande
+Mauro Galvão
+Tita
+Paulo Sérgio
+Zetti
+César Sampaio
+Júnior Baiano
+Zé Carlos
+Gonçalves
+Doriva
+Giovanni
+Anderson Polga
+Rogério Ceni
+Cris
+Michel Bastos
+Felipe Melo
+Maxwell
+Fagner
+Pedro Geromel | Geromel
+Cássio
+Taison
+Alex Telles
+Rafinha
+Elias
+Ralf
+Sandro
+Jádson
+Thiago Neves
+Lucas Lima
+Diego Souza
+Willian José
+Neto
+Marcelo Grohe
 ~ Tite, Telê Santana, Felipão, Scolari
 
 ? paises-mundial | Nombrá un país que haya jugado un Mundial de fútbol masculino (hasta Qatar 2022 inclusive) | total=92
@@ -1105,7 +1842,7 @@ Tony Allen
 Ben Wallace
 Rasheed Wallace
 Chauncey Billups
-Richard Hamilton
+Richard Hamilton | Rip Hamilton
 Amar'e Stoudemire
 Bradley Beal
 Jamal Murray
@@ -1137,6 +1874,297 @@ Metta World Peace | Ron Artest
 Robert Horry
 Derek Fisher
 Steve Kerr
+Nikola Vučević | Vucevic
+Bojan Bogdanović
+Goran Dragić
+Luka Šamanić
+Jusuf Nurkić
+Nikola Mirotić
+Willy Hernangómez
+Juancho Hernangómez
+José Calderón
+Rudy Fernández
+Usman Garuba
+Santi Aldama
+Leandro Barbosa
+Nenê | Nenê Hilário
+Anderson Varejão
+Raúl Neto
+Tiago Splitter
+Gui Santos
+Patricio Garino
+Luca Vildoza
+Leandro Bolmaro
+Gabriel Deck
+Pablo Prigioni
+Walter Herrmann
+Rubén Wolkowyski
+Juan Ignacio Sánchez | Pepe Sánchez
+Hedo Türkoğlu
+Mehmet Okur
+Ömer Aşık
+Enes Kanter | Enes Freedom
+Cedi Osman
+Furkan Korkmaz
+Andrea Bargnani
+Danilo Gallinari
+Marco Belinelli
+Nicolò Melli
+Simone Fontecchio
+Boris Diaw
+Nicolas Batum
+Evan Fournier
+Frank Ntilikina
+Joakim Noah
+Ronny Turiaf
+Mickaël Piétrus
+Ian Mahinmi
+Alexis Ajinça
+Daniel Theis
+Moritz Wagner
+Franz Wagner
+Detlef Schrempf
+Chris Kaman
+Tomáš Satoranský
+Jan Veselý
+Šarūnas Marčiulionis
+Žydrūnas Ilgauskas
+Jonas Valančiūnas
+Linas Kleiza
+Donatas Motiejūnas
+Mindaugas Kuzminskas
+Dino Rađa
+Bogdan Bogdanović
+Darko Miličić
+Željko Rebrača
+Predrag Danilović
+Marko Jarić
+Vladimir Radmanović
+Nemanja Bjelica
+Boban Marjanović
+Aleksej Pokuševski
+Timofey Mozgov
+Alexey Shved
+Sergei Monia
+Yi Jianlian
+Wang Zhizhi
+Mengke Bateer
+Zhou Qi
+Yuta Watanabe
+Rui Hachimura
+Ha Seung-jin
+Jeremy Lin
+Ben Simmons
+Andrew Bogut
+Patty Mills
+Joe Ingles
+Matthew Dellavedova
+Josh Giddey
+Dyson Daniels
+Luc Longley
+Andrew Gaze
+Steven Adams
+Kirk Penney
+Sean Marks
+Al Horford
+Francisco García
+Charlie Villanueva
+Felipe López
+Eduardo Nájera
+Gustavo Ayón
+Jorge Gutiérrez
+Juan Toscano-Anderson
+Greivis Vásquez
+Carl Herrera
+Óscar Torres
+J. J. Barea
+Carlos Arroyo
+Butch Lee
+Danny Green
+Hassan Whiteside
+Andre Iguodala
+Bruce Bowen
+Sean Elliott
+Avery Johnson
+LaMarcus Aldridge
+Brandon Roy
+Greg Oden
+Terry Porter
+Maurice Lucas
+Jerome Kersey
+Kevin Johnson
+Tom Chambers
+Dan Majerle
+Shawn Marion
+Raja Bell
+Deandre Ayton
+Mikal Bridges
+Cameron Johnson
+Jae Crowder
+Nick Anderson
+Dennis Scott
+Horace Grant
+Rashard Lewis
+Jameer Nelson
+Jalen Suggs
+Wendell Carter Jr.
+Markelle Fultz
+Aaron Gordon
+Victor Oladipo
+Elfrid Payton
+Tobias Harris
+Mario Hezonja
+Jonathan Isaac
+Mo Bamba
+Cole Anthony
+Michael Carter-Williams
+Terrence Ross
+DJ Augustin
+Gary Harris
+Will Barton
+Michael Porter Jr.
+Kentavious Caldwell-Pope
+Christian Braun
+Peyton Watson
+Bones Hyland
+Monte Morris
+Paul Millsap
+Kenneth Faried
+Ty Lawson
+Arron Afflalo
+Wilson Chandler
+JaVale McGee
+Andre Miller
+Marcus Camby
+Kenyon Martin
+Alex English
+Dan Issel
+David Thompson
+Fat Lever
+Mahmoud Abdul-Rauf
+LaPhonso Ellis
+Antonio McDyess
+Nick Van Exel
+Joe Dumars
+Bill Laimbeer
+Vinnie Johnson
+John Salley
+Mark Aguirre
+Adrian Dantley
+Jerry Stackhouse
+Tayshaun Prince
+Andre Drummond
+Reggie Jackson
+Jaden Ivey
+Jalen Duren
+Ausar Thompson
+Amen Thompson
+Jalen Green
+Jabari Smith Jr.
+Fred VanVleet
+Dillon Brooks
+Clint Capela
+Eric Gordon
+Trevor Ariza
+Shane Battier
+Steve Francis
+Cuttino Mobley
+Calvin Murphy
+Rudy Tomjanovich
+Elvin Hayes
+Ralph Sampson
+Otis Thorpe
+Kenny Smith
+Vernon Maxwell
+Mario Elie
+Sam Cassell
+Rafer Alston
+Aaron Brooks
+Kevin Martin
+Terrence Jones
+Patrick Beverley
+Corey Brewer
+Josh Smith
+Ryan Anderson
+P.J. Tucker
+Austin Rivers
+Gerald Green
+Danuel House
+Ben McLemore
+John Wall
+DeMarcus Cousins
+Kevin Porter Jr.
+Christian Wood
+Kelly Olynyk
+Andrew Wiggins
+Jordan Poole
+Jonathan Kuminga
+Moses Moody
+James Wiseman
+Brandin Podziemski
+Gary Payton II
+Kevon Looney
+Shaun Livingston
+Harrison Barnes
+David Lee
+Monta Ellis
+Baron Davis
+Jason Richardson
+Stephen Jackson
+Chris Mullin
+Tim Hardaway
+Mitch Richmond
+Latrell Sprewell
+Antawn Jamison
+Gilbert Arenas
+Nate Thurmond
+Al Attles
+Purvis Short
+Joe Barry Carroll
+Sleepy Floyd
+Mike Bibby
+Doug Christie
+Bobby Jackson
+Brad Miller
+Tyreke Evans
+Isaiah Thomas
+Rudy Gay
+Buddy Hield
+De'Aaron Fox
+Willie Cauley-Stein
+Keegan Murray
+Malik Monk
+Coby White
+Patrick Williams
+Ayo Dosunmu
+Kris Dunn
+Luol Deng
+Kirk Hinrich
+Ben Gordon
+Taj Gibson
+Carlos Boozer
+Ron Harper
+B. J. Armstrong
+Bill Cartwright
+John Paxson
+Craig Hodges
+Will Perdue
+Scott Burrell
+Bill Wennington
+Randy Brown
+Jud Buechler
+Dickey Simpkins
+Jason Caffey
+Artis Gilmore
+Norm Van Lier
+Bob Love
+Jerry Sloan
+Chet Walker
+Reggie Theus
+Orlando Woolridge
+Quintin Dailey
+Charles Oakley
+Dave Corzine
 ~ Harlem Globetrotters
 
 ? pilotos-f1 | Nombrá un piloto de Fórmula 1 (actual o histórico) | total=90
@@ -1284,6 +2312,113 @@ Lucas di Grassi
 Roland Ratzenberger | Ratzenberger
 Alex Zanardi | Zanardi
 Andrea de Cesaris
+Jochen Mass
+Hans-Joachim Stuck
+Vittorio Brambilla
+Arturo Merzario
+Carlos Menditéguy
+Roberto Mieres
+Alfonso de Portago
+Wolfgang von Trips
+Lorenzo Bandini
+Ludovico Scarfiotti
+Piers Courage
+François Cevert
+Jean-Pierre Beltoise
+Jean-Pierre Jarier
+Jean-Pierre Jabouille
+Gunnar Nilsson
+Mark Donohue
+Peter Revson
+Tom Pryce
+Héctor Rebaque
+Riccardo Paletti
+Manfred Winkelhock
+Stefan Bellof
+Derek Warwick
+Eddie Cheever
+Teo Fabi
+Satoru Nakajima
+Aguri Suzuki
+Ukyo Katayama
+Alessandro Nannini
+Stefano Modena
+Pierluigi Martini
+Gianni Morbidelli
+Érik Comas
+Bertrand Gachot
+JJ Lehto
+Karl Wendlinger
+Pedro Lamy
+Jan Magnussen
+Toranosuke Takagi
+Alexander Wurz
+Ricardo Zonta
+Enrique Bernoldi
+Cristiano da Matta
+Ralph Firman
+Zsolt Baumgartner
+Giorgio Pantano
+Gianmaria Bruni
+Christijan Albers
+Patrick Friesacher
+Robert Doornbos
+Scott Speed
+Yuji Ide
+Franck Montagny
+Sakon Yamamoto
+Markus Winkelhock
+Sébastien Bourdais
+Kazuki Nakajima
+Karun Chandhok
+Jérôme d'Ambrosio
+Charles Pic
+Giedo van der Garde
+Max Chilton
+Jules Bianchi
+André Lotterer
+Will Stevens
+Roberto Merhi
+Alexander Rossi
+Rio Haryanto
+Jolyon Palmer
+Antonio Giovinazzi
+Brendon Hartley
+Sergey Sirotkin
+Nicholas Latifi
+Jack Aitken
+Pietro Fittipaldi
+Nikita Mazepin
+Luigi Fagioli
+Peter Collins
+Tony Brooks
+Dan Gurney
+Richie Ginther
+Jo Bonnier
+Jo Siffert
+Ricardo Rodríguez
+Chris Amon
+Ingo Hoffmann
+Alex Ribeiro
+Chico Serra
+Raul Boesel
+Maurício Gugelmin
+Lella Lombardi
+Maria Teresa de Filippis
+Mike Thackwell
+Philippe Streiff
+Philippe Alliot
+Yannick Dalmas
+Jonathan Palmer
+Mauro Baldi
+Bruno Giacomelli
+Marc Surer
+Hans Stuck
+Rolf Stommelen
+Harald Ertl
+Jean Behra
+Maurice Trintignant
+Louis Chiron
 ~ Valentino Rossi, Marc Márquez
 
 ? tenistas-numero-uno | Nombrá un tenista que haya sido número 1 del mundo (ATP o WTA) | total=90
@@ -1372,7 +2507,7 @@ Canotaje | Piragüismo, Canoa, Kayak
 Equitación | Salto ecuestre, Hípica
 Pentatlón moderno | Pentatlón
 Triatlón
-Waterpolo | Water polo
+Waterpolo | Water polo, Polo acuático
 Saltos ornamentales | Clavados
 Natación artística | Nado sincronizado, Natación sincronizada
 Rugby | Rugby 7
@@ -1394,8 +2529,8 @@ Hockey sobre hielo
 Curling
 Biatlón
 Bobsleigh | Bobsled
-Luge
-Skeleton
+Luge | Trineo
+Skeleton | Esqueleto
 Salto de esquí
 Esquí de fondo
 Béisbol
@@ -1406,7 +2541,7 @@ Cricket
 Lacrosse
 Tira y afloje | Tirar de la cuerda, Soga tira, Tira de la cuerda
 Pelota vasca | Jai alai
-Short track | Patinaje de velocidad en pista corta
+Short track | Patinaje de velocidad en pista corta, Patinaje en pista corta
 Flag football
 Squash
 Mountain bike | Ciclismo de montaña
@@ -1447,6 +2582,64 @@ Triple salto
 Roque
 Jeu de paume
 Raquetas
+Hockey sobre patines
+Ski cross
+Moguls
+Halfpipe
+Big air
+Slopestyle
+Super G
+Eslalon gigante
+Natación con obstáculos
+Salto de longitud sin impulso | Salto sin impulso
+Salto de altura sin impulso
+Lanzamiento de peso con las dos manos
+Tiro de pichón
+Tiro con pistola
+Tiro con carabina | Carabina
+Pistola de aire
+Foso olímpico
+Skeet
+Florete
+Espada
+Sable
+Doma clásica | Adiestramiento
+Concurso completo
+Volteo
+Kayak slalom | Slalom en aguas bravas
+Canoa sprint
+Remo de mar
+Laser
+Finn
+Nacra 17
+IQFoil
+Fórmula Kite
+Keirin
+Omnium
+Madison
+Persecución por equipos
+Velocidad por equipos
+Contrarreloj
+Cross country
+BMX racing
+Escalada en bloque | Búlder
+Escalada de velocidad
+Escalada de dificultad
+Karate kumite
+Karate kata
+Escalamiento de cuerda | Trepa de cuerda
+Competencias de arte | Concursos de arte
+Patrulla militar
+Skijöring
+Carrera de trineos con perros | Mushing
+Pentatlón de invierno
+Glima
+Pesäpallo
+Bandy
+Esquí ballet
+Esquí de velocidad | Speed skiing
+Tiro deportivo
+Kayak de aguas bravas
 ~ Ajedrez, Pádel, Fórmula 1
 
 ? deportes-con-pelota | Nombrá un deporte que se juegue con pelota | total=88
@@ -1463,18 +2656,18 @@ Tenis de mesa | Ping pong
 Fútbol americano
 Waterpolo | Water polo
 Hockey sobre césped | Hockey
-Fútbol sala | Futsal, Fútbol 5, Baby fútbol
+Fútbol sala | Futsal, Fútbol 5, Baby fútbol, Fútbol de salón
 Vóley de playa | Beach vóley
 Squash
-Pelota vasca | Paleta, Frontón, Jai alai
+Pelota vasca | Paleta, Frontón, Jai alai, Cesta punta
 Bowling
 Billar | Pool
 Cricket | Críquet
 Polo
 Softbol
 Fútbol playa | Beach soccer
-Pato
-Bochas
+Pato | Pato a caballo
+Bochas | Bocce
 Quemado | Dodgeball
 Futvóley | Fútbol tenis, Footvolley
 Netball
@@ -1512,12 +2705,46 @@ Rounders
 Rugby subacuático
 Bandy
 Frontenis
-Pelota mapuche | Palín
+Pelota mapuche | Palín, Chueca, Juego de la chueca
 Ulama
-Pelota maya | Juego de pelota
+Pelota maya | Juego de pelota, Tlachtli
 Calcio florentino
 Minigolf
 Fistball | Faustball
+Bossaball
+Patball
+Wallyball
+Paddleball
+Stoolball
+Shinty
+Camogie
+Gateball
+Jorkyball
+Beach handball | Balonmano playa, Handball playa
+Bola criolla
+Fútbol para ciegos | Fútbol 5 para ciegos
+Fútbol freestyle
+Fútbol 11
+Fútbol 8
+Mini básquet
+Mini vóley
+Chaza
+Xare
+Polo en bicicleta | Bike polo
+Elefante polo
+Polo en canoa | Canoe polo, Kayak polo
+Floorball | Unihockey
+Speedball
+Sipa
+Chinlone
+Kemari
+Cuju
+Harpastum
+Soule
+Pelota purépecha | Pelota tarasca
+Kin-ball
+Wiffle ball
+Stickball
 ~ Bádminton, Hockey sobre hielo, Curling, Ajedrez
 
 ? balon-de-oro | Nombrá a alguien que haya ganado el Balón de Oro (masculino o femenino) | total=90
@@ -1580,7 +2807,7 @@ Mike Tyson | Tyson
 Floyd Mayweather | Mayweather
 Manny Pacquiao | Pacquiao
 Carlos Monzón | Monzón
-Canelo Álvarez | Canelo, Saúl Álvarez
+Canelo Álvarez | Canelo, Saúl Álvarez, Saúl Canelo Álvarez
 Óscar de la Hoya | De la Hoya
 Julio César Chávez | Chávez
 Rocky Marciano | Marciano
@@ -1607,7 +2834,7 @@ Larry Holmes
 Tyson Fury | Fury
 Anthony Joshua | Joshua
 Oleksandr Usyk | Usyk
-Naseem Hamed | Príncipe Naseem
+Naseem Hamed | Príncipe Naseem, Prince Naseem Hamed
 Pernell Whitaker
 Bernard Hopkins | Hopkins
 Roy Jones Jr | Roy Jones
@@ -1686,9 +2913,213 @@ Nonito Donaire
 Christy Martin
 Marcela Acuña | Tigresa Acuña
 Yésica Bopp | Tuti Bopp
+Jermell Charlo
+Jermall Charlo
+Teófimo López
+Josh Taylor
+Regis Prograis
+Keith Thurman
+Danny García
+Adrien Broner
+Kell Brook
+Carl Froch
+George Groves
+Andre Ward
+Sergey Kovalev
+Adonis Stevenson
+Jean Pascal
+Lucian Bute
+Chad Dawson
+Antonio Tarver
+Glen Johnson
+Virgil Hill
+Michael Moorer
+Tim Witherspoon
+Pinklon Thomas
+Greg Page
+Gerry Cooney
+Earnie Shavers
+Ron Lyle
+Jimmy Young
+Buster Douglas | James Buster Douglas
+Tony Tucker
+Trevor Berbick
+Frank Bruno
+Henry Cooper
+Andy Ruiz | Andy Ruiz Jr
+Dillian Whyte
+Joseph Parker
+Luis Ortiz
+Kubrat Pulev
+Alexander Povetkin
+Ruslan Chagaev
+Nikolai Valuev
+David Haye
+Tony Bellew
+Derek Chisora
+Daniel Dubois
+Filip Hrgović
+Jared Anderson
+Zhilei Zhang
+Agit Kabayel
+Juan Manuel López
+Miguel Berchelt
+Francisco Vargas
+Orlando Salido
+Abner Mares
+Léo Santa Cruz
+Jhonny González
+Israel Vázquez
+Rafael Márquez
+Jorge Arce
+Chiquita González | Humberto González
+Michael Carbajal
+Vicente Saldívar
+José Nápoles | Mantequilla Nápoles
+Pipino Cuevas
+Lupe Pintor
+Raúl Ratón Macías
+Kid Azteca
+Omar Chávez
+Óscar Valdez
+Emanuel Navarrete
+Jaime Munguía
+David Benavidez
+Gilberto Ramírez | Zurdo Ramírez
+Edgar Berlanga
+Rey Vargas
+Juan Francisco Estrada | Gallo Estrada
+Román González | Chocolatito
+Srisaket Sor Rungvisai
+Kazuto Ioka
+Takuma Inoue
+Junto Nakatani
+Ryota Murata
+Jesse Rodríguez | Bam Rodríguez
+Donnie Nietes
+Pongsaklek Wonjongkam
+Khaosai Galaxy
+Myung-Woo Yuh
+Jung-Koo Chang
+Fighting Harada | Masahiko Harada
+Flash Elorde
+Lionel Rose
+Johnny Famechon
+Jeff Fenech
+Tim Tszyu
+Danny Green
+Anthony Mundine
+Ricky Burns
+Scott Quigg
+Carl Frampton
+Barry McGuigan
+Steve Collins
+Chris Eubank
+Chris Eubank Jr
+Nigel Benn
+Michael Watson
+Ken Buchanan
+Jim Watt
+John Conteh
+Alan Minter
+Lloyd Honeyghan
+Dariusz Michalczewski
+Henry Maske
+Sven Ottke
+Felix Sturm
+Arthur Abraham
+Markus Beyer
+Mikkel Kessler
+Robert Helenius
+Hasim Rahman
+Oliver McCall
+Shannon Briggs
+Lamon Brewster
+Corrie Sanders
+Samuel Peter
+John Ruiz
+Fres Oquendo
+Odlanier Solís
+Erislandy Lara
+Guillermo Rigondeaux
+Yuriorkis Gamboa
+Teófilo Stevenson
+Félix Savón
+Kid Chocolate
+José Legrá
+Luis Manuel Rodríguez
+Joel Casamayor
+Andy Cruz
+Robeisy Ramírez
+Yordenis Ugás
+Edwin Valero
+Antonio Cermeño
+Leo Gámez
+Betulio González
+Rafael Orono
+Eusebio Pedroza
+Hilario Zapata
+Ismael Laguna
+Panamá Al Brown | Al Brown
+Anselmo Moreno
+Celestino Caballero
+Wilfredo Vázquez
+Edwin Rosario
+Iván Calderón
+John John Molina
+Carlos Baldomir | Tata Baldomir
+Diego Chaves
+Jonathan Barros
+Juan Carlos Reveco
+Hernán Márquez
+Brian Castaño
+Fernando Martínez | Puma Martínez
+Jorge Ahumada
+Eduardo Lausse
+Pablo Chacón
+Pedro Décima
+Horacio Accavallo
+Abel Laudonio
+Andrés Selpa
+Héctor Velázquez
+Cristofer Rosales
+Cecilia Brækhus
+Savannah Marshall
+Alycia Baumgardner
+Seniesa Estrada
+Mikaela Mayer
+Chantelle Cameron
+Natasha Jonas
+Jessica McCaskill
+Ann Wolfe
+Lucia Rijker
+Regina Halmich
+Mia St. John
+Holly Holm
+Ana María Torres
+Jackie Nava
+Mariana Juárez | Barbie Juárez
+Yesenia Gómez
+Érika Cruz
+Hanna Gabriels
+Kina Malpartida
+Kenia Enríquez
+Yamileth Mercado
+Alesia Graf
+Daniela Bermúdez
+Carolina Duer | Turca Duer
+Erica Farías
+Edith Matthysse
+Débora Dionicius
+Leonela Yúdica
+Cecilia Comunales
+Imane Khelif
+Lin Yu-ting
+Nicola Adams
+Beatriz Ferreira
 ~ Rocky Balboa, Rocky, Apollo Creed, Ivan Drago
 
-? estadios | Nombrá un estadio de fútbol famoso | total=90
+? estadios | Nombrá un estadio de fútbol famoso | total=90 | strip=Estadio de ;Estadio del ;Estadio | prefix=Estadio ;Estadio de 
 Estadio Centenario | Centenario
 Maracaná | Maracanã
 Camp Nou | Nou Camp, Spotify Camp Nou
@@ -1795,6 +3226,166 @@ Estadio Olímpico de Montjuïc | Montjuïc
 Estadio de la Cartuja | La Cartuja
 Estadio Vicente Calderón | Vicente Calderón
 Estadio Jardines del Hipódromo
+Estadio Jorge Luis Hirschi | Estadio de Estudiantes
+Estadio Juan Carmelo Zerillo | Bosque de La Plata
+Estadio Florencio Sola | Florencio Sola
+Estadio Ciudad de Lanús | La Fortaleza
+Estadio Norberto Tomaghello | Tomaghello
+Estadio Eva Perón | Estadio de Sarmiento
+Estadio José Dellagiovanna | Estadio de Tigre
+Estadio Ciudad de Vicente López | Estadio de Platense
+Estadio 15 de Abril | Estadio de Unión
+Estadio Brigadier López | Cementerio de los Elefantes
+Estadio Madre de Ciudades
+Estadio Monumental José Fierro
+Estadio La Ciudadela
+Estadio Julio Humberto Grondona | Estadio de Arsenal
+Estadio Alfredo Beranger
+Estadio Islas Malvinas
+Estadio Luis Tróccoli | Tróccoli
+Estadio Charrúa
+Estadio Olímpico de Montevideo
+Estadio Abraham Paladino
+Estadio Parque Alfredo Víctor Viera | Parque Viera
+Estadio Obdulio Varela
+Estadio Atilio Paiva Olivera
+Estadio Profesor Alberto Suppici | Suppici
+Estadio Capitán Juan Antonio Artigas
+Estadio Fénix | Parque Capurro
+Estadio Saroldi | Parque Saroldi
+Estadio Méndez Piana | Parque Méndez Piana
+Estádio Nacional Mané Garrincha | Mané Garrincha
+Arena da Baixada | Ligga Arena
+Castelão
+Arena Pernambuco
+Arena Fonte Nova | Fonte Nova
+Arena da Amazônia
+Arena Pantanal
+Arena das Dunas
+Estádio Nilton Santos | Engenhão
+Vila Belmiro
+Couto Pereira
+Serra Dourada
+Ilha do Retiro
+Estádio dos Aflitos | Aflitos
+Estádio Olímpico Monumental | Olímpico de Porto Alegre
+Estadio Nacional de Bogotá
+Estadio Pascual Guerrero
+Estadio Rodrigo Paz Delgado | Casa Blanca
+Estadio George Capwell
+Estadio Alejandro Villanueva | Matute
+Estadio Alberto Gallardo
+Estadio Elías Figueroa | Estadio Playa Ancha
+Estadio Sausalito
+Estadio Santa Laura
+Estadio San Carlos de Apoquindo
+Estadio Ester Roa
+Estadio Manuel Ferreira
+Estadio General Pablo Rojas | La Nueva Olla, La Olla
+Estadio Ramón Tahuichi Aguilera | Tahuichi Aguilera
+Estadio Félix Capriles
+Estadio Polideportivo de Pueblo Nuevo
+Estadio Cuauhtémoc
+Estadio Nemesio Díez | La Bombonera de Toluca
+Estadio Hidalgo
+Estadio Corona
+Estadio Caliente
+Estadio Ciudad de los Deportes | Estadio Azul
+Estadio de Gran Canaria
+Estadio Heliodoro Rodríguez López
+Estadio de Vallecas | Vallecas
+Coliseum Alfonso Pérez | Coliseum
+Estadio de Montilivi | Montilivi
+Estadio de El Sadar | El Sadar
+Estadio de Mendizorroza | Mendizorroza
+Estadio de Ipurúa | Ipurúa
+Estadio de Son Moix | Son Moix
+Estadio La Rosaleda | La Rosaleda
+Estadio Nuevo Los Cármenes | Los Cármenes
+Estadio Carlos Tartiere
+Estadio El Molinón | El Molinón
+Estadio José Zorrilla
+Estadio de La Romareda | La Romareda
+Estadio Ramón de Carranza | Carranza
+Estadio Ciutat de València
+Estadio de Gelora Bung Karno | Gelora Bung Karno
+Estadio Olímpico de Londres | London Stadium
+Craven Cottage
+Selhurst Park
+Turf Moor
+Bramall Lane
+Hillsborough
+The Hawthorns
+Molineux
+King Power Stadium
+City Ground
+Portman Road
+Carrow Road
+Kenilworth Road
+The Den
+Loftus Road
+Ewood Park
+Fratton Park
+Stadium of Light
+Riverside Stadium
+Volksparkstadion
+Weserstadion
+BayArena
+Veltins-Arena | Arena AufSchalke
+Borussia-Park
+Deutsche Bank Park | Waldstadion
+Red Bull Arena
+Mercedes-Benz Arena
+Stade Vélodrome | Vélodrome
+Groupama Stadium | Parc OL
+Stade Geoffroy-Guichard | Geoffroy-Guichard
+Stade Pierre-Mauroy
+Stade Bollaert-Delelis | Bollaert
+Stade Louis II | Louis II
+Allianz Riviera
+Stade de la Beaujoire
+Roazhon Park
+Stadio Artemio Franchi | Artemio Franchi
+Stadio Luigi Ferraris | Marassi
+Stadio Renato Dall'Ara | Dall'Ara
+Stadio Marc'Antonio Bentegodi | Bentegodi
+Gewiss Stadium
+Stadio Olimpico Grande Torino
+Stadio delle Alpi
+Philips Stadion
+Estadio Jan Breydel
+Parkstad Limburg
+Estadio Toumba
+Karaiskakis
+Estadio Türk Telekom
+Şükrü Saracoğlu
+Vodafone Park
+Estadio Nacional de Portugal | Jamor
+Estadio Municipal de Braga | La Pedrera
+Estadio Rey Fahd
+Estadio Internacional Khalifa | Khalifa
+Estadio Al Bayt
+Estadio Ciudad de la Educación
+Estadio Al Janoub
+Estadio Ahmad bin Ali
+Estadio Al Thumama
+Mercedes-Benz Stadium
+AT&T Stadium
+Hard Rock Stadium
+Lincoln Financial Field
+Gillette Stadium
+Levi's Stadium
+Arrowhead Stadium
+NRG Stadium
+Lumen Field
+BC Place
+BMO Field
+Estadio Olímpico de Sídney | Stadium Australia
+Seúl World Cup Stadium
+Estadio Nacional de Pekín | Nido de Pájaro
+Cape Town Stadium
+Moses Mabhida
+Estadio Cairo International | Estadio Internacional de El Cairo
 
 ? vocabulario-futbol | Nombrá una palabra del vocabulario del fútbol (jugadas, posiciones, cosas de la cancha) | total=90
 Gol

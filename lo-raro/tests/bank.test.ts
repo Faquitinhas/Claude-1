@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { RULES } from '@/config';
 import { BANK } from '@/data/bank';
 import { validateDaySet } from '@/lib/bank-types';
+import { startLevel } from '@/lib/estimate';
 import { buildKnownWords } from '@/lib/known-words';
 import { compileQuestion, matchAnswer } from '@/lib/match';
 import { normalize } from '@/lib/normalize';
@@ -64,11 +65,12 @@ describe('banco de preguntas', () => {
   it('la popularidad estimada de cada pregunta es razonable', () => {
     for (const set of BANK) {
       for (const q of set.questions) {
-        const sum = q.answers.reduce((acc, a) => acc + a.pop, 0);
-        expect(sum, q.id).toBeGreaterThan(50);
-        expect(sum, q.id).toBeLessThanOrEqual(100.5);
-        // La primera respuesta es la más común.
+        // La primera respuesta es la más común y la lista nunca sube.
         expect(q.answers[0].pop, q.id).toBe(Math.max(...q.answers.map((a) => a.pop)));
+        for (let i = 1; i < q.answers.length; i++) expect(q.answers[i].pop, q.id).toBeLessThanOrEqual(q.answers[i - 1].pop);
+        // «¡Lo Raro!» es solo la punta más escondida: no cualquier respuesta.
+        const raras = q.answers.filter((a) => startLevel(a.pop).key === 'raro').length;
+        expect(raras / q.answers.length, q.id).toBeLessThan(0.2);
       }
     }
   });

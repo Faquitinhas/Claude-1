@@ -291,7 +291,7 @@ Pedro Ignacio de Castro Barros
 Juana Moro
 ~ Cristóbal Colón, Colón, Hernán Cortés, Napoleón, Che Guevara, Fidel Castro
 
-? emperadores-romanos | Nombrá un emperador romano (ojo: Julio César no fue emperador) | total=88
+? emperadores-romanos | Nombrá un emperador romano (ojo: Julio César no fue emperador) | total=88 | prefix=Emperador 
 Augusto | Octavio, Octavio Augusto, César Augusto
 Nerón
 Calígula
@@ -1128,16 +1128,16 @@ Eclesiástico | Sirácida
 Baruc
 ~ Corán, Torá, Talmud, Evangelio, Nuevo Testamento, Antiguo Testamento
 
-? reyes-reinas | Nombrá un rey, una reina o un emperador de la historia (real, no de ficción) | total=88
+? reyes-reinas | Nombrá un rey, una reina o un emperador de la historia (real, no de ficción) | total=88 | strip=Rey ;Reina ;Emperador ;Emperatriz ;Zar ;Zarina | prefix=Rey ;Reina 
 Isabel II | Reina Isabel, Reina Isabel II
-Napoleón | Napoleón Bonaparte
+Napoleón | Napoleón Bonaparte, Emperador Napoleón
 Cleopatra
 Enrique VIII
 Luis XIV | Rey Sol
-Carlomagno
+Carlomagno | Emperador Carlomagno
 Alejandro Magno
 Felipe II
-Isabel la Católica
+Isabel la Católica | Isabel I de Castilla
 Fernando el Católico
 María Antonieta
 Luis XVI
@@ -1148,45 +1148,45 @@ Isabel I
 Ricardo Corazón de León
 Juan Carlos I | Juan Carlos
 Felipe VI
-Tutankamón
-Ramsés II | Ramsés
+Tutankamón | Faraón Tutankamón
+Ramsés II | Ramsés, Faraón Ramsés II
 Nefertiti
 Gengis Kan
-Pedro el Grande
+Pedro el Grande | Pedro I de Rusia, Zar Pedro el Grande
 Catalina la Grande
-Nicolás II
-Iván el Terrible
+Nicolás II | Zar Nicolás II
+Iván el Terrible | Zar Iván el Terrible, Iván IV
 Atahualpa
-Moctezuma
-Hirohito
+Moctezuma | Moctezuma II
+Hirohito | Emperador Hirohito
 Akihito
 Naruhito
 Guillermo el Conquistador
 Jorge III
 Jorge VI
 Eduardo VIII
-Federico el Grande
+Federico el Grande | Federico II el Grande
 Luis XV
 Enrique IV
 Carlos I de Inglaterra
-María Estuardo
+María Estuardo | María I de Escocia
 Juana la Loca
 Alfonso XIII
 Fernando VII
 Pedro II de Brasil
 Pedro I de Brasil
 Maximiliano de México | Maximiliano
-Francisco José
+Francisco José | Francisco José I
 Sissi | Isabel de Baviera
-Guillermo II
+Guillermo II | Káiser Guillermo
 Hammurabi
-Nabucodonosor
-Darío
-Jerjes
+Nabucodonosor | Nabucodonosor II
+Darío | Darío I
+Jerjes | Jerjes I
 Ciro el Grande
 Salomón | Rey Salomón
 Rey David
-Ashoka
+Ashoka | Asoka
 Kublai Kan
 Atila
 Leónidas
@@ -1199,7 +1199,7 @@ Carlos II | Carlos II el Hechizado
 Carlos IV
 Luis XIII
 Luis XVIII
-Luis Felipe
+Luis Felipe | Luis Felipe I
 Fernando VI
 Enrique VII
 Eduardo VII
@@ -1207,7 +1207,7 @@ Jorge V
 Guillermo IV
 Leopoldo II
 Beatriz de Holanda
-Margarita II
+Margarita II | Margarita II de Dinamarca
 Rainiero
 Hussein de Jordania
 Hatshepsut
@@ -1217,17 +1217,17 @@ Constantino
 Justiniano
 Pelayo
 Alfonso X el Sabio
-Jaime I
+Jaime I | Jaime I el Conquistador
 Boabdil
 Saladino
 Solimán el Magnífico
 Mehmed II
-Kamehameha
+Kamehameha | Kamehameha I
 Cuauhtémoc
 Pachacútec
 Huáscar
 Manco Cápac
-Máxima | Reina Máxima
+Máxima | Reina Máxima, Máxima Zorreguieta
 Letizia | Reina Letizia
 Guillermo Alejandro
 Augusto
@@ -1284,11 +1284,11 @@ Guillermo I de Alemania
 Iván III
 Alejandro I de Rusia
 Nicolás I
-Alejandro II
+Alejandro II | Zar Alejandro II
 Alejandro III
 Boris Godunov
 Vladimiro I
-Gustavo Adolfo
+Gustavo Adolfo | Gustavo II Adolfo
 Cristina de Suecia
 Carlos XII
 Margarita I de Dinamarca
@@ -1297,7 +1297,7 @@ Carlos XVI Gustavo
 Harald V
 Federico X
 Guillermo de Orange
-Guillermina
+Guillermina | Guillermina de los Países Bajos
 Juliana
 Balduino
 Alberto II
@@ -1341,7 +1341,7 @@ Djoser | Zoser
 Narmer
 Nefertari
 Akbar
-Shah Jahan
+Shah Jahan | Sha Jahan
 Aurangzeb
 Babur
 Tamerlán | Timur
@@ -1398,10 +1398,44 @@ Margarita de Valois
 Leonor de Castilla
 Urraca I
 Berenguela
-Sancho el Mayor
+Sancho el Mayor | Sancho III el Mayor
 Jaime II
 Pedro IV el Ceremonioso
 Ramiro I
+Carlos II de Inglaterra
+Ana de Inglaterra
+Leovigildo
+Carlos X
+Carlos Martel
+Harald Hardrada
+Olaf II
+Juan I de Portugal
+Matías Corvino
+Esteban I de Hungría
+Casimiro III el Grande
+Juan III Sobieski
+Ladislao II Jagellón
+Amenhotep III
+Pirro
+Tarquinio el Soberbio
+Saúl
+Chandragupta Maurya
+Cixi
+Túpac Amaru
+Rama V
+Hassan II
+Faruk
+Fuad I
+Reza Pahleví
+Farah Diba
+Beatriz de los Países Bajos
+Alberto I de Bélgica
+Olaf V
+Haakon VII
+Simeón II
+Miguel I de Rumania
+Pedro II de Yugoslavia
+Zog I
 ~ Rey Arturo, Simba, Rey Momo, Burger King, Rey Midas, Rey Lear
 
 ? exploradores | Nombrá un explorador, una exploradora o un navegante de la historia | total=88
@@ -1619,7 +1653,7 @@ Guerra de la Triple Alianza | Guerra del Paraguay
 Waterloo | Batalla de Waterloo
 Desembarco de Normandía | Día D, Normandía
 Stalingrado | Batalla de Stalingrado
-Pearl Harbor
+Pearl Harbor | Ataque a Pearl Harbor, Batalla de Pearl Harbor
 Guerras Púnicas
 Guerra de los Cien Años
 Guerra de Corea
@@ -1650,48 +1684,48 @@ Batalla de Boyacá | Boyacá
 Batalla de Carabobo | Carabobo
 Batalla de Pichincha | Pichincha
 Batalla de Junín | Junín
-Combate de San Lorenzo | San Lorenzo
+Combate de San Lorenzo | San Lorenzo, Batalla de San Lorenzo
 Batalla de Tucumán
 Batalla de Salta
-El Álamo
+El Álamo | Batalla del Álamo
 Batalla de Puebla
 Batalla de Kursk | Kursk
 Batalla de Berlín
-Dunkerque
-El Alamein
-Iwo Jima
-Okinawa
-Guadalcanal
+Dunkerque | Batalla de Dunkerque, Evacuación de Dunkerque
+El Alamein | Batalla de El Alamein
+Iwo Jima | Batalla de Iwo Jima
+Okinawa | Batalla de Okinawa
+Guadalcanal | Batalla de Guadalcanal
 Batalla de las Ardenas | Ardenas
-Galípoli
-Tannenberg
+Galípoli | Batalla de Galípoli
+Tannenberg | Batalla de Tannenberg
 Batalla del Marne | Marne
-Verdún
+Verdún | Batalla de Verdún
 Batalla del Somme | Somme
-Midway
-Little Bighorn
+Midway | Batalla de Midway
+Little Bighorn | Batalla de Little Bighorn
 Batalla de Inglaterra
 Maratón | Batalla de Maratón
 Termópilas | Batalla de las Termópilas
-Hastings
-Trafalgar
-Lepanto
-Austerlitz
-Gettysburg
-Cannas
-Zama
-Alesia
-Actium
-Poitiers
-Navas de Tolosa
-Covadonga
-Agincourt | Azincourt
-Bunker Hill
-Yorktown
-Saratoga
-Antietam
-Bull Run
-Guerra de las Rosas
+Hastings | Batalla de Hastings
+Trafalgar | Batalla de Trafalgar
+Lepanto | Batalla de Lepanto
+Austerlitz | Batalla de Austerlitz
+Gettysburg | Batalla de Gettysburg
+Cannas | Batalla de Cannas
+Zama | Batalla de Zama
+Alesia | Batalla de Alesia, Sitio de Alesia
+Actium | Batalla de Actium
+Poitiers | Batalla de Poitiers
+Navas de Tolosa | Batalla de las Navas de Tolosa
+Covadonga | Batalla de Covadonga
+Agincourt | Azincourt, Batalla de Agincourt, Batalla de Azincourt
+Bunker Hill | Batalla de Bunker Hill
+Yorktown | Batalla de Yorktown, Sitio de Yorktown
+Saratoga | Batalla de Saratoga
+Antietam | Batalla de Antietam
+Bull Run | Batalla de Bull Run
+Guerra de las Rosas | Guerra de las Dos Rosas
 Guerra de Crimea
 Guerra del Opio
 Guerra de Sucesión Española
@@ -1700,7 +1734,7 @@ Guerra de Bosnia
 Guerra de Siria
 Guerra Ruso-Japonesa
 Guerra de la Independencia Española
-Guerra del Brasil
+Guerra del Brasil | Guerra Argentino-Brasileña
 Guerra Federal
 Guerra de los Mil Días
 Guerras de independencia hispanoamericanas | Guerra de la Independencia
@@ -1718,7 +1752,7 @@ Batalla del Cerrito | Cerrito de la Victoria
 Sitio de Montevideo
 Defensa de Paysandú | Sitio de Paysandú
 Batalla de Catalán | Catalán
-Batalla de Rincón | Rincón
+Batalla de Rincón | Rincón, Batalla del Rincón
 Batalla de Suipacha | Suipacha
 Batalla de Huaqui | Huaqui
 Batalla de Vilcapugio | Vilcapugio
@@ -1741,18 +1775,18 @@ Defensa de Buenos Aires
 Batalla de Pradera del Ganso | Goose Green
 Batalla de Monte Longdon
 Batalla de Rancagua | Rancagua
-Combate naval de Iquique | Iquique
-Combate de Angamos | Angamos
+Combate naval de Iquique | Iquique, Batalla de Iquique
+Combate de Angamos | Angamos, Batalla de Angamos
 Batalla de Arica
 Revolución mexicana
 Guerra de Reforma
 Guerra de los Pasteles
-Guerra de Estados Unidos-México | Intervención estadounidense en México
+Guerra de Estados Unidos-México | Intervención estadounidense en México, Guerra México-Estados Unidos
 Batalla de Chapultepec | Chapultepec
 Batalla de Celaya
 Guerra de los Diez Años
 Guerra de Independencia cubana
-Bahía de Cochinos | Playa Girón
+Bahía de Cochinos | Playa Girón, Batalla de Bahía de Cochinos
 Revolución cubana
 Batalla del Pantano de Vargas | Pantano de Vargas
 Batalla de Las Queseras del Medio
@@ -1859,6 +1893,48 @@ Batalla de Pago Largo
 Batalla de Sauce Grande
 Batalla de Cañada de Gómez
 Batalla de San Carlos
+Batalla del Gránico
+Batalla de Kosovo
+Batalla de Nicópolis
+Toma de Granada
+Batalla de Mohács
+Batalla de Blenheim
+Batalla de Culloden
+Batalla de Quebec
+Batalla de Lexington
+Batalla de Valmy
+Batalla de Jena
+Batalla de San Jacinto
+Batalla de Balaclava
+Carga de la Brigada Ligera
+Batalla de Vicksburg
+Batalla de Isandlwana
+Batalla de Rorke's Drift
+Batalla de Omdurmán
+Batalla de Tsushima
+Sitio de Puerto Arturo
+Batalla del Ebro
+Batalla de Guadalajara
+Batalla del Jarama
+Batalla de Teruel
+Batalla de Brunete
+Bombardeo de Guernica
+Batalla de Inchon
+Batalla de Faluya
+Batalla de Paso de Cuello
+Batalla de Humaitá
+Batalla de Tacna
+Batalla de Chorrillos
+Batalla de Miraflores
+Batalla de Nanawa
+Toma de la Bastilla
+Guerra de Arauco
+Guerra contra la Confederación Perú-Boliviana
+Guerra de Ruanda
+Reconquista
+Rebelión Taiping
+Rebelión de los Bóxers
+Guerra Anglo-Zulú
 ~ Guerra de las Galaxias, Star Wars, La Guerra de los Mundos, Guerra de almohadas
 
 ? civilizaciones | Nombrá una civilización antigua o un pueblo originario | total=88
@@ -2117,7 +2193,7 @@ Q'eqchi'
 Nahuas
 ~ Atlantes, Atlántida, Klingons, Elfos
 
-? papas | Nombrá un papa (de cualquier época) | total=88
+? papas | Nombrá un papa (de cualquier época) | total=88 | prefix=Papa 
 Francisco | Papa Francisco, Bergoglio, Jorge Bergoglio
 Juan Pablo II | Juan Pablo Segundo, Wojtyla, Karol Wojtyla
 Benedicto XVI | Benedicto Dieciséis, Ratzinger, Joseph Ratzinger

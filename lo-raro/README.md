@@ -225,27 +225,28 @@ rareza = (veces_que_la_dieron + K × pop/100) / (jugadores + K)        K = 25
 - Mientras jugaron menos de K personas, el juego lo dice: «Rareza estimada: todavía jugó poca gente hoy».
 
 **Nivel de arranque.** Así, antes de que juegue nadie, cada respuesta ya tiene un nivel. Sale de su puesto en la lista
-(las listas van de la más común a la más rara), con una escalera fija:
+(las listas van de la más común a la más rara), repartido **por proporción de la lista** (`START_LADDERS` en
+[`src/config.ts`](src/config.ts)):
 
 | Puesto | Arranca en | Popularidad estimada |
 | --- | --- | --- |
 | 1.º | Puro barro | 30 % |
 | 2.º | Piedra nomás | 16 % |
-| 3.º al 6.º | ¡Algo brilla! | 9,5 % a 4 % |
-| 7.º al 12.º | ¡Cristal! | 3,2 % a 1,05 % |
-| la primera mitad del resto | ¡Oro! | de 0,95 % para abajo |
-| la segunda mitad del resto | ¡Lo Raro! | menos de 0,2 % |
+| el 10 % que sigue | ¡Algo brilla! | 9,5 % a 4 % |
+| hasta el 42 % del resto | ¡Cristal! | 4 % a 1 % |
+| hasta el 86 % del resto | ¡Oro! | 1 % a 0,2 % |
+| el 14 % del final | ¡Lo Raro! | menos de 0,2 % |
 
-Después del puesto 12 viene la **cola** (`TAIL` en [`src/lib/estimate.ts`](src/lib/estimate.ts)), que baja pareja
-(en escala logarítmica) de 0,95 % a 0,04 % a lo largo de lo que quede de la lista, sea larga o corta. Así no alcanza
-con evitar la respuesta obvia: «¡Lo Raro!» es solo la mitad más escondida de cada lista. En todo el banco, alrededor
-de la mitad de las respuestas válidas arranca en ¡Lo Raro!, un tercio en ¡Oro! y el resto más arriba.
+Entre ancla y ancla la popularidad baja pareja (en escala logarítmica), y el reparto es el mismo en una lista de 40 que
+en una de 400: el puesto 20 de una lista larga sigue siendo «¡Algo brilla!», no «¡Lo Raro!». Así no alcanza con evitar
+la respuesta obvia: **«¡Lo Raro!» es solo la punta más escondida de cada lista**. En todo el banco arrancan así:
+~1 % Puro barro y Piedra nomás, ~10 % ¡Algo brilla!, ~32 % ¡Cristal!, ~43 % ¡Oro! y ~14 % ¡Lo Raro!. La popularidad
+es una estimación por respuesta, no un reparto: en las listas largas la suma pasa del 100 %.
 
 Para preguntas donde ninguna respuesta se lleva todo (colores, útiles, cosas del baño) hay una escalera `plana`, en la
 que los tres primeros arrancan en Piedra nomás, y una `dispersa` para las de «cualquier cosa sirve» (un número del 1
 al 100), donde nadie pasa del 10 %. Cualquier respuesta se puede fijar a mano con un número o un nivel (ver la
-sección 7). Si todo junto no entra en el `total` de la pregunta (listas muy largas), se achica parejo todo menos la
-primera respuesta: en las listas largas cada respuesta es un poco más rara.
+sección 7). Si el `total` de la pregunta es menor que 88, los primeros puestos arrancan un poco más abajo.
 
 Todo esto (umbrales, puntos, K, escaleras, metros por punto, segundos por pregunta y los segundos que quema cada
 error, `RULES.missPenaltySec`) se configura en [`src/config.ts`](src/config.ts). Si cambiás umbrales o escaleras,
@@ -274,7 +275,7 @@ nombres en otro idioma). Lo que escribe el jugador se compara así (ver [`src/li
 5. **Cualquier cosa no cuenta.** Lo que no está en la lista vale 0, y la tolerancia es para errores de tipeo, no para
    cambiar de palabra (ver [`src/lib/known-words.ts`](src/lib/known-words.ts)):
    - una **palabra real distinta** no se «corrige» hacia una respuesta: «perro» no es «Cerro» mal escrito, «tierra»
-     no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~34.000 respuestas
+     no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~39.700 respuestas
      del banco o en una lista de palabras comunes, muletillas y nombres. Sí se aceptan el plural o singular
      («tijeras» → Tijera) y la letra doble («pero» → Perro);
    - si una palabra de la respuesta coincide tal cual, el error en la otra se perdona («puerro vallarta» → Puerto
@@ -308,7 +309,7 @@ de los errores de tipeo comunes se siguen aceptando.
 
 ## 7. El banco de preguntas
 
-- **30 días × 7 preguntas = 210 preguntas** y unas 34.000 respuestas válidas (mínimo 30 por pregunta).
+- **30 días × 7 preguntas = 210 preguntas** y unas 39.700 respuestas válidas (mínimo 30 por pregunta).
 - 11 categorías: Geografía, Uruguay, Deportes, Música, Cine y TV, Comida, Naturaleza, Ciencia, Historia, Cultura y
   Cosas. Nunca se repite categoría en un mismo día.
 - **El banco se repite en ciclo**: el día 31 vuelve el set 1. Los días cargados desde el admin tienen prioridad.

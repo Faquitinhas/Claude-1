@@ -100,7 +100,7 @@ export default function HowToPage() {
       <p className="mt-3 text-dust leading-relaxed">
         La estimación sale del lugar de cada respuesta en la lista: la más obvia arranca en{' '}
         <b className="text-bone">{LEVELS[0].name}</b>, la segunda en <b className="text-bone">{LEVELS[1].name}</b>, y
-        así para abajo. Solo la mitad más escondida de cada lista arranca en{' '}
+        así para abajo. Solo la punta más escondida de cada lista (más o menos una de cada siete) arranca en{' '}
         <b className="text-bone">{LEVELS[LEVELS.length - 1].name}</b>: no alcanza con no decir la obvia. O sea:
         aunque seas el primero del día, cada respuesta ya tiene su nivel.
       </p>

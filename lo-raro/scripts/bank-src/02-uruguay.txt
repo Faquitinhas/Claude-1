@@ -108,6 +108,11 @@ Euskal Erría
 Parque Miramar
 Trouville
 Paso del Molino
+Parque Guaraní
+Puntas de Manga
+Curva de Maroñas
+Manga Rural
+Colón Sureste
 ~ Montevideo
 
 ? ciudades-uruguay | Nombrá una ciudad o un pueblo del interior de Uruguay (fuera de Montevideo) | total=90
@@ -465,6 +470,21 @@ Playa Agraciada | Agraciada
 San Rafael
 San José de Carrasco
 Playa Penino
+Playa La Balconada | La Balconada
+Playa Los Botes
+Playa Solari
+Playa El Desplayado | El Desplayado
+Playa del Barco
+Playa de la Viuda
+Playa de los Pescadores
+Playa del Rivero
+Playa La Moza
+Playa Pesqueros
+Playa Capurro
+Playa Santa Catalina
+Playa Punta Espinillo
+Playa La Colorada
+Pinares
 
 ? clubes-futbol-uruguay | Nombrá un club de fútbol uruguayo | total=92
 Peñarol | Club Atlético Peñarol, CA Peñarol, CURCC
@@ -664,6 +684,74 @@ Luciano Rodríguez
 Juan Manuel Sanabria
 Cristian Olivera
 Brian Ocampo
+Gonzalo Castro | Chory Castro
+Álvaro González | Tata González
+Sebastián Fernández
+Mauricio Lemos
+Gastón Silva
+Gastón Pereiro
+Jonathan Urretaviscaya
+Diego Polenta
+Martín Campaña
+Fernando Gorriarán
+Federico Ricca
+Diego Rolán
+Michael Santos
+Brian Lozano
+Agustín Álvarez Martínez
+Emiliano Martínez
+Nicolás Fonseca
+Rodrigo Zalazar
+Franco Israel
+Santiago Mele
+Nicolás Marichal
+Bruno Méndez
+Rodrigo Aguirre
+Pablo Forlán
+Luis Ubiña
+Roberto Matosas
+Julio César Cortés
+Omar Caetano
+Dagoberto Fontes
+Juan Ramón Carrasco
+Waldemar Victorino
+Víctor Diogo
+José Herrera | Pepe Herrera
+Mario Saralegui
+Wilmar Cabrera
+Jorge Barrios
+Eduardo Acevedo
+Darío Pereyra
+Miguel Bossio
+Alfonso Domínguez
+Marcelo Tejera
+Álvaro Gutiérrez
+Gustavo Varela
+Richard Núñez
+Fabián Canobbio
+Juan Castillo
+Álvaro Fernández | Flaco Fernández
+Lorenzo Fernández
+Álvaro Gestido
+Enrique Ballestrero
+Ernesto Mascheroni
+Santos Iriarte
+Peregrino Anselmo
+Pablo Dorado
+José Piendibene
+Isabelino Gradín
+Ángel Romano
+Severino Varela
+Juan Hohberg
+Carlos Borges
+Julio Abbadie
+Ernesto Vidal
+Aníbal Paz
+William Martínez
+José Santamaría
+Horacio Troche
+Néstor Gonçalves
+Víctor Espárrago
 ~ Óscar Tabárez, Tabárez, Marcelo Bielsa, Bielsa
 
 ? presidentes-uruguay | Nombrá un presidente de Uruguay (de cualquier época) | total=92
@@ -859,6 +947,45 @@ Carlos Rehermann
 Juan Introini
 Fernando Ainsa
 Alejandro Paternain
+Omar Prego Gadea
+Hugo Giovanetti Viola
+Marisa Silva Schultze
+Andrea Blanqué
+Gerardo Caetano
+Leonardo Haberkorn
+Álvaro Ojeda
+Agustín Acevedo Kanopa
+Ernesto Herrera
+Otto Miguel Cione
+Víctor Pérez Petit
+Carlos Roxlo
+Orosmán Moratorio
+Víctor Manuel Leites
+Jacobo Langsner
+Carlos Manuel Varela
+Dino Armas
+Gabriel Calderón
+Sergio Blanco
+Emilio Oribe
+Carlos Sabat Ercasty
+Esther de Cáceres
+Luisa Luisi
+Ricardo Paseyro
+Jorge Medina Vidal
+Enrique Fierro
+Roberto Appratto
+Luis Bravo
+Silvia Guerra
+Leandro Delgado
+Julio da Rosa
+Alberto Methol Ferré
+Arturo Ardao
+Carlos Quijano
+Julio Castro
+Jesualdo Sosa | Jesualdo
+José Pedro Varela
+Sylvia Puentes de Oyenard
+Ignacio Alcuri
 
 ? bandas-uruguayas | Nombrá una banda o grupo musical de Uruguay | total=90
 No Te Va Gustar | NTVG
@@ -927,6 +1054,17 @@ Los Higiénicos
 Neoh 23
 Toco Para Vos
 La Chancha Francisca
+Motosierra
+La Imbatible
+Los Bulldogs
+Chicos Eléctricos
+Golden Rocket
+Siete Lunas
+Fata Delgado y la Sonora Mabú
+Los Nietos del Futuro
+Pecho e' Fierro
+Washington Carrasco y Cristina Fernández
+Los Carreteros
 ~ Agapornis, Los Palmeras, Soda Stereo
 
 ? solistas-uruguayos | Nombrá un cantante o una cantante de Uruguay (solista) | total=88
@@ -1010,6 +1148,18 @@ Diane Denoir
 Tabaré Etcheverry
 Eli Almic
 Max Capote
+Lea Ben Sasson
+Gustavo Ripa
+Pablo Sciuto
+Luciana Mocchi
+Pedro Dalton
+Santiago Tavella
+Olga Delgrossi
+Gustavo Nocetti
+Carlos da Silveira
+Esteban Klísich
+Jorge Schellemberg
+Francisco Fattoruso
 
 ? carnaval-conjuntos | Nombrá un conjunto del Carnaval uruguayo (murga, parodistas, humoristas, lubolos o revista) | total=86
 Agarrate Catalina | Agarrate
@@ -1715,6 +1865,39 @@ Pablo Uribe
 Juan Burgos
 Lincoln Presno
 Antonio Frasconi
+Carlos Alberto Castellanos
+Juan Manuel Besnes e Irigoyen | Besnes e Irigoyen
+Diógenes Hequet
+Raúl Russo
+Alceu Ribeiro
+Manuel Pailós
+Rosa Acle
+Teresa Vila
+Juan Ventayol
+Leopoldo Novoa
+Juan Carlos Figari Castro
+Carlos María Herrera
+Domingo Bazurro
+Guillermo Laborde
+Melchor Méndez Magariños
+Óscar Larroca
+Carlos Seveso
+Carlos Tonelli
+Gustavo Alamón
+Héctor Sgarbi
+Hugo Longa
+Virginia Patrone
+Agustín Alamán
+Luis Mazzey
+Manuel Rosé
+Humberto Frangella
+Edmundo Prati
+Juan Luis Blanes
+Nicanor Blanes
+Felipe Menini
+Antonio Pena
+Federico Moller de Berg
+Juan José Calandria
 
 ? proceres-uruguay | Nombrá un prócer o un personaje de la historia de Uruguay | total=88
 José Artigas | Artigas, José Gervasio Artigas
@@ -1798,6 +1981,70 @@ Líber Arce
 Carlos María Ramírez
 Juan Carlos Gómez
 Andrés Lamas
+Tomás Gomensoro
+Pedro Varela
+Lorenzo Batlle
+Claudio Williman
+Feliciano Viera
+José Serrato
+Juan Campisteguy
+Alfredo Baldomir
+Juan José de Amézaga
+Tomás Berreta
+Andrés Martínez Trueba
+Óscar Gestido
+Jorge Pacheco Areco | Pacheco Areco
+Juan María Bordaberry | Bordaberry
+Aparicio Méndez
+Gregorio Álvarez | Goyo Álvarez
+Julio María Sanguinetti | Sanguinetti
+Luis Alberto Lacalle
+Jorge Batlle
+Tabaré Vázquez
+José Mujica | Pepe Mujica, Mujica
+Luis Lacalle Pou | Lacalle Pou
+Yamandú Orsi | Orsi
+Domingo Arena
+Emilio Frugoni | Frugoni
+Rodney Arismendi | Arismendi
+Alba Roballo
+Hugo Batalla
+Enrique Erro
+Julio César Grauert
+Juan Pablo Terra
+Daniel Fernández Crespo
+Benito Nardone | Chico Tazo
+Eduardo Víctor Haedo
+Washington Beltrán
+Carlos Quijano
+Pedro Manini Ríos
+Isabel Pinto de Vidal
+Sara Rey Álvarez
+Francisco Piria | Piria
+Samuel Lafone | Lafone
+Antonio Lussich
+Emilio Reus
+Domingo Ordoñana
+Jacinto Vera
+Mariano Soler
+Anita Garibaldi
+José Joaquín de Viana
+Joaquín del Pino
+Francisco Javier de Elío | Elío
+Gaspar de Vigodet | Vigodet
+Carlos Federico Lecor | Lecor
+Juan Francisco Larrobla
+Pedro Trápani
+Luis Eduardo Pérez
+Sebastián Gaboto
+Eleuterio Fernández Huidobro | Ñato Fernández Huidobro
+Lucía Topolansky
+Gerardo Gatti
+León Duarte
+Obdulio Varela
+Alcides Ghiggia
+José Nasazzi
+Joaquín Requena
 
 ? lugares-montevideo | Nombrá un lugar emblemático de Montevideo | total=88
 Palacio Salvo | Salvo
@@ -1867,7 +2114,7 @@ Planetario
 Museo del Carnaval
 Museo Andes 1972
 Museo del Fútbol
-Plaza Cagancha
+Plaza Cagancha | Plaza Libertad
 Plaza Zabala
 Peatonal Sarandí
 Puertito del Buceo | Puerto del Buceo
@@ -1925,6 +2172,35 @@ Facultad de Derecho
 Palacio de la Luz
 Palacio Piria
 Palacio Heber
+Plaza España
+Museo Romántico
+Museo de Historia del Arte | MuHAr
+Museo Zorrilla | Casa de Zorrilla
+Museo Pedro Figari | Museo Figari
+Museo de Arte Precolombino e Indígena | MAPI
+Museo del Azulejo
+Museo Nacional de Historia Natural
+Espacio de Arte Contemporáneo | EAC, Cárcel de Miguelete
+Museo de las Migraciones | MUMI
+Casino Parque Hotel | Parque Hotel
+Club de Golf del Uruguay | Club de Golf
+Monumento a Artigas | Estatua de Artigas
+Monumento a los Últimos Charrúas
+Teatro Circular
+Teatro Stella | Teatro Stella d'Italia
+Teatro Florencio Sánchez
+Sala Verdi
+Cinemateca Uruguaya | Cinemateca
+Estadio Charrúa
+Aduana | Edificio de la Aduana
+Facultad de Arquitectura
+Hospital Pereira Rossell | Pereira Rossell
+Cementerio Norte
+Parque Baroffio
+Plaza Trouville
+Plaza de la Armada
+Torres Náuticas
+Bar Facal | Facal
 ~ Aeropuerto de Carrasco, Parque Roosevelt
 
 ? rios-uruguay | Nombrá un río, un arroyo o una laguna de Uruguay | total=88 | strip=Río de la ;Río ;Arroyo ;Laguna de ;Laguna del ;Laguna ;Lago de ;Lago ;Embalse de | prefix=Río
@@ -2017,6 +2293,29 @@ Arroyo Riachuelo
 Laguna Blanca
 Laguna de los Cisnes
 Embalse de Canelón Grande
+Arroyo Zapallar
+Arroyo Yucutujá
+Arroyo Catalán
+Arroyo Valentín
+Arroyo San Antonio
+Arroyo San Francisco
+Arroyo Bellaco
+Arroyo Bizcocho
+Arroyo de las Víboras
+Arroyo Las Brujas
+Arroyo San Luis | Río San Luis
+Río Olimar Chico
+Arroyo Parao
+Arroyo Yerbal
+Arroyo Fraile Muerto
+Arroyo Conventos
+Arroyo Marincho
+Arroyo Polanco
+Arroyo Casupá
+Arroyo Barriga Negra
+Arroyo Cagancha
+Arroyo Itapebí
+Arroyo Arerunguá
 
 ? carnaval-tipico | Nombrá algo típico del Carnaval uruguayo | total=86
 Murga | Murgas

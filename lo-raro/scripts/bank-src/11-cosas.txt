@@ -228,7 +228,7 @@ Rastrillo
 Hacha
 Tijera | Tijeras
 Trincheta | Cutter, Cúter
-Amoladora | Amoladora angular, Esmeriladora
+Amoladora | Amoladora angular, Esmeriladora, Moladora
 Lima
 Escuadra
 Formón
@@ -246,7 +246,7 @@ Engrapadora | Abrochadora, Grapadora, Engrampadora
 Morsa | Tornillo de banco
 Sargento | Prensa
 Mazo | Maceta
-Gato | Gato hidráulico, Crique
+Gato | Gato hidráulico, Crique, Cric
 Motosierra
 Machete
 Atornillador | Atornillador eléctrico, Destornillador eléctrico, Atornilladora
@@ -265,7 +265,7 @@ Hoz
 Guadaña
 Tijera de podar
 Bordeadora | Desmalezadora
-Cortadora de césped | Cortadora de pasto, Cortapasto
+Cortadora de césped | Cortadora de pasto, Cortapasto, Cortacésped
 Sierra circular
 Lijadora
 Rodillo
@@ -314,7 +314,7 @@ Llave estrella
 Llave dinamométrica
 Llave de impacto
 Llave Torx
-Pinza de presión
+Pinza de presión | Pinza Grip
 Pinza universal
 Pinza de corte
 Alicate de corte
@@ -420,6 +420,39 @@ Curvadora de caños
 Tenaza de armador
 Vibrador de hormigón
 Regla de albañil
+Combo
+Puntero
+Pie de cabra
+Escalímetro
+Tiralíneas
+Tijera de chapa
+Tijera de jardín
+Bieldo
+Piqueta
+Desatascador
+Sopapa
+Destapacañerías
+Macho de roscar
+Llave de grifa
+Piedra de afilar
+Afilador
+Yunque
+Fuelle
+Llave de rueda
+Lupa
+Barrena
+Bisturí
+Navaja
+Navaja suiza
+Cortaplumas
+Multiherramienta | Leatherman
+Pala de nieve
+Pulverizador
+Fumigadora
+Rozadera
+Plantador
+Trasplantador
+Laya
 
 ? transporte | Nombrá un medio de transporte | total=92
 Auto | Coche, Automóvil
@@ -481,7 +514,7 @@ Góndola
 Tuk tuk | Mototaxi, Rickshaw
 Hovercraft | Aerodeslizador
 Platillo volador | Ovni, Plato volador
-Monociclo
+Monociclo | Uniciclo
 Segway
 Tándem
 Carruaje
@@ -489,7 +522,7 @@ Ascensor
 Escalera mecánica
 Uber
 Patrullero
-Camión de bomberos
+Camión de bomberos | Autobomba
 Grúa
 Casa rodante | Motorhome
 Minivan
@@ -608,9 +641,19 @@ Chiva
 Trufi
 Pesero
 Taxi colectivo
-Bote a pedal
+Bote a pedal | Pedalín
 Patín a vela
 Lancha a motor
+Caravana
+Dhow
+Clíper
+Chata
+Trineo de perros
+Coche de caballos
+Mateo
+Cuatro por cuatro
+Aliscafo | Hidrofoil
+Lanchón
 
 ? profesiones | Nombrá una profesión u oficio | total=92 | arranque=plana
 Médico | Médica, Doctor, Doctora
@@ -1244,7 +1287,7 @@ Parka
 Boina
 Pañuelo
 Chal | Pashmina, Echarpe
-Cárdigan | Cardigan
+Cárdigan | Cardigan, Saco de lana
 Enterito | Mameluco, Jumpsuit
 Jardinero | Overol, Peto
 Camisón
@@ -1252,7 +1295,7 @@ Túnica | Guardapolvo
 Top
 Body
 Tanga
-Medias de nylon | Pantimedias, Panty, Medias finas, Medias cancan
+Medias de nylon | Pantimedias, Panty, Medias finas, Medias cancan, Panties
 Smoking | Esmoquin, Frac
 Moño | Pajarita, Corbata de moño, Corbatín
 Enagua
@@ -1296,7 +1339,7 @@ Térmica | Camiseta térmica
 Bucanera
 Kaftán
 Tutú
-Leotardo | Malla de ballet
+Leotardo | Malla de ballet, Malla de gimnasia
 Campera de jean
 Montgomery
 Gabardina | Trench
@@ -1381,10 +1424,41 @@ Pantalón de corderoy
 Pantalón pescador
 Ushanka
 Sujetador deportivo | Top deportivo
-Camiseta de fútbol
+Camiseta de fútbol | Remera de fútbol
 Cuello polar
 Gorro pescador
 Batón
+Caftán
+Djellaba
+Medias de red
+Media can can
+Sombrero de paja
+Piluso
+Cofia
+Chaleco inflable
+Camperón
+Chaqueta de jean
+Camiseta interior
+Batín
+Jubón
+Gregüescos
+Miriñaque
+Polisón
+Crinolina
+Alba
+Traje de esquí
+Maillot
+Primera piel
+Culotte
+Vestido camisero
+Short de jean
+Blusón
+Chaleco reflectivo
+Chaleco antibalas
+Chaleco salvavidas
+Bata de laboratorio
+Escarpines
+Ranita
 
 ? muebles | Nombrá un mueble
 Silla
@@ -1392,7 +1466,7 @@ Mesa
 Cama
 Sillón | Butaca
 Ropero | Armario, Guardarropa, Clóset
-Sofá | Sofa, Living
+Sofá | Sofa, Living, Sillón de living
 Escritorio
 Estante | Estantería, Anaquel
 Mesa de luz | Mesita de luz, Mesa de noche, Mesita de noche
@@ -1408,7 +1482,7 @@ Vitrina | Cristalero, Cristalera
 Perchero
 Puff | Puf, Pouf
 Mesa ratona | Mesa de centro, Mesita ratona
-Rack | Mueble de TV, Mueble de la tele
+Rack | Mueble de TV, Mueble de la tele, Mesa de TV
 Cucheta | Camarote, Litera, Cama cucheta
 Sofá cama
 Hamaca | Hamaca paraguaya
@@ -1426,7 +1500,7 @@ Diván
 Biombo
 Colchón
 Somier | Sommier, Base de cama, Box sommier, Cama box
-Cabecera | Respaldo
+Cabecera | Respaldo, Cabecero
 Silla alta | Trona, Silla de comer
 Corralito | Corral
 Escabel | Reposapiés, Apoyapiés
@@ -1464,7 +1538,7 @@ Platero
 Trinchante
 Silla plegable
 Sillón reclinable
-Berger | Bergère
+Berger | Bergère, Sillón Berger
 Otomana
 Sofá esquinero
 Cama queen
@@ -1494,7 +1568,7 @@ Confesionario
 Trono
 Canapé
 Récamier
-Chesterfield
+Chesterfield | Sillón Chesterfield
 Fichero
 Exhibidor
 Silla gamer
@@ -1514,6 +1588,24 @@ Cama de hospital
 Mesa de picnic
 Banqueta de piano
 Pie de cama
+Buró
+Cofre
+Espejo
+Banco de piano
+Sitial
+Mueble de baño
+Botiquín
+Toallero
+Mueble de cocina
+Especiero
+Botellero
+Vinoteca
+Carrito
+Carro bar
+Gabinete
+Bodeguita
+Silla Adirondack
+Sillón colgante
 
 ? electrodomesticos | Nombrá un electrodoméstico | total=90
 Heladera | Refrigerador, Nevera, Refrigeradora
@@ -1554,9 +1646,9 @@ Anafe | Anafe eléctrico
 Radiador | Estufa de aceite
 Equipo de música | Minicomponente
 Radio
-Arrocera
+Arrocera | Olla arrocera
 Olla eléctrica | Slow cooker, Olla de cocción lenta
-Panificadora | Máquina de pan
+Panificadora | Máquina de pan, Máquina de hacer pan
 Yogurtera
 Lustradora | Enceradora
 Robot aspirador | Aspiradora robot, Roomba
@@ -1568,19 +1660,19 @@ Rizador | Buclera, Rizadora
 Purificador de aire | Purificador
 Deshumidificador
 Humidificador
-Cortadora de fiambre
+Cortadora de fiambre | Fiambrera
 Parrilla eléctrica
 Vaporera
 Lavasecarropas | Lavasecadora
 Frigobar | Minibar
 Equipo de audio
-Máquina de pasta
+Máquina de pasta | Fábrica de pastas
 Depiladora
 Cortadora de pelo
 Panel calefactor
 Hidrolavadora
 Cortadora de césped | Cortadora de pasto
-Pochoclera
+Pochoclera | Máquina de pochoclos
 Máquina de helado
 Placa de inducción | Cocina de inducción
 Grill eléctrico
@@ -1648,6 +1740,19 @@ Estufa infrarroja
 Turboventilador
 Asador eléctrico
 Escoba eléctrica
+Horno a convección
+Lustraspiradora
+Vaporeta
+Balanza
+Chopera
+Tejedora
+Termo eléctrico
+Calientaplatos
+Sacaleches
+Molinillo de especias
+Fondue eléctrica
+Raclette
+Horno pizzero
 
 ? playa | Nombrá algo para llevar a la playa | total=88 | arranque=plana
 Sombrilla | Parasol
@@ -3975,7 +4080,7 @@ Pizarrón | Pizarra
 Borrador
 Vianda | Lonchera
 Acuarelas
-Block | Block de dibujo
+Block | Block de dibujo, Bloc
 Forro | Forros, Papel contact
 Etiquetas
 Mapa | Mapas, Mapamundi
@@ -4042,7 +4147,7 @@ Brillantina | Glitter, Escarcha
 Stickers | Calcomanías
 Chinches
 Broches | Grapas
-Sacabroches | Quitagrapas
+Sacabroches | Quitagrapas, Sacagrapas
 Atlas
 Enciclopedia
 Ábaco
@@ -4057,7 +4162,7 @@ Lupa
 Flauta dulce
 Lápices acuarelables
 Lápiz bicolor
-Contact
+Contact | Forro adhesivo
 Sellos
 Marcador permanente
 Estilógrafo
@@ -4070,6 +4175,15 @@ Bolígrafo de cuatro colores
 Palitos de helado
 Pizarrita
 Cuaderno de caligrafía
+Cartucho de tinta
+Borrador de pizarrón
+Purpurina
+Lentejuelas
+Plantilla de letras
+Cutter | Trincheta
+Punzón
+Señalador | Marcapáginas
+Anotador
 
 ? fechas-festivas | Nombrá una fecha festiva o un feriado (de acá o del mundo) | total=90 | arranque=plana
 Navidad | 25 de diciembre
@@ -4249,7 +4363,7 @@ Crema | Crema de manos, Crema humectante
 Hisopos | Hisopo, Cotonetes
 Maquinita de afeitar | Máquina de afeitar, Afeitadora, Gillette
 Papelera | Cesto, Tacho, Cesto de basura, Tacho de basura, Papelero, Basurero
-Sopapa | Destapacaños
+Sopapa | Destapacaños, Desatascador
 Escobilla | Escobilla del inodoro, Cepillo de inodoro
 Algodón
 Hilo dental
@@ -4286,21 +4400,21 @@ Balde
 Dispensador de jabón
 Vaso
 Tapón
-Tapa del inodoro
+Tapa del inodoro | Tabla del inodoro
 Bomba de baño
 Pañales
 Gel de ducha
-Esponja vegetal | Loofah, Lufa
+Esponja vegetal | Loofah, Lufa, Luffa
 Piedra pómez
 Talco
 Gel para el pelo | Gomina
-Lavandina
+Lavandina | Lejía
 Desinfectante
 Calefactor
 Tijera
 Navaja
 Cepillo eléctrico
-Jacuzzi | Hidromasaje
+Jacuzzi | Hidromasaje, Bañera de hidromasaje
 Flor de la ducha | Duchador
 Ducha teléfono
 Monocomando
@@ -4341,7 +4455,7 @@ Depiladora
 Esmalte
 Quitaesmalte | Acetona
 Discos de algodón
-Curitas
+Curitas | Tiritas
 Alcohol
 Agua oxigenada
 Termómetro
@@ -4352,14 +4466,14 @@ Preservativos
 Portacepillos
 Dentadura postiza
 Lentes de contacto
-Rímel
+Rímel | Máscara de pestañas
 Delineador
-Labial
+Labial | Pintalabios
 Desmaquillante
 Agua micelar
 Tónico
 Serum
-Cesto de ropa sucia | Canasto de ropa sucia
+Cesto de ropa sucia | Canasto de ropa sucia, Cesto de ropa
 Pantuflas
 Ojotas
 Bañera de bebé
@@ -4401,6 +4515,34 @@ Pastillas
 Aspirinas
 Vitaminas
 Pomadas
+Crema de peinar
+Estropajo
+Crema hidratante
+Pañuelos descartables
+Limpiador
+Trapo de piso
+Grifería
+Cerámicos
+Mosaicos
+Flotante
+Base
+Sombra
+Rubor
+Polvo
+Mascarilla
+Bálsamo labial | Manteca de cacao
+Gasas
+Venda
+Lavarropas
+Secarropas
+Toallero eléctrico
+Bacha
+Lámpara
+Tocador
+Pestillo
+Bañerita
+Cepillo interdental
+Raspador de lengua
 
 ? utensilios-cocina | Nombrá un utensilio de cocina | total=90 | arranque=plana
 Cuchillo | Cuchilla
@@ -4573,10 +4715,10 @@ Championes | Champión, Champions, Tenis, Sneakers, Deportivas
 Zapatos | Zapato
 Botas | Bota
 Sandalias | Sandalia
-Ojotas | Ojota, Hawaianas, Havaianas, Chanclas
-Zapatillas | Zapatilla
+Ojotas | Ojota, Hawaianas, Havaianas, Chanclas, Chancla
+Zapatillas | Zapatilla, Deportiva
 Chancletas | Chancleta, Chinelas
-Pantuflas | Pantufla
+Pantuflas | Pantufla, Chinela
 Zapatos de taco | Tacos, Tacones, Tacos altos, Stilettos
 Botines | Botín, Botines de fútbol, Zapatos de fútbol, Botas de fútbol
 Alpargatas | Alpargata
@@ -4588,8 +4730,8 @@ Zuecos | Zueco, Suecos
 Chatitas | Bailarinas, Balerinas, Ballerinas
 Náuticos | Náutico
 Plataformas | Plataforma
-Botas de lluvia | Botas de goma, Galochas, Botas de agua, Katiuskas
-Botas texanas | Botas vaqueras, Botas de cowboy, Bota tejana
+Botas de lluvia | Botas de goma, Galochas, Botas de agua, Katiuskas, Bota de lluvia
+Botas texanas | Botas vaqueras, Botas de cowboy, Bota tejana, Bota vaquera
 Patines | Patín
 Botas de nieve | Apreski
 Escarpines | Escarpín
@@ -4614,7 +4756,7 @@ Espadrilla | Espadrillas
 Cuña | Cuñas, Zapato de cuña
 Taco aguja
 Bota militar | Borceguí militar, Botas militares
-Gladiadora | Gladiadoras, Sandalia gladiadora, Sandalia romana, Sandalias romanas
+Gladiadora | Gladiadoras, Sandalia gladiadora, Sandalia romana, Sandalias romanas, Gladiador
 Zapato de charol | Charol
 Zapatilla de lona | Championes de lona
 Zapatilla de skate | Zapatillas de skate
@@ -4663,6 +4805,27 @@ Sandalias de trekking
 Patines de hielo
 Botas de snowboard
 Zapatos de bolos
+Stiletto
+Taco chino
+Slingback
+Monk
+Botita
+Bota mosquetera
+Bota de seguridad
+Desert boot
+Chukka
+Zapatilla con abrojo
+Zapato de bowling
+Birkenstock
+Chinela de baño
+Esquíes
+Zancos
+Tabi
+Uggs
+Kitten heel
+Bota de pescador
+Ushuta
+Usuta
 
 ? aparatos-electronicos | Nombrá un aparato electrónico | total=92 | arranque=plana
 Celular | Teléfono celular, Móvil, Smartphone, Teléfono
@@ -5070,13 +5233,13 @@ Pica pica
 Pelota
 Muñeca | Muñecas
 Autito | Autitos, Auto de juguete, Carrito
-Peluche | Peluches
+Peluche | Peluches, Muñeco de peluche
 Barbie
-Lego | Legos
+Lego | Legos, Ladrillos
 Oso de peluche | Osito, Osito de peluche
 Yo-yo | Yoyo
 Trompo
-Rompecabezas | Puzzle
+Rompecabezas | Puzzle, Puzle
 Bicicleta | Bici
 Cubo Rubik | Cubo de Rubik, Rubik, Cubo mágico
 Robot
@@ -5090,7 +5253,7 @@ Plastilina | Play-Doh, Masa, Masita, Plastilina Play-Doh, Masa para modelar
 Bloques | Cubos, Bloques de madera
 Soldaditos | Soldadito, Soldaditos de plomo
 Títere | Títeres, Marioneta, Marionetas
-Burbujas | Pompas de jabón, Pompero
+Burbujas | Pompas de jabón, Pompero, Burbujero
 Monopatín
 Patines
 Hot Wheels
@@ -5109,11 +5272,11 @@ Slime
 Bolitas | Canicas
 Pelota saltarina | Pelotita saltarina
 Sonajero
-Cocinita
+Cocinita | Cocina de juguete
 Juego de té | Tacitas
 Casita de muñecas
 Triciclo
-Balero | Emboque
+Balero | Emboque, Boliche
 Señor Cara de Papa | Mr. Potato, Señor Papa
 Slinky | Resorte
 Pizarra mágica | Etch A Sketch
@@ -5122,15 +5285,15 @@ My Little Pony | Pony, Pequeño Pony
 He-Man
 G.I. Joe | GI Joe
 Matrioshka | Mamushka, Muñeca rusa
-Ula ula | Hula hula, Hula hoop
-Calidoscopio | Caleidoscopio
+Ula ula | Hula hula, Hula hoop, Aro
+Calidoscopio | Caleidoscopio, Kaleidoscopio
 Espada
 Tambor
 Xilofón | Xilófono
 Nenuco | Bebote
 Drone
 Baldecito y palita | Balde y pala
-Pista de autos
+Pista de autos | Carrera de autos
 Dinosaurio de juguete
 Pianito
 Guitarrita
@@ -5205,12 +5368,12 @@ Auto a pedal
 Caballo de palo
 Pelotero
 Inflable
-Cama elástica
+Cama elástica | Trampolín
 Pileta inflable
 Pistola de cebitas | Cebitas
-Gomera
+Gomera | Honda, Resortera
 Action Man
-Funko Pop
+Funko Pop | Funko
 Teatro de títeres
 Juego de magia
 Mordillo
@@ -5280,3 +5443,39 @@ Torre de Hanoi
 Ábaco
 Micrófono de juguete
 Batería de juguete
+Hamaca
+Tobogán
+Sube y baja
+Calesita
+Nintendo
+PlayStation
+Trolls
+Spirograph | Espirógrafo
+View-Master
+Títere de dedo
+Bumerán
+Helicóptero a control remoto
+Jenga
+Twister
+Operando
+Juego de herramientas
+Valijita de doctor
+Gimnasio de bebé
+Supermercadito
+Caja registradora
+Correpasillos
+Caballito con ruedas
+Cohete de juguete
+Bolas locas
+Cerbatana
+Paletas de playa
+Metegol
+Dardos
+Bolos
+Pepona
+Mariquita Pérez
+Ratón a cuerda
+Pollito a cuerda
+Mono platillero
+Squishy
+Orbeez | Hidrogel, Water beads

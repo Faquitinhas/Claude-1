@@ -2756,6 +2756,217 @@ Adriana Brodsky
 Ethel Rojo
 Roberto Jones
 Fernando Siro
+Ernesto Alterio
+Martín Slipak
+Alejandro Awada
+Nicolás Furtado
+Chunchuna Villafañe
+Romina Gaetani
+Jimena Barón
+Paula Morales
+Calu Rivero
+Eugenia Tobal
+Laura Novoa
+Celina Font
+Paola Krum
+Vanesa González
+Florencia Bertotti
+Isabel Macedo
+Gimena Accardi
+Brenda Gandini
+Sabrina Garciarena
+Juan Darthés
+Facundo Espinosa
+Sebastián Estevanez
+Segundo Cernadas
+Osvaldo Laport
+Gustavo Bermúdez
+Jorge Martínez
+Andrea del Boca
+Silvia Montanari
+Raúl Lavié
+Germán Kraus
+Patricia Palmer
+Pablo Codevilla
+Daniel Aráoz
+Guillermo Pfening
+Oscar Ferreiro
+Carlos Belloso
+Ana Celentano
+Lola Berthet
+Malena Pichot
+Leticia Siciliani
+Delfina Chaves
+Thelma Fardín
+Mariana Genesio Peña
+Nancy Anka
+Lizy Tagliani
+Martín Bossi
+Freddy Villarreal
+José María Listorti
+Pachu Peña
+Peto Menahem
+Roberto Carnaghi
+Juan Manuel Tenuta
+Federico Olivera
+Esteban Prol
+Martín Seefeld
+Alejandro Fiore
+Luciano Cáceres
+Diego Velázquez
+Claudio Rissi
+Ezequiel Rodríguez
+Juan Palomino
+Alfredo Castellani
+Rodolfo Ranni
+Víctor Laplace
+Mónica Villa
+Elena Lucena
+Cipe Lincovsky
+María Rosa Gallo
+Iris Marga
+Blanca Podestá
+Paulina Singerman
+Silvia Legrand
+Olga Zubarry
+Elsa Daniel
+Norma Giménez
+María Vaner
+Duilio Marzio
+Walter Vidarte
+Sergio Renán
+Héctor Pellegrini
+Juan José Camero
+Jorge Rivera López
+Ignacio Quirós
+Oscar Ferrigno
+Tincho Zabala
+Juan Carlos Dual
+Gogó Andreu
+Osvaldo Pacheco
+Ernesto Bianco
+Raúl Rossi
+Héctor Calcaño
+Gianni Lunadei
+Pablo Brichta
+Darío Lopilato
+Miguel Ángel Rodríguez
+Hernán Jiménez
+Damián De Santo
+Sebastián Wainraich
+Matías Mayer
+Nazareno Casero
+Mauricio Dayub
+Sergio Surraco
+Diego Ramos
+Marcela Kloosterboer
+Julieta Cardinali
+Alejandra Flechner
+Verónica Llinás
+Mirta Wons
+Mónica Cabrera
+Nora Cárpena
+Ana María Giunta
+Tina Serrano
+Linda Peretz
+Alicia Zanca
+Virginia Lago
+Virginia Innocenti
+Luisa Kuliok
+Cristina Murta
+Lucrecia Capello
+Marina Bellati
+Paloma Contreras
+Romina Ricci
+Luz Cipriota
+Natalie Pérez
+Jazmín Stuart
+Pilar Gamboa
+Elisa Carricajo
+Laura Paredes
+Valeria Correa
+Mónica Antonópulos
+Esther Goris
+Ana Katz
+Inés Efron
+María Onetto
+Claudia Lapacó
+Ingrid Pelicori
+Susú Pecoraro
+María Socas
+Carolina Fal
+Carlos Portaluppi
+Claudio Tolcachir
+Javier Drolas
+Roly Serrano
+Arturo Bonín
+Daniel Kuzniecka
+Pablo Lago
+Alan Sabbagh
+Santiago Korovsky
+Nahuel Pérez Biscayart
+Juan Pablo Geretto
+Joaquín Berthold
+Benjamín Alfonso
+Oski Guzmán
+Ignacio Rogers
+Agustín Sierra
+Agustina Lecouna
+Peter Alfonso
+Gastón Soffritti
+Nicolás Riera
+Candela Vetrano
+Lucila Gandolfo
+Florencia Torrente
+Eva De Dominici
+Maite Lanata
+Ángela Torres
+Viviana Saccone
+Gabriela Toscano
+Juan Manuel Guilera
+Manuel Vicente
+Esteban Meloni
+Juan Sorini
+Paula Reca
+Camila Sosa Villada
+Jorge Sesán
+Martín Campilongo
+Laura Oliva
+Florencia de la V
+Nacha Guevara
+Edda Díaz
+Haydée Padilla
+Estela Medina
+Dumas Lerena
+Jorge Denevi
+Walter Reyno
+Elena Zuasti
+Ileana López
+Roberto Suárez
+Gloria Demassi
+Sergio Mautone
+Leonor Courtoisie
+Jorge Temponi
+Diego Delgrossi
+Jenny Goldstein
+Nelly Goitiño
+Ignacio Cawen
+Marcel Keoroglian
+Dahiana Méndez
+Beatriz Argenzio
+Florencia Zabaleta
+Alejandra Wolff
+Andrea Davidovics
+Carla Moscatelli
+Gustavo Saffores
+Augusto Mazzarelli
+Fernando Dianesi
+Ricardo Couto
+Ernesto Liotti
+Héctor Guido
+Luis Alberto Carballo
+Pepe Vázquez
+Josefina Trías
 ~ Benjamín Vicuña, Penélope Cruz, Antonio Banderas, Gael García Bernal
 
 ? sagas | Nombrá una saga de películas | total=90
@@ -2795,23 +3006,23 @@ Madagascar
 Cars
 Los Increíbles
 John Wick
-Destino Final
+Destino Final | Final Destination
 El Conjuro | Expediente Warren
 Halloween
 Viernes 13
 Pesadilla en la Calle Elm | Pesadilla, Freddy Krueger
-Chucky | Muñeco Diabólico
+Chucky | Muñeco Diabólico, Child's Play
 Karate Kid
 Mi Pobre Angelito | Solo en Casa
 Locademia de Policía | Loca Academia de Policía
-Arma Mortal
-La Gran Estafa | Ocean's Eleven
+Arma Mortal | Arma letal
+La Gran Estafa | Ocean's Eleven, Oceans
 Hombres de Negro | Men in Black, MIB
 Los Cazafantasmas
 El Planeta de los Simios
 Dune | Duna
 Avatar
-Divergente
+Divergente | Divergent
 Maze Runner | Correr o Morir
 Jumanji
 Las Crónicas de Narnia | Narnia
@@ -2822,9 +3033,9 @@ Bourne | Jason Bourne
 Austin Powers
 Scary Movie | Una Película de Miedo
 American Pie
-Actividad Paranormal
+Actividad Paranormal | Paranormal Activity
 Resident Evil
-Underworld
+Underworld | Inframundo
 Blade
 Godzilla
 King Kong
@@ -2881,7 +3092,7 @@ Cincuenta sombras | 50 sombras de Grey
 After
 A todos los chicos de los que me enamoré
 El stand de los besos
-Una noche en el museo
+Una noche en el museo | Night at the Museum
 La momia
 El rey escorpión
 Tron
@@ -2902,8 +3113,8 @@ Step Up | Ella baila sola
 Magic Mike
 El código Da Vinci | Robert Langdon
 La búsqueda | National Treasure
-Cementerio de animales
-El aro | The Ring
+Cementerio de animales | Cementerio de mascotas
+El aro | The Ring, Ringu
 La maldición | The Grudge
 Wrong Turn | Camino hacia el terror
 Hostel
@@ -2922,7 +3133,7 @@ Super Mario Bros
 Five Nights at Freddy's
 Mortal Kombat
 Street Fighter
-Tomb Raider
+Tomb Raider | Lara Croft
 Hitman
 Silent Hill
 Barbie
@@ -2946,6 +3157,115 @@ Megalodón
 Sharknado
 Piraña
 Anaconda
+Los Mercenarios
+El asombroso Hombre Araña | The Amazing Spider-Man
+Hulk
+Ant-Man
+Doctor Strange
+Pantera Negra | Black Panther
+Capitana Marvel
+Los 4 Fantásticos
+Hellboy
+Kick-Ass
+El cuervo | The Crow
+La masacre de Texas
+Cabin Fever
+Shaft
+Beverly Hills Cop | Un detective suelto en Hollywood
+48 horas
+Las tortugas ninja
+Power Rangers
+Barbershop
+Death Race | Carrera mortal
+Crank
+Kickboxer
+Bloodsport
+Universal Soldier | Soldado universal
+Missing in Action | Desaparecido en combate
+Delta Force
+Death Wish | El vengador anónimo
+Dirty Harry | Harry el sucio
+Escape from New York | Escape de Nueva York
+Highlander | Los inmortales
+Conan | Conan el bárbaro
+La leyenda del Zorro | El Zorro
+Gladiador
+300
+Dragonheart | Corazón de dragón
+Percy Jackson
+Blade Runner
+Alien vs. Predator
+Independence Day | Día de la independencia
+Starship Troopers | Invasión
+Riddick | Pitch Black
+Aviones | Planes
+Los Croods
+Trolls
+El gato con botas
+Hotel Transilvania
+Lluvia de hamburguesas
+Río
+Space Jam
+Garfield
+Scooby-Doo
+101 dálmatas
+La dama y el vagabundo
+Aladdín
+Mulán
+Pocahontas
+La sirenita
+La bella y la bestia
+Cenicienta
+Moana
+Zootopia
+Lilo y Stitch
+Tarzán
+Bambi
+Peter Pan
+Fantasía
+El jorobado de Notre Dame
+Atlantis
+Chicken Run | Pollitos en fuga
+Wallace y Gromit
+Shaun el cordero
+Peter Rabbit
+Doraemon
+Digimon
+Naruto
+One Piece
+Los Caballeros del Zodíaco
+Gamera
+Ultraman
+Mothra
+Monsterverse
+Lake Placid | Mansión de cocodrilos
+Deep Blue Sea | Alerta en lo profundo
+47 metros
+Open Water | Mar abierto
+Ghoulies
+Ju-on
+Re-Animator
+Candyman
+The Hills Have Eyes | Las colinas tienen ojos
+Sé lo que hicieron el verano pasado
+Leyenda urbana
+Psicosis
+Carrie
+Children of the Corn | Los chicos del maíz
+Doom
+Tekken
+G.I. Joe
+Ghost in the Shell
+Evangelion
+Crayon Shin-chan
+Detective Conan
+Lupin III
+City Hunter
+Rurouni Kenshin | Samurái X
+Death Note
+Attack on Titan
+Kimetsu no Yaiba | Demon Slayer
+My Hero Academia
 ~ Titanic, Forrest Gump
 
 ? series-animadas | Nombrá una serie animada (un dibujito) | total=90
@@ -2972,7 +3292,7 @@ Avatar: La Leyenda de Aang | Avatar
 Peppa Pig | Pepa Pig
 Bluey
 Los Padrinos Mágicos
-Jimmy Neutrón
+Jimmy Neutrón | Las aventuras de Jimmy Neutrón
 ¡Oye, Arnold! | Hey Arnold, Oye Arnold
 Aventuras en Pañales | Rugrats
 Doug
@@ -3006,7 +3326,7 @@ Un Show Más | Regular Show
 El Increíble Mundo de Gumball | Gumball
 Bob's Burgers
 Ed, Edd y Eddy
-KND: Los Chicos del Barrio | KND, Los chicos del barrio
+KND: Los Chicos del Barrio | KND, Los chicos del barrio, Codename: Kids Next Door
 Mansión Foster
 Kim Possible
 Pucca
@@ -3029,9 +3349,9 @@ Los Osos Cariñositos
 Capitán Tsubasa | Supercampeones, Super Campeones, Oliver y Benji, Captain Tsubasa
 Mazinger Z
 Meteoro
-Marco
+Marco | de los Apeninos a los Andes
 Remi
-Sakura Card Captor | Sakura
+Sakura Card Captor | Sakura, Cardcaptor Sakura, Card Captors
 Digimon
 Yu-Gi-Oh!
 Beyblade
@@ -3054,7 +3374,7 @@ Bob el constructor
 Caillou
 Arthur
 Franklin
-Clifford
+Clifford | Clifford el gran perro rojo
 La casa de Mickey Mouse | Mickey Mouse Clubhouse
 Doctora Juguetes | Doc McStuffins
 Escandalosos | We Bare Bears
@@ -3100,7 +3420,7 @@ Spider-Man
 Superamigos
 Batman del futuro
 Freakazoid
-Dragones: jinetes de Berk
+Dragones: jinetes de Berk | Dragones de Berk
 Aaahh!!! Monstruos
 La vida moderna de Rocko | Rocko
 Invasor Zim
@@ -3128,7 +3448,7 @@ The Owl House | La casa búho
 Amphibia
 Star vs. las fuerzas del mal
 Los Green en la gran ciudad
-Kipo
+Kipo | Kipo y la era de las bestias
 Voltron
 She-Ra
 Bravestarr
@@ -3151,7 +3471,7 @@ Los Moomin
 Barbapapá
 Vaca y Pollito
 Soy la comadreja
-Generador Rex
+Generador Rex | Generator Rex
 Ahh! Monstruos | Aaahh!!! Monstruos reales
 Rescatadores | Chip y Dale al rescate
 TaleSpin | Aventureros del aire
@@ -3176,7 +3496,7 @@ Teen Titans Go!
 X-Men: la serie animada
 Spider-Man: la serie animada
 Los cuatro fantásticos
-Ninjago
+Ninjago | Lego Ninjago
 Mafalda
 Calabozos y dragones
 Tom y Jerry Kids
@@ -3241,6 +3561,248 @@ Angelina Ballerina
 Franny's Feet
 Little Bear | Osito
 Rupert
+Pinky Dinky Doo
+El show de Bugs Bunny
+Las nuevas aventuras de Winnie Pooh
+Taz-Mania
+Mr. Magoo
+Jonny Quest
+Los Herculoides
+Space Ghost
+Birdman
+Dinamita, el perro maravilla
+Cuentos de los hermanos Grimm
+Heathcliff
+Los Ewoks
+Droids
+Los Centuriones
+TigerSharks
+Swat Kats
+Street Sharks
+Extreme Dinosaurs
+Sonic X
+Sonic Boom
+Las guerreras mágicas | Magic Knight Rayearth
+Slam Dunk
+Captain Harlock
+Saint Seiya Omega
+Yu Yu Hakusho
+Rurouni Kenshin | Samurái X
+Dr. Slump | Doctor Slump
+Lupin III
+Galaxy Express 999
+Gundam
+Macross
+Shaman King
+Zatch Bell
+Medabots
+Monster Rancher
+Ronin Warriors | Samurái Warriors
+Grendizer
+Las aventuras de Tom Sawyer
+Ana de las tejas verdes
+Mujercitas
+Pollyanna
+El perro de Flandes
+Princesa Sarah
+Tokyo Mew Mew
+Fruits Basket
+Ouran High School Host Club
+Toradora
+Your Lie in April
+Haikyuu
+Kuroko no Basket
+Blue Lock
+Tokyo Ghoul
+Mob Psycho 100
+Dr. Stone
+The Promised Neverland
+Made in Abyss
+Vinland Saga
+Frieren
+Solo Leveling
+Dandadan
+Oshi no Ko
+Bocchi the Rock
+Violet Evergarden
+Steins;Gate
+Code Geass
+Sword Art Online
+Re:Zero
+Konosuba
+No Game No Life
+Black Clover
+Fairy Tail
+Fire Force
+Hellsing
+Trigun
+Akame ga Kill
+Parasyte
+Erased
+Psycho-Pass
+Ghost in the Shell
+Akira
+Beastars
+Aggretsuko
+Inazuma Eleven
+Yo-kai Watch
+Kung Fu Panda: La leyenda de Po
+Trollhunters
+Turbo FAST
+The Cuphead Show!
+Tuca & Bertie
+Inside Job
+F is for Family
+Solar Opposites
+Final Space
+Paradise PD
+Disenchantment
+Midnight Gospel
+Primal
+Love, Death & Robots
+Blue Eye Samurai
+Scavengers Reign
+Pantheon
+Harley Quinn
+Kite Man
+Batman: The Brave and the Bold
+Young Justice | Justicia joven
+Static Shock
+Los Vengadores
+Spectacular Spider-Man
+Ultimate Spider-Man
+Spidey y sus sorprendentes amigos
+What If...?
+X-Men '97
+Iron Man: Aventuras de hierro
+Wolverine y los X-Men
+Hulk y los agentes de S.M.A.S.H.
+Guardianes de la Galaxia
+Avengers Assemble
+M.O.D.O.K.
+Hit-Monkey
+Star Wars: The Clone Wars | Las guerras clon
+Star Wars Rebels
+The Bad Batch
+Star Wars Resistance
+Tales of the Jedi
+Visions
+Star Trek: Lower Decks
+Star Trek: Prodigy
+The Critic
+Duckman
+Celebrity Deathmatch
+Clone High
+Undergrads
+Home Movies
+Aqua Teen Hunger Force
+Space Ghost Coast to Coast
+Harvey Birdman
+Robot Chicken
+Metalocalypse
+Superjail
+Venture Bros
+Moral Orel
+The Boondocks
+Mr. Pickles
+Squidbillies
+Tom Goes to the Mayor
+Brickleberry
+Ugly Americans
+Allen Gregory
+The Cleveland Show
+Bless the Harts
+Central Park
+Krapopolis
+Housebroken
+Lunar Jim
+Fifi y los floribundos
+Ruby Gloom
+Atomic Puppet
+Wakfu
+Dofus
+Jungla sobre ruedas
+Corneil y Bernie
+Zip Zip
+Grizzy y los lemmings
+Simón
+Ernest y Celestine
+Petit
+Sid el niño científico
+Rocket Power
+As told by Ginger | Ginger
+ChalkZone
+My Life as a Teenage Robot | Jenny
+Mike, Lu & Og
+Sheep in the Big City
+Time Squad
+Whatever Happened to Robot Jones
+Megas XLR
+Evil Con Carne
+Grim & Evil
+Chowder
+Flapjack
+Las maravillosas desventuras de Flapjack
+Sym-Bionic Titan
+Secret Saturdays
+Uncle Grandpa | Tío Grandpa
+Craig of the Creek | El mundo de Craig
+Victor y Valentino
+OK K.O.
+Mao Mao
+Infinity Train
+Summer Camp Island
+Apple & Onion
+Tig n' Seek
+Jellystone
+Unikitty
+Mighty Magiswords
+Mixels
+Lego Monkie Kid
+Hot Wheels Battle Force 5
+Max Steel
+Barbie Dreamhouse Adventures
+Beast Wars
+Gobots
+Zoids
+El ascenso de las Tortugas Ninja
+Bravest Warriors
+Bee and PuppyCat
+Pinky, Elmyra & the Brain
+Histeria!
+Road Rovers
+Waynehead
+Detention
+Big Guy and Rusty
+Mummies Alive!
+Extreme Ghostbusters
+Toonsylvania
+Bobby's World | El mundo de Bobby
+Life with Louie
+Eek! The Cat
+Bump in the Night
+Biker Mice from Mars | Los Biker Mice
+Capitol Critters
+Fish Police
+Family Dog
+Castores cascarrabias | Angry Beavers, The Angry Beavers
+Oh Yeah! Cartoons
+KaBlam!
+I Am Weasel
+Mike Tyson Mysteries
+Sealab 2021
+The Brak Show
+Pet Alien
+George of the Jungle | George de la selva
+Kid Cosmic
+Hilda
+Ask the StoryBots | StoryBots
+Molly de Denali
+Wild Kratts | Los hermanos Kratt
+Nature Cat
+Dinosaur Train | El tren de los dinosaurios
+Super Why!
+WordWorld
 ~ Plaza Sésamo, Chiquititas, Los Power Rangers
 
 ? senor-anillos | Nombrá un personaje de El Señor de los Anillos o de El Hobbit | total=88

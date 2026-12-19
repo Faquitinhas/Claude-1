@@ -201,9 +201,9 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       // Mientras jugaron menos de K, el nivel se marca como estimado.
       expect(estimated.slice(0, RARITY.priorWeight).every(Boolean)).toBe(true);
       expect(estimated.slice(RARITY.priorWeight).some(Boolean)).toBe(false);
-      // El que dice algo rarísimo sigue sacando lo máximo.
+      // El que dice algo rarísimo (lo último de la lista) sigue sacando lo máximo.
       await nextQuestion(store, pid('raro'), { now: T0 });
-      const rare = closed(await submitAnswer(store, pid('raro'), 0, 'Brújula', at(1000)));
+      const rare = closed(await submitAnswer(store, pid('raro'), 0, day1.questions[0].answers.at(-1)!.text, at(1000)));
       expect(last).toBe(LEVELS[0].points); // Barro: todos dijeron lo mismo
       expect(first).toBeLessThanOrEqual(LEVELS[1].points);
       expect(rare.result.points).toBe(LEVELS[LEVELS.length - 1].points);

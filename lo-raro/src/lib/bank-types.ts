@@ -20,7 +20,8 @@ import { compact, normalize } from './normalize';
  * }
  *
  * - `pop`: popularidad estimada = % de jugadores que se espera que den esa respuesta (0–100).
- *   Se usa para el arranque en frío (ver RARITY en src/config.ts).
+ *   Se usa para el arranque en frío (ver RARITY en src/config.ts). Es una estimación
+ *   por respuesta, no un reparto: en las listas largas la suma pasa del 100 %.
  * - `aliases`: otras formas aceptadas (sinónimos, siglas, nombres en otro idioma).
  * - `decoys` (opcional): respuestas incorrectas parecidas a una válida, para que el
  *   corrector de tipeo no las acepte por error.
@@ -81,7 +82,6 @@ export function validateDaySet(set: DaySet, opts: ValidationOptions): string[] {
     }
     const aIds = new Set<string>();
     const owners = new Map<string, string>();
-    let popSum = 0;
     for (const a of q.answers) {
       if (!a || typeof a.text !== 'string' || !a.text.trim()) {
         errors.push(`${where}: hay una respuesta sin texto.`);
@@ -92,7 +92,7 @@ export function validateDaySet(set: DaySet, opts: ValidationOptions): string[] {
       aIds.add(a.id);
       if (typeof a.pop !== 'number' || !Number.isFinite(a.pop) || a.pop < 0 || a.pop > 100) {
         errors.push(`${where}: «${a.text}» tiene una popularidad inválida (0–100).`);
-      } else popSum += a.pop;
+      }
       if (a.aliases !== undefined && !Array.isArray(a.aliases)) {
         errors.push(`${where}: los alias de «${a.text}» tienen que ser una lista.`);
       }
@@ -111,9 +111,6 @@ export function validateDaySet(set: DaySet, opts: ValidationOptions): string[] {
           owners.set(key, a.id);
         }
       }
-    }
-    if (popSum > 100.5) {
-      errors.push(`${where}: las popularidades suman ${popSum.toFixed(1)} % (máximo 100 %).`);
     }
     for (const d of q.decoys ?? []) {
       const n = normalize(d);

@@ -118,6 +118,33 @@ Salak | Fruta serpiente
 Arándano rojo | Cranberry
 Melón rocío de miel
 Plátano macho
+Anón
+Naranja sanguina
+Ubajay
+Babaco
+Ciruela claudia
+Mirabel
+Melón cantalupo
+Marañón | Fruta del cajú
+Membrillo japonés
+Chañar
+Piquillín
+Calafate
+Maqui
+Murta | Murtilla
+Michay
+Fruta milagrosa
+Jambolán
+Jambo
+Canistel
+Ilama
+Pulasan
+Bael
+Marula
+Baobab
+Langsat
+Santol
+Cempedak
 ~ Papa, Zanahoria, Choclo
 
 ? verduras | Nombrá una verdura u hortaliza | total=88
@@ -221,7 +248,7 @@ Brote de soja | Germen de soja
 Brotes de alfalfa
 Jícama
 Oca
-Olluco | Ulluco
+Olluco | Ulluco, Papa lisa
 Achira
 Yacón
 Arracacha | Mandioquinha
@@ -275,10 +302,16 @@ Ají panca
 Chile poblano | Poblano
 Chile serrano | Serrano
 Chipotle
+Repollo chino
+Achojcha
+Cúrcuma
+Brote de bambú
+Achicoria roja
+Cebolla perla
 ~ Manzana, Banana, Naranja
 
 ? quesos | Nombrá un tipo de queso | total=88 | prefix=Queso 
-Muzzarella | Mozzarella, Muzarela
+Muzzarella | Mozzarella, Muzarela, Muzza
 Parmesano | Parmigiano, Parmigiano Reggiano
 Roquefort
 Dambo | Danbo
@@ -295,7 +328,7 @@ Gouda
 Edam
 Mascarpone
 Ricota | Ricotta
-Queso crema | Philadelphia
+Queso crema | Philadelphia, Cream cheese
 Cottage
 Feta
 Manchego
@@ -303,7 +336,7 @@ Gorgonzola
 Pecorino
 Reggianito
 Burrata
-Port Salut
+Port Salut | Por Salut
 Queso fresco
 Cuartirolo
 Tybo
@@ -434,6 +467,21 @@ Queso Roncal
 Queso Tronchón
 Queso San Simón
 Queso Afuega'l Pitu
+Cremoso
+Livarot
+Bleu d'Auvergne
+Fourme d'Ambert
+Crottin de Chavignol
+Valençay
+Sainte-Maure
+Roncal
+Murcia al vino
+Herrgård
+Västerbotten
+Queso ahumado
+Goya
+Queso Tandil
+Queso Chubut
 ~ Manteca, Yogur
 
 ? pastas | Nombrá un tipo de pasta | total=88
@@ -460,14 +508,14 @@ Cabello de ángel | Capellini
 Orecchiette
 Linguine | Linguini
 Caracoles | Conchiglie, Conchitas
-Coditos
+Coditos | Codito
 Dedalitos | Ditalini, Fideos dedalitos
 Municiones
 Letritas | Letras, Fideos letras, Alfabeto
 Fideos
 Ziti
 Bucatini
-Orzo | Risoni
+Orzo | Risoni, Piñones
 Vermicelli | Fideos finos
 Ramen
 Panzotti
@@ -482,7 +530,7 @@ Fideos al huevo
 Pasta fresca
 Pasta seca
 Udon
-Soba
+Soba | Fideos de trigo sarraceno
 Fideos chinos
 Mezzelune | Medialunas
 Cappellacci
@@ -492,14 +540,14 @@ Nidos | Nidos de fideos
 Calamarata
 Paccheri
 Radiatori
-Rotelle | Rueditas, Ruedas
+Rotelle | Rueditas, Ruedas, Ruote
 Gemelli
 Trofie
 Malfatti
 Raviolón | Raviolones
 Tagliolini
 Pici
-Anelli | Anillitos
+Anelli | Anillitos, Anillos
 Campanelle
 Lumaconi
 Spaghettoni
@@ -554,6 +602,20 @@ Mee goreng
 Laksa
 Bihun
 Fideos de cristal
+Spaghettini
+Tubetti
+Ñoquis a la romana
+Fideos de vidrio
+Varénikes
+Fideos de espinaca
+Ravioles de seso
+Malloreddus
+Reginette
+Lasagnette
+Sedani
+Maccheroncini
+Scialatielli
+Testaroli
 ~ Pastafrola, Pastel, Pizza
 
 ? parrilla | Nombrá algo que se tira a la parrilla | total=88
@@ -1229,7 +1291,7 @@ Tequila con sal y limón
 Chilcano
 Canelazo
 Terremoto
-Piscola
+Piscola | Pisco con Coca
 Fernet con pomelo
 Gin con pomelo
 Cerveza con limón
@@ -1269,7 +1331,7 @@ Boilermaker
 Vodka tonic
 Ron con naranja
 Whisky con coca
-Vermú con soda
+Vermú con soda | Vermut con soda
 Guaro sour
 Coquito
 Rompope
@@ -1288,6 +1350,23 @@ Gin Basil Smash
 Gin Mule
 Rossini
 Wine spritzer
+Cantarito
+Vampiro
+Hot toddy
+Grog
+Sangrita
+Tequila slammer
+Bloody Caesar
+Bee's Knees
+Corpse Reviver
+Vieux Carré
+Tom and Jerry
+Mudslide
+Cola de mono
+Borgoña
+Navegado
+Chuflay
+Bloody Maria
 ~ Coca-Cola, Agua, Cerveza, Vino, Whisky, Vodka
 
 ? especias | Nombrá una especia o una hierba para cocinar | total=88
@@ -1338,7 +1417,7 @@ Enebro | Bayas de enebro
 Pimienta de Jamaica | Pimienta inglesa, Allspice
 Ras el hanout
 Merkén
-Achiote | Annatto, Urucum
+Achiote | Annatto, Urucum, Urucú
 Peperoncino
 Cebolla en polvo
 Pimienta blanca
@@ -1424,6 +1503,15 @@ Furikake
 Gomasio
 Tajín
 Old Bay
+Hisopo
+Pandan
+Bouquet garni
+Pimienta de Tasmania
+Sal de apio
+Tandoori
+Panch phoron
+Chaat masala
+Mastic | Almáciga
 ~ Sal, Azúcar
 
 ? cervezas | Nombrá una marca de cerveza | total=88
@@ -1804,6 +1892,14 @@ Williamsburg
 Pumper Nic
 Lomitón
 Mr. Pretzels
+Foster's Hollywood
+Vapiano
+Sukiya
+Tropical Smoothie Cafe
+Mister Donut
+Pizza Inn
+Chuck E. Cheese
+Mr. Tasty
 ~ Coca-Cola, Pepsi, Nestlé
 
 ? cereales-legumbres | Nombrá un cereal o una legumbre | total=86
@@ -1859,7 +1955,7 @@ Poroto alubia
 Cebada perlada
 Poroto manteca | Poroto de manteca, Pallar
 Tamarindo
-Caupí | Poroto carilla, Frijol de ojo negro, Poroto tape
+Caupí | Poroto carilla, Frijol de ojo negro, Poroto tape, Poroto de ojo negro
 Fenogreco | Alholva
 Maíz pisingallo | Pisingallo
 Trigo burgol | Burgol, Bulgur
@@ -1908,6 +2004,13 @@ Dal
 Chana dal
 Urad dal
 Moong dal
+Escanda
+Farro
+Lentejón
+Judión
+Fabes
+Garrofón
+Moha
 ~ Pan, Galletitas, Copos de maíz
 
 ? frutos-secos | Nombrá un fruto seco o una semilla que se come | total=86
@@ -1919,15 +2022,15 @@ Castaña de cajú | Cajú, Anacardo, Cashew, Marañón
 Pistacho | Pistachos
 Castaña | Castañas
 Pasas de uva | Pasas
-Semillas de girasol | Girasol, Pipas
-Semillas de zapallo | Zapallo, Pepitas de calabaza, Pipas de calabaza
-Chía | Semillas de chía
-Lino | Semillas de lino, Linaza
+Semillas de girasol | Girasol, Pipas, Pipa
+Semillas de zapallo | Zapallo, Pepitas de calabaza, Pipas de calabaza, Pepita de calabaza
+Chía | Semillas de chía, Semilla de chía
+Lino | Semillas de lino, Linaza, Semilla de lino
 Sésamo | Ajonjolí
 Piñones | Piñón
 Nuez de Brasil | Castaña de Pará, Castaña de Brasil
 Macadamia | Nuez de macadamia
-Nuez pecán | Pecán, Pacana
+Nuez pecán | Pecán, Pacana, Pecana
 Dátil | Dátiles
 Higo seco | Higos secos
 Ciruela pasa | Ciruelas pasas
@@ -1936,7 +2039,7 @@ Coco rallado | Coco
 Quinoa
 Amaranto
 Cáñamo | Semilla de cáñamo, Semillas de cáñamo
-Semillas de amapola | Amapola
+Semillas de amapola | Amapola, Semilla de amapola
 Arándanos secos | Arándanos deshidratados
 Bellota
 Garrapiñada
@@ -1969,6 +2072,8 @@ Kiwicha
 Piñón de araucaria | Pehuén
 Castaña de agua
 Durazno deshidratado
+Nuez negra
+Semilla de albahaca
 ~ Chocolate, Caramelo
 
 ? cafe | Nombrá una forma de tomar café (o una preparación con café) | total=86 | prefix=Café 
@@ -2072,11 +2177,21 @@ Einspänner
 Melange
 Café con sal
 Café con huevo
-Café con mantequilla | Bulletproof coffee
+Café con mantequilla | Bulletproof coffee, Bulletproof
 Café de achicoria | Achicoria
 Café de malta | Malta
 Café de cebada
 Café verde
+Café con cardamomo
+Café con dulce de leche
+Bica
+Café escocés
+Café marroquí
+Café de Saigón
+Dead eye
+Café negro
+Café torrado
+Café de calcetín
 ~ Té, Mate, Chocolatada
 
 ? infusiones | Nombrá una infusión (té o yuyo para tomar en taza) | total=86 | strip=Té de | prefix=Té de 
@@ -2087,7 +2202,7 @@ Té negro
 Manzanilla | Camomila
 Cedrón | Hierba Luisa
 Boldo
-Menta | Hierbabuena
+Menta | Hierbabuena, Té de hierbabuena
 Tilo
 Peperina
 Té rojo
@@ -2104,7 +2219,7 @@ Anís | Anís estrellado
 Hinojo
 Lavanda
 Té chai | Chai, Masala chai, Té masala
-Matcha
+Matcha | Té matcha
 Earl Grey | Té Earl Grey
 Té blanco
 Té de limón
@@ -2115,7 +2230,7 @@ Té de frutos rojos
 Valeriana
 Pasiflora | Pasionaria
 Té de canela | Canela
-Té de coca | Hoja de coca
+Té de coca | Hoja de coca, Té de hojas de coca
 Ortiga
 Diente de león
 Kombucha
@@ -2177,7 +2292,7 @@ Limón y jengibre
 Jengibre y miel
 Guaraná
 Muña
-Lemongrass | Hierba limón, Citronela
+Lemongrass | Hierba limón, Citronela, Té de hierba limón
 Frambuesa
 Vainilla
 Coco
@@ -2219,6 +2334,19 @@ Sen
 Stevia
 Alfalfa
 Alcachofa
+Té English Breakfast
+Té de anís estrellado
+Té de verbena
+Keemun
+Té Lady Grey
+Té de hojas de olivo
+Té de pezón de membrillo
+Té de hojas de frambuesa
+Té de hojas de guayaba
+Té de tusílago
+Té de hojas de higuera
+Té de paico | Paico
+Té de rica rica
 ~ Café, Chocolatada
 
 ? panaderia | Nombrá algo que se compra en la panadería | total=88

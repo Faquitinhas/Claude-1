@@ -464,10 +464,10 @@ export class PostgresStore implements Store {
       );
     });
     if (Math.random() < 0.02) {
-      // Limpieza ocasional: partidas abandonadas sin ninguna respuesta.
+      // Limpieza ocasional: partidas abandonadas sin ninguna respuesta (con el reloj de la partida, no el de la base).
       this.sql`
         delete from unlimited_rounds
-        where current_index = 0 and started_at < now() - interval '1 day'`.catch(() => {});
+        where current_index = 0 and started_at < ${r.startedAt}::timestamptz - interval '1 day'`.catch(() => {});
     }
     return toRound((rows as unknown as RoundDb[])[0]);
   }
@@ -791,10 +791,11 @@ export class PostgresStore implements Store {
     if (Math.random() < 0.01) {
       // Limpieza ocasional de ventanas viejas.
       // Las ventanas largas (claves «long:», de hasta 30 días) se guardan más tiempo.
+      // Con el mismo reloj que el contador (`now`), no el de la base.
       this.sql`
         delete from rate_limits
-        where (window_start < now() - interval '1 day' and key not like 'long:%')
-           or window_start < now() - interval '40 days'`.catch(() => {});
+        where (window_start < ${now}::timestamptz - interval '1 day' and key not like 'long:%')
+           or window_start < ${now}::timestamptz - interval '40 days'`.catch(() => {});
     }
     return Number(r.count);
   }

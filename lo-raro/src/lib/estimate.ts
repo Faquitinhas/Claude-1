@@ -12,13 +12,6 @@ import { LEVELS, START_LADDERS, type StartLadder } from '@/config';
 import { levelForShare, type LevelInfo } from './levels';
 import { normalize } from './normalize';
 
-/**
- * COLA: lo que pasa del último escalón baja parejo (en escala logarítmica) desde
- * `first` hasta `last`, repartido a lo largo de toda la cola, sea larga o corta.
- * Con los niveles de config.ts, la mitad de arriba de la cola arranca en ¡Oro!
- * y recién la mitad de abajo en ¡Lo Raro!.
- */
-export const TAIL = { first: 0.95, last: 0.04 } as const;
 const MIN_POP = 0.02;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -46,39 +39,46 @@ export function parsePin(raw: string): number | null {
   return index >= 0 ? typicalPct(index) : null;
 }
 
+/** Une las anclas [fracción, %] en escala logarítmica y devuelve el % en la fracción `f` (0–1). */
+function alongTail(anchors: readonly (readonly [number, number])[], f: number): number {
+  for (let i = 1; i < anchors.length; i++) {
+    const [f1, p1] = anchors[i];
+    if (f <= f1 || i === anchors.length - 1) {
+      const [f0, p0] = anchors[i - 1];
+      const t = f1 === f0 ? 0 : Math.min(1, Math.max(0, (f - f0) / (f1 - f0)));
+      return p0 * (p1 / p0) ** t;
+    }
+  }
+  return anchors[0]?.[1] ?? MIN_POP;
+}
+
 /**
  * Popularidad estimada (%) para cada respuesta, en el orden de la lista.
  * - `pins`: lo fijado a mano (null = estimar por el puesto).
- * - `total`: % de jugadores que se espera que den alguna respuesta válida.
+ * - `total`: % de jugadores que se espera que den alguna respuesta válida; si es
+ *   menos de 88, los primeros puestos arrancan un poco más abajo.
  * - `ladder`: "normal" (hay una respuesta que se lleva todo), "plana" o "dispersa".
- * Primero van los escalones fijos y después la cola (ver TAIL). Si todo junto
- * no entra en `total` (listas largas, o mucho fijado a mano), se achica parejo
- * todo menos la primera: en las listas muy largas cada respuesta es un poco más rara.
+ * Los puestos que no están fijados se reparten por proporción (ver START_LADDERS):
+ * la punta más escondida de cada lista, sea larga o corta, es la que arranca en
+ * ¡Lo Raro!.
  */
 export function estimatePops(
   pins: (number | null)[],
   { total = 88, ladder = 'normal' }: { total?: number; ladder?: StartLadder } = {},
 ): number[] {
-  const steps = START_LADDERS[ladder];
-  const pinned = pins.reduce<number>((acc, p) => acc + (p ?? 0), 0);
+  const shape = START_LADDERS[ladder];
   const free = pins.map((p, i) => (p === null ? i : -1)).filter((i) => i >= 0);
-
-  const head = steps.slice(0, free.length);
-  const tailCount = free.length - head.length;
-  const tail = Array.from(
-    { length: tailCount },
-    (_, rank) => TAIL.first * (TAIL.last / TAIL.first) ** (tailCount > 1 ? rank / (tailCount - 1) : 0),
-  );
-  const shape = [...head, ...tail];
-  // La primera (la más común) conserva su escalón; lo que se achica es el resto.
-  const top = shape[0] ?? 0;
-  const rest = shape.reduce((a, b) => a + b, 0) - top;
-  const available = Math.max(0, total - pinned - top);
-  const scale = rest > available ? available / rest : 1;
+  const headScale = Math.min(1, Math.max(0.5, total / 88));
+  const head = shape.head.slice(0, free.length).map((v) => v * headScale);
+  const rest = free.length - head.length;
 
   const out = pins.map((p) => (p === null ? 0 : p));
   free.forEach((idx, rank) => {
-    out[idx] = rank === 0 ? top : shape[rank] * scale;
+    if (rank < head.length) out[idx] = head[rank];
+    else {
+      const r = rank - head.length;
+      out[idx] = alongTail(shape.tail, rest > 1 ? r / (rest - 1) : 0);
+    }
   });
   return out.map((v) => Math.max(MIN_POP, round2(v)));
 }

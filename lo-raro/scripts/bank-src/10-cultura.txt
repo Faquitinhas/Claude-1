@@ -16,8 +16,8 @@ Juan Rulfo | Rulfo
 Carlos Fuentes
 Ernesto Sabato | Sábato
 Adolfo Bioy Casares | Bioy Casares, Bioy
-Alfonsina Storni | Alfonsina
-Rubén Darío
+Alfonsina Storni | Alfonsina, Storni
+Rubén Darío | Darío
 José Martí | Martí
 Horacio Quiroga | Quiroga
 Juan Carlos Onetti | Onetti
@@ -48,7 +48,7 @@ César Aira | Aira
 Elena Poniatowska
 Laura Esquivel
 Ángeles Mastretta
-Juan José Arreola
+Juan José Arreola | Arreola
 Sor Juana Inés de la Cruz | Sor Juana
 Alfonso Reyes
 José Emilio Pacheco
@@ -57,18 +57,18 @@ José Lezama Lima | Lezama Lima
 Guillermo Cabrera Infante | Cabrera Infante
 Reinaldo Arenas
 Nicolás Guillén
-Rómulo Gallegos
+Rómulo Gallegos | Gallegos
 Arturo Uslar Pietri
-Andrés Bello
+Andrés Bello | Bello
 Jorge Isaacs
-Álvaro Mutis
+Álvaro Mutis | Mutis
 José Eustasio Rivera
 Fernando Vallejo
 Héctor Abad Faciolince
-César Vallejo
+César Vallejo | Vallejo
 José María Arguedas | Arguedas
 Ciro Alegría
-Alfredo Bryce Echenique
+Alfredo Bryce Echenique | Bryce Echenique
 Ricardo Palma
 Augusto Roa Bastos | Roa Bastos
 Vicente Huidobro | Huidobro
@@ -77,19 +77,19 @@ José Donoso
 Marcela Serrano
 Alberto Fuguet
 Pedro Lemebel
-Luis Sepúlveda
-Jorge Amado
-Paulo Coelho
-Clarice Lispector
+Luis Sepúlveda | Sepúlveda
+Jorge Amado | Amado
+Paulo Coelho | Coelho
+Clarice Lispector | Lispector
 Machado de Assis
-Carlos Drummond de Andrade
-João Guimarães Rosa
+Carlos Drummond de Andrade | Drummond
+João Guimarães Rosa | Guimarães Rosa
 Vinicius de Moraes
 Rubem Fonseca
 Elena Garro
 Rosario Castellanos
 Juan Gelman
-Mario Levrero
+Mario Levrero | Levrero
 Idea Vilariño
 Cristina Peri Rossi
 Ida Vitale
@@ -379,6 +379,34 @@ Raduan Nassar
 Milton Hatoum
 Conceição Evaristo
 Carolina Maria de Jesus
+Emilio Frugoni
+Milton Fornaro
+Mario Delgado Aparaín
+Mercedes Rosende
+Hugo Fontana
+Emir Rodríguez Monegal
+Liliana Heker
+Silvina Bullrich
+Roberto Payró
+Conrado Nalé Roxlo
+Laura Devetach
+Javier Villafañe
+Juan Filloy
+Sylvia Molloy
+Tununa Mercado
+Sergio Chejfec
+Federico Andahazi
+Andrés Neuman
+Patricio Pron
+Felipe Pigna
+José Carlos Mariátegui | Mariátegui
+Pablo Simonetti
+José Vasconcelos
+Luis Cardoza y Aragón
+Julia Álvarez
+Junot Díaz
+Luis Palés Matos
+Óscar Cerruto
 ~ Gabriel Rolón, Miguel de Cervantes, Cervantes, Federico García Lorca, Lorca, Shakespeare
 
 ? nobel-literatura | Nombrá a alguien que haya ganado el Premio Nobel de Literatura | total=90
@@ -575,7 +603,7 @@ Paul Cézanne | Cézanne
 Henri Matisse | Matisse
 Andy Warhol | Warhol
 René Magritte | Magritte
-Vasili Kandinsky | Kandinsky
+Vasili Kandinsky | Kandinsky, Vasili Kandinski, Kandinski, Wassily Kandinsky
 Joan Miró | Miró
 Jackson Pollock | Pollock
 Édouard Manet | Manet
@@ -587,8 +615,8 @@ Johannes Vermeer | Vermeer
 El Greco
 Tiziano
 Alberto Durero | Durero
-El Bosco
-William Turner | Turner
+El Bosco | Hieronymus Bosch
+William Turner | Turner, J. M. W. Turner
 Edward Hopper | Hopper
 Jean-Michel Basquiat | Basquiat
 Banksy
@@ -598,7 +626,7 @@ Amedeo Modigliani | Modigliani
 Marc Chagall | Chagall
 Piet Mondrian | Mondrian
 Paul Klee | Klee
-Hokusai
+Hokusai | Katsushika Hokusai
 Fernando Botero | Botero
 Antonio Berni | Berni
 Benito Quinquela Martín | Quinquela Martín
@@ -629,7 +657,7 @@ Francisco de Zurbarán | Zurbarán
 José de Ribera
 Fra Angelico
 Giotto
-Pieter Brueghel | Brueghel
+Pieter Brueghel | Brueghel, Pieter Bruegel, Bruegel
 Jan van Eyck | Van Eyck
 Eugène Delacroix | Delacroix
 Gustave Courbet | Courbet
@@ -648,7 +676,7 @@ Antonio Seguí | Seguí
 Rómulo Macció
 Yayoi Kusama | Kusama
 Rafael Barradas | Barradas
-José Cúneo
+José Cúneo | José Cuneo Perinetti
 Gustave Caillebotte
 Berthe Morisot
 Mary Cassatt
@@ -754,7 +782,7 @@ Andrea Mantegna | Mantegna
 Giovanni Bellini
 Giorgione
 Tintoretto
-Paolo Veronese | Veronese
+Paolo Veronese | Veronese, Veronés
 Correggio
 Parmigianino
 Bronzino
@@ -864,6 +892,33 @@ Oskar Kokoschka | Kokoschka
 Friedensreich Hundertwasser | Hundertwasser
 Arnold Böcklin
 Ferdinand Hodler
+Carmelo de Arzadun
+Carlos González
+Marta Minujín
+Gyula Kosice
+Raúl Lozza
+Roberto Aizenberg
+Ricardo Carpani
+León Ferrari
+Marcia Schvartz
+Pablo Siquier
+Eduardo Arroyo
+M. C. Escher | Escher
+Pierre Puvis de Chavannes
+Félix Vallotton
+Hermenegildo Sábat
+Eduardo Dieste
+Washington Barcala
+Teresa Vila
+María Freire
+Rimer Cardillo
+Hugo Nantes
+Edgardo Ribeiro
+Antonio Frasconi
+Lily Salvo
+Raúl Cabrera
+Óscar García Reino
+Alfredo De Simone
 ~ Auguste Rodin, Rodin, Bob Esponja
 
 ? idiomas | Nombrá un idioma | total=90

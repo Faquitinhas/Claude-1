@@ -61,31 +61,43 @@ export const RARITY = {
 
 /**
  * NIVEL DE ARRANQUE: con qué nivel sale cada respuesta antes de que juegue nadie.
- * Depende del puesto en la lista (de la más común a la más rara). Cada número es
- * la popularidad estimada (%) de ese puesto. Pasado el último escalón viene la
- * cola, que baja parejo hasta el final de la lista (ver TAIL en estimate.ts):
- * la primera mitad de la cola es ¡Oro! y recién la segunda mitad es ¡Lo Raro!.
- * Con la escalera "normal":
+ * Depende del puesto en la lista (de la más común a la más rara), y se reparte
+ * por PROPORCIÓN de la lista: en una lista de 40 y en una de 400, «¡Lo Raro!» es
+ * solo la punta más escondida. Así no alcanza con no decir la obvia.
  *
- *   puesto 1                 → Puro barro      (30 %)
- *   puesto 2                 → Piedra nomás    (16 %)
- *   puestos 3 a 6            → ¡Algo brilla!   (9,5 % … 4 %)
- *   puestos 7 a 12           → ¡Cristal!       (3,2 % … 1,05 %)
- *   primera mitad de la cola → ¡Oro!
- *   segunda mitad de la cola → ¡Lo Raro!
+ * `head`: popularidad estimada (%) de los primeros puestos, fijos.
+ * `tail`: el resto de la lista, con anclas [fracción del resto, %] que se unen en
+ * escala logarítmica (0 = el primero después de `head`, 1 = el último).
+ * Con la escalera "normal" queda así:
+ *
+ *   puesto 1                  → Puro barro      (30 %)
+ *   puesto 2                  → Piedra nomás    (16 %)
+ *   el 10 % que sigue         → ¡Algo brilla!   (9,5 % … 4 %)
+ *   hasta el 42 % del resto   → ¡Cristal!       (4 % … 1 %)
+ *   hasta el 86 % del resto   → ¡Oro!           (1 % … 0,2 %)
+ *   el 14 % del final         → ¡Lo Raro!       (menos de 0,2 %)
  *
  * "plana" es para preguntas donde ninguna respuesta se lleva todo (colores,
  * útiles, cosas del baño): los tres primeros arrancan en Piedra nomás.
  * "dispersa" es para preguntas de "cualquier cosa sirve" (un número del 1 al
- * 100): nadie pasa del 10 % y hay muchas en ¡Cristal!.
+ * 100): nadie pasa del 10 % y hay muchas en ¡Algo brilla! y ¡Cristal!.
  * Se elige por pregunta con `arranque=plana` en las fuentes del banco, y cada
  * respuesta se puede fijar a mano con un número o un nivel (ver README).
  */
 export const START_LADDERS = {
-  normal: [30, 16, 9.5, 7, 5, 4, 3.2, 2.5, 2, 1.6, 1.3, 1.05],
-  plana: [18, 15, 12.5, 9, 7, 5.5, 4.5, 3.5, 2.8, 2.2, 1.7, 1.3, 1.05],
-  dispersa: [9, 6.5, 5, 4.5, 4, 3.5, 3.2, 2.8, 2.5, 2.2, 2, 1.8, 1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.05],
-} as const;
+  normal: {
+    head: [30, 16],
+    tail: [[0, 9.5], [0.1, 4], [0.42, 1], [0.86, 0.2], [1, 0.08]],
+  },
+  plana: {
+    head: [18, 15, 12.5],
+    tail: [[0, 9], [0.12, 4], [0.45, 1], [0.86, 0.2], [1, 0.08]],
+  },
+  dispersa: {
+    head: [],
+    tail: [[0, 9], [0.25, 4], [0.62, 1], [0.9, 0.2], [1, 0.08]],
+  },
+} as const satisfies Record<string, { head: readonly number[]; tail: readonly (readonly [number, number])[] }>;
 export type StartLadder = keyof typeof START_LADDERS;
 
 /**

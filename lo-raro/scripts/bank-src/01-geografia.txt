@@ -919,6 +919,317 @@ El Chaltén
 Río Turbio
 Puerto Santa Cruz
 Tolhuin
+Carhué
+Guaminí
+Salliqueló
+Tres Lomas
+Carlos Tejedor
+General Villegas
+Capitán Sarmiento
+Longchamps
+Hudson
+Ranelagh
+El Palomar
+Grand Bourg
+Los Polvorines
+Del Viso
+Ingeniero Maschwitz
+Benavídez
+Don Torcuato
+Boulogne
+Munro
+Beccar
+Acassuso
+Muñiz
+Tristán Suárez
+Canning
+San Vicente
+Alejandro Korn
+Guernica
+Glew
+Rafael Calzada
+José Mármol
+Claypole
+Wilde
+Bernal
+Sarandí
+Dock Sud
+Gerli
+Remedios de Escalada
+Valentín Alsina
+Villa Domínico
+Ezpeleta
+Mar del Tuyú
+Las Toninas
+Costa del Este
+Cariló
+Ostende
+Valeria del Mar
+Mar Chiquita
+Santa Clara del Mar
+Mar de Cobo
+Saldungaray
+Punta Alta
+Médanos
+Carmen de Patagones
+Pedro Luro
+Mayor Buratovich
+Darregueira
+Puan
+General Lamadrid
+Laprida
+Benito Juárez
+Gonzales Chaves
+Lobería
+San Cayetano
+Veinticinco de Mayo | 25 de Mayo
+Roque Pérez
+Tapalqué
+Daireaux
+Henderson
+Pellegrini
+General Belgrano
+Pila
+Castelli
+General Lavalle
+Lezama
+Carmen de Areco
+San Andrés de Giles
+Suipacha
+Alberti
+General Arenales
+General Pinto
+Los Toldos
+Río Segundo
+Villa del Rosario
+Arroyito
+Morteros
+Las Varillas
+Oncativo
+Oliva
+Embalse
+Huerta Grande
+Valle Hermoso
+Los Cocos
+San Marcos Sierras
+Unquillo
+Salsipuedes
+Mendiolaza
+Malagüeño
+Despeñaderos
+Nono
+Yacanto
+Huinca Renancó
+Vicuña Mackenna
+General Cabrera
+Hernando
+Corral de Bustos
+Leones
+Justiniano Posse
+Villa Nueva
+Almafuerte
+Tanti
+Villa Giardino
+Colonia Caroya
+Sinsacate
+Villa Totoral
+Quilino
+Villa de Soto
+Serrezuela
+Ascochinga
+La Calera
+Saldán
+Villa Rumipal
+Los Reartes
+Achiras
+Sampacho
+Adelia María
+Coronel Moldes
+Berrotarán
+Villa Gobernador Gálvez
+Las Toscas
+Capitán Bermúdez
+Fray Luis Beltrán
+Puerto General San Martín
+Timbúes
+Coronda
+San Jorge
+Sastre
+El Trébol
+Las Parejas
+Armstrong
+Arroyo Seco
+Pérez
+Villa Ocampo
+Calchaquí
+San Cristóbal
+Ceres
+Frontera
+San Carlos Centro
+Recreo
+Laguna Paiva
+Helvecia
+Cayastá
+Romang
+Malabrigo
+Carcarañá
+Totoras
+La Paz
+Rosario del Tala
+Villa Elisa
+Federal
+San Salvador
+Villa Paranacito
+Ibicuy
+Ubajay
+Larroque
+Hernandarias
+Viale
+Santa Elena
+Bovril
+Gobernador Virasoro | Virasoro
+Empedrado
+San Luis del Palmar
+Yapeyú
+La Cruz
+Mburucuyá
+Itatí
+San Cosme
+Puerto Rico
+Aristóbulo del Valle
+San Javier
+Wanda
+Bernardo de Irigoyen
+Candelaria
+Garupá
+Campo Viera
+Dos de Mayo
+Capioví
+Juan José Castelli
+Quitilipi
+Machagai
+Las Breñas
+Fontana
+Puerto Tirol
+Corzuela
+Pampa del Infierno
+Tres Isletas
+Puerto Vilelas
+El Colorado
+Las Lomitas
+Ingeniero Juárez
+Ibarreta
+Comandante Fontana
+Laguna Blanca
+Quimilí
+Loreto
+Suncho Corral
+Fernández
+Clodomira
+Monte Quemado
+Bandera
+Ojo de Agua
+Sumampa
+Campo Gallo
+Concepción
+Banda del Río Salí
+Lules
+Simoca
+Alderetes
+Juan Bautista Alberdi
+La Cocha
+Trancas
+Burruyacú
+El Mollar
+Molinos
+Cerrillos
+Rosario de Lerma
+Campo Quijano
+Embarcación
+Pichanal
+Joaquín V. González
+Chicoana
+La Caldera
+Salvador Mazza
+Aguaray
+Animaná
+Seclantás
+San Pedro de Jujuy
+Uquía
+El Carmen
+Calilegua
+Fraile Pintado
+Susques
+Volcán
+Valle Viejo
+Saujil
+Pomán
+Londres
+Antofagasta de la Sierra
+El Rodeo
+Chepes
+Anillaco
+Sanagasta
+Olta
+Chimbas
+Santa Lucía
+Pocito
+Albardón
+San Agustín del Valle Fértil
+Junín de Mendoza
+San Carlos
+Lavalle
+Puente del Inca
+Chacras de Coria
+La Punta
+Juana Koslay
+Quines
+Concarán
+Santa Rosa del Conlara
+Tilisarao
+La Toma
+El Trapiche
+Carpintería
+Buena Esperanza
+Eduardo Castex
+Intendente Alvear
+Macachín
+Victorica
+Guatraché
+Ingeniero Luiggi
+Quemú Quemú
+Winifreda
+Catriló
+Bernasconi
+Rincón de los Sauces
+Copahue
+Senillosa
+Piedra del Águila
+Las Lajas
+Loncopué
+Andacollo
+Picún Leufú
+Río Colorado
+Lamarque
+Los Menucos
+Valcheta
+Fernández Oro
+Chichinales
+Luis Beltrán
+Dina Huapi
+Maquinchao
+El Hoyo
+Epuyén
+Cholila
+Gobernador Costa
+Camarones
+Tecka
+Río Mayo
+Alto Río Senguer
+Corcovado
+Comandante Luis Piedra Buena | Piedra Buena
+Gobernador Gregores
+Veintiocho de Noviembre | 28 de Noviembre
 
 ? ciudades-brasil | Nombrá una ciudad de Brasil | total=90
 Río de Janeiro | Rio de Janeiro, Rio
@@ -1052,6 +1363,65 @@ São João del-Rei
 Poços de Caldas
 Lençóis
 Chapada Diamantina?
+Novo Hamburgo
+São Leopoldo
+Gravataí
+Santo Ângelo
+Criciúma
+Lages
+Jaraguá do Sul
+Guarapuava
+Paranaguá
+São José dos Pinhais
+São Vicente
+Praia Grande
+São José do Rio Preto
+Araraquara
+São Carlos
+Presidente Prudente
+Marília
+Limeira
+Taubaté
+Barueri
+Teresópolis
+Nova Friburgo
+Volta Redonda
+Nova Iguaçu
+Campos dos Goytacazes
+Macaé
+Betim
+Ipatinga
+Governador Valadares
+Uberaba
+Cariacica
+Guarapari
+Itabuna
+Vitória da Conquista
+Camaçari
+Lauro de Freitas
+Paulista
+Garanhuns
+Parnamirim
+Sobral
+Crato
+Caucaia
+Canoa Quebrada
+Parnaíba
+Castanhal
+Araguaína
+Rio Verde
+Caldas Novas
+Pirenópolis
+Alto Paraíso de Goiás
+Taguatinga
+Fernando de Noronha
+Trancoso
+Arapiraca
+Maragogi
+Porto de Galinhas
+Pipa
+Penedo
+Aracati
 
 ? ciudades-espana | Nombrá una ciudad de España | total=90
 Madrid
@@ -1074,7 +1444,7 @@ Murcia
 Valladolid
 Vigo
 La Coruña | A Coruña, Coruña
-Ibiza
+Ibiza | Eivissa
 Marbella
 Benidorm
 Oviedo
@@ -1112,7 +1482,7 @@ Vitoria | Vitoria-Gasteiz
 Las Palmas | Las Palmas de Gran Canaria
 Santa Cruz de Tenerife | Santa Cruz
 Jerez | Jerez de la Frontera
-Elche
+Elche | Elx
 Cartagena
 Ceuta
 Melilla
@@ -1127,7 +1497,7 @@ Leganés
 Badalona
 Sabadell
 Terrassa | Tarrasa
-Hospitalet | L'Hospitalet de Llobregat
+Hospitalet | L'Hospitalet de Llobregat, Hospitalet de Llobregat, L'Hospitalet
 Mataró
 Reus
 Figueres
@@ -1195,6 +1565,157 @@ Astorga
 Benavente
 Medina del Campo
 Tordesillas
+Alcobendas
+Las Rozas
+Pozuelo de Alarcón
+Majadahonda
+Boadilla del Monte
+Collado Villalba
+Arganda del Rey
+Coslada
+San Sebastián de los Reyes
+Tres Cantos
+Rivas-Vaciamadrid
+Valdemoro
+Pinto
+Navalcarnero
+Santa Coloma de Gramenet
+Cornellà de Llobregat | Cornellà
+Sant Boi de Llobregat
+Sant Cugat del Vallès | Sant Cugat
+Rubí
+Manresa
+Vilanova i la Geltrú
+Granollers
+Castelldefels
+Vic
+Igualada
+Olot
+Blanes
+Cambrils
+Tortosa
+Calella
+Altea
+Villajoyosa
+Sagunto
+Torrent
+Paterna
+Alzira
+Xàtiva | Játiva
+Ontinyent
+Burriana
+Vinaròs
+Benicàssim
+Morella
+Molina de Segura
+Águilas
+Mazarrón
+Caravaca de la Cruz
+Yecla
+Jumilla
+Cieza
+Totana
+Fuengirola
+Benalmádena
+Mijas
+Vélez-Málaga
+Motril
+Almuñécar
+Guadix
+Baza
+Loja
+Linares
+Andújar
+Martos
+Lucena
+Montilla
+Cabra
+Priego de Córdoba
+Écija
+Carmona
+Osuna
+Utrera
+Alcalá de Guadaíra
+Lebrija
+Marchena
+La Línea de la Concepción
+San Fernando
+Chiclana de la Frontera | Chiclana
+Rota
+Conil de la Frontera
+Vejer de la Frontera
+Barbate
+Ayamonte
+Lepe
+Moguer
+Palos de la Frontera
+El Ejido
+Roquetas de Mar
+Níjar
+Mojácar
+Vera
+Don Benito
+Villanueva de la Serena
+Zafra
+Almendralejo
+Navalmoral de la Mata
+Coria
+Puertollano
+Tomelloso
+Alcázar de San Juan
+Valdepeñas
+Almagro
+Villarrobledo
+Hellín
+Almansa
+Sigüenza
+Aranda de Duero
+Miranda de Ebro
+Medina de Pomar
+Béjar
+Ciudad Rodrigo
+Monforte de Lemos
+Ribadeo
+Viveiro
+Sanxenxo
+Cambados
+Vilagarcía de Arousa
+Mieres
+Langreo
+Ribadesella
+Luarca
+Torrelavega
+Santoña
+San Vicente de la Barquera
+Barakaldo
+Portugalete
+Durango
+Zarautz
+Tolosa
+Mondragón | Arrasate
+Bermeo
+Estella
+Calahorra
+Haro
+Arnedo
+Barbastro
+Monzón
+Alcañiz
+Ejea de los Caballeros
+Ciutadella
+Manacor
+Inca
+Sóller
+Alcúdia
+Arrecife
+Puerto del Rosario
+Puerto de la Cruz
+Los Cristianos
+Adeje
+Telde
+Maspalomas
+Valverde
+San Sebastián de La Gomera
 
 ? ciudades-italia | Nombrá una ciudad de Italia | total=90
 Roma
@@ -1317,6 +1838,49 @@ Loreto
 Ostia
 Civitavecchia
 Fiumicino
+Barletta
+Trani
+Ravello
+Ercolano
+Ischia
+Modica
+Enna
+Caltanissetta
+Oristano
+Chieti
+Teramo
+Isernia
+Macerata
+Ascoli Piceno
+Fermo
+Cortona
+Montepulciano
+Montalcino
+Volterra
+Grosseto
+Massa
+Carrara
+Pistoia
+Viareggio
+Savona
+Imperia
+Rapallo
+Biella
+Vercelli
+Alba
+Lodi
+Lecco
+Sondrio
+Rovereto
+Gorizia
+Pordenone
+Belluno
+Imola
+Faenza
+Rieti
+Frascati
+Anzio
+Gaeta
 
 ? ciudades-francia | Nombrá una ciudad de Francia | total=88
 París
@@ -1424,6 +1988,56 @@ Niort
 Cholet
 Laval
 Belfort
+Blois
+Amboise
+Épernay
+Mâcon
+Chalon-sur-Saône
+Rochefort
+San Juan de Luz | Saint-Jean-de-Luz
+Tarbes
+Fréjus
+Roanne
+Dinan
+Douai
+Beauvais
+Compiègne
+Boulogne-Billancourt
+Créteil
+Neuilly-sur-Seine
+Calvi
+Bonifacio
+Porto-Vecchio
+Nevers
+Bourges
+Châteauroux
+Sarlat
+Agen
+Cahors
+Carnac
+Bayeux
+Chantilly
+Aix-les-Bains
+Saint-Paul-de-Vence
+Èze
+Gordes
+Roussillon
+Orange
+Vienne
+Saint-Brieuc
+La Roche-sur-Yon
+Épinal
+Charleville-Mézières
+Thionville
+Haguenau
+Saint-Quentin
+Laon
+Soissons
+Lisieux
+Alençon
+Évreux
+Dieppe
+Fécamp
 ~ Mónaco, Montecarlo
 
 ? ciudades-eeuu | Nombrá una ciudad de Estados Unidos | total=90
@@ -1580,6 +2194,189 @@ Sedona
 Flagstaff
 Yuma
 Roswell
+Bakersfield
+Santa Ana
+Riverside
+Henderson
+Stockton
+Plano
+Chula Vista
+Fort Wayne
+St. Petersburg | Saint Petersburg
+Chandler
+Scottsdale
+Gilbert
+Glendale
+North Las Vegas
+Winston-Salem
+Chesapeake
+Fremont
+Garland
+Irving
+Hialeah
+Baton Rouge
+San Bernardino
+Modesto
+Fontana
+Santa Clarita
+Fayetteville
+Oxnard
+Port St. Lucie
+Huntsville
+Frisco
+Yonkers
+Huntington Beach
+McKinney
+Augusta
+Tempe
+Overland Park
+Grand Prairie
+Cape Coral
+Mobile
+Shreveport
+Worcester
+Newport News
+Rancho Cucamonga
+Santa Rosa
+Oceanside
+Elk Grove
+Pembroke Pines
+Eugene
+Garden Grove
+Fort Collins
+Corona
+Alexandria
+Hayward
+Clarksville
+Lancaster
+Salinas
+Palmdale
+Macon
+Sunnyvale
+Pomona
+Killeen
+Escondido
+Naperville
+Bellevue
+Joliet
+Murfreesboro
+Midland
+Rockford
+Paterson
+Bridgeport
+Torrance
+McAllen
+Denton
+Roseville
+Olathe
+Fullerton
+Visalia
+Hampton
+Cedar Rapids
+Round Rock
+Sterling Heights
+Santa Clara
+Stamford
+Concord
+Elizabeth
+Athens
+Thousand Oaks
+Lafayette
+Norman
+Abilene
+Odessa
+Allentown
+Lansing
+Evansville
+Beaumont
+Provo
+Carlsbad
+Temecula
+Costa Mesa
+Pueblo
+Lakeland
+South Bend
+Davenport
+Tuscaloosa
+Miami Beach
+Sausalito
+Monterey
+Carmel
+Hilo
+Bismarck
+Pierre
+Helena
+Montpelier
+Dover
+Trenton
+Frankfort
+Jefferson City
+Carson City
+Olympia
+Tombstone
+Deadwood
+Branson
+Hershey
+Gettysburg
+Plymouth
+Nantucket
+Provincetown
+Bar Harbor
+Woodstock
+Niagara Falls
+Hoboken
+Newport
+Myrtle Beach
+Asheville
+Chapel Hill
+Williamsburg
+Fort Myers
+San Agustín | St. Augustine
+Boca Raton
+Coral Gables
+Kissimmee
+Biloxi
+Dearborn
+Youngstown
+Champaign
+Bloomington
+Duluth
+Sioux City
+Dubuque
+Hot Springs
+Erie
+Burbank
+Inglewood
+Compton
+Laguna Beach
+Cupertino
+Mountain View
+Santa Cruz
+San Luis Obispo
+Redding
+Eureka
+Bend
+Missoula
+Bozeman
+Jackson Hole
+Park City
+Moab
+Durango
+Vail
+Telluride
+Taos
+Las Cruces
+Marfa
+Lake Placid
+Saratoga Springs
+Cooperstown
+Lowell
+Kennebunkport
+Portsmouth
+Mystic
+Cape May
+Ocean City
+Virginia City
 
 ? ciudades-alemania | Nombrá una ciudad de Alemania | total=88
 Berlín
@@ -1596,7 +2393,7 @@ Dresde | Dresden
 Hannover | Hanóver
 Núremberg | Nuremberg, Nürnberg
 Bonn
-Heidelberg
+Heidelberg | Heidelberga
 Wolfsburgo | Wolfsburg
 Leverkusen
 Gelsenkirchen
@@ -1680,7 +2477,62 @@ Wittenberg
 Sinsheim
 Hoffenheim
 Herzogenaurach
-Fráncfort del Óder | Frankfurt an der Oder
+Fráncfort del Óder | Frankfurt an der Oder, Frankfurt del Oder
+Mülheim
+Herne
+Neuss
+Offenbach
+Bottrop
+Recklinghausen
+Reutlingen
+Bergisch Gladbach
+Remscheid
+Erlangen
+Moers
+Siegen
+Salzgitter
+Gütersloh
+Witten
+Iserlohn
+Ludwigsburg
+Esslingen
+Düren
+Ratingen
+Villingen-Schwenningen
+Lünen
+Marl
+Velbert
+Minden
+Worms
+Dessau
+Wilhelmshaven
+Gießen
+Marburgo | Marburg
+Landshut
+Rosenheim
+Kempten
+Berchtesgaden
+Gotha
+Quedlinburg
+Goslar
+Dinkelsbühl
+Nördlingen
+Speyer
+Bad Homburg
+Fulda
+Hanau
+Rüdesheim
+Cochem
+Bernkastel-Kues
+Sylt
+Westerland
+Husum
+Bautzen
+Zittau
+Brandeburgo | Brandenburg an der Havel
+Neubrandenburg
+Stendal
+Wernigerode
 
 ? oceanos-mares | Nombrá un océano o un mar | total=88 | strip=Mar de ;Mar del ;Mar ;Océano ;Oceano
 Océano Atlántico
@@ -1708,10 +2560,10 @@ Mar de China Meridional | Mar de la China Meridional
 Mar de China Oriental
 Mar Amarillo
 Mar de Bering
-Mar de Liguria
+Mar de Liguria | Mar Ligur
 Mar de Alborán
 Mar de Aral
-Mar de Galilea
+Mar de Galilea | Lago de Tiberíades
 Mar de Cortés | Golfo de California
 Mar de Grau
 Mar Blanco
@@ -1751,7 +2603,7 @@ Mar Céltico
 Mar de Hoces | Pasaje de Drake
 Mar de Salish
 Mar de las Hébridas
-Mar de Wadden
+Mar de Wadden | Mar de Frisia
 Mar de Bismarck
 Mar de Salomón
 Mar de Molucas
@@ -1784,6 +2636,30 @@ Golfo de Adén
 Golfo de Guinea
 Golfo de Botnia
 Mar de Sicilia
+Mar de Laquedivas
+Mar de Seram
+Mar de Sibuyan
+Mar de Visayas
+Mar de Bohol
+Mar de Camotes
+Mar de Natuna
+Mar de Somov
+Kattegat
+Skagerrak
+Golfo de Finlandia
+Golfo de Riga
+Mar Tracio
+Mar de Mirtos
+Mar de Creta
+Mar de Libia
+Mar Levantino
+Mar de Cilicia
+Mar de Cerdeña
+Golfo de Sidra
+Golfo de Omán | Mar de Omán
+Golfo de Tailandia
+Golfo de Alaska
+Bahía de Baffin
 ~ Mar del Plata, Mar de Ajó
 
 ? montanas | Nombrá una montaña, un volcán o una cordillera | total=88 | strip=Cordillera de los ;Cordillera del ;Cordillera ;Cerro ;Monte ;Volcán ;Nevado ;Montañas ;Montes ;Sierra de ;Sierras de ;Macizo ;Pico de ;Pico | prefix=Cerro ;Monte ;Volcán
@@ -1936,10 +2812,226 @@ Cerro Plata
 Nevado de Toluca
 Chachani
 Alpamayo
-Salcantay
+Salcantay | Salkantay
 Ausangate
 Machu Picchu
 Huayna Picchu
+Gasherbrum
+Broad Peak
+Shishapangma
+Monte Logan | Logan
+Hood
+Kinabalu
+Cordillera Cantábrica
+Sistema Central
+Chapelco
+Cerro Otto
+Damavand
+Tabor
+Hermón
+Kailash
+Parnaso
+Pico Duarte
+Pico Turquino
+Popa
+Tajumulco
+Chirripó
+Irazú
+Arenal
+Poás
+Masaya
+Momotombo
+San Cristóbal
+Izalco
+Santa Ana
+Pacaya
+Fuego
+Acatenango
+Agua
+Tacaná
+Colima
+Malinche
+Cofre de Perote
+Sierra Gorda
+Pico de Tancítaro
+Cayambe
+Antisana
+Pichincha
+Cotacachi
+Ilinizas
+El Altar
+Yerupajá
+Siula Grande
+Coropuna
+Ubinas
+Ampato
+Sabancaya
+Huayna Potosí
+Ancohuma
+Illampu
+Pomerape
+Guallatiri
+Ollagüe
+Socompa
+Incahuasi
+Nevado del Plata
+Maipo
+Tinguiririca
+Descabezado Grande
+Lonquimay
+Choshuenco
+Puntiagudo
+Hudson
+San Valentín
+Paine | Torres del Paine
+Cuernos del Paine
+Monte Sarmiento
+Monte Olivia
+Cerro Castor
+Tromen
+Batea Mahuida
+Famatina
+General Belgrano
+Nevado de Cachi
+Chañi
+Sierra de Tandil
+Cerro Tres Picos
+Sierra de Comechingones
+Sierra de San Luis
+Cerro Mirador
+Cerro de las Ánimas
+Sierra de Minas
+Grandes Jorasses
+Aiguille du Midi
+Dent Blanche
+Weisshorn
+Piz Bernina | Bernina
+Ortler
+Grossglockner
+Watzmann
+Marmolada
+Tre Cime di Lavaredo
+Monviso
+Monte Perdido
+Posets
+Pica d'Estats
+Canigó
+Moncayo
+Almanzor
+Peñalara
+Veleta
+Torre Cerredo
+Naranjo de Bulnes
+Pico Urriellu
+Gorbea
+Anboto
+Aitana
+Montseny
+Puigmal
+Roque Nublo
+Pico de la Nieve
+Gran Sasso
+Corno Grande
+Musala
+Rila
+Pirin
+Ida
+Psiloritis
+Triglav
+Gerlach
+Rysy
+Kebnekaise
+Galdhøpiggen
+Snæfell
+Kazbek
+Ushba
+Shkhara
+Belukha
+Pobeda
+Ismoil Somoni
+Lenin
+Muztagh Ata
+Kongur
+Minya Konka | Gongga
+Namcha Barwa
+Ama Dablam
+Pumori
+Nuptse
+Machapuchare
+Nanda Devi
+Kamet
+Rakaposhi
+Tirich Mir
+Haramosh
+Masherbrum
+Trango
+Monte Tai | Taishan
+Huangshan | Montañas Amarillas
+Emei
+Wutai
+Hua
+Jade
+Yushan
+Halla
+Paektu
+Bromo
+Rinjani
+Agung
+Semeru
+Kerinci
+Apo
+Mayon
+Taal
+Wilhelm
+Tongariro
+Ngauruhoe
+Taranaki
+Kata Tjuta
+Monte Townsend
+Bartle Frere
+Toubkal
+Emi Koussi
+Tibesti
+Hoggar
+Nyiragongo
+Nyamuragira
+Meru
+Elgon
+Ras Dashen
+Simien
+Thabana Ntlenyana
+Brandberg
+Monte Mulanje
+Pico Ruivo
+Pico de Fogo | Fogo
+Monte Saint Elias
+Foraker
+Lucania
+Robson
+Waddington
+Mount Washington
+Mitchell
+Clingmans Dome
+Longs Peak
+Elbert
+Grand Teton
+Half Dome
+El Capitán
+Lassen
+Baker
+Adams
+Jefferson
+Olympus
+Katahdin
+Mount Marcy
+Mount Mitchell
+Black Elk Peak
+Humphreys
+Wheeler
+Kings Peak
+Borah
+Granite Peak
+Gannett
 
 ? lagos | Nombrá un lago o una laguna | total=86 | strip=Lago de ;Lago ;Laguna de los ;Laguna de ;Laguna del ;Laguna ;Loch ;Lagoa dos ;Lagoa
 Lago Titicaca
@@ -1967,11 +3059,11 @@ Laguna de los Patos | Lagoa dos Patos
 Lago Hurón
 Lago Erie
 Lago Ontario
-Lago Malaui | Lago Niasa, Lago Malawi
+Lago Malaui | Lago Niasa, Lago Malawi, Nyasa
 Lago Ladoga
 Lago Onega
 Lago Mayor | Lago Maggiore
-Lago Lemán | Lago de Ginebra
+Lago Lemán | Lago de Ginebra, Lago Ginebra
 Lago de Constanza | Bodensee, Lago Bodensee
 Lago Argentino
 Lago Viedma
@@ -2002,8 +3094,8 @@ Lago Puelo
 Lago Traful
 Lago Mascardi
 Lago Gutiérrez
-Lago Fagnano
-Laguna Mar Chiquita | Mar Chiquita, Mar de Ansenuza
+Lago Fagnano | Lago Kami, Kami
+Laguna Mar Chiquita | Mar Chiquita, Mar de Ansenuza, Ansenuza
 Laguna de Chascomús
 Lago San Roque
 Lago Todos los Santos
@@ -2070,6 +3162,200 @@ Lago Powell
 Lago Mead
 Lago Crater | Crater Lake
 Lago Moraine
+Lago Constanza
+Lago Como
+Lago Garda
+Lago Lugano
+Lago Lucerna
+Lago Zúrich
+Lago Neusiedl
+Lago Loch Lomond
+Lago Windermere
+Lago Neagh
+Lago Van
+Lago Urmía
+Lago Tonlé Sap
+Lago Gran Lago Salado
+Lago Crater Lake
+Lago Gran Lago del Oso
+Lago Gran Lago del Esclavo
+Lago Athabasca
+Lago Managua | Xolotlán
+Lago Chapala
+Lago Pátzcuaro
+Lago Texcoco
+Lago Maracaibo
+Lago Panguipulli
+Laguna del Monte
+Lago Chascomús
+Lago Epecuén
+Laguna Brava
+Lago Ypacaraí
+Lago Guatavita
+Lago Tota
+Lago Quilotoa
+Laguna de los Cóndores
+Laguna 69
+Lago Llanganuco
+Lago Parón
+Lago Loch Ness
+Lago Walen
+Lago Thun
+Lago Brienz
+Lago Neuchâtel
+Lago Bourget
+Lago Chiemsee
+Lago Starnberg
+Lago Königssee
+Lago Müritz
+Lago Hallstatt
+Lago Wolfgang
+Lago Attersee
+Lago Traunsee
+Lago Iseo
+Lago Orta
+Lago Bolsena
+Lago Bracciano
+Lago Albano
+Lago Vico
+Lago Bohinj
+Lago Skadar | Escútari
+Lago Mälaren
+Lago Saimaa
+Lago Päijänne
+Lago Pskov
+Lago Sevan
+Lago Dian
+Lago Erhai
+Lago Poyang
+Lago Dongting
+Lago Tai
+Lago Xihu | Lago del Oeste
+Lago Khövsgöl
+Lago Uvs
+Lago Tengiz
+Lago Zaysan
+Lago Alakol
+Lago Sarez
+Lago Karakul
+Lago Song-Kul
+Lago Chilika
+Lago Pangong
+Lago Tsomgo
+Lago Songkhla
+Laguna de Bay
+Lago Lanao
+Lago Taal
+Lago Sentani
+Lago Matano
+Lago Towuti
+Lago Ashi
+Lago Kawaguchi
+Lago Yamanaka
+Lago Towada
+Lago Te Anau
+Lago Rotorua
+Lago Pukaki
+Lago Wanaka
+Lago Manapouri
+Lago Torrens
+Lago Gairdner
+Lago Burley Griffin
+Lago Argyle
+Lago Kariba
+Lago Cahora Bassa
+Lago Bangweulu
+Lago Mweru
+Lago Rukwa
+Lago Natron
+Lago Manyara
+Lago Naivasha
+Lago Nakuru
+Lago Bogoria
+Lago Baringo
+Lago Abaya
+Lago Chamo
+Lago Ziway
+Lago Retba | Lago Rosa
+Lago Fitri
+Lago Kainji
+Lago Malebo
+Lago Mai-Ndombe
+Lago Tumba
+Lago Kyoga
+Lago Bunyonyi
+Lago Izabal
+Lago Petén Itzá
+Lago Yojoa
+Lago Ilopango
+Lago Coatepeque
+Lago Güija
+Lago Arenal
+Lago Gatún
+Lago Cuitzeo
+Lago Catemaco
+Lago Bacalar
+Lago Zirahuén
+Lago Valencia
+Lago Junín | Chinchaycocha
+Lago Parinacochas
+Lago Lagunillas
+Lago Uru Uru
+Lago Coipasa
+Lago Chungará
+Lago Miscanti
+Lago Miñiques
+Lago Grey
+Lago Nordenskjöld
+Lago Sarmiento
+Lago Riesco
+Lago Yelcho
+Lago Rupanco
+Lago Puyehue
+Lago Calafquén
+Lago Riñihue
+Lago Caburgua
+Lago Colico
+Lago Huechulafquen
+Lago Aluminé
+Lago Moquehue
+Lago Quillén
+Lago Meliquina
+Lago Falkner
+Lago Villarino
+Lago Espejo
+Lago Correntoso
+Lago Hess
+Lago Steffen
+Lago Martin
+Lago Rivadavia
+Lago Menéndez
+Lago Cholila
+Lago Epuyén
+Lago La Plata
+Lago Fontana
+Lago Musters
+Lago Colhué Huapi
+Lago Cardiel
+Lago Strobel
+Lago Belgrano
+Lago Posadas
+Lago Pueyrredón
+Lago Roca
+Lago Escondido
+Laguna de Llancanelo | Llancanelo
+Laguna del Diamante
+Laguna de Guanacache
+Laguna Setúbal
+Laguna de Gómez
+Laguna de Lobos
+Laguna de Monte
+Laguna Salada Grande
+Laguna de los Padres
+Laguna La Brava
+Laguna del Plata
+Laguna Melincué
+Laguna Picasa
 
 ? rios | Nombrá un río (de cualquier lugar del mundo) | total=88 | strip=Río de la ;Río ;Rio ;Arroyo | prefix=Río ;Rio
 Amazonas
@@ -2177,7 +3463,7 @@ Darling
 Neva
 Moldava | Moltava, Vltava
 Mosela
-Meno
+Meno | Main
 Escalda
 Mosa
 Liffey
@@ -2198,7 +3484,7 @@ Napo
 Caquetá
 Mamoré
 Beni
-Guaporé
+Guaporé | Iténez
 Maipo
 Baker
 Futaleufú
@@ -2238,6 +3524,265 @@ Deseado
 Gallegos
 Senguer
 Pichileufú
+Neckar
+Isar
+Inn
+Adigio
+Júcar
+Segura
+Nervión
+Genil
+Jarama
+Manzanares
+Pisuerga
+Trent
+Clyde
+Irtish
+Angara
+Yamuna
+Godavari
+Krishna
+Narmada
+Salween
+Río Perla
+Orontes
+Gambia
+Ubangui
+Kasai
+Juba
+Shebelle
+Atbara
+Delaware
+Tennessee
+Snake
+Sacramento
+Río Rojo
+Platte
+Branco
+Paraíba do Sul
+Aconcagua
+Mantaro
+Apurímac
+Urubamba
+Madre de Dios
+Desaguadero
+Murrumbidgee
+Terek
+Kubán
+Pechora
+Dvina
+Narva
+Niemen
+Daugava
+Bug
+Prut
+Sava
+Drava
+Tisza
+Morava
+Maritsa
+Vardar
+Struma
+Ems
+Weser
+Saale
+Spree
+Havel
+Lahn
+Ruhr
+Aar
+Reuss
+Ticino
+Piave
+Brenta
+Tagliamento
+Volturno
+Liri
+Mondego
+Sado
+Guadalete
+Tinto
+Odiel
+Bidasoa
+Sil
+Esla
+Tormes
+Alberche
+Cinca
+Segre
+Llobregat
+Ter
+Turia
+Mijares
+Guadalmedina
+Guadalhorce
+Tyne
+Wear
+Mersey
+Avon
+Tay
+Spey
+Tweed
+Usk
+Wye
+Yana
+Olenyok
+Vilyuy
+Aldán
+Selenga
+Zeya
+Ussuri
+Tarim
+Helmand
+Kabul
+Chenab
+Sutlej
+Jhelum
+Ravi
+Beas
+Kaveri
+Mahanadi
+Hooghly
+Teesta
+Song Hong | Río Rojo de Vietnam
+Yalu
+Tumen
+Shinano
+Tone
+Kizil Irmak
+Menderes
+Litani
+Barada
+Karun
+Shatt al-Arab
+Benue
+Sanaga
+Ogooué
+Cuanza
+Cunene
+Rufiji
+Tana
+Omo
+Awash
+Lualaba
+Luapula
+Chambeshi
+Sankuru
+Vaal
+Tugela
+Shire
+Ruvuma
+Komati
+Mono
+Ouémé
+Comoé
+Bandama
+Sassandra
+Cavally
+Mano
+Saint Paul
+Fraser
+Nelson
+Churchill
+Saskatchewan
+Peace
+Athabasca
+Ottawa
+Niágara
+Connecticut
+Merrimack
+Susquehanna
+Savannah
+Chattahoochee
+Alabama
+Tombigbee
+Brazos
+Pecos
+Trinity
+Nueces
+Gila
+Green
+Yellowstone
+Willamette
+San Joaquín
+Kuskokwim
+Copper
+Balsas
+Pánuco
+Papaloapan
+Coatzacoalcos
+Fuerte
+Yaqui
+Conchos
+Motagua
+Ulúa
+Coco
+San Juan
+Lempa
+Chagres
+Atrato
+Sinú
+Meta
+Guaviare
+Apure
+Caroní
+Arauca
+Esequibo
+Courantyne
+Maroni
+Oyapock
+Guayas
+Esmeraldas
+Pastaza
+Tigre
+Morona
+Santiago
+Tumbes
+Piura
+Santa
+Majes
+Ilave
+Ramis
+Caine
+Grande de Tarija
+Mizque
+Ibicuí
+Jacuí
+Taquari
+Pelotas
+Canoas
+Tietê
+Paranaíba
+Parnaíba
+Jaguaribe
+Mearim
+Gurupi
+Jari
+Trombetas
+Içá
+Japurá
+Uatumã
+Javarí
+Abuná
+Acre
+Tunuyán
+Bermejito
+Juramento
+Cuarto
+Quinto
+Segundo
+Corriente
+Mayo
+Grande de Tierra del Fuego
+Puelo
+Manso
+Quequén
+Napostá
+Tapalqué
+Samborombón
+Areco
+Arrecifes
+Pergamino
 
 ? ciudades-mexico | Nombrá una ciudad de México | total=88
 Ciudad de México | CDMX, México DF, DF, Distrito Federal
@@ -2354,6 +3899,45 @@ Tuxpan
 Papantla
 Catemaco
 Tlacotalpan
+Ciudad Madero
+Navojoa
+Tonalá
+Juchitán
+Palenque
+Comitán
+Ciudad del Carmen
+Tecate
+Rosarito
+Loreto
+Santa Rosalía
+Tepoztlán
+Valle de Bravo
+Tulancingo
+Real del Monte
+Zitácuaro
+Zamora
+Ocotlán
+Sombrerete
+Matehuala
+Ciudad Valles
+Río Verde
+Tamazunchale
+Xilitla
+San Juan del Río
+Tequisquiapan
+Bernal
+Tula
+Tepeji
+Ixmiquilpan
+Huauchinango
+Zacatlán
+Cuetzalan
+Chalco
+Tecámac
+Metepec
+Atlacomulco
+Malinalco
+Ixtapan de la Sal
 
 ? ciudades-chile | Nombrá una ciudad de Chile | total=88
 Santiago | Santiago de Chile
@@ -2471,3 +4055,20 @@ Putre
 Pozo Almonte
 Pica
 Juan Fernández
+Tongoy
+Penco
+Dichato
+Lebu
+Cañete
+Puerto Octay
+Calbuco
+Futaleufú
+Puerto Cisnes
+Chile Chico
+Talagante
+Lampa
+Peñaflor
+Andacollo
+Combarbalá
+Tiltil
+Molina
