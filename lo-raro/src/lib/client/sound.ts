@@ -274,8 +274,8 @@ export const sfx = {
   fanfare(score: number) {
     play((c) => {
       const notes = [523, 659, 784, 1047];
-      if (score >= 250) notes.push(1319);
-      if (score >= 450) notes.push(1568, 2093);
+      if (score >= 1000) notes.push(1319);
+      if (score >= 3000) notes.push(1568, 2093);
       notes.forEach((f, i) => {
         const last = i === notes.length - 1;
         tone(c, { f, at: i * 0.11, dur: last ? 0.9 : 0.2, type: 'triangle', vol: 0.12 });

@@ -12,8 +12,13 @@ import { LEVELS, START_LADDERS, type StartLadder } from '@/config';
 import { levelForShare, type LevelInfo } from './levels';
 import { normalize } from './normalize';
 
-/** Primer valor de la cola (todo lo que pasa del último escalón ya es el nivel más raro). */
-const TAIL_FIRST = 0.9;
+/**
+ * COLA: lo que pasa del último escalón baja parejo (en escala logarítmica) desde
+ * `first` hasta `last`, repartido a lo largo de toda la cola, sea larga o corta.
+ * Con los niveles de config.ts, la mitad de arriba de la cola arranca en ¡Oro!
+ * y recién la mitad de abajo en ¡Lo Raro!.
+ */
+export const TAIL = { first: 0.95, last: 0.04 } as const;
 const MIN_POP = 0.02;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -45,9 +50,10 @@ export function parsePin(raw: string): number | null {
  * Popularidad estimada (%) para cada respuesta, en el orden de la lista.
  * - `pins`: lo fijado a mano (null = estimar por el puesto).
  * - `total`: % de jugadores que se espera que den alguna respuesta válida.
- * - `ladder`: "normal" (hay una respuesta que se lleva todo) o "plana".
- * Los escalones son fijos; si no entran en `total`, se achican parejo. Lo que
- * sobra se reparte en la cola, siempre por debajo del 1 %.
+ * - `ladder`: "normal" (hay una respuesta que se lleva todo), "plana" o "dispersa".
+ * Primero van los escalones fijos y después la cola (ver TAIL). Si todo junto
+ * no entra en `total` (listas largas, o mucho fijado a mano), se achica parejo
+ * todo menos la primera: en las listas muy largas cada respuesta es un poco más rara.
  */
 export function estimatePops(
   pins: (number | null)[],
@@ -59,34 +65,20 @@ export function estimatePops(
 
   const head = steps.slice(0, free.length);
   const tailCount = free.length - head.length;
-  const available = Math.max(0, total - pinned);
-  const headSum = head.reduce((a, b) => a + b, 0);
-  const reserve = tailCount > 0 ? Math.min(2, available / 4) : 0;
-  const scale = headSum > available - reserve ? Math.max(0, available - reserve) / (headSum || 1) : 1;
-  const tailMass = Math.max(0, available - headSum * scale);
-
-  // Cola geométrica que arranca en TAIL_FIRST y suma tailMass.
-  let ratio = 0;
-  if (tailCount > 0 && tailMass > TAIL_FIRST) {
-    if (tailMass >= TAIL_FIRST * tailCount) ratio = 1;
-    else {
-      let lo = 0;
-      let hi = 1;
-      for (let it = 0; it < 60; it++) {
-        const mid = (lo + hi) / 2;
-        const sum = (TAIL_FIRST * (1 - mid ** tailCount)) / (1 - mid);
-        if (sum > tailMass) hi = mid;
-        else lo = mid;
-      }
-      ratio = lo;
-    }
-  }
-  const firstTail = Math.min(TAIL_FIRST, tailMass);
+  const tail = Array.from(
+    { length: tailCount },
+    (_, rank) => TAIL.first * (TAIL.last / TAIL.first) ** (tailCount > 1 ? rank / (tailCount - 1) : 0),
+  );
+  const shape = [...head, ...tail];
+  // La primera (la más común) conserva su escalón; lo que se achica es el resto.
+  const top = shape[0] ?? 0;
+  const rest = shape.reduce((a, b) => a + b, 0) - top;
+  const available = Math.max(0, total - pinned - top);
+  const scale = rest > available ? available / rest : 1;
 
   const out = pins.map((p) => (p === null ? 0 : p));
   free.forEach((idx, rank) => {
-    const v = rank < head.length ? head[rank] * scale : firstTail * ratio ** (rank - head.length);
-    out[idx] = v;
+    out[idx] = rank === 0 ? top : shape[rank] * scale;
   });
   return out.map((v) => Math.max(MIN_POP, round2(v)));
 }

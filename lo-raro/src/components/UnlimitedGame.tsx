@@ -341,7 +341,7 @@ function Perks() {
     <ul className="mt-4 space-y-2 text-left text-[15px] text-bone">
       <li>⛏️ Todas las partidas que quieras, cuando quieras.</li>
       <li>🗺️ {RULES.questionsPerDay} preguntas al azar de todo el archivo (nunca las del día).</li>
-      <li>⏱️ Las mismas reglas: {RULES.secondsPerQuestion} segundos, reintentos y niveles.</li>
+      <li>⏱️ Las mismas reglas: {RULES.secondsPerQuestion} segundos, cada error quema {RULES.missPenaltySec} y los mismos niveles.</li>
       <li>🏆 Tu récord personal de profundidad.</li>
     </ul>
   );
@@ -516,6 +516,15 @@ function PlayHub({
           </p>
           <BuyButton access={access} busy={busy} onBuy={onBuy} primary={false} />
           <RestoreForm busy={busy} onRestore={onRestore} />
+        </div>
+      )}
+
+      {access.state === 'paid' && access.gift && !access.code && (
+        <div className="mt-5 rounded-2xl border border-lamp/30 bg-lamp/5 p-4 text-left">
+          <p className="text-sm font-semibold text-bone">🎁 Modo ilimitado de regalo</p>
+          <p className="mt-1 text-xs text-dust">
+            Viene con tu cuenta: entrá con ella en cualquier celular o compu y lo tenés desbloqueado.
+          </p>
         </div>
       )}
 

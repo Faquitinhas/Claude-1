@@ -1,11 +1,13 @@
 # Lo Raro ⛏️
 
-Trivia diaria con temática de mina: **7 preguntas abiertas por día, 25 segundos cada una**.
-Cualquier respuesta correcta suma, pero **cuanta menos gente haya dicho lo mismo, más hondo cavás**.
-Cada punto son 10 metros. El máximo es 700 puntos: 7.000 metros, el centro de la Tierra.
+Trivia diaria con temática de mina: **7 preguntas abiertas por día, 20 segundos cada una**.
+Cualquier respuesta correcta suma, pero **cuanta menos gente haya dicho lo mismo, más hondo cavás**, y los puntos
+crecen mucho de nivel en nivel: lo obvio da 5 puntos y lo rarísimo 1.000. Cada punto son 10 metros. El máximo es
+7.000 puntos: 70.000 metros, siete «¡Lo Raro!» seguidos.
 
-Si lo que escribís no está en la lista, te avisa y **podés seguir probando** hasta que se apague la mecha. Si le
-erraste por poco, pregunta **«¿Quisiste decir…?»**. Y tiene sonido, que se apaga con el parlante del encabezado.
+Si lo que escribís no está en la lista, te avisa y **podés seguir probando** hasta que se apague la mecha, pero
+**cada error te quema 3 segundos**. Si le erraste por poco, pregunta **«¿Quisiste decir…?»** (eso no quema). Y tiene
+sonido, que se apaga con el parlante del encabezado.
 
 - Una excavación por día y por persona. Todos juegan las mismas preguntas, que cambian a las 00:00 de Montevideo.
 - Se juega sin login: un id anónimo firmado, guardado en una cookie y en `localStorage`.
@@ -148,6 +150,7 @@ Hay un ejemplo en [`.env.example`](.env.example).
 | `PAYPAL_CLIENT_ID` | Para cobrar | Client ID de la app de PayPal (ver la sección 9). Sin esta y la siguiente, no aparece el botón de pagar. |
 | `PAYPAL_CLIENT_SECRET` | Para cobrar | Secret de la app de PayPal. Marcala como *Sensitive* en Vercel. |
 | `PAYPAL_ENV` | No | `live` (cobra de verdad; es lo que se usa en producción si no ponés nada) o `sandbox` (pruebas). En desarrollo, `fake` usa un PayPal de mentira. |
+| `CUENTAS_ILIMITADAS` | No | Nombres de cuentas con el modo ilimitado de regalo, separados por coma (por ejemplo `faquitinhas`). Ver la sección 10. |
 | `ALLOW_MEMORY_STORE` | No | Solo para pruebas: `1` deja correr el build de producción con todo en memoria (sin cookie de partida) y sin `APP_SECRET`. **No usar en Vercel.** |
 
 ---
@@ -181,18 +184,22 @@ La rareza de una respuesta es **el porcentaje de jugadores del día que dieron e
 
 | Nivel | La dio… | Puntos | Metros | Emoji al compartir |
 | --- | --- | ---: | ---: | :---: |
-| Puro barro | 25 % o más | 10 | 100 m | 🟫 |
-| Piedra nomás | 12 % – 25 % | 15 | 150 m | ⬜ |
-| ¡Algo brilla! | 6 % – 12 % | 30 | 300 m | 🟧 |
-| ¡Cristal! | 3 % – 6 % | 60 | 600 m | 🟦 |
-| ¡Oro! | 1 % – 3 % | 85 | 850 m | 🟨 |
-| ¡Lo Raro! | menos de 1 % | 100 | 1.000 m | 🟪 |
+| Puro barro | 20 % o más | 5 | 50 m | 🟫 |
+| Piedra nomás | 10 % – 20 % | 15 | 150 m | ⬜ |
+| ¡Algo brilla! | 4 % – 10 % | 50 | 500 m | 🟧 |
+| ¡Cristal! | 1 % – 4 % | 150 | 1.500 m | 🟦 |
+| ¡Oro! | 0,2 % – 1 % | 400 | 4.000 m | 🟨 |
+| ¡Lo Raro! | menos de 0,2 % | 1.000 | 10.000 m | 🟪 |
 | Pozo seco | inválida, vacía o tarde | 0 | 0 m | ⬛ |
 
 Los nombres son lo que grita el capataz cuando ve lo que sacaste. El último lleva el nombre del juego: si cambiás
 `GAME.name`, cambia solo.
 
-Los intervalos incluyen el límite de abajo: con exactamente 12 % es Piedra nomás y con 11,9 % es ¡Algo brilla!. En
+Los puntos son a propósito muy desparejos (cada nivel vale como mínimo el doble que el anterior, y un «¡Lo Raro!»
+vale más que todos los demás juntos): siete respuestas obvias son 35 puntos, una sola rarísima son 1.000. En la mina
+se nota: una respuesta común apenas mueve el taladro y un «¡Lo Raro!» es una pantalla entera de bajada.
+
+Los intervalos incluyen el límite de abajo: con exactamente 10 % es Piedra nomás y con 9,9 % es ¡Algo brilla!. En
 pantalla los porcentajes se **truncan**, así nunca se muestra un número que parezca de otro nivel.
 
 **Arranque en frío.** Con pocos jugadores, contar no sirve: el primero del día tendría siempre "100 %". Por eso cada
@@ -215,17 +222,25 @@ rareza = (veces_que_la_dieron + K × pop/100) / (jugadores + K)        K = 25
 | --- | --- | --- |
 | 1.º | Puro barro | 30 % |
 | 2.º | Piedra nomás | 16 % |
-| 3.º y 4.º | ¡Algo brilla! | 9,5 % y 7 % |
-| 5.º al 7.º | ¡Cristal! | 5 %, 4 % y 3,2 % |
-| 8.º al 12.º | ¡Oro! | 2,5 % a 1,05 % |
-| 13.º en adelante | ¡Lo Raro! | menos de 1 % |
+| 3.º al 6.º | ¡Algo brilla! | 9,5 % a 4 % |
+| 7.º al 12.º | ¡Cristal! | 3,2 % a 1,05 % |
+| la primera mitad del resto | ¡Oro! | de 0,95 % para abajo |
+| la segunda mitad del resto | ¡Lo Raro! | menos de 0,2 % |
+
+Después del puesto 12 viene la **cola** (`TAIL` en [`src/lib/estimate.ts`](src/lib/estimate.ts)), que baja pareja
+(en escala logarítmica) de 0,95 % a 0,04 % a lo largo de lo que quede de la lista, sea larga o corta. Así no alcanza
+con evitar la respuesta obvia: «¡Lo Raro!» es solo la mitad más escondida de cada lista. En todo el banco, alrededor
+de la mitad de las respuestas válidas arranca en ¡Lo Raro!, un tercio en ¡Oro! y el resto más arriba.
 
 Para preguntas donde ninguna respuesta se lleva todo (colores, útiles, cosas del baño) hay una escalera `plana`, en la
 que los tres primeros arrancan en Piedra nomás, y una `dispersa` para las de «cualquier cosa sirve» (un número del 1
 al 100), donde nadie pasa del 10 %. Cualquier respuesta se puede fijar a mano con un número o un nivel (ver la
-sección 7). Si la escalera no entra en el `total` de la pregunta, se achica pareja.
+sección 7). Si todo junto no entra en el `total` de la pregunta (listas muy largas), se achica parejo todo menos la
+primera respuesta: en las listas largas cada respuesta es un poco más rara.
 
-Todo esto (umbrales, puntos, K, escaleras, metros por punto) se configura en [`src/config.ts`](src/config.ts).
+Todo esto (umbrales, puntos, K, escaleras, metros por punto, segundos por pregunta y los segundos que quema cada
+error, `RULES.missPenaltySec`) se configura en [`src/config.ts`](src/config.ts). Si cambiás umbrales o escaleras,
+corré `npm run bank:build` para recalcular el banco.
 
 ---
 
@@ -421,6 +436,9 @@ página de cuenta y el ranking dicen «muy pronto» y el juego anda igual.
   días que la cuenta ya había jugado (así nadie puede elegir la mejor de dos partidas del mismo día).
 - El modo ilimitado (prueba o pago) también se guarda en la cuenta: entrás en otro celular y ya lo tenés. Al salir,
   se va de ese navegador y queda en la cuenta.
+- **Modo ilimitado de regalo**: las cuentas que figuran en la variable `CUENTAS_ILIMITADAS` (nombres separados por
+  coma) lo tienen desbloqueado sin pagar, en cualquier dispositivo donde entren con esa cuenta. No se guarda en ningún
+  pase: si sacás el nombre de la lista (y volvés a publicar), se termina el regalo.
 
 **Los rankings** (`/ranking`), solo con partidas terminadas del juego del día (la práctica y el ilimitado no suman):
 
@@ -442,7 +460,8 @@ comparten puesto. Al terminar la excavación, los resultados muestran tu puesto 
   Los resultados, con las respuestas reveladas, se piden recién al terminar los 7. La única excepción es el
   «¿Quisiste decir…?», que muestra la respuesta a la que ya estabas a una o dos letras de distancia.
 - **El reloj lo lleva el servidor**: al pedir la pregunta se guarda `served_at`. Una respuesta que llega después de
-  25 s más 3 s de margen por la red vale 0. Si cerrás la pestaña, la mecha sigue corriendo.
+  20 s más 3 s de margen por la red vale 0. Si cerrás la pestaña, la mecha sigue corriendo. Cada intento que no está
+  en la lista corre `served_at` 3 s para atrás (nunca más de lo que queda): la mecha quemada la cobra el servidor.
 - **Una partida por jugador y por día**: lo garantiza la base (`unique (player_id, day)`). Reenviar una respuesta
   devuelve lo ya guardado: no se puede cambiar ni sumar dos veces.
 - **En modo sin base** (sección 2) eso mismo lo cuida la cookie cifrada más la memoria del servidor: si alguien

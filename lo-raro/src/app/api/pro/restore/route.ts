@@ -12,10 +12,10 @@ export async function POST(req: NextRequest) {
     const body = await readJson<{ code?: unknown }>(req, 1_000);
     const code = cleanCode(body.code);
     if (!code) throw new HttpError(400, 'bad_code', 'Ese número no tiene la forma de una transacción de PayPal.');
-    if (access.pass.tx === code) return { body: accessPayload(access.pass, { paypal: paypalReady() }) };
+    if (access.pass.tx === code) return { body: accessPayload(access.pass, { paypal: paypalReady(), gift: access.gift }) };
     const { tx } = await getPaidCapture(code);
     await enforceRateLimit(store, `long:unlock:${tx}`, RATE_LIMITS.unlockPerPayment);
     const pass = { ...access.pass, tx, pa: Date.now() };
-    return { body: accessPayload(pass, { paypal: paypalReady() }), pass };
+    return { body: accessPayload(pass, { paypal: paypalReady(), gift: access.gift }), pass };
   });
 }

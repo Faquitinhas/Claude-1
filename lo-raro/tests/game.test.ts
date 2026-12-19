@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { RARITY, RATE_LIMITS, RULES } from '@/config';
+import { LEVELS, RARITY, RATE_LIMITS, RULES } from '@/config';
 import { BANK } from '@/data/bank';
 import { deleteCustomDay, getSchedule, saveCustomDay } from '@/server/admin';
 import { getDaySet } from '@/server/days';
@@ -35,6 +35,7 @@ function retried<T extends AnswerPayload | PracticeAnswerPayload>(r: T): Extract
 const T0 = new Date('2026-12-18T15:00:00Z');
 const at = (ms: number) => new Date(T0.getTime() + ms);
 const LIMIT = RULES.secondsPerQuestion * 1000;
+const PENALTY = RULES.missPenaltySec * 1000;
 const day1 = BANK[0];
 
 /** Ids de jugador estables con forma de UUID (Postgres los guarda como uuid). */
@@ -203,10 +204,10 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       // El que dice algo rarísimo sigue sacando lo máximo.
       await nextQuestion(store, pid('raro'), { now: T0 });
       const rare = closed(await submitAnswer(store, pid('raro'), 0, 'Brújula', at(1000)));
-      expect(last).toBe(10); // Barro: todos dijeron lo mismo
-      expect(first).toBeLessThanOrEqual(15);
-      expect(rare.result.points).toBe(100);
-      expect(rare.result.share).toBeLessThan(0.01);
+      expect(last).toBe(LEVELS[0].points); // Barro: todos dijeron lo mismo
+      expect(first).toBeLessThanOrEqual(LEVELS[1].points);
+      expect(rare.result.points).toBe(LEVELS[LEVELS.length - 1].points);
+      expect(rare.result.share).toBeLessThan(LEVELS[LEVELS.length - 2].minPct / 100);
     });
 
     it('los resultados muestran lo más dado, lo raro de otros y lo que nadie dijo', async () => {
@@ -235,10 +236,11 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       expect(miss.suggestion).toBeNull();
       expect(miss.raw).toBe('una cosa que no existe');
       expect(miss.score).toBe(0);
-      // Sigue siendo la misma pregunta, con el mismo reloj.
+      expect(miss.penaltyMs).toBe(PENALTY);
+      // Sigue siendo la misma pregunta, pero el error quemó mecha.
       const again = await nextQuestion(store, pid('p1'), { now: at(4000) });
       expect(again.type === 'question' && again.question.index).toBe(0);
-      expect(again.type === 'question' && again.question.remainingMs).toBe(LIMIT - 4000);
+      expect(again.type === 'question' && again.question.remainingMs).toBe(LIMIT - 4000 - PENALTY);
       // Y se puede acertar después.
       const hit = closed(await submitAnswer(store, pid('p1'), 0, 'Oro', at(6000)));
       expect(hit.result.answerText).toBe('Oro');
@@ -250,12 +252,27 @@ describe.each(backends)('store: %s', (_name, makeStore) => {
       expect((await store.getRejected('2026-12-18', 10)).map((r) => r.normalized)).toContain('una cosa que no existe');
     });
 
+    it('la mecha quemada no pasa de lo que queda y apura el final', async () => {
+      await nextQuestion(store, pid('p1'), { now: T0 });
+      // A un segundo del final, un error quema solo ese segundo.
+      const miss = retried(await submitAnswer(store, pid('p1'), 0, 'zzqqxx', at(LIMIT - 1000)));
+      expect(miss.penaltyMs).toBe(1000);
+      // Por el reloj de verdad quedaba medio segundo, pero la mecha ya se apagó:
+      // lo que no está en la lista ya no da otro intento, cierra en 0.
+      const end = closed(await submitAnswer(store, pid('p1'), 0, 'qqzzxx', at(LIMIT - 500)));
+      expect(end.result.points).toBe(0);
+      expect(end.result.timedOut).toBe(true);
+    });
+
     it('si se parece a una válida, pregunta «¿Quisiste decir…?» sin gastar la pregunta', async () => {
       await nextQuestion(store, pid('p1'), { now: T0 });
       await submitAnswer(store, pid('p1'), 0, 'Oro', at(1000));
       await nextQuestion(store, pid('p1'), { now: at(2000) });
       const typo = retried(await submitAnswer(store, pid('p1'), 1, 'Plisen', at(3000)));
       expect(typo.suggestion).toBe('Pilsen');
+      expect(typo.penaltyMs).toBe(0); // «¿Quisiste decir…?» no quema mecha
+      const still = await nextQuestion(store, pid('p1'), { now: at(3500) });
+      expect(still.type === 'question' && still.question.remainingMs).toBe(LIMIT - 1500);
       const yes = closed(await submitAnswer(store, pid('p1'), 1, typo.suggestion!, at(4000)));
       expect(yes.result.answerText).toBe('Pilsen');
       expect(yes.result.fuzzy).toBe(false);

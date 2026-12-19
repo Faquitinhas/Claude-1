@@ -3,7 +3,7 @@ import { MineScene } from './MineScene';
 import { SiteHeader } from './SiteHeader';
 
 /** Páginas de texto (reglas, práctica, admin): escena de fondo quieta + panel. */
-export function PageShell({ children, depth = 1200, wide = false }: { children: ReactNode; depth?: number; wide?: boolean }) {
+export function PageShell({ children, depth = 12000, wide = false }: { children: ReactNode; depth?: number; wide?: boolean }) {
   return (
     <>
       <MineScene depth={depth} />

@@ -12,6 +12,7 @@ import { buildShareText } from '@/lib/share';
 import { formatDayLong } from '@/lib/time';
 import { CoreStrip, Countdown, CountUp, LevelChip } from './bits';
 import { LevelIcon } from './LevelIcon';
+import { digMs } from './MineScene';
 import { RankTeaser } from './RankTeaser';
 import { ShareButton } from './ShareButton';
 
@@ -66,11 +67,11 @@ export function ResultsView({
         </p>
         <p className="mt-3 text-sm font-semibold text-dust">Bajaste</p>
         <p className="font-display text-6xl leading-none text-lamp emboss sm:text-7xl">
-          <CountUp value={depth} />
+          <CountUp value={depth} duration={(m) => 600 + digMs(m)} />
           <span className="text-3xl"> m</span>
         </p>
         <p className="mt-1 text-sm text-dust tabular">
-          de {formatInt(MAX_DEPTH)} m · {score}/{MAX_SCORE} pts
+          de {formatInt(MAX_DEPTH)} m · {formatInt(score)}/{formatInt(MAX_SCORE)} pts
         </p>
         <p className="mt-3 inline-block rounded-full border border-lamp/40 bg-lamp/10 px-4 py-1.5 font-display text-base text-lamp">
           {depthTitle(depth)}

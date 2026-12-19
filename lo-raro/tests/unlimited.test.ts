@@ -1,8 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { UNLIMITED } from '@/config';
+import { RULES, UNLIMITED } from '@/config';
 import { BANK } from '@/data/bank';
 import { _resetPayPalForTests, captureOrder, cleanCode, createOrder, getPaidCapture, PendingPayment } from '@/server/paypal';
-import { accessPayload, accessState, canPlay, mergePasses, requirePlay, signPass, verifyPass } from '@/server/pro';
+import {
+  accessPayload,
+  accessState,
+  canPlay,
+  giftedAccount,
+  mergePasses,
+  requirePlay,
+  signPass,
+  verifyPass,
+} from '@/server/pro';
 import { MemoryStore } from '@/server/store/memory';
 import { openRound, pickRound, signRound, startRound, unlimitedAnswer } from '@/server/unlimited';
 
@@ -41,8 +50,37 @@ describe('pase de acceso', () => {
 
   it('el estado no expone nada de más', () => {
     const p = accessPayload({ ts: T0.getTime() }, { paypal: false, now: T0.getTime() });
-    expect(p).toMatchObject({ state: 'trial', code: null, priceUsd: UNLIMITED.priceUsd, paypal: false });
+    expect(p).toMatchObject({ state: 'trial', gift: false, code: null, priceUsd: UNLIMITED.priceUsd, paypal: false });
     expect(p.trialEndsAt).toBe(T0.getTime() + UNLIMITED.trialHours * HOUR);
+  });
+});
+
+describe('modo ilimitado de regalo', () => {
+  const before = process.env.CUENTAS_ILIMITADAS;
+  afterEach(() => {
+    if (before === undefined) delete process.env.CUENTAS_ILIMITADAS;
+    else process.env.CUENTAS_ILIMITADAS = before;
+  });
+
+  it('lo tienen solo las cuentas de la lista (sin importar mayúsculas ni tildes)', () => {
+    process.env.CUENTAS_ILIMITADAS = ' Faquitinhas, otro_minero ;Pepé';
+    expect(giftedAccount({ usernameKey: 'faquitinhas' })).toBe(true);
+    expect(giftedAccount({ usernameKey: 'otro_minero' })).toBe(true);
+    expect(giftedAccount({ usernameKey: 'pepe' })).toBe(true);
+    expect(giftedAccount({ usernameKey: 'faquitinha' })).toBe(false);
+    expect(giftedAccount(null)).toBe(false);
+    delete process.env.CUENTAS_ILIMITADAS;
+    expect(giftedAccount({ usernameKey: 'faquitinhas' })).toBe(false);
+  });
+
+  it('desbloquea sin pago y aunque la prueba se haya terminado', () => {
+    const ts = T0.getTime();
+    const later = ts + 1000 * HOUR;
+    expect(accessState({ ts }, later, true)).toBe('paid');
+    expect(canPlay({}, ts, true)).toBe(true);
+    expect(() => requirePlay({ ts }, later, true)).not.toThrow();
+    const p = accessPayload({ ts }, { paypal: true, now: later, gift: true });
+    expect(p).toMatchObject({ state: 'paid', gift: true, code: null, trialEndsAt: null });
   });
 });
 
@@ -105,7 +143,8 @@ describe('partidas ilimitadas', () => {
     );
     const q = qs[0];
     const miss = await unlimitedAnswer(token, 0, 'zzqqxx', {}, T0);
-    expect(miss).toEqual({ type: 'retry', raw: 'zzqqxx', suggestion: null });
+    // No está en la lista: avisa y le dice al cliente cuánta mecha quemar.
+    expect(miss).toEqual({ type: 'retry', raw: 'zzqqxx', suggestion: null, penaltyMs: RULES.missPenaltySec * 1000 });
 
     const best = [...q.answers].sort((a, b) => b.pop - a.pop)[0];
     const rare = [...q.answers].sort((a, b) => a.pop - b.pop)[0];

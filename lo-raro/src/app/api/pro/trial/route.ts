@@ -9,8 +9,8 @@ import { proRoute } from '@/server/route-helpers';
 export async function POST(req: NextRequest) {
   return proRoute(req, 'pro', async ({ store, ipHash, access }) => {
     const paypal = paypalReady();
-    if (access.pass.tx || access.pass.ts !== undefined) {
-      return { body: accessPayload(access.pass, { paypal }) };
+    if (access.gift || access.pass.tx || access.pass.ts !== undefined) {
+      return { body: accessPayload(access.pass, { paypal, gift: access.gift }) };
     }
     await enforceRateLimit(store, `long:trial:ip:${ipHash}`, RATE_LIMITS.trialPerIp);
     const pass = { ...access.pass, ts: Date.now() };

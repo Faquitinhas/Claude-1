@@ -7,17 +7,27 @@ import { levelById } from '@/lib/levels';
 import { LevelIcon } from './LevelIcon';
 
 /** Número que sube de a poco (los metros del contador). */
-export function CountUp({ value, duration = 1500, className }: { value: number; duration?: number; className?: string }) {
+export function CountUp({
+  value,
+  duration = 1500,
+  className,
+}: {
+  value: number;
+  /** Milisegundos, o según el salto (así los saltos grandes cuentan más tiempo). */
+  duration?: number | ((delta: number) => number);
+  className?: string;
+}) {
   const [shown, setShown] = useState(value);
   const fromRef = useRef(value);
 
   useEffect(() => {
     const from = fromRef.current;
     if (from === value) return;
+    const ms = typeof duration === 'function' ? duration(Math.abs(value - from)) : duration;
     let raf = 0;
     const start = performance.now();
     const step = (t: number) => {
-      const p = Math.min(1, (t - start) / duration);
+      const p = Math.min(1, (t - start) / ms);
       const eased = 1 - Math.pow(1 - p, 3);
       const v = Math.round(from + (value - from) * eased);
       setShown(v);

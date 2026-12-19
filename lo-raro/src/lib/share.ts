@@ -23,7 +23,7 @@ export function buildShareText({ dayNumber, score, levels, streak, practice, unl
       : `${GAME.name} #${dayNumber}${practice ? ' (práctica)' : ''} ⛏️`;
   const lines = [
     title,
-    `Bajé ${formatInt(meters)} m de ${formatInt(MAX_DEPTH)} (${score}/${MAX_SCORE})`,
+    `Bajé ${formatInt(meters)} m de ${formatInt(MAX_DEPTH)} (${formatInt(score)}/${formatInt(MAX_SCORE)} pts)`,
     squares,
   ];
   if (streak && streak > 1 && !practice && unlimitedRound === undefined) lines.push(`🔥 ${streak} días seguidos`);

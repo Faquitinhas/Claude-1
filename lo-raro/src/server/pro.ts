@@ -1,6 +1,7 @@
 import 'server-only';
 import type { NextRequest, NextResponse } from 'next/server';
 import { UNLIMITED } from '@/config';
+import { usernameKey } from '@/lib/account-rules';
 import type { AccessPayload } from '@/lib/api-types';
 import { HttpError } from './http';
 import { hmac, safeEqual } from './secret';
@@ -82,22 +83,39 @@ export interface Access {
   token: string | null;
   /** Hay que (re)escribir la cookie con `token`. */
   setCookie: boolean;
+  /** La cuenta con la sesión abierta tiene el modo ilimitado de regalo. */
+  gift: boolean;
+}
+
+/**
+ * Cuentas con el modo ilimitado de regalo: la variable CUENTAS_ILIMITADAS tiene
+ * los nombres separados por coma («faquitinhas, otro»). El regalo no se guarda en
+ * ningún pase: vale mientras la sesión esté abierta en esa cuenta y el nombre
+ * siga en la lista.
+ */
+export function giftedAccount(account: { usernameKey: string } | null | undefined): boolean {
+  if (!account) return false;
+  const list = (process.env.CUENTAS_ILIMITADAS ?? '')
+    .split(/[,;\s]+/)
+    .map((n) => usernameKey(n))
+    .filter(Boolean);
+  return list.includes(account.usernameKey);
 }
 
 /**
  * Pase de este navegador (cookie + localStorage). Con sesión iniciada se le suma
  * el pase guardado en la cuenta (`stored`), así la compra sigue a la cuenta.
  */
-export function resolveAccess(req: NextRequest, stored?: Pass | null): Access {
+export function resolveAccess(req: NextRequest, stored?: Pass | null, gift = false): Access {
   const cookie = req.cookies.get(PRO_COOKIE)?.value ?? null;
   const header = req.headers.get(PRO_HEADER);
   const fromCookie = verifyPass(cookie);
   const fromHeader = verifyPass(header);
   const fromAccount = stored && !isEmptyPass(stored) ? stored : null;
-  if (!fromCookie && !fromHeader && !fromAccount) return { pass: {}, token: null, setCookie: false };
+  if (!fromCookie && !fromHeader && !fromAccount) return { pass: {}, token: null, setCookie: false, gift };
   const pass = mergePasses(mergePasses(fromCookie, fromHeader), fromAccount);
   const token = signPass(pass);
-  return { pass, token, setCookie: token !== cookie };
+  return { pass, token, setCookie: token !== cookie, gift };
 }
 
 export function isEmptyPass(p: Pass): boolean {
@@ -110,20 +128,20 @@ export function samePass(a: Pass, b: Pass): boolean {
 
 export type AccessState = AccessPayload['state'];
 
-export function accessState(pass: Pass, now = Date.now()): AccessState {
-  if (pass.tx) return 'paid';
+export function accessState(pass: Pass, now = Date.now(), gift = false): AccessState {
+  if (gift || pass.tx) return 'paid';
   if (pass.ts === undefined) return 'none';
   return now < pass.ts + TRIAL_MS ? 'trial' : 'trial_over';
 }
 
-export function canPlay(pass: Pass, now = Date.now()): boolean {
-  const s = accessState(pass, now);
+export function canPlay(pass: Pass, now = Date.now(), gift = false): boolean {
+  const s = accessState(pass, now, gift);
   return s === 'paid' || s === 'trial';
 }
 
-/** Corta con 402 si no hay prueba vigente ni pago. */
-export function requirePlay(pass: Pass, now = Date.now()): void {
-  if (canPlay(pass, now)) return;
+/** Corta con 402 si no hay prueba vigente, pago ni regalo. */
+export function requirePlay(pass: Pass, now = Date.now(), gift = false): void {
+  if (canPlay(pass, now, gift)) return;
   const over = accessState(pass, now) === 'trial_over';
   throw new HttpError(
     402,
@@ -134,12 +152,14 @@ export function requirePlay(pass: Pass, now = Date.now()): void {
   );
 }
 
-export function accessPayload(pass: Pass, opts: { paypal: boolean; now?: number }): AccessPayload {
+export function accessPayload(pass: Pass, opts: { paypal: boolean; now?: number; gift?: boolean }): AccessPayload {
   const now = opts.now ?? Date.now();
-  const state = accessState(pass, now);
+  const gift = Boolean(opts.gift);
+  const state = accessState(pass, now, gift);
   return {
     state,
-    trialEndsAt: pass.ts !== undefined && !pass.tx ? pass.ts + TRIAL_MS : null,
+    gift,
+    trialEndsAt: pass.ts !== undefined && !pass.tx && !gift ? pass.ts + TRIAL_MS : null,
     code: pass.tx ?? null,
     priceUsd: UNLIMITED.priceUsd,
     trialHours: UNLIMITED.trialHours,

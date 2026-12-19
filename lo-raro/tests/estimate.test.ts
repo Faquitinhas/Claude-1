@@ -5,13 +5,29 @@ import { estimatePops, parsePin, startLevel, typicalPct } from '@/lib/estimate';
 const keys = (pops: number[]) => pops.map((p) => startLevel(p).key);
 
 describe('nivel de arranque (escalera por puesto)', () => {
-  it('escalera normal: 1 barro, 1 piedra, 2 brilla, 3 cristal, 5 oro y el resto raro', () => {
-    const pops = estimatePops(Array(40).fill(null));
-    expect(keys(pops).slice(0, 13)).toEqual([
-      'barro', 'piedra', 'brilla', 'brilla', 'cristal', 'cristal', 'cristal',
-      'oro', 'oro', 'oro', 'oro', 'oro', 'raro',
-    ]);
-    expect(keys(pops).slice(12).every((k) => k === 'raro')).toBe(true);
+  it('escalera normal: barro, piedra, varias brilla y cristal, y la cola mitad oro, mitad raro', () => {
+    const k = keys(estimatePops(Array(40).fill(null)));
+    expect(k.slice(0, 3)).toEqual(['barro', 'piedra', 'brilla']);
+    const order: string[] = LEVELS.map((l) => l.key);
+    // Nunca sube de nivel con el puesto.
+    for (let i = 1; i < k.length; i++) expect(order.indexOf(k[i])).toBeGreaterThanOrEqual(order.indexOf(k[i - 1]));
+    expect(k.filter((x) => x === 'brilla').length).toBeGreaterThanOrEqual(3);
+    expect(k.filter((x) => x === 'cristal').length).toBeGreaterThanOrEqual(5);
+    const tail = k.slice(12);
+    expect(tail[0]).toBe('oro');
+    expect(tail[tail.length - 1]).toBe('raro');
+  });
+
+  it('en cualquier largo, ¡Lo Raro! es solo la parte más escondida de la lista', () => {
+    for (const n of [30, 50, 84, 127, 229]) {
+      const k = keys(estimatePops(Array(n).fill(null)));
+      expect(k[0], `n=${n}`).toBe('barro');
+      expect(['piedra', 'brilla'], `n=${n}`).toContain(k[1]);
+      const raro = k.filter((x) => x === 'raro').length;
+      const oro = k.filter((x) => x === 'oro').length;
+      expect(raro / n, `n=${n}`).toBeLessThan(0.7);
+      expect(oro / n, `n=${n}`).toBeGreaterThan(0.2);
+    }
   });
 
   it('suma lo esperado y nunca sube con el puesto', () => {

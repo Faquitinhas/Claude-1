@@ -11,6 +11,7 @@ import {
   clearPass,
   isEmptyPass,
   mergePasses,
+  giftedAccount,
   resolveAccess,
   samePass,
   signPass,
@@ -107,7 +108,7 @@ export async function proRoute<T extends object>(
     const id = await resolveIdentity(req, store);
     await limitPlayer(store, bucket, id.player.id, ipHash);
     const account = id.session.account;
-    const access = resolveAccess(req, account?.pass);
+    const access = resolveAccess(req, account?.pass, giftedAccount(account));
     const out = await fn({ store, player: id.player, anon: id.anon, account, ipHash, access });
     const finalPass = out.pass ?? access.pass;
     if (account && !samePass(finalPass, account.pass)) await store.updateAccount(account.id, { pass: finalPass });

@@ -19,7 +19,7 @@ import { liveStreak, loadStreak, recordPlayed, saveStreak } from '@/lib/streak';
 import { formatDayLong } from '@/lib/time';
 import { CountUp } from './bits';
 import { LevelLegend } from './LevelLegend';
-import { MineScene } from './MineScene';
+import { digMs, MineScene } from './MineScene';
 import { FeedbackCard, QuestionView, type AttemptOutcome } from './play';
 import { ResultsView } from './ResultsView';
 import { SiteHeader } from './SiteHeader';
@@ -71,7 +71,7 @@ export function GameApp() {
     if (points <= 0) return;
     setDigging(true);
     if (digTimer.current) clearTimeout(digTimer.current);
-    digTimer.current = setTimeout(() => setDigging(false), 1700);
+    digTimer.current = setTimeout(() => setDigging(false), digMs(pointsToMeters(points)) + 100);
   }
 
   function fail(err: unknown, retry: Retry) {
@@ -192,7 +192,7 @@ export function GameApp() {
           inGame ? (
             <div className="panel flex items-baseline gap-1.5 rounded-xl px-3 py-1.5" aria-label="Profundidad">
               <span aria-hidden="true">⛏️</span>
-              <CountUp value={depth} className="font-display text-xl text-lamp tabular" />
+              <CountUp value={depth} duration={digMs} className="font-display text-xl text-lamp tabular" />
               <span className="font-display text-sm text-dust">m</span>
             </div>
           ) : undefined
@@ -232,8 +232,9 @@ export function GameApp() {
               ¿Hasta dónde bajás hoy?
             </h1>
             <p className="mx-auto mt-4 max-w-md text-balance text-[17px] leading-snug text-dust">
-              {today.totalQuestions} preguntas abiertas, {today.secondsPerQuestion} segundos cada una. Cualquier respuesta
-              correcta suma, pero <b className="text-bone">cuanto menos gente la diga, más hondo cavás</b>.
+              {today.totalQuestions} preguntas abiertas, {today.secondsPerQuestion} segundos cada una, y cada error te
+              quema {RULES.missPenaltySec}. Lo obvio casi no suma: <b className="text-bone">cuanto menos gente la diga, más
+              hondo cavás</b>, y lo rarísimo te hunde miles de metros.
             </p>
             <div className="mt-5">
               <LevelLegend compact />

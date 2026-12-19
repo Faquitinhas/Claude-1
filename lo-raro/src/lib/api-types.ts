@@ -94,10 +94,11 @@ export type NextPayload =
  * - `retry`: no se aceptó todavía y podés seguir probando mientras dure la mecha.
  *   `suggestion` viene cuando lo escrito se parece a una respuesta válida
  *   («¿Quisiste decir…?»); si es null, no está en la lista.
+ *   `penaltyMs`: cuánta mecha quemó el intento (los que no están en la lista cuestan).
  */
 export type AnswerPayload =
   | { type: 'result'; result: AnswerResult; score: number; finished: boolean; player?: string }
-  | { type: 'retry'; raw: string; suggestion: string | null; score: number; player?: string };
+  | { type: 'retry'; raw: string; suggestion: string | null; penaltyMs: number; score: number; player?: string };
 
 export interface PracticeDay {
   day: string;
@@ -112,7 +113,7 @@ export interface PracticeSetPayload {
 
 export type PracticeAnswerPayload =
   | { type: 'result'; result: ResultItem }
-  | { type: 'retry'; raw: string; suggestion: string | null };
+  | { type: 'retry'; raw: string; suggestion: string | null; penaltyMs: number };
 
 /** Lo que manda el cliente con cada intento. */
 export interface AttemptBody {
@@ -135,6 +136,8 @@ export interface ApiError {
 export interface AccessPayload {
   /** none: nunca probó · trial: prueba vigente · trial_over: se terminó · paid: desbloqueado. */
   state: 'none' | 'trial' | 'trial_over' | 'paid';
+  /** Desbloqueado de regalo en la cuenta (sin pago; ver CUENTAS_ILIMITADAS). */
+  gift: boolean;
   /** Fin de la prueba (ms), si la empezó y no pagó. */
   trialEndsAt: number | null;
   /** Número de transacción de PayPal (sirve para recuperar la compra en otro navegador). */

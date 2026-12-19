@@ -22,6 +22,7 @@ import { HttpError } from './http';
 import type { AnswerRow, DayStats, PlayRow, Store } from './store/types';
 
 const LIMIT_MS = RULES.secondsPerQuestion * 1000;
+const MISS_PENALTY_MS = RULES.missPenaltySec * 1000;
 
 /* ───────────────────────── helpers ───────────────────────── */
 
@@ -71,6 +72,15 @@ function decide(q: BankQuestion, text: string, timeUp: boolean, pass: boolean): 
   if (timeUp) return { kind: 'close', match: m };
   const suggestion = m.ok ? (answersById(q).get(m.answerId)?.text ?? null) : null;
   return { kind: 'retry', match: m, suggestion };
+}
+
+/**
+ * Mecha que quema un intento que no se aceptó: los que no están en la lista
+ * cuestan; vacío, «¿Quisiste decir…?» o ambiguo (vale para dos), no.
+ */
+function missPenalty(d: Extract<Decision, { kind: 'retry' }>): number {
+  if (d.suggestion || d.match.ok) return 0;
+  return d.match.reason === 'nomatch' || d.match.reason === 'decoy' ? MISS_PENALTY_MS : 0;
 }
 
 /** Puntúa una respuesta aceptada con los datos del día. */
@@ -317,7 +327,10 @@ export async function submitAnswer(
 
     if (d.kind === 'retry') {
       if (!d.match.ok && d.match.reason !== 'empty') await tx.noteRejected(index, normalize(text));
-      return { type: 'retry', raw: text, suggestion: d.suggestion, score: p.score };
+      // Equivocarse quema mecha: la pregunta «se sirvió» antes (sin pasarse del límite).
+      const penaltyMs = Math.min(missPenalty(d), Math.max(0, LIMIT_MS - elapsed));
+      if (penaltyMs > 0) await tx.markServed(new Date(p.servedAt.getTime() - penaltyMs));
+      return { type: 'retry', raw: text, suggestion: d.suggestion, penaltyMs, score: p.score };
     }
 
     const outcome = d.kind === 'accept' ? await evaluate(q, d.match, (id) => tx.getCounts(index, id)) : NO_OUTCOME;
@@ -415,7 +428,10 @@ export async function freeAnswer(
   const text = typeof raw === 'string' ? raw.slice(0, RULES.maxAnswerLength).trim() : '';
   const pass = Boolean(opts.pass);
   const decision = decide(q, text, Boolean(opts.final), pass);
-  if (decision.kind === 'retry') return { type: 'retry', raw: text, suggestion: decision.suggestion };
+  if (decision.kind === 'retry') {
+    // El reloj es del cliente: le decimos cuánta mecha descontar.
+    return { type: 'retry', raw: text, suggestion: decision.suggestion, penaltyMs: missPenalty(decision) };
+  }
 
   const stats = await loadStats();
   const players = stats.players.get(index) ?? 0;

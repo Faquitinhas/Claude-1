@@ -5,6 +5,7 @@ import { RULES } from '@/config';
 import type { PracticeAnswerPayload, ResultItem } from '@/lib/api-types';
 import { resultSound } from '@/lib/client/sound';
 import { pointsToMeters } from '@/lib/levels';
+import { digMs } from './MineScene';
 import { FeedbackCard, QuestionView, type AttemptOutcome } from './play';
 
 /**
@@ -61,7 +62,7 @@ export function useRound(send: SendAttempt, onError: (err: Error) => void) {
         if (result.points > 0) {
           setDigging(true);
           if (digTimer.current) clearTimeout(digTimer.current);
-          digTimer.current = setTimeout(() => setDigging(false), 1700);
+          digTimer.current = setTimeout(() => setDigging(false), digMs(pointsToMeters(result.points)) + 100);
         }
         resultSound(result);
         setStep({ kind: 'feedback', result });

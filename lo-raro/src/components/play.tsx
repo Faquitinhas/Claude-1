@@ -40,14 +40,17 @@ export function QuestionHeading({
 }
 
 /** Qué devuelve un intento: seguir probando (con o sin sugerencia) o pregunta cerrada. */
-export type AttemptOutcome = { type: 'retry'; raw: string; suggestion: string | null } | { type: 'closed' };
+export type AttemptOutcome =
+  | { type: 'retry'; raw: string; suggestion: string | null; penaltyMs: number }
+  | { type: 'closed' };
 export type AttemptFn = (text: string, opts?: { final?: boolean; pass?: boolean }) => Promise<AttemptOutcome>;
 
 /**
  * Pregunta en juego: enunciado, mecha y campo de respuesta.
  *
  * Se puede probar varias veces mientras dure la mecha: si lo escrito no está en
- * la lista, se avisa; si se parece a una válida, se pregunta «¿Quisiste decir…?».
+ * la lista, se avisa y se queman unos segundos de mecha; si se parece a una
+ * válida, se pregunta «¿Quisiste decir…?» (sin castigo).
  * Al apagarse la mecha se manda lo que haya escrito como último intento.
  */
 export function QuestionView({
@@ -74,7 +77,9 @@ export function QuestionView({
   const [closing, setClosing] = useState(false);
   const [suggestion, setSuggestion] = useState<{ raw: string; text: string } | null>(null);
   const [tries, setTries] = useState<string[]>([]);
-  const [lastMiss, setLastMiss] = useState<{ raw: string; n: number } | null>(null);
+  const [lastMiss, setLastMiss] = useState<{ raw: string; n: number; penaltyMs: number } | null>(null);
+  // La mecha se acorta con cada error (el servidor lleva la cuenta de verdad).
+  const [fuseEnd, setFuseEnd] = useState(deadline);
   const inputRef = useRef<HTMLInputElement>(null);
   // Refs para que el fin de la mecha vea el estado de ahora (no el del render).
   const live = useRef({ text: '', pending: false, closing: false, expired: false });
@@ -120,7 +125,8 @@ export function QuestionView({
       sfx.suggest();
     } else {
       setTries((t) => [...t.filter((x) => x.toLowerCase() !== r.raw.toLowerCase()), r.raw].slice(-8));
-      setLastMiss((m) => ({ raw: r.raw, n: (m?.n ?? 0) + 1 }));
+      setLastMiss((m) => ({ raw: r.raw, n: (m?.n ?? 0) + 1, penaltyMs: r.penaltyMs }));
+      if (r.penaltyMs > 0) setFuseEnd((end) => Math.max(performance.now(), end - r.penaltyMs));
       sfx.miss();
       focusInput(true);
       // Sacudón de «no» (sin volver a montar el campo, así no se cierra el teclado).
@@ -152,8 +158,17 @@ export function QuestionView({
         <QuestionHeading index={index} total={total} category={category} prompt={prompt} />
       </div>
 
-      <div className="mt-5">
-        <FuseTimer deadline={deadline} limitMs={limitMs} stopped={closing} onExpire={onExpire} />
+      <div className="relative mt-5">
+        <FuseTimer deadline={fuseEnd} limitMs={limitMs} stopped={closing} onExpire={onExpire} />
+        {lastMiss && lastMiss.penaltyMs > 0 && (
+          <span
+            key={lastMiss.n}
+            className="animate-burn pointer-events-none absolute -top-5 right-0 font-display text-lg text-fuse"
+            aria-hidden="true"
+          >
+            −{Math.round(lastMiss.penaltyMs / 1000)} s
+          </span>
+        )}
       </div>
 
       <form
@@ -229,11 +244,15 @@ export function QuestionView({
           </div>
         ) : lastMiss ? (
           <p className="text-sm font-semibold text-ember">
-            «{lastMiss.raw}» no está en la lista. Probá con otra.
+            «{lastMiss.raw}» no está en la lista
+            {lastMiss.penaltyMs > 0 ? `: te quemó ${Math.round(lastMiss.penaltyMs / 1000)} segundos de mecha` : ''}.
+            Probá con otra.
           </p>
         ) : (
           <p className="text-center text-xs text-ash">
-            {closing ? 'Cavando…' : 'Si no está en la lista, podés seguir probando hasta que se apague la mecha.'}
+            {closing
+              ? 'Cavando…'
+              : `Podés probar hasta que se apague la mecha, pero cada respuesta que no está en la lista quema ${RULES.missPenaltySec} segundos.`}
           </p>
         )}
       </div>
@@ -268,10 +287,19 @@ function sameWords(a: string, b: string) {
   return normalize(a) === normalize(b);
 }
 
-/** Lo que pasó con tu respuesta, pintado del color del nivel. */
 /** "16 %" → "~16 %"; "< 0,1 %" queda igual. */
 const approx = (pct: string) => (pct.startsWith('<') ? pct : `~${pct}`);
 
+const BIG_LEVEL = 4;
+
+/** Lo que grita el capataz cuando la bajada es grande. */
+function bigLine(level: number): string {
+  if (level >= 6) return '¡el taladro se fue para abajo!';
+  if (level === 5) return '¡qué bajada!';
+  return '¡buen tramo!';
+}
+
+/** Lo que pasó con tu respuesta, pintado del color del nivel. */
 export function FeedbackCard({
   result,
   nextLabel,
@@ -289,6 +317,8 @@ export function FeedbackCard({
   estimateNote?: string;
 }) {
   const info = levelById(result.level);
+  // De ¡Cristal! para arriba, la bajada se festeja en grande.
+  const big = info.id >= BIG_LEVEL;
   const btnRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     btnRef.current?.focus({ preventScroll: true });
@@ -339,11 +369,27 @@ export function FeedbackCard({
           >
             {info.name}
           </p>
-          <p className="mt-1.5 font-display text-lg text-bone tabular">
-            +{result.points} pts <span className="text-dust">· +{formatInt(pointsToMeters(result.points))} m</span>
-          </p>
+          {!big && (
+            <p className="mt-1.5 font-display text-lg text-bone tabular">
+              +{formatInt(result.points)} pts{' '}
+              <span className="text-dust">· +{formatInt(pointsToMeters(result.points))} m</span>
+            </p>
+          )}
         </div>
       </div>
+      {big && (
+        <div className="mt-4 text-center">
+          <p
+            className="animate-slam font-display text-5xl leading-none tabular emboss sm:text-6xl"
+            style={{ color: info.color, textShadow: `0 0 28px color-mix(in oklab, ${info.color} 55%, transparent)` }}
+          >
+            +{formatInt(pointsToMeters(result.points))} m
+          </p>
+          <p className="mt-1.5 text-sm font-semibold text-dust tabular">
+            +{formatInt(result.points)} pts · {bigLine(info.id)}
+          </p>
+        </div>
+      )}
 
       <p className="mt-4 break-words text-xl font-bold text-bone">{headline}</p>
       {detail && <p className="mt-1 text-sm text-dust">{detail}</p>}

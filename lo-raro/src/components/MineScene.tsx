@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react';
+'use client';
+
+import { useState, type CSSProperties } from 'react';
 import { MAX_DEPTH } from '@/config';
 import { formatInt } from '@/lib/format';
 import { LevelIcon } from './LevelIcon';
@@ -8,10 +10,12 @@ import { LevelIcon } from './LevelIcon';
  * metros, toda la columna sube y el taladro (que queda fijo en pantalla) parece
  * bajar por el túnel.
  *
- * Unidades: 100 m de profundidad = 10vh de pantalla. Los 7.000 m entran en 700vh.
+ * Unidades: 1.000 m de profundidad = 10vh de pantalla. Los 70.000 m entran en 700vh.
+ * Una respuesta común apenas mueve el taladro; un «¡Lo Raro!» (10.000 m) es
+ * una pantalla entera de bajada.
  */
 const SKY = 18; // vh de cielo sobre la superficie
-const VH_PER_M = 0.1;
+const VH_PER_M = 0.01;
 const START_HOLE = 6; // el pozo arranca con 6vh cavados
 const GROUND = MAX_DEPTH * VH_PER_M;
 const BOTTOM_EXTRA = 80;
@@ -19,7 +23,12 @@ const TOTAL = SKY + GROUND + BOTTOM_EXTRA;
 const DRILL_TIP = SKY + START_HOLE; // vh desde arriba de la pantalla
 const DRILL_H = 78; // px
 const WHEEL_Y = SKY - 12.5; // vh, rueda del castillete
-const MOTION = '1.6s cubic-bezier(.5,.05,.25,1)';
+const EASE = 'cubic-bezier(.5,.05,.25,1)';
+
+/** Cuánto dura la bajada: más larga cuanto más hondo es el salto (de 1,2 s a 3 s). */
+export function digMs(meters: number): number {
+  return Math.round(1200 + 1800 * Math.min(1, Math.max(0, meters) / 10_000));
+}
 
 interface Stratum {
   name: string;
@@ -87,7 +96,7 @@ const STRATA: Stratum[] = [
   },
   {
     name: 'Tierra',
-    from: 150,
+    from: 1_500,
     color: '#654530',
     image: grains(23, 190, 160, [['#8b6a50', 1, 6, 3, 6], ['#4b3222', 1, 7, 2, 4], ['#000', 0.3, 34, 0.8, 1.8], ['#ffe6c8', 0.09, 16, 0.7, 1.4]]),
     size: '190px 160px',
@@ -95,7 +104,7 @@ const STRATA: Stratum[] = [
   },
   {
     name: 'Arcilla',
-    from: 900,
+    from: 9_000,
     color: '#8a5236',
     image: `repeating-linear-gradient(0deg, rgb(0 0 0 / .09) 0 2px, transparent 2px 23px), ${grains(37, 180, 150, [['#3c1405', 0.35, 30, 0.8, 1.8], ['#ffc8a0', 0.12, 16, 0.7, 1.4]])}`,
     size: 'auto, 180px 150px',
@@ -103,7 +112,7 @@ const STRATA: Stratum[] = [
   },
   {
     name: 'Arenisca',
-    from: 1800,
+    from: 18_000,
     color: '#ad7c50',
     image: `repeating-linear-gradient(177deg, rgb(255 240 210 / .07) 0 11px, transparent 11px 26px, rgb(60 30 10 / .09) 26px 30px, transparent 30px 46px), ${grains(41, 160, 140, [['#5a3214', 0.3, 36, 0.6, 1.5], ['#fff5dc', 0.18, 26, 0.6, 1.3]])}`,
     size: 'auto, 160px 140px',
@@ -111,7 +120,7 @@ const STRATA: Stratum[] = [
   },
   {
     name: 'Granito',
-    from: 2900,
+    from: 29_000,
     color: '#69625d',
     image: `radial-gradient(ellipse 140px 90px at 30% 40%, rgb(255 255 255 / .05), transparent 70%), ${grains(53, 200, 170, [['#cd8c7d', 0.4, 22, 1.4, 3.4], ['#141212', 0.55, 34, 0.8, 2.6], ['#f5f0eb', 0.3, 22, 0.7, 1.8]])}`,
     size: '310px 230px, 200px 170px',
@@ -119,7 +128,7 @@ const STRATA: Stratum[] = [
   },
   {
     name: 'Basalto',
-    from: 4000,
+    from: 40_000,
     color: '#2c282a',
     image: `repeating-linear-gradient(90deg, rgb(0 0 0 / .4) 0 2px, transparent 2px 39px), repeating-linear-gradient(0deg, rgb(255 255 255 / .045) 0 1px, transparent 1px 64px), ${grains(67, 170, 150, [['#000', 0.4, 28, 0.8, 1.8], ['#fff', 0.06, 16, 0.7, 1.4]])}`,
     size: 'auto, auto, 170px 150px',
@@ -127,7 +136,7 @@ const STRATA: Stratum[] = [
   },
   {
     name: 'Roca fundida',
-    from: 5000,
+    from: 50_000,
     color: '#3d150c',
     image: `radial-gradient(ellipse 70px 7px at 30% 50%, rgb(255 110 40 / .55), transparent 70%), radial-gradient(ellipse 40px 5px at 75% 20%, rgb(255 160 60 / .45), transparent 70%), radial-gradient(circle at 70% 30%, rgb(255 170 60 / .4) 0 2px, transparent 3px)`,
     size: '230px 170px, 160px 120px, 41px 43px',
@@ -135,7 +144,7 @@ const STRATA: Stratum[] = [
   },
   {
     name: 'Geoda',
-    from: 6000,
+    from: 60_000,
     color: '#1d0b2c',
     image: `radial-gradient(circle at 20% 30%, rgb(200 150 255 / .75) 0 1.4px, transparent 2.4px), radial-gradient(circle at 65% 70%, rgb(255 255 255 / .5) 0 1px, transparent 1.8px), radial-gradient(ellipse 30px 12px at 50% 50%, rgb(185 129 255 / .12), transparent 70%)`,
     size: '34px 37px, 47px 43px, 120px 90px',
@@ -156,22 +165,22 @@ const mToVh = (m: number) => SKY + m * VH_PER_M;
 type Deco = { m: number; x: string; kind: string; size: number; rot?: number };
 
 const DECOS: Deco[] = [
-  { m: 60, x: '78%', kind: 'root', size: 46 },
-  { m: 380, x: '14%', kind: 'bone', size: 44, rot: -18 },
-  { m: 640, x: '80%', kind: 'worm', size: 40 },
-  { m: 1250, x: '16%', kind: 'ammonite', size: 52, rot: 12 },
-  { m: 1550, x: '84%', kind: 'lvl-2', size: 34 },
-  { m: 2150, x: '78%', kind: 'fish', size: 64, rot: -6 },
-  { m: 2600, x: '14%', kind: 'helmet', size: 44, rot: 14 },
-  { m: 3250, x: '82%', kind: 'lvl-4', size: 46 },
-  { m: 3650, x: '15%', kind: 'lvl-3', size: 38, rot: 20 },
-  { m: 4450, x: '80%', kind: 'lvl-5', size: 42 },
-  { m: 4800, x: '18%', kind: 'lvl-5', size: 28 },
-  { m: 5400, x: '16%', kind: 'bubble', size: 50 },
-  { m: 5750, x: '84%', kind: 'bubble', size: 34 },
-  { m: 6350, x: '82%', kind: 'lvl-6', size: 58 },
-  { m: 6700, x: '15%', kind: 'lvl-6', size: 46, rot: -12 },
-  { m: 7150, x: '50%', kind: 'geode', size: 150 },
+  { m: 600, x: '78%', kind: 'root', size: 46 },
+  { m: 3_800, x: '14%', kind: 'bone', size: 44, rot: -18 },
+  { m: 6_400, x: '80%', kind: 'worm', size: 40 },
+  { m: 12_500, x: '16%', kind: 'ammonite', size: 52, rot: 12 },
+  { m: 15_500, x: '84%', kind: 'lvl-2', size: 34 },
+  { m: 21_500, x: '78%', kind: 'fish', size: 64, rot: -6 },
+  { m: 26_000, x: '14%', kind: 'helmet', size: 44, rot: 14 },
+  { m: 32_500, x: '82%', kind: 'lvl-4', size: 46 },
+  { m: 36_500, x: '15%', kind: 'lvl-3', size: 38, rot: 20 },
+  { m: 44_500, x: '80%', kind: 'lvl-5', size: 42 },
+  { m: 48_000, x: '18%', kind: 'lvl-5', size: 28 },
+  { m: 54_000, x: '16%', kind: 'bubble', size: 50 },
+  { m: 57_500, x: '84%', kind: 'bubble', size: 34 },
+  { m: 63_500, x: '82%', kind: 'lvl-6', size: 58 },
+  { m: 67_000, x: '15%', kind: 'lvl-6', size: 46, rot: -12 },
+  { m: 71_500, x: '50%', kind: 'geode', size: 150 },
 ];
 
 function DecoSvg({ kind, size }: { kind: string; size: number }) {
@@ -313,6 +322,10 @@ export function MineScene({ depth, digging = false }: { depth: number; digging?:
   const d = Math.max(0, Math.min(MAX_DEPTH, depth));
   const shift = d * VH_PER_M;
   const here = stratumAt(d);
+  // La bajada dura según el salto desde la profundidad anterior.
+  const [last, setLast] = useState({ d, ms: 1200 });
+  if (last.d !== d) setLast({ d, ms: digMs(Math.abs(d - last.d)) });
+  const MOTION = `${last.ms}ms ${EASE}`;
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-night" aria-hidden="true">
@@ -412,9 +425,9 @@ export function MineScene({ depth, digging = false }: { depth: number; digging?:
 
         {/* Regla de profundidad */}
         <div className="absolute left-0 w-12" style={{ top: `${SKY}vh`, height: `${GROUND + 2}vh` }}>
-          {Array.from({ length: MAX_DEPTH / 100 + 1 }, (_, i) => {
-            const m = i * 100;
-            const major = m % 500 === 0;
+          {Array.from({ length: MAX_DEPTH / 1000 + 1 }, (_, i) => {
+            const m = i * 1000;
+            const major = m % 5000 === 0;
             return (
               <div key={m} className="absolute left-0 flex items-center" style={{ top: `${m * VH_PER_M}vh` }}>
                 <span className={`block h-[2px] ${major ? 'w-4 bg-[#f3e9dc]/80' : 'w-2 bg-[#f3e9dc]/40'}`} />

@@ -27,10 +27,15 @@ export const RULES = {
   /** Día #1 del juego (fecha de Montevideo, AAAA-MM-DD). */
   launchDate: '2026-12-18',
   questionsPerDay: 7,
-  secondsPerQuestion: 25,
+  secondsPerQuestion: 20,
+  /**
+   * Cada intento que no está en la lista quema estos segundos de mecha
+   * (se puede seguir probando, pero equivocarse cuesta).
+   */
+  missPenaltySec: 3,
   /** Margen que da el servidor por la latencia de la red antes de considerar la respuesta tarde. */
   graceMs: 3000,
-  /** Profundidad = puntos × metrosPorPunto. */
+  /** Profundidad = puntos × metrosPorPunto (con 7 «¡Lo Raro!» se bajan 70.000 m). */
   metersPerPoint: 10,
   /** Largo máximo de una respuesta (caracteres). */
   maxAnswerLength: 60,
@@ -57,26 +62,28 @@ export const RARITY = {
 /**
  * NIVEL DE ARRANQUE: con qué nivel sale cada respuesta antes de que juegue nadie.
  * Depende del puesto en la lista (de la más común a la más rara). Cada número es
- * la popularidad estimada (%) de ese puesto; pasado el último escalón, todo es
- * del nivel más raro. Con la escalera "normal":
+ * la popularidad estimada (%) de ese puesto. Pasado el último escalón viene la
+ * cola, que baja parejo hasta el final de la lista (ver TAIL en estimate.ts):
+ * la primera mitad de la cola es ¡Oro! y recién la segunda mitad es ¡Lo Raro!.
+ * Con la escalera "normal":
  *
- *   puesto 1            → Puro barro      (30 %)
- *   puesto 2            → Piedra nomás    (16 %)
- *   puestos 3 y 4       → ¡Algo brilla!   (9,5 % y 7 %)
- *   puestos 5 a 7       → ¡Cristal!       (5 %, 4 %, 3,2 %)
- *   puestos 8 a 12      → ¡Oro!           (2,5 % … 1,05 %)
- *   del 13 en adelante  → ¡Lo Raro!
+ *   puesto 1                 → Puro barro      (30 %)
+ *   puesto 2                 → Piedra nomás    (16 %)
+ *   puestos 3 a 6            → ¡Algo brilla!   (9,5 % … 4 %)
+ *   puestos 7 a 12           → ¡Cristal!       (3,2 % … 1,05 %)
+ *   primera mitad de la cola → ¡Oro!
+ *   segunda mitad de la cola → ¡Lo Raro!
  *
  * "plana" es para preguntas donde ninguna respuesta se lleva todo (colores,
  * útiles, cosas del baño): los tres primeros arrancan en Piedra nomás.
  * "dispersa" es para preguntas de "cualquier cosa sirve" (un número del 1 al
- * 100): nadie pasa del 10 % y hay muchas en ¡Cristal! y ¡Oro!.
+ * 100): nadie pasa del 10 % y hay muchas en ¡Cristal!.
  * Se elige por pregunta con `arranque=plana` en las fuentes del banco, y cada
  * respuesta se puede fijar a mano con un número o un nivel (ver README).
  */
 export const START_LADDERS = {
   normal: [30, 16, 9.5, 7, 5, 4, 3.2, 2.5, 2, 1.6, 1.3, 1.05],
-  plana: [20, 15, 12.5, 9, 7, 5.5, 4.5, 3.5, 2.8, 2.2, 1.7, 1.3, 1.05],
+  plana: [18, 15, 12.5, 9, 7, 5.5, 4.5, 3.5, 2.8, 2.2, 1.7, 1.3, 1.05],
   dispersa: [9, 6.5, 5, 4.5, 4, 3.5, 3.2, 2.8, 2.5, 2.2, 2, 1.8, 1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.05],
 } as const;
 export type StartLadder = keyof typeof START_LADDERS;
@@ -86,12 +93,15 @@ export type StartLadder = keyof typeof START_LADDERS;
  * `minPct`: porcentaje mínimo de jugadores que dieron la respuesta para caer en ese nivel.
  * Los intervalos son [minPct, minPct del nivel anterior). El último nivel cubre todo lo que queda.
  *
- *   Puro barro       ≥ 25 %          10 pts → 100 m
- *   Piedra nomás     12 % – 25 %     15 pts → 150 m
- *   ¡Algo brilla!     6 % – 12 %     30 pts → 300 m
- *   ¡Cristal!         3 % –  6 %     60 pts → 600 m
- *   ¡Oro!             1 % –  3 %     85 pts → 850 m
- *   ¡Lo Raro!        < 1 %          100 pts → 1.000 m
+ *   Puro barro       ≥ 20 %             5 pts →     50 m
+ *   Piedra nomás     10 % – 20 %       15 pts →    150 m
+ *   ¡Algo brilla!     4 % – 10 %       50 pts →    500 m
+ *   ¡Cristal!         1 % –  4 %      150 pts →  1.500 m
+ *   ¡Oro!           0,2 % –  1 %      400 pts →  4.000 m
+ *   ¡Lo Raro!       < 0,2 %         1.000 pts → 10.000 m
+ *
+ * Los puntos crecen mucho de nivel en nivel: una respuesta rara vale más que
+ * varias comunes juntas, y en la mina se nota (cada ¡Lo Raro! es una bajada larga).
  *
  * Los nombres son lo que grita el capataz cuando ve lo que sacaste. El último
  * lleva el nombre del juego (si cambiás GAME.name, cambia solo).
@@ -102,8 +112,8 @@ export const LEVELS = [
     id: 1,
     key: 'barro',
     name: 'Puro barro',
-    points: 10,
-    minPct: 25,
+    points: 5,
+    minPct: 20,
     color: '#a0714f',
     ink: '#1c120b',
     emoji: '🟫',
@@ -114,7 +124,7 @@ export const LEVELS = [
     key: 'piedra',
     name: 'Piedra nomás',
     points: 15,
-    minPct: 12,
+    minPct: 10,
     color: '#b3aca4',
     ink: '#191715',
     emoji: '⬜',
@@ -124,8 +134,8 @@ export const LEVELS = [
     id: 3,
     key: 'brilla',
     name: '¡Algo brilla!',
-    points: 30,
-    minPct: 6,
+    points: 50,
+    minPct: 4,
     color: '#e27d3f',
     ink: '#200d03',
     emoji: '🟧',
@@ -135,8 +145,8 @@ export const LEVELS = [
     id: 4,
     key: 'cristal',
     name: '¡Cristal!',
-    points: 60,
-    minPct: 3,
+    points: 150,
+    minPct: 1,
     color: '#7fcfff',
     ink: '#04192a',
     emoji: '🟦',
@@ -146,8 +156,8 @@ export const LEVELS = [
     id: 5,
     key: 'oro',
     name: '¡Oro!',
-    points: 85,
-    minPct: 1,
+    points: 400,
+    minPct: 0.2,
     color: '#ffc93d',
     ink: '#241a00',
     emoji: '🟨',
@@ -157,7 +167,7 @@ export const LEVELS = [
     id: 6,
     key: 'raro',
     name: `¡${GAME.name}!`,
-    points: 100,
+    points: 1000,
     minPct: 0,
     color: '#b981ff',
     ink: '#16052e',
@@ -182,11 +192,13 @@ export const NO_LEVEL = {
 export const DEPTH_TITLES = [
   { min: 0, title: 'Apenas rasguñaste la superficie' },
   { min: 1000, title: 'Pozo de balde' },
-  { min: 2000, title: 'Túnel de verdad' },
-  { min: 3000, title: 'Galería profunda' },
-  { min: 4000, title: 'Veta madre' },
-  { min: 5000, title: 'Cerca del magma' },
-  { min: 6000, title: 'Centro de la Tierra' },
+  { min: 3000, title: 'Túnel de verdad' },
+  { min: 6000, title: 'Galería profunda' },
+  { min: 12300, title: 'Más hondo que el pozo más hondo del mundo' },
+  { min: 20000, title: 'Veta madre' },
+  { min: 35000, title: 'Atravesaste la corteza' },
+  { min: 50000, title: 'Nadando en el magma' },
+  { min: 70000, title: 'Hasta el fondo de todo' },
 ] as const;
 
 /** Límites de pedidos por IP / jugador (ventanas fijas). */

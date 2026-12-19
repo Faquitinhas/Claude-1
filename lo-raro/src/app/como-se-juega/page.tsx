@@ -19,7 +19,7 @@ function H2({ children }: { children: ReactNode }) {
 
 export default function HowToPage() {
   return (
-    <PageShell depth={3300}>
+    <PageShell depth={33000}>
       <h1 className="font-display text-3xl text-bone sm:text-4xl">Cómo se juega</h1>
       <p className="mt-3 text-[17px] leading-relaxed text-dust">
         Todos los días hay una excavación nueva: <b className="text-bone">{RULES.questionsPerDay} preguntas</b> con
@@ -31,7 +31,8 @@ export default function HowToPage() {
       <H2>Los niveles</H2>
       <p className="mb-4 text-dust">
         El porcentaje es la proporción de jugadores del día que dieron esa misma respuesta. Cada punto son{' '}
-        {RULES.metersPerPoint} metros.
+        {RULES.metersPerPoint} metros, y los puntos crecen mucho de un nivel al otro: un solo «
+        {LEVELS[LEVELS.length - 1].name}» vale más que todo el resto de los niveles juntos.
       </p>
       <div className="overflow-hidden rounded-2xl border border-seam">
         <table className="w-full text-left text-[13px] sm:text-sm">
@@ -55,7 +56,7 @@ export default function HowToPage() {
                 </td>
                 <td className="px-2 py-2.5 text-bone tabular sm:px-3">{levelRange(i)}</td>
                 <td className="px-2.5 py-2.5 text-right whitespace-nowrap sm:px-3">
-                  <span className="block font-semibold text-bone tabular">{l.points} pts</span>
+                  <span className="block font-semibold text-bone tabular">{formatInt(l.points)} pts</span>
                   <span className="block text-xs text-dust tabular">{formatInt(pointsToMeters(l.points))} m</span>
                 </td>
               </tr>
@@ -74,8 +75,9 @@ export default function HowToPage() {
         </table>
       </div>
       <p className="mt-3 text-sm text-dust">
-        El máximo es {MAX_SCORE} puntos: {formatInt(MAX_DEPTH)} metros, el centro de la Tierra. Los límites se cuentan
-        así: si la dio exactamente el 12 %, es «{LEVELS[1].name}»; con 11,9 % ya es «{LEVELS[2].name}».
+        El máximo es {formatInt(MAX_SCORE)} puntos: {formatInt(MAX_DEPTH)} metros, siete «
+        {LEVELS[LEVELS.length - 1].name}» seguidos. Los límites se cuentan así: si la dio exactamente el{' '}
+        {LEVELS[2].minPct} %, es «{LEVELS[2].name}»; con {String(LEVELS[2].minPct - 0.1).replace('.', ',')} % ya es «{LEVELS[3].name}».
       </p>
 
       <H2>¿Cómo se sabe qué tan rara es?</H2>
@@ -98,7 +100,8 @@ export default function HowToPage() {
       <p className="mt-3 text-dust leading-relaxed">
         La estimación sale del lugar de cada respuesta en la lista: la más obvia arranca en{' '}
         <b className="text-bone">{LEVELS[0].name}</b>, la segunda en <b className="text-bone">{LEVELS[1].name}</b>, y
-        así hasta las rarísimas, que arrancan en <b className="text-bone">{LEVELS[LEVELS.length - 1].name}</b>. O sea:
+        así para abajo. Solo la mitad más escondida de cada lista arranca en{' '}
+        <b className="text-bone">{LEVELS[LEVELS.length - 1].name}</b>: no alcanza con no decir la obvia. O sea:
         aunque seas el primero del día, cada respuesta ya tiene su nivel.
       </p>
 
@@ -106,11 +109,12 @@ export default function HowToPage() {
       <ul className="list-disc space-y-2 pl-5 text-dust marker:text-lamp">
         <li>
           Si escribís algo que no está en la lista, te avisamos y <b className="text-bone">podés seguir probando</b>{' '}
-          todas las veces que quieras hasta que se apague la mecha. Lo que probaste no te resta nada.
+          hasta que se apague la mecha, pero <b className="text-bone">cada error te quema {RULES.missPenaltySec}{' '}
+          segundos</b>. Tirar cualquier cosa a ver si pega sale caro.
         </li>
         <li>
-          Si le erraste por una letra o dos, te preguntamos <b className="text-bone">«¿Quisiste decir…?»</b>. Si era
-          esa, la confirmás y cavás; si no, seguís probando con otra.
+          Si le erraste por una letra o dos, te preguntamos <b className="text-bone">«¿Quisiste decir…?»</b> (eso no
+          quema mecha). Si era esa, la confirmás y cavás; si no, seguís probando con otra.
         </li>
         <li>
           Si se apaga la mecha, se manda lo que tengas escrito. Ahí un error de tipeo sí vale sin preguntar; si lo que

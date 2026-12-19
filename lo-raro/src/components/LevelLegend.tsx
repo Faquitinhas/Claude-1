@@ -3,14 +3,17 @@ import { formatInt } from '@/lib/format';
 import { pointsToMeters } from '@/lib/levels';
 import { LevelIcon } from './LevelIcon';
 
-/** "25 % o más", "12–25 %", …, "menos de 1 %" */
+/** 0.2 → "0,2" */
+const pct = (n: number) => String(n).replace('.', ',');
+
+/** "20 % o más", "10–20 %", …, "menos de 0,2 %" */
 export function levelRange(index: number): string {
   const lvl = LEVELS[index];
   const upper = index > 0 ? LEVELS[index - 1].minPct : null;
   // Espacios duros para que "%" no quede solo en otra línea.
-  if (upper === null) return `${lvl.minPct}\u00a0% o\u00a0más`;
-  if (lvl.minPct === 0) return `menos de ${upper}\u00a0%`;
-  return `${lvl.minPct}–${upper}\u00a0%`;
+  if (upper === null) return `${pct(lvl.minPct)}\u00a0% o\u00a0más`;
+  if (lvl.minPct === 0) return `menos de ${pct(upper)}\u00a0%`;
+  return `${pct(lvl.minPct)}–${pct(upper)}\u00a0%`;
 }
 
 export function LevelLegend({ compact = false, showDry = false }: { compact?: boolean; showDry?: boolean }) {
@@ -31,7 +34,9 @@ export function LevelLegend({ compact = false, showDry = false }: { compact?: bo
               {l.name}
             </span>
             <span className="block text-[11px] text-dust tabular">
-              {compact ? `+${l.points}` : `${levelRange(i)} · +${l.points} (${formatInt(pointsToMeters(l.points))} m)`}
+              {compact
+                ? `+${formatInt(l.points)}`
+                : `${levelRange(i)} · +${formatInt(l.points)} (${formatInt(pointsToMeters(l.points))} m)`}
             </span>
           </span>
         </li>
