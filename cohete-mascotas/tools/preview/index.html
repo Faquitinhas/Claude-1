@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Cohetes &amp; Mascotas — vista previa 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+  #ui { position: fixed; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  #ui button { padding: 8px 12px; border: 0; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px #0003; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="ui"></div>
+<script type="module">
+  import { render } from "./viewer.js";
+  const params = new URLSearchParams(location.search);
+  const which = params.get("data") || "map";
+  const parts = await (await fetch(`data/${which}.json`)).json();
+  const views = which === "map" ? [
+    { name: "Lobby", pos: [0, 90, 260], target: [0, 0, 80] },
+    { name: "Plataformas", pos: [0, 22, 40], target: [0, 4, -40] },
+    { name: "Cañón", pos: [0, 70, 60], target: [0, 0, -300] },
+    { name: "Parcela", pos: [-25, 30, 60], target: [-72, 0, 42] },
+    { name: "Desde arriba", pos: [0, 900, -260], target: [0, 0, -261] },
+    { name: "Zona lunar", pos: [0, 50, -480], target: [0, 10, -650] },
+  ] : [
+    { name: "Pradera", pos: [27, 7, -27], target: [27, 2, 0] },
+    { name: "Bosque", pos: [27, 7, -17], target: [27, 2, 10] },
+    { name: "Nieve", pos: [27, 7, -7], target: [27, 2, 20] },
+    { name: "Luna", pos: [27, 7, 3], target: [27, 2, 30] },
+    { name: "Huevos y cohete", pos: [-17, 7, -12], target: [-17, 2, 8] },
+  ];
+  const ui = document.getElementById("ui");
+  views.forEach((v, i) => { const b = document.createElement("button"); b.textContent = v.name; b.onclick = () => window.setView(i); ui.appendChild(b); });
+  render(parts, { views });
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Datos del visor 3D (se regeneran con: lune run tools/preview/export)
+tools/preview/data/
+# Archivos de trabajo de Studio
+*.rbxl.lock
+*.rbxlx.lock

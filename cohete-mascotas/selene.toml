@@ -1,0 +1,7 @@
+# Lint con selene (https://kampfkarren.github.io/selene/).
+# "roblox_min" declara los globales de Roblox sin necesitar descargar el API dump.
+# Si tenés internet podés cambiarlo por std = "roblox" (selene generate-roblox-std).
+std = "roblox_min"
+
+[lints]
+shadowing = "allow"

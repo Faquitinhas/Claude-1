@@ -1,0 +1,164 @@
+{
+	"nodes": [
+		{
+			"id": "plat",
+			"type": "text",
+			"x": -149,
+			"y": -387,
+			"width": 300,
+			"height": 130,
+			"text": "🛝 **Plataforma**\nTecla E"
+		},
+		{
+			"id": "tirar",
+			"type": "text",
+			"x": 217,
+			"y": -292,
+			"width": 300,
+			"height": 130,
+			"text": "🪢 **Tirar de la cuerda**\nMantener apretado",
+			"color": "4"
+		},
+		{
+			"id": "soltar",
+			"type": "text",
+			"x": 370,
+			"y": -65,
+			"width": 300,
+			"height": 130,
+			"text": "📊 **Soltar en la barra**\nMás arriba = más lejos\n≥ 90 %: ¡PERFECTO!",
+			"color": "3"
+		},
+		{
+			"id": "vuelo",
+			"type": "text",
+			"x": 217,
+			"y": 162,
+			"width": 300,
+			"height": 130,
+			"text": "🚀 **Vuelo**\nLa cámara sigue al cohete"
+		},
+		{
+			"id": "huevo",
+			"type": "text",
+			"x": -149,
+			"y": 257,
+			"width": 300,
+			"height": 130,
+			"text": "🥚 **El huevo crece**\nGRANDE · ENORME · GIGANTE · COLOSAL"
+		},
+		{
+			"id": "animal",
+			"type": "text",
+			"x": -517,
+			"y": 162,
+			"width": 300,
+			"height": 130,
+			"text": "🐾 **Sale un animal de la zona**\nRareza · tamaño · variante · 1 en N"
+		},
+		{
+			"id": "parcela",
+			"type": "text",
+			"x": -670,
+			"y": -64,
+			"width": 300,
+			"height": 130,
+			"text": "🏡 **Parcela**\nGenera monedas por segundo",
+			"color": "4"
+		},
+		{
+			"id": "mejoras",
+			"type": "text",
+			"x": -517,
+			"y": -292,
+			"width": 300,
+			"height": 130,
+			"text": "⬆️ **Mejoras**\nCuerda · Suerte · Huevo Fértil · Parcela",
+			"color": "6"
+		},
+		{
+			"id": "centro",
+			"type": "file",
+			"file": "Inicio.md",
+			"x": -200,
+			"y": -110,
+			"width": 400,
+			"height": 220,
+			"color": "5"
+		},
+		{
+			"id": "zonas",
+			"type": "file",
+			"file": "Zonas.md",
+			"x": 700,
+			"y": -560,
+			"width": 360,
+			"height": 260
+		}
+	],
+	"edges": [
+		{
+			"id": "e0",
+			"fromNode": "plat",
+			"toNode": "tirar",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e1",
+			"fromNode": "tirar",
+			"toNode": "soltar",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e2",
+			"fromNode": "soltar",
+			"toNode": "vuelo",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e3",
+			"fromNode": "vuelo",
+			"toNode": "huevo",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e4",
+			"fromNode": "huevo",
+			"toNode": "animal",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e5",
+			"fromNode": "animal",
+			"toNode": "parcela",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e6",
+			"fromNode": "parcela",
+			"toNode": "mejoras",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e7",
+			"fromNode": "mejoras",
+			"toNode": "plat",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "ez",
+			"fromNode": "vuelo",
+			"toNode": "zonas",
+			"toEnd": "arrow",
+			"label": "cae en una zona"
+		},
+		{
+			"id": "em",
+			"fromNode": "mejoras",
+			"toNode": "tirar",
+			"toEnd": "arrow",
+			"label": "más alcance",
+			"color": "6"
+		}
+	]
+}
