@@ -15,11 +15,13 @@ tags:
 | `src/client/` | StarterPlayerScripts.Client | HUD, paneles, barra de timing, cámara, efectos |
 | `assets/Map.rbxm` | Workspace.Map | Lobby, plataformas, parcelas y cañón (generado) |
 | `assets/Assets.rbxm` | ReplicatedStorage.Assets | Cohete, 4 huevos y 28 animales (generado) |
+| `assets/blender/` | se importa a mano en Studio | Los mismos modelos en mallas de Blender (FBX y .blend). Ver [[Modelos 3D (Blender)]] |
 
 ## Servicios del servidor
 
+- **BlenderModels**: si hay modelos de Blender importados, reemplaza las plantillas de piezas antes de que arranque el resto.
 - **DataService**: DataStore con bloqueo de sesión, autoguardado cada 90 s y al cerrar, leaderstats.
-- **LaunchService**: plataformas, cuerda, lanzamiento, huevo por etapas, nacimiento.
+- **LaunchService**: zonas de lanzamiento, aparición del cohete, cuerda, lanzamiento, huevo por etapas, nacimiento.
 - **PetService**: sorteo (rareza, tamaño, variante), inventario, colocar/vender.
 - **PlotService**: asigna parcelas, muestra los animales y cobra el ingreso cada segundo.
 - **UpgradeService**: compra de mejoras (panel y carteles).
@@ -31,12 +33,13 @@ Toda la comunicación usa RemoteEvents en `ReplicatedStorage.Remotes` (ver `src/
 - [Rojo](https://rojo.space) arma el `.rbxl` desde las carpetas: `rojo build -o build/CoheteMascotas.rbxl`.
 - [Lune](https://lune-org.github.io/docs) genera los modelos y corre los tests.
 - [selene](https://kampfkarren.github.io/selene/) para el lint.
+- [Blender](https://www.blender.org) (como módulo de Python, `bpy`) genera las mallas: `python tools/blender/modelos.py`.
 
 ## Verificación
 
 ```bash
 lune run tools/build-assets      # genera assets/*.rbxm
-lune run tools/tests/run         # tests de fórmulas y datos
+lune run tools/tests/run         # tests de fórmulas, datos y del cargador de Blender
 lune run tools/tests/api_check   # propiedades, enums y servicios contra la API de Roblox
 lune run tools/tests/balance     # simulación de progreso
 selene src                       # lint

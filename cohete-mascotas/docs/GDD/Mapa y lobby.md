@@ -11,7 +11,7 @@ tags:
 ## Lobby
 
 - Piso verde a cuadros con tachas (estilo bloques de juguete) y colinas de bloques alrededor.
-- **8 plataformas de lanzamiento** en fila frente al cañón, sobre una franja amarilla con una línea blanca de largada.
+- **8 zonas de lanzamiento** en fila frente al cañón, sobre una franja amarilla con una línea blanca de largada. Están vacías hasta que entrás: ahí aparece el cohete (ver [[Lanzamiento]]).
 - **8 parcelas** (4 por lado de la avenida) con 20 pedestales cada una (se habilitan con la mejora Parcela), cartel con el nombre del dueño y un tablero con el ingreso por segundo.
 - 4 **carteles de mejoras** con botón para comprar.
 - Estatua de cohete, cartel del título, faroles y flores. Punto de aparición al fondo.

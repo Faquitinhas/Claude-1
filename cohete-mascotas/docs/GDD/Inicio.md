@@ -28,6 +28,7 @@ Juego de Roblox: tirás de la cuerda de un mini cohete con una barra de timing, 
 - [[Mapa y lobby]] — cómo está armado el mundo
 - [[Interfaz]] — pantallas y botones
 - [[Sonidos]] — efectos de SFXMint
+- [[Modelos 3D (Blender)]] — las mallas del cohete, los huevos y los animales
 - [[Técnica]] — código, herramientas y cómo compilar
 - [[Pendientes]] — lo que falta probar o hacer
 

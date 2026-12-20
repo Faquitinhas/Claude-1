@@ -16,7 +16,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 // Cámaras de las escenas. "extras" agrega modelos de icons.json en el mapa.
 export const VIEWS = {
   lobby: { pos: [38, 26, 120], target: [-10, 2, 40] },
-  pads: { pos: [9, 9, 26], target: [-4, 5, -40] },
+  pads: { pos: [9, 9, 26], target: [-4, 5, -40], extras: [{ name: "rocket", at: [6, 5.5], rotY: Math.PI - 0.6 }] },
   canyon: { pos: [0, 40, 40], target: [0, 0, -260] },
   plot: { pos: [-28, 18, 62], target: [-72, 2, 42] },
   egg: { pos: [4, 7.5, -218], target: [0, 3.2, -236], extras: [{ name: "egg_bosque", at: [0, -236], scale: 1.75, egg: true }] },
@@ -56,7 +56,9 @@ function material(p, glossy) {
   switch (p.m) {
     case "Neon": Object.assign(opts, { emissive: color, emissiveIntensity: 2.2 }); break;
     case "Metal": case "DiamondPlate": case "CorrodedMetal": Object.assign(opts, { metalness: 0.65, roughness: 0.32 }); break;
-    case "Glass": case "ForceField": Object.assign(opts, { roughness: 0.05, transparent: true, opacity: Math.min(opts.opacity, 0.45) }); break;
+    case "Glass": Object.assign(opts, { roughness: 0.05, transparent: true, opacity: Math.min(opts.opacity, 0.45) }); break;
+    // en Roblox el campo de fuerza es un brillo apenas visible, no un vidrio
+    case "ForceField": Object.assign(opts, { roughness: 0.05, transparent: true, opacity: 0.05, depthWrite: false, emissive: color, emissiveIntensity: 0.2 }); break;
     case "Grass": case "Sand": case "Snow": case "Ground": case "Slate": case "Rock": case "Wood": case "WoodPlanks": case "Brick": case "Fabric":
       Object.assign(opts, { roughness: 0.85 }); break;
     case "Ice": Object.assign(opts, { roughness: 0.15, metalness: 0.05 }); break;
@@ -122,7 +124,8 @@ function makeRenderer(w, h, alpha) {
 function groundY(scene, x, z) {
   const ray = new THREE.Raycaster(new THREE.Vector3(x, 200, z), new THREE.Vector3(0, -1, 0));
   scene.updateMatrixWorld(true);
-  const hit = ray.intersectObjects(scene.children, true)[0];
+  // ignorar piezas transparentes (campos de fuerza, agua): apoyar sobre lo sólido
+  const hit = ray.intersectObjects(scene.children, true).find((h) => !(h.object.material && h.object.material.transparent));
   return hit ? hit.point.y : 0;
 }
 

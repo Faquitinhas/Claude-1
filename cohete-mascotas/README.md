@@ -8,7 +8,7 @@ Tirás de la cuerda de un mini cohete con una **barra de timing**: cuanto más a
 
 1. Abrí **`build/CoheteMascotas.rbxl`** con Roblox Studio (doble click o *File → Open*).
 2. Apretá **Play** (F5).
-3. Caminá hasta una plataforma (franja amarilla, frente al cañón) y apretá **E**.
+3. Caminá hasta un círculo dorado de la franja amarilla, frente al cañón, y entrá: aparece tu cohete y te quedás con la cuerda en la mano.
 4. Mantené apretado **click** o **espacio**, soltá cuando la barra esté arriba.
 
 Para probar con varios jugadores: pestaña **Test → Clients and Servers** con 2 jugadores.
@@ -27,7 +27,8 @@ En Studio sin publicar, el juego anda pero **no guarda** (avisa con un cartel). 
 |---|---|
 | **Lobby** | Piso a cuadros con colinas de bloques, 8 plataformas de lanzamiento, 8 parcelas, carteles de mejoras |
 | **Cañón** | 4 zonas en línea recta: Pradera, Bosque, Nieve y Cráter Lunar |
-| **Animales** | 28 (7 por zona), 4 rarezas, 5 tamaños, variantes Dorado y Arcoíris |
+| **Lanzamiento** | Zonas vacías: al entrar aparece el cohete con animación y lo tirás con la cuerda |
+| **Animales** | 28 (7 por zona), 4 rarezas, 5 tamaños, variantes Dorado y Arcoíris. Versión en piezas y versión en mallas de Blender |
 | **Mejoras** | Cuerda (alcance), Suerte, Huevo Fértil, Parcela |
 | **Interfaz** | Monedas, paneles de Animales / Mejoras / Índice, modo lanzamiento, tarjeta del animal |
 | **Datos** | Guardado con DataStore, bloqueo de sesión y autoguardado |
@@ -42,7 +43,7 @@ El diseño completo está en **`docs/GDD/`** (abrí esa carpeta como *vault* en 
 | **Obsidian** | Documento de diseño en `docs/GDD/`: 12 notas enlazadas, un lienzo (`Bucle de juego.canvas`) y capturas. |
 | **Figma** | Maqueta de la interfaz (lobby, barra de fuerza, huevo, tarjeta del animal, mejoras) con componentes y la paleta del juego: <https://www.figma.com/design/lhTCQy6g8OrZc82moqXCNA> |
 | **SFXMint** | Página para escuchar y elegir los 15 efectos de sonido. Ver [`SOUNDS.md`](SOUNDS.md). |
-| **Blender** | No estaba conectado. Los modelos (cohete, huevos, 28 animales, decoración) se generan con piezas de Roblox por código (`tools/builders/`), así se pueden editar sin Blender. Si más adelante querés mallas de Blender, se reemplazan en `ReplicatedStorage.Assets` con el mismo nombre. |
+| **Blender** | Tu Blender conectado no se alcanza desde esta sesión en la nube, así que se usó Blender 5.3 como módulo de Python acá. `tools/blender/modelos.py` genera el cohete, los 4 huevos y los 28 animales en mallas suaves y los exporta a `assets/blender/CoheteMascotas_Modelos.fbx`. Ver [Modelos de Blender](#modelos-de-blender). |
 
 ## Desarrollo
 
@@ -55,10 +56,22 @@ rojo build -o build/CoheteMascotas.rbxl # arma el place
 
 Para editar con Studio abierto: `rojo serve` y conectá el plugin de Rojo en Studio.
 
+### Modelos de Blender
+
+![Animales de la pradera](docs/GDD/img/blender/zona_pradera.png)
+
+Para usarlos en el juego:
+
+1. En Studio: *Archivo → Importar 3D* → `assets/blender/CoheteMascotas_Modelos.fbx` (sin unir las mallas en una sola).
+2. Mové lo importado a **ServerStorage** y llamalo `BlenderModels`.
+3. Play: el servidor reemplaza los modelos de piezas por los de Blender (`src/server/Services/BlenderModels.luau`). Si no importás nada, quedan los de piezas.
+
+Para regenerarlos: `pip install bpy` y `python tools/blender/modelos.py` (opciones: `--solo pet_zorro`, `--sin-render`, `--muestras 32`). Detalles en `docs/GDD/Modelos 3D (Blender).md`.
+
 ### Verificación
 
 ```bash
-lune run tools/tests/run          # 14 tests de fórmulas y datos
+lune run tools/tests/run          # 15 tests de fórmulas, datos y del cargador de Blender
 lune run tools/tests/api_check    # chequea propiedades, enums y servicios contra la API de Roblox
 lune run tools/tests/balance      # simula una partida y muestra cuándo se llega a cada zona
 selene src                        # lint
@@ -70,10 +83,11 @@ selene src                        # lint
 
 ```
 src/shared/Config/   zonas, animales, rarezas, mejoras, economía, sonidos (todo el balance está acá)
-src/server/          DataService, LaunchService, PetService, PlotService, UpgradeService
+src/server/          BlenderModels, DataService, LaunchService, PetService, PlotService, UpgradeService
 src/client/          HUD, paneles, barra de timing y cámara (Controllers/Launch.luau), efectos
 tools/builders/      generadores del mapa y los modelos (Lune)
-assets/              modelos generados (.rbxm)
+assets/              modelos generados (.rbxm) y assets/blender/ (FBX y .blend)
+tools/blender/       generador de las mallas de Blender (Python + bpy)
 docs/GDD/            documento de diseño (Obsidian)
 ```
 
