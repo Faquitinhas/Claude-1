@@ -19,6 +19,8 @@ local Sounds: { [string]: SoundDef } = {
 	ui_open = { id = "rbxasset://sounds/swoosh.wav", volume = 0.35, pitch = 1.4 },
 	purchase = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.6, pitch = 1.2 },
 	error = { id = "rbxasset://sounds/button.wav", volume = 0.5, pitch = 0.7 },
+	rocket_summon = { id = "rbxasset://sounds/swoosh.wav", volume = 0.8, pitch = 0.55 },
+	rocket_place = { id = "rbxasset://sounds/collide.wav", volume = 0.7, pitch = 1.35 },
 	rope_pull = { id = "rbxasset://sounds/short spring sound.wav", volume = 0.5 },
 	launch = { id = "rbxasset://sounds/Rocket shot.wav", volume = 0.8 },
 	flight = { id = "rbxasset://sounds/Rocket whoosh 01.wav", volume = 0.6, looped = true },

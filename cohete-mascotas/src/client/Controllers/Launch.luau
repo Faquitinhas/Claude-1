@@ -22,6 +22,7 @@ local Hud = require(script.Parent:WaitForChild("Hud"))
 local Panels = require(script.Parent:WaitForChild("Panels"))
 local Sound = require(script.Parent:WaitForChild("Sound"))
 local Rockets = require(script.Parent:WaitForChild("Rockets"))
+local Pads = require(script.Parent:WaitForChild("Pads"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -31,6 +32,8 @@ local Launch = {}
 local EGG_BASE_HEIGHT = 1.6
 local STAGE_TIME = 1.5
 local BAR_HEIGHT = 380
+local HINT_PULL = "Mantené apretado CLICK o ESPACIO para tirar de la cuerda.\nSoltá cuando la barra esté bien arriba."
+local HINT_SUMMON = "✨ ¡Está apareciendo tu cohete!"
 
 type State = "idle" | "aiming" | "pulling" | "flying" | "egg" | "reveal"
 local state: State = "idle"
@@ -47,6 +50,8 @@ local rootBase: CFrame? = nil
 local rocketBase: CFrame? = nil
 local waitingSince = 0
 local launchSeen = false -- llegó la confirmación del servidor (RocketLaunched)
+local rocketShown: boolean? = nil -- último estado mostrado (cohete listo o apareciendo)
+local lastRocketRequest = 0
 
 -- cámara
 local camTarget: CFrame? = nil
@@ -260,7 +265,7 @@ local function buildGui(gui: ScreenGui)
 		Parent = bar,
 	})
 	hint = UI.label({
-		Text = "Mantené apretado CLICK o ESPACIO para tirar de la cuerda.\nSoltá cuando la barra esté bien arriba.",
+		Text = HINT_PULL,
 		Size = UDim2.fromOffset(640, 60),
 		Position = UDim2.new(0.5, 0, 1, -24),
 		AnchorPoint = Vector2.new(0.5, 1),
@@ -449,6 +454,32 @@ local function aimCamera(): CFrame?
 	return CFrame.lookAt(eye, look)
 end
 
+-- Mientras aparece el cohete la cámara lo encuadra de costado.
+local function summonCamera(): CFrame?
+	local spot = padModel and padModel:FindFirstChild("PlayerSpot")
+	local rest = padInfo and Pads.restCFrame(padInfo.pad)
+	if not spot or not spot:IsA("BasePart") or not rest then
+		return nil
+	end
+	local eye = (spot.CFrame * CFrame.new(8, 4, 4)).Position
+	return CFrame.lookAt(eye, rest.Position + Vector3.new(0, 5, 0))
+end
+
+local function rocketReady(): boolean
+	return padInfo ~= nil and Pads.isReady(padInfo.pad)
+end
+
+-- Muestra la barra y el botón sólo cuando el cohete ya está en la base.
+local function showRocketState(ready: boolean)
+	if rocketShown == ready then
+		return
+	end
+	rocketShown = ready
+	hint.Text = if ready then HINT_PULL else HINT_SUMMON
+	pullButton.Visible = ready
+	bar.Visible = ready
+end
+
 local function enterAiming()
 	state = "aiming"
 	power = 0
@@ -456,14 +487,22 @@ local function enterAiming()
 	launchGui.Visible = true
 	hint.Visible = true
 	leaveButton.Visible = true
-	pullButton.Visible = true
 	stageFrame.Visible = false
+	rocketShown = nil
+	showRocketState(rocketReady())
+	if padInfo then
+		Pads.setTension(padInfo.pad, 0)
+	end
 	setCameraScriptable(true)
-	camTarget = aimCamera()
+	camTarget = if rocketReady() then aimCamera() else summonCamera() or aimCamera()
 end
 
 local function startPull(input: any)
 	if state ~= "aiming" or not onPad then
+		return
+	end
+	if not rocketReady() then
+		Sound.play("error")
 		return
 	end
 	state = "pulling"
@@ -473,8 +512,7 @@ local function startPull(input: any)
 	power = 0
 	local _, root = character()
 	rootBase = if root then root.CFrame else nil
-	local rocket = padModel and padModel:FindFirstChild("Rocket")
-	rocketBase = if rocket and rocket:IsA("Model") then rocket:GetPivot() else nil
+	rocketBase = Pads.restCFrame(padInfo.pad)
 	Sound.play("rope_pull")
 	hint.Visible = false
 end
@@ -487,8 +525,8 @@ local function releasePull()
 	if root and rootBase then
 		root.CFrame = rootBase
 	end
-	local rocket = padModel and padModel:FindFirstChild("Rocket")
-	if rocket and rocket:IsA("Model") and rocketBase then
+	local rocket = padInfo and Pads.rocket(padInfo.pad)
+	if rocket and rocketBase then
 		rocket:PivotTo(rocketBase)
 	end
 	state = "flying"
@@ -589,7 +627,16 @@ local function eggPivot(scale: number): CFrame?
 end
 
 local function onRender(dt: number)
-	if state == "pulling" then
+	if state == "aiming" and padInfo then
+		local ready = rocketReady()
+		showRocketState(ready)
+		camTarget = if ready then aimCamera() else summonCamera() or aimCamera()
+		-- después de un tiro la plataforma queda vacía: pedir el próximo cohete
+		if Pads.state(padInfo.pad) == "none" and os.clock() - lastRocketRequest > 1.5 then
+			lastRocketRequest = os.clock()
+			Net.event("RequestRocket"):FireServer()
+		end
+	elseif state == "pulling" then
 		pullTime += dt
 		local period = math.max(0.75, 1.45 - pullTime * 0.06)
 		pullPhase += dt / period
@@ -601,10 +648,15 @@ local function onRender(dt: number)
 			local lean = 0.35 + 0.65 * power
 			root.CFrame = rootBase * CFrame.new(0, -0.2 * lean, 1.5 * lean) * CFrame.Angles(0.32 * lean, 0, 0)
 		end
-		local rocket = padModel and padModel:FindFirstChild("Rocket")
-		if rocket and rocket:IsA("Model") and rocketBase then
+		local rocket = padInfo and Pads.rocket(padInfo.pad)
+		if rocket and rocketBase then
 			local shake = power * 0.12
-			rocket:PivotTo(rocketBase * CFrame.new(math.random() * shake - shake / 2, 0, math.random() * shake - shake / 2))
+			-- el cohete se inclina un poco hacia el jugador cuando la cuerda se tensa
+			local tilt = CFrame.Angles(-0.05 * power, 0, 0)
+			rocket:PivotTo(rocketBase * tilt * CFrame.new(math.random() * shake - shake / 2, 0, math.random() * shake - shake / 2))
+		end
+		if padInfo then
+			Pads.setTension(padInfo.pad, 0.55 + 0.45 * power)
 		end
 		if pullTime > 8 then
 			releasePull()
@@ -670,7 +722,7 @@ local function onEnterLaunch(info: any)
 	Hud.setSideVisible(false)
 	buildBands()
 	if state == "idle" then
-		camera.CFrame = aimCamera() or camera.CFrame
+		-- la cámara viaja desde donde estaba hasta encuadrar el cohete que aparece
 		enterAiming()
 	end
 end
@@ -739,6 +791,9 @@ function Launch.init()
 	end
 	Rockets.onOwnLanded = function()
 		camShake = 1.5
+	end
+	Pads.onOwnImpact = function()
+		camShake = 0.7
 	end
 
 	Net.event("EnterLaunch").OnClientEvent:Connect(onEnterLaunch)

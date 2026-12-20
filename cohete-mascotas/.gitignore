@@ -3,3 +3,6 @@ tools/preview/data/
 # Archivos de trabajo de Studio
 *.rbxl.lock
 *.rbxlx.lock
+# Caché de Python de las herramientas de Blender
+__pycache__/
+*.blend1

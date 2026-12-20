@@ -4,6 +4,7 @@
 local Lighting = game:GetService("Lighting")
 
 local Services = script.Parent:WaitForChild("Services")
+local BlenderModels = require(Services:WaitForChild("BlenderModels"))
 local DataService = require(Services:WaitForChild("DataService"))
 local PetService = require(Services:WaitForChild("PetService"))
 local PlotService = require(Services:WaitForChild("PlotService"))
@@ -19,6 +20,12 @@ if not workspace.Terrain:FindFirstChildOfClass("Clouds") then
 	clouds.Parent = workspace.Terrain
 end
 Lighting:SetAttribute("Ready", true)
+
+-- modelos 3D de Blender (si están importados en el lugar) antes de que nadie clone nada
+local ok, err = pcall(BlenderModels.apply)
+if not ok then
+	warn("[Blender] no se pudieron cargar los modelos 3D:", err)
+end
 
 DataService.init()
 PetService.init()

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Cohetes &amp; Mascotas — render</title>
+<style>html, body { margin: 0; background: transparent; overflow: hidden; } canvas { display: block; }</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+  // Uso: beauty.html?mode=scene&view=lobby&w=1920&h=1080   o   beauty.html?mode=icon&name=pet_zorro&size=512
+  import { renderScene, renderIcon } from "./beauty.js";
+  const q = new URLSearchParams(location.search);
+  const icons = await (await fetch("data/icons.json")).json();
+  if (q.get("mode") === "icon") {
+    renderIcon(icons, q.get("name") || "rocket", +(q.get("size") || 512));
+  } else {
+    const map = await (await fetch("data/map.json")).json();
+    renderScene(map, icons, q.get("view") || "lobby", +(q.get("w") || 1920), +(q.get("h") || 1080));
+  }
+</script>
+</body>
+</html>

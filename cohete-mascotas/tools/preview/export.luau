@@ -35,6 +35,7 @@ local function export(root, offset)
 				k = { math.floor(d.Color.R * 255), math.floor(d.Color.G * 255), math.floor(d.Color.B * 255) },
 				t = d.Transparency,
 				n = d.Material.Name == "Neon",
+				m = d.Material.Name,
 			})
 		end
 	end
@@ -64,7 +65,21 @@ for _, p in export(assets.Rocket, roblox.CFrame.new(-22, 0, 10)) do
 	table.insert(lineup, p)
 end
 
+-- cada modelo por separado, centrado en su pieza principal (para los íconos 3D)
+local function pivotOf(model)
+	local primary = model.PrimaryPart
+	return if primary then primary.CFrame else roblox.CFrame.new()
+end
+local icons = { rocket = export(assets.Rocket, pivotOf(assets.Rocket):Inverse()) }
+for _, egg in assets.Eggs:GetChildren() do
+	icons["egg_" .. egg.Name] = export(egg, pivotOf(egg):Inverse())
+end
+for _, pet in assets.Pets:GetChildren() do
+	icons["pet_" .. pet.Name] = export(pet, pivotOf(pet):Inverse())
+end
+
 fs.writeDir("tools/preview/data")
+fs.writeFile("tools/preview/data/icons.json", serde.encode("json", icons))
 fs.writeFile("tools/preview/data/map.json", serde.encode("json", export(map)))
 fs.writeFile("tools/preview/data/lineup.json", serde.encode("json", lineup))
 print("ok", #lineup)

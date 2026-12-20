@@ -211,6 +211,105 @@ for _, zone in Zones.list do
 	print(string.format("  %-14s %8.1f", zone.name, expectedIncome(zone, maxLuck, maxGrowth)))
 end
 
+-- Modelos de Blender --------------------------------------------------------
+-- El cargador corre en Roblox; acá se carga con las globales de Roblox que da Lune.
+local function loadBlenderModels()
+	local fs = require("@lune/fs")
+	local luau = require("@lune/luau")
+	local roblox = require("@lune/roblox")
+	local source = fs.readFile("src/server/Services/BlenderModels.luau")
+	local env = {
+		Instance = roblox.Instance,
+		CFrame = roblox.CFrame,
+		Vector3 = roblox.Vector3,
+		Color3 = roblox.Color3,
+		Enum = roblox.Enum,
+		warn = function() end,
+	}
+	return luau.load(luau.compile(source), { debugName = "BlenderModels", environment = env, injectGlobals = true })()
+end
+
+test("los modelos de Blender reemplazan a los de piezas sin importar cómo los rote el importador", function()
+	local roblox = require("@lune/roblox")
+	local Instance, CFrame, Vector3 = roblox.Instance, roblox.CFrame, roblox.Vector3
+	local BlenderModels = loadBlenderModels()
+
+	local assets = Kit.folder(nil, "Assets")
+	Props.rocket(assets, "Rocket")
+	local pets = Kit.folder(assets, "Pets")
+	local zorro = Animals.build(pets, "zorro")
+	zorro:SetAttribute("DisplayName", "Zorro")
+	local oldPivot = (assets:FindFirstChild("Rocket") :: any).PrimaryPart.CFrame
+
+	-- lo que deja "Importar 3D": todo rotado, movido y escalado ×2,5
+	local import = CFrame.new(40, 7, -12) * CFrame.Angles(math.rad(-90), math.rad(30), 0)
+	local s = 2.5
+	local source = Instance.new("Model")
+	source.Name = "CoheteMascotas_Modelos"
+	local function piece(name: string, localCf: any, size: any)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size * s
+		p.CFrame = import * (localCf - localCf.Position + localCf.Position * s)
+		p.Parent = source
+		return p
+	end
+	local function markers(id: string, at: any)
+		piece(id .. "__Root", CFrame.new(at), Vector3.new(0.08, 0.08, 0.08))
+		piece(id .. "__Up", CFrame.new(at + Vector3.new(0, 1, 0)), Vector3.new(0.08, 0.08, 0.08))
+		piece(id .. "__Front", CFrame.new(at + Vector3.new(0, 0, -1)), Vector3.new(0.08, 0.08, 0.08))
+	end
+	-- el cohete en (10,0,0) de la grilla de Blender y el zorro en (20,0,0)
+	local nose = CFrame.new(10, 6, 0) * CFrame.Angles(0, 0, math.rad(20))
+	piece("rocket__1__EB4040", nose, Vector3.new(2, 3, 2))
+	piece("rocket__2__FF9628__Neon", CFrame.new(10, 0.3, 0), Vector3.new(1, 0.2, 1))
+	markers("rocket", Vector3.new(10, 0, 0))
+	-- el importador a veces mete la malla adentro de un Model con el nombre del objeto
+	local wrapper = Instance.new("Model")
+	wrapper.Name = "pet_zorro__1__F08232"
+	wrapper.Parent = source
+	piece("Mesh", CFrame.new(20, 1.5, 0), Vector3.new(2, 3, 2)).Parent = wrapper
+	markers("pet_zorro", Vector3.new(20, 0, 0))
+	piece("sin_convencion", CFrame.new(), Vector3.new(1, 1, 1))
+
+	local replaced = BlenderModels.replaceTemplates({ source }, assets)
+	local rocket = replaced.rocket
+	check(rocket ~= nil and rocket.Parent == assets, "no reemplazó el cohete")
+	check(assets:FindFirstChild("Rocket") == rocket, "quedó el cohete viejo")
+	check(rocket.PrimaryPart and rocket.PrimaryPart.Name == "Root", "el PrimaryPart no se llama Root")
+	check((rocket.PrimaryPart.CFrame.Position - oldPivot.Position).Magnitude < 1e-4, "el pivote se movió")
+
+	local noseNew = rocket:FindFirstChild("rocket__1__EB4040")
+	check(noseNew ~= nil, "falta la nariz")
+	local rel = oldPivot:ToObjectSpace(noseNew.CFrame)
+	local want = CFrame.new(0, 6, 0) * CFrame.Angles(0, 0, math.rad(20))
+	check((rel.Position - want.Position).Magnitude < 1e-3, "nariz en " .. tostring(rel.Position))
+	check(rel.UpVector:Dot(want.UpVector) > 0.9999, "la nariz quedó rotada")
+	check((noseNew.Size - Vector3.new(2, 3, 2)).Magnitude < 1e-3, "no deshizo la escala del importador")
+	check(noseNew.Color.R > 0.9 and noseNew.Color.G < 0.3, "no tomó el color del nombre")
+	local flame = rocket:FindFirstChild("rocket__2__FF9628__Neon")
+	check(flame and flame.Material == roblox.Enum.Material.Neon, "no tomó el material del nombre")
+
+	local body = rocket:FindFirstChild("Body")
+	check(body and body.Transparency == 1, "falta la pieza invisible Body")
+	check(body:FindFirstChild("Exhaust") ~= nil, "se perdió el Attachment Exhaust")
+
+	local zorroNew = replaced.pet_zorro
+	check(zorroNew ~= nil and zorroNew ~= zorro, "no reemplazó al zorro")
+	check(zorroNew:GetAttribute("DisplayName") == "Zorro", "se perdió DisplayName")
+	check(near(zorroNew:GetAttribute("Height"), 3, 1e-2), "Height = " .. tostring(zorroNew:GetAttribute("Height")))
+	check(zorroNew:FindFirstChild("pet_zorro__1__F08232") ~= nil, "no encontró la malla envuelta en un Model")
+
+	-- sin marcadores no se toca nada
+	local lonely = Instance.new("Folder")
+	lonely.Name = "BlenderModels"
+	piece("egg_luna__1__462890", CFrame.new(), Vector3.new(1, 1, 1)).Parent = lonely
+	local before = Kit.folder(assets, "Eggs")
+	Props.egg(before, "luna", Props.eggStyles.luna)
+	local none = BlenderModels.replaceTemplates({ lonely }, assets)
+	check(none.egg_luna == nil, "reemplazó un huevo sin marcadores")
+end)
+
 print(string.format("\n%d tests OK, %d fallaron", passed, failed))
 if failed > 0 then
 	process.exit(1)

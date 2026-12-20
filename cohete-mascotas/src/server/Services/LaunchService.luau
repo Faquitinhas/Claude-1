@@ -1,7 +1,16 @@
 --!strict
 -- Plataformas de lanzamiento y la secuencia completa de cada tiro:
--- tirar de la cuerda -> el cohete vuela -> cae un huevo -> el huevo
--- intenta crecer por etapas -> se abre y sale un animal de la zona.
+-- entrar a la zona -> aparece el cohete -> tirar de la cuerda -> el cohete
+-- vuela -> cae un huevo -> el huevo intenta crecer por etapas -> se abre y
+-- sale un animal de la zona.
+--
+-- Las plataformas están vacías. El estado del cohete de cada una se publica
+-- en atributos del modelo (Owner, RocketState) y cada cliente lo dibuja con
+-- sus animaciones (Controllers/Pads):
+--   "none"     sin cohete
+--   "summon"   el cohete está apareciendo (todavía no se puede tirar)
+--   "ready"    listo para tirar de la cuerda
+--   "launched" salió volando
 --
 -- El servidor decide todo (distancia, zona, animal, tamaño); los clientes
 -- sólo animan el cohete y muestran la cámara y los carteles.
@@ -30,44 +39,52 @@ local FAIL_TIME = 0.9 -- pausa después del intento fallido
 local DISPLAY_TIME = 4 -- cuánto queda el animal en el cañón después de salir
 local LAUNCH_COOLDOWN = 0.8
 local EGG_BASE_HEIGHT = 1.6 -- alto del centro del huevo sobre el piso (escala 1)
+local SUMMON_TIME = 1.9 -- dura la animación de aparición del cohete
+local ZONE_RADIUS = 4.9 -- radio de la zona de cada plataforma (la base mide 10)
+local ZONE_CHECK = 0.15
+
+type RocketState = "none" | "summon" | "ready" | "launched"
 
 type Pad = {
 	index: number,
 	model: Model,
 	base: BasePart,
-	prompt: ProximityPrompt,
 	rocketSpot: BasePart,
 	playerSpot: BasePart,
-	handle: BasePart,
-	rope: Beam,
-	cord: Attachment,
-	rocket: Model,
 	owner: Player?,
 	busy: boolean,
 	lastLaunch: number,
+	rocket: RocketState,
+	token: number, -- cambia con cada aparición, para descartar timers viejos
 }
 
 local pads: { Pad } = {}
 local padOf: { [Player]: Pad } = {}
+-- Hay que salir de la zona para que vuelva a activarse (si no, al salir con
+-- Q el jugador quedaría adentro y volvería a entrar en el acto).
+local armed: { [Player]: boolean } = {}
+local busyNotice: { [Player]: number } = {}
 local rng = Random.new()
 local origin: BasePart
 local eggsFolder: Folder
 local floorFolders: { Instance } = {}
 
-local function setVisible(model: Instance, visible: boolean)
-	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") then
-			if visible then
-				local original = d:GetAttribute("T0")
-				d.Transparency = if type(original) == "number" then original else 0
-			else
-				if d:GetAttribute("T0") == nil then
-					d:SetAttribute("T0", d.Transparency)
-				end
-				d.Transparency = 1
-			end
+local function setRocket(pad: Pad, state: RocketState)
+	pad.rocket = state
+	pad.token += 1
+	pad.model:SetAttribute("RocketState", state)
+end
+
+-- Hace aparecer un cohete nuevo en la plataforma; queda listo al terminar
+-- la animación.
+local function summonRocket(pad: Pad)
+	setRocket(pad, "summon")
+	local token = pad.token
+	task.delay(SUMMON_TIME, function()
+		if pad.token == token and pad.rocket == "summon" then
+			setRocket(pad, "ready")
 		end
-	end
+	end)
 end
 
 local function rootHeight(humanoid: Humanoid, root: BasePart): number
@@ -83,16 +100,20 @@ local function release(player: Player)
 		return
 	end
 	padOf[player] = nil
+	armed[player] = false
 	pad.owner = nil
-	pad.rope.Attachment1 = pad.cord
-	pad.handle.Transparency = 0
+	pad.model:SetAttribute("Owner", 0)
 	if not pad.busy then
-		pad.prompt.Enabled = true
+		setRocket(pad, "none")
 	end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if root and root:IsA("BasePart") then
+	if character and root and root:IsA("BasePart") then
 		root.Anchored = false
+		-- un paso atrás, afuera de la zona
+		local back = pad.playerSpot.CFrame * CFrame.new(0, 0, 6)
+		local position = Vector3.new(back.X, root.Position.Y, back.Z)
+		character:PivotTo(CFrame.lookAt(position, position + pad.playerSpot.CFrame.LookVector))
 	end
 	if player.Parent then
 		Net.event("ExitLaunch"):FireClient(player)
@@ -115,26 +136,64 @@ local function occupy(player: Player, pad: Pad)
 	end
 	pad.owner = player
 	padOf[player] = pad
-	pad.prompt.Enabled = false
+	pad.model:SetAttribute("Owner", player.UserId)
 
 	local spot = pad.playerSpot.CFrame
 	local padTop = pad.base.Position.Y + pad.base.Size.X / 2
 	local position = Vector3.new(spot.X, padTop + rootHeight(humanoid, root), spot.Z)
 	root.Anchored = true
 	character:PivotTo(CFrame.lookAt(position, position + spot.LookVector))
-
-	local hand = character:FindFirstChild("RightGripAttachment", true)
-	if hand and hand:IsA("Attachment") then
-		pad.rope.Attachment1 = hand
-		pad.handle.Transparency = 1
-	end
+	summonRocket(pad)
 
 	Net.event("EnterLaunch"):FireClient(player, {
 		pad = pad.index,
 		ropeRange = UpgradeService.value(player, "rope"),
 		maxRange = Zones.maxRange,
 		minDistance = Zones.minDistance,
+		summonTime = SUMMON_TIME,
 	})
+end
+
+-- ¿En qué zona de plataforma está parado este personaje?
+local function zoneAt(position: Vector3): Pad?
+	for _, pad in pads do
+		local center = pad.base.Position
+		local top = center.Y + pad.base.Size.X / 2
+		local flat = Vector3.new(position.X - center.X, 0, position.Z - center.Z)
+		if flat.Magnitude <= ZONE_RADIUS and position.Y > top - 1 and position.Y < top + 9 then
+			return pad
+		end
+	end
+	return nil
+end
+
+-- Entrar a la zona de una plataforma libre la ocupa (no hace falta apretar nada).
+local function checkZones()
+	for _, player in Players:GetPlayers() do
+		if padOf[player] then
+			continue
+		end
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
+			continue
+		end
+		local pad = zoneAt(root.Position)
+		if not pad then
+			armed[player] = true
+		elseif armed[player] ~= false then
+			if pad.owner or pad.busy then
+				local last = busyNotice[player] or 0
+				if os.clock() - last > 4 then
+					busyNotice[player] = os.clock()
+					DataService.notify(player, "Esa plataforma está ocupada, probá con otra.", "info")
+				end
+			elseif DataService.get(player) then -- si los datos no cargaron, espera adentro
+				occupy(player, pad)
+			end
+		end
+	end
 end
 
 local function groundAt(position: Vector3): Vector3
@@ -163,9 +222,25 @@ end
 
 local function finishPad(pad: Pad)
 	pad.busy = false
-	setVisible(pad.rocket, true)
-	if not pad.owner then
-		pad.prompt.Enabled = true
+	setRocket(pad, "none")
+	local owner = pad.owner
+	if owner then
+		-- El próximo cohete aparece cuando el jugador cierra la tarjeta del
+		-- animal (RequestRocket), así ve la animación. Por las dudas, si no
+		-- llega el pedido aparece solo.
+		local token = pad.token
+		task.delay(12, function()
+			if pad.owner == owner and pad.token == token and not pad.busy then
+				summonRocket(pad)
+			end
+		end)
+	end
+end
+
+local function requestRocket(player: Player)
+	local pad = padOf[player]
+	if pad and not pad.busy and pad.rocket == "none" then
+		summonRocket(pad)
 	end
 end
 
@@ -303,7 +378,7 @@ end
 
 local function launch(player: Player, power: any)
 	local pad = padOf[player]
-	if not pad or pad.busy or type(power) ~= "number" or power ~= power then
+	if not pad or pad.busy or pad.rocket ~= "ready" or type(power) ~= "number" or power ~= power then
 		return
 	end
 	if os.clock() - pad.lastLaunch < LAUNCH_COOLDOWN then
@@ -329,7 +404,7 @@ local function launch(player: Player, power: any)
 	pad.busy = true
 	pad.lastLaunch = os.clock()
 	data.launches += 1
-	setVisible(pad.rocket, false)
+	setRocket(pad, "launched")
 
 	Net.event("RocketLaunched"):FireAllClients({
 		pad = pad.index,
@@ -385,31 +460,33 @@ function LaunchService.init()
 		if not model:IsA("Model") then
 			continue
 		end
-		local base = model:FindFirstChild("Base") :: BasePart
-		local handle = model:FindFirstChild("CordHandle") :: BasePart
 		local pad: Pad = {
 			index = (model:GetAttribute("PadIndex") :: number?) or (#pads + 1),
 			model = model,
-			base = base,
-			prompt = base:FindFirstChild("LaunchPrompt") :: ProximityPrompt,
+			base = model:FindFirstChild("Base") :: BasePart,
 			rocketSpot = model:FindFirstChild("RocketSpot") :: BasePart,
 			playerSpot = model:FindFirstChild("PlayerSpot") :: BasePart,
-			handle = handle,
-			rope = handle:FindFirstChild("CordRope") :: Beam,
-			cord = handle:FindFirstChild("Cord") :: Attachment,
-			rocket = model:FindFirstChild("Rocket") :: Model,
 			owner = nil,
 			busy = false,
 			lastLaunch = 0,
+			rocket = "none",
+			token = 0,
 		}
+		model:SetAttribute("Owner", 0)
+		setRocket(pad, "none")
 		table.insert(pads, pad)
-		pad.prompt.Triggered:Connect(function(player)
-			occupy(player, pad)
-		end)
 	end
+
+	task.spawn(function()
+		while true do
+			task.wait(ZONE_CHECK)
+			checkZones()
+		end
+	end)
 
 	Net.event("Launch").OnServerEvent:Connect(launch)
 	Net.event("LeavePad").OnServerEvent:Connect(release)
+	Net.event("RequestRocket").OnServerEvent:Connect(requestRocket)
 	Net.event("Teleport").OnServerEvent:Connect(teleport)
 
 	local function watchCharacter(player: Player)
@@ -427,7 +504,11 @@ function LaunchService.init()
 	for _, player in Players:GetPlayers() do
 		watchCharacter(player)
 	end
-	Players.PlayerRemoving:Connect(release)
+	Players.PlayerRemoving:Connect(function(player)
+		release(player)
+		armed[player] = nil
+		busyNotice[player] = nil
+	end)
 end
 
 return LaunchService

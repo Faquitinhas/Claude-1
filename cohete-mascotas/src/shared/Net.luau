@@ -20,6 +20,7 @@ Net.names = {
 	-- cliente -> servidor
 	"Launch",
 	"LeavePad",
+	"RequestRocket", -- volví a apuntar: que aparezca el próximo cohete
 	"TapEgg",
 	"HatchNow",
 	"BuyUpgrade",

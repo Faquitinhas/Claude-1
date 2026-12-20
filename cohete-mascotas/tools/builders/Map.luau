@@ -4,8 +4,8 @@
 -- Convenciones que lee el código del juego (src/server):
 --   Map.LaunchOrigin                     marcador: z = 0, mira hacia el cañón
 --   Map.LaunchPads.PadN                  Model, atributo PadIndex
---       Base (ProximityPrompt "LaunchPrompt"), RocketSpot, PlayerSpot,
---       CordHandle (Attachment "Cord"), Rocket (modelo decorativo)
+--       Base, RocketSpot, PlayerSpot, ZoneRim, ZoneField, SummonCore,
+--       SignAnchor.ZoneSign; sin cohete: aparece al entrar a la zona
 --   Map.Plots.PlotN                      Model, atributo PlotIndex
 --       Pedestals.SlotK (atributo Slot), Sign, IncomeBoard, Home
 --   Map.Lobby.UpgradeBoards.<id>         atributo UpgradeId, ProximityPrompt
@@ -155,58 +155,83 @@ end
 local function buildPads(map)
 	local pads = Kit.folder(map, "LaunchPads")
 	local startX = -PAD_SPACING * (PAD_COUNT - 1) / 2
+	local UDim2 = Kit.roblox.UDim2
 	for i = 1, PAD_COUNT do
 		local x = startX + (i - 1) * PAD_SPACING
 		local origin = C(x, 0, 7) -- mira hacia -Z (el cañón)
 		local m = Kit.model(pads, "Pad" .. i)
 		m:SetAttribute("PadIndex", i)
+		-- La plataforma empieza vacía: el cohete aparece (lo crea cada
+		-- cliente con una animación) cuando un jugador entra a la zona.
 		local base = Kit.cyl(m, 0.8, 10, origin * C(0, 0.4, 0), { 70, 76, 92 }, { name = "Base", material = "DiamondPlate" })
-		Kit.cyl(m, 0.9, 7, origin * C(0, 0.45, -1.5), { 255, 196, 40 }, { name = "Ring", material = "Plastic" })
-		Kit.cyl(m, 1.0, 5.6, origin * C(0, 0.5, -1.5), { 70, 76, 92 }, { name = "RingInner", material = "DiamondPlate" })
-		-- soporte del cohete
-		for _, sx in { -1, 1 } do
-			Kit.block(m, V(0.5, 5, 0.5), origin * C(sx * 2.1, 3, -1.5), { 200, 205, 215 }, { name = "Rail", material = "Metal" })
-		end
-		Kit.block(m, V(4.7, 0.4, 0.5), origin * C(0, 5.4, -1.5), { 200, 205, 215 }, { name = "RailTop", material = "Metal" })
-		-- caja de la cuerda (arranque) y manija
-		Kit.block(m, V(1.8, 1.4, 1.6), origin * C(0, 1.6, 1.2), { 235, 64, 64 }, { name = "CordBox" })
-		Kit.cylZ(m, 0.5, 0.7, origin * C(0, 1.7, 2.05), { 40, 40, 45 }, { name = "CordHole", collide = false })
-		local handle = Kit.block(m, V(1.4, 0.35, 0.35), origin * C(0, 1.7, 2.6), { 255, 214, 92 }, {
-			name = "CordHandle",
+		-- borde luminoso de la zona (el cliente lo hace latir y cambia de color)
+		Kit.cyl(m, 0.5, 10.5, origin * C(0, 0.3, 0), { 80, 210, 255 }, {
+			name = "ZoneRim",
+			material = "Neon",
 			collide = false,
+			shadow = false,
 		})
-		local cord = Instance.new("Attachment")
-		cord.Name = "Cord"
-		cord.Parent = handle
-		local boxAttachment = Instance.new("Attachment")
-		boxAttachment.Name = "BoxCord"
-		boxAttachment.CFrame = C(0, 0, -0.55)
-		boxAttachment.Parent = handle
-		local rope = Instance.new("Beam")
-		rope.Name = "CordRope"
-		rope.Attachment0 = boxAttachment
-		rope.Attachment1 = cord
-		rope.Width0 = 0.12
-		rope.Width1 = 0.12
-		rope.Segments = 8
-		rope.FaceCamera = true
-		rope.Color = Kit.roblox.ColorSequence.new(Kit.color({ 240, 230, 200 }))
-		rope.Parent = handle
+		-- círculo donde aparece el cohete
+		Kit.cyl(m, 0.9, 6, origin * C(0, 0.45, -1.5), { 255, 196, 40 }, { name = "Ring", material = "Plastic" })
+		Kit.cyl(m, 1.0, 5, origin * C(0, 0.5, -1.5), { 50, 56, 72 }, { name = "RingInner", material = "DiamondPlate" })
+		Kit.cyl(m, 1.02, 1.2, origin * C(0, 0.5, -1.5), { 255, 230, 120 }, {
+			name = "SummonCore",
+			material = "Neon",
+			collide = false,
+			shadow = false,
+		})
+		-- campo de energía: marca la "mini zona" mientras está libre
+		Kit.cyl(m, 7, 10.3, origin * C(0, 4.3, 0), { 120, 220, 255 }, {
+			name = "ZoneField",
+			material = "ForceField",
+			transparency = 0.2,
+			collide = false,
+			shadow = false,
+		}).CanTouch = false
+		-- huellas donde se para el jugador
+		for _, sx in { -0.55, 0.55 } do
+			Kit.block(m, V(0.7, 0.06, 1.2), origin * C(sx, 0.83, 4.4), { 255, 255, 255 }, {
+				name = "Footprint",
+				transparency = 0.35,
+				collide = false,
+				shadow = false,
+			})
+		end
 
 		Kit.marker(m, "RocketSpot", origin * C(0, 0.9, -1.5))
 		Kit.marker(m, "PlayerSpot", origin * C(0, 3, 4.6)) -- sobre el borde trasero de la base
-		local rocket = Props.rocket(m, "Rocket", nil, 1)
-		Kit.transform(rocket, origin * C(0, 0.9, -1.5))
 
-		local prompt = Instance.new("ProximityPrompt")
-		prompt.Name = "LaunchPrompt"
-		prompt.ActionText = "Lanzar cohete"
-		prompt.ObjectText = "Plataforma " .. i
-		prompt.KeyboardKeyCode = Enum.KeyCode.E
-		prompt.HoldDuration = 0
-		prompt.MaxActivationDistance = 9
-		prompt.RequiresLineOfSight = false
-		prompt.Parent = base
+		-- cartel flotante: el cliente lo esconde cuando la zona está ocupada
+		local anchor = Kit.marker(m, "SignAnchor", origin * C(0, 9.2, 0))
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "ZoneSign"
+		billboard.Size = UDim2.fromScale(7, 2.2)
+		billboard.LightInfluence = 0
+		billboard.MaxDistance = 90
+		billboard.Parent = anchor
+		local title = Instance.new("TextLabel")
+		title.Name = "Title"
+		title.BackgroundTransparency = 1
+		title.Size = UDim2.fromScale(1, 0.62)
+		title.Text = "🚀 ENTRÁ ACÁ"
+		title.TextScaled = true
+		title.FontFace = Kit.font()
+		title.TextColor3 = Kit.color({ 255, 255, 255 })
+		title.TextStrokeTransparency = 0
+		title.TextStrokeColor3 = Kit.color({ 20, 70, 140 })
+		title.Parent = billboard
+		local sub = Instance.new("TextLabel")
+		sub.Name = "Sub"
+		sub.BackgroundTransparency = 1
+		sub.Position = UDim2.fromScale(0, 0.62)
+		sub.Size = UDim2.fromScale(1, 0.38)
+		sub.Text = "para lanzar un cohete"
+		sub.TextScaled = true
+		sub.FontFace = Kit.font()
+		sub.TextColor3 = Kit.color({ 255, 230, 120 })
+		sub.TextStrokeTransparency = 0.2
+		sub.Parent = billboard
+
 		m.PrimaryPart = base
 	end
 end

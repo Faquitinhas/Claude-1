@@ -12,6 +12,7 @@ local Config = Shared:WaitForChild("Config")
 local Rarities = require(Config:WaitForChild("Rarities"))
 
 local Sound = require(script.Parent:WaitForChild("Sound"))
+local Pads = require(script.Parent:WaitForChild("Pads"))
 
 local player = Players.LocalPlayer
 
@@ -60,19 +61,24 @@ local function boom(position: Vector3)
 end
 
 local function fly(info: any)
-	local assets = ReplicatedStorage:FindFirstChild("Assets")
-	local template = assets and assets:FindFirstChild("Rocket")
-	if not template or not template:IsA("Model") then
-		return
-	end
-	local rocket = template:Clone()
-	for _, d in rocket:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored = true
-			d.CanCollide = false
-			d.CanQuery = false
+	-- despega el mismo cohete que apareció en la plataforma
+	local rocket = Pads.takeRocket(info.pad)
+	if not rocket then
+		local assets = ReplicatedStorage:FindFirstChild("Assets")
+		local template = assets and assets:FindFirstChild("Rocket")
+		if not template or not template:IsA("Model") then
+			return
+		end
+		rocket = template:Clone()
+		for _, d in rocket:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.Anchored = true
+				d.CanCollide = false
+				d.CanQuery = false
+			end
 		end
 	end
+	assert(rocket, "rocket")
 	rocket.Parent = folder
 	addTrail(rocket)
 	local own = info.owner == player.UserId
