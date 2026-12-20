@@ -295,4 +295,92 @@ function Props.crater(parent, cf, rng, color)
 	return m
 end
 
+---------------------------------------------------------------------------
+-- Íconos 3D de la interfaz (se ven dentro de ViewportFrames)
+---------------------------------------------------------------------------
+-- Cada ícono está centrado en el origen y mira hacia -Z, como los animales.
+local NOCOL = { collide = false, shadow = false }
+local function mat(name)
+	return { collide = false, shadow = false, material = name }
+end
+
+local ICONS = {}
+
+function ICONS.Coin(m)
+	local gold, deep, light = { 255, 200, 50 }, { 235, 160, 25 }, { 255, 228, 120 }
+	Kit.cylZ(m, 0.5, 3, C(0, 0, 0), deep, NOCOL)
+	Kit.cylZ(m, 0.56, 2.55, C(0, 0, 0), gold, NOCOL)
+	Kit.cylZ(m, 0.62, 1.8, C(0, 0, 0), deep, NOCOL)
+	-- medalla en relieve en el centro
+	Kit.cylZ(m, 0.74, 1.15, C(0, 0, 0), light, NOCOL)
+end
+
+function ICONS.Arrow(m)
+	local green, dark = { 110, 230, 100 }, { 50, 170, 60 }
+	Kit.block(m, V(1.3, 1.6, 0.9), C(0, -0.8, 0), green, NOCOL)
+	Kit.triangle(m, 3, 1.6, 0.9, C(0, 0, 0), green, NOCOL)
+	Kit.block(m, V(1.3, 0.25, 0.95), C(0, -1.55, 0), dark, NOCOL)
+end
+
+function ICONS.Book(m)
+	local cover, spine, gold = { 170, 110, 255 }, { 120, 70, 210 }, { 255, 205, 60 }
+	Kit.block(m, V(2.4, 3, 0.7), C(0, 0, 0), cover, NOCOL)
+	Kit.block(m, V(2.2, 2.8, 0.72), C(0.14, 0, 0.02), { 250, 248, 240 }, NOCOL)
+	Kit.block(m, V(2.3, 2.9, 0.12), C(0.05, 0, -0.37), cover, NOCOL)
+	Kit.block(m, V(0.35, 3.02, 0.82), C(-1.12, 0, 0), spine, NOCOL)
+	Kit.block(m, V(0.28, 3.04, 0.14), C(-0.55, 0, -0.44), gold, NOCOL)
+	Kit.cylZ(m, 0.16, 1.1, C(0.3, 0.25, -0.43), gold, NOCOL)
+	Kit.cylZ(m, 0.2, 0.6, C(0.3, 0.25, -0.45), { 255, 240, 170 }, NOCOL)
+end
+
+function ICONS.House(m)
+	local wall, roof = { 250, 246, 235 }, { 255, 110, 100 }
+	Kit.block(m, V(2.6, 1.9, 2.2), C(0, -0.55, 0), wall, NOCOL)
+	Kit.triangle(m, 3.2, 1.4, 2.5, C(0, 0.4, 0), roof, NOCOL)
+	Kit.block(m, V(0.7, 1.1, 0.12), C(-0.45, -0.95, -1.12), { 190, 120, 70 }, NOCOL)
+	Kit.block(m, V(0.6, 0.6, 0.12), C(0.6, -0.4, -1.12), { 120, 210, 255 }, mat("Neon"))
+	Kit.block(m, V(0.4, 0.8, 0.4), C(0.8, 1.05, 0.3), { 220, 80, 70 }, NOCOL)
+end
+
+function ICONS.Clover(m)
+	local green, dark = { 120, 220, 110 }, { 60, 160, 70 }
+	for i = 0, 3 do
+		local a = rad(45 + i * 90)
+		local cf = C(math.cos(a) * 0.75, math.sin(a) * 0.75 + 0.3, 0)
+		Kit.ellipsoid(m, V(1.45, 1.45, 0.55), cf, green, NOCOL)
+	end
+	Kit.ball(m, 0.6, C(0, 0.3, -0.1), dark, NOCOL)
+	Kit.cylZ(m, 1.4, 0.25, C(0.35, -1.05, 0) * CFrame.Angles(0, 0, rad(25)) * CFrame.Angles(rad(90), 0, 0), dark, NOCOL)
+end
+
+function ICONS.Lock(m)
+	local gold, silver = { 255, 200, 60 }, { 200, 205, 215 }
+	Kit.block(m, V(2.4, 1.9, 1.1), C(0, -0.55, 0), gold, NOCOL)
+	Kit.cyl(m, 1.1, 0.38, C(-0.75, 0.8, 0), silver, mat("Metal"))
+	Kit.cyl(m, 1.1, 0.38, C(0.75, 0.8, 0), silver, mat("Metal"))
+	Kit.block(m, V(1.88, 0.38, 0.38), C(0, 1.35, 0), silver, mat("Metal"))
+	Kit.ball(m, 0.38, C(-0.75, 1.35, 0), silver, mat("Metal"))
+	Kit.ball(m, 0.38, C(0.75, 1.35, 0), silver, mat("Metal"))
+	Kit.cylZ(m, 0.2, 0.45, C(0, -0.4, -0.55), { 90, 60, 40 }, NOCOL)
+	Kit.block(m, V(0.18, 0.5, 0.2), C(0, -0.75, -0.55), { 90, 60, 40 }, NOCOL)
+end
+
+function ICONS.Rope(m)
+	local rope, line = { 235, 205, 140 }, { 200, 160, 95 }
+	for i = 0, 2 do
+		Kit.cyl(m, 0.42, 2.6 - i * 0.12, C(0, -0.6 + i * 0.44, 0), if i % 2 == 0 then rope else line, NOCOL)
+	end
+	Kit.cyl(m, 1.4, 1.1, C(0, -0.15, 0), { 120, 90, 60 }, NOCOL)
+	Kit.cylZ(m, 1.4, 0.45, C(1.3, 0.3, -0.6) * CFrame.Angles(0, rad(50), 0), { 255, 110, 100 }, NOCOL)
+end
+
+function Props.icons(parent)
+	local folder = Kit.folder(parent, "Icons")
+	for name, build in ICONS do
+		local m = Kit.model(folder, name)
+		build(m)
+	end
+	return folder
+end
+
 return Props

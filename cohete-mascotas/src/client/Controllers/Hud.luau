@@ -12,6 +12,7 @@ local Format = require(Shared:WaitForChild("Format"))
 local UI = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("UI"))
 local Store = require(script.Parent:WaitForChild("Store"))
 local Sound = require(script.Parent:WaitForChild("Sound"))
+local Viewport = require(script.Parent:WaitForChild("Viewport"))
 
 local player = Players.LocalPlayer
 
@@ -39,14 +40,10 @@ function Hud.toast(text: string, kind: string?)
 	local colors = KIND_COLORS[kind or "info"] or KIND_COLORS.info
 	local toast = UI.new("Frame", {
 		Size = UDim2.new(1, 0, 0, 44),
-		BackgroundColor3 = UI.colors.white,
 		Parent = toastHolder,
-	}, {
-		UI.corner(12),
-		UI.stroke(3),
-		UI.gradient(colors[1], colors[2]),
 	})
-	UI.label({ Text = text, Size = UDim2.new(1, -20, 1, -10), Position = UDim2.fromOffset(10, 5), Parent = toast })
+	local face = UI.slab(toast, colors[1], colors[2], 14, 4)
+	UI.label({ Text = text, Size = UDim2.new(1, -20, 1, -10), Position = UDim2.fromOffset(10, 5), Parent = face })
 	local scale = UI.new("UIScale", { Scale = 0.6, Parent = toast })
 	TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
 	if kind == "error" then
@@ -67,12 +64,13 @@ function Hud.setSideVisible(visible: boolean)
 	end
 end
 
-local function sideButton(text: string, color: Color3, dark: Color3, order: number, onClick: () -> ())
-	UI.button({
+-- Botón cuadrado del costado con un ícono 3D (modelo de Assets).
+local function sideButton(text: string, icon: string, color: Color3, dark: Color3, order: number, onClick: () -> ())
+	local _, view = UI.iconButton({
 		Text = text,
 		Color = color,
 		ColorDark = dark,
-		Size = UDim2.fromOffset(150, 52),
+		Size = 84,
 		LayoutOrder = order,
 		Parent = sideButtons,
 		OnClick = function()
@@ -80,6 +78,7 @@ local function sideButton(text: string, color: Color3, dark: Color3, order: numb
 			onClick()
 		end,
 	})
+	Viewport.icon(view, icon, { fov = 30, yaw = 24, pitch = 16, fill = 0.72 })
 end
 
 local function animateCoins()
@@ -108,44 +107,62 @@ function Hud.init()
 	})
 	Hud.gui = gui
 
-	-- monedas (abajo a la izquierda)
+	-- monedas (abajo a la izquierda): moneda 3D sobre una pastilla oscura
 	local coinsFrame = UI.new("Frame", {
 		Name = "Coins",
-		Size = UDim2.fromOffset(250, 86),
-		Position = UDim2.new(0, 16, 1, -16),
+		Size = UDim2.fromOffset(290, 92),
+		Position = UDim2.new(0, 16, 1, -22),
 		AnchorPoint = Vector2.new(0, 1),
 		BackgroundTransparency = 1,
 		Parent = gui,
 	})
-	UI.label({ Text = "💰", Size = UDim2.fromOffset(52, 52), Parent = coinsFrame, NoStroke = true })
+	local pill = UI.new("Frame", {
+		Name = "Pill",
+		Size = UDim2.new(1, -44, 0, 66),
+		Position = UDim2.fromOffset(44, 14),
+		Parent = coinsFrame,
+	})
+	local pillFace = UI.slab(pill, Color3.fromRGB(70, 80, 150), Color3.fromRGB(25, 28, 70), 33, 5)
+	local coinView = UI.new("ViewportFrame", {
+		Name = "Coin",
+		Size = UDim2.fromOffset(92, 92),
+		BackgroundTransparency = 1,
+		ZIndex = 2,
+		Parent = coinsFrame,
+	})
+	Viewport.icon(coinView, "Coin", { fov = 30, yaw = 28, pitch = 10, fill = 0.62 })
 	coinsLabel = UI.label({
 		Text = "$0",
-		Size = UDim2.new(1, -56, 0, 52),
-		Position = UDim2.fromOffset(56, 0),
+		Size = UDim2.new(1, -66, 0, 38),
+		Position = UDim2.fromOffset(56, 2),
 		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Color3.fromRGB(140, 255, 120),
+		TextColor3 = Color3.fromRGB(255, 225, 90),
 		StrokeThickness = 3,
-		Parent = coinsFrame,
+		Parent = pillFace,
 	})
 	incomeLabel = UI.label({
 		Text = "+$0/s",
-		Size = UDim2.new(1, -56, 0, 30),
-		Position = UDim2.fromOffset(58, 52),
+		Size = UDim2.new(1, -66, 0, 22),
+		Position = UDim2.fromOffset(58, 40),
 		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Color3.fromRGB(255, 240, 150),
-		Parent = coinsFrame,
+		TextColor3 = Color3.fromRGB(150, 255, 140),
+		Parent = pillFace,
 	})
 
 	-- botones laterales
 	sideButtons = UI.new("Frame", {
 		Name = "Side",
-		Size = UDim2.fromOffset(160, 330),
-		Position = UDim2.new(0, 16, 0.5, 0),
+		Size = UDim2.fromOffset(180, 312),
+		Position = UDim2.new(0, 16, 0.5, -20),
 		AnchorPoint = Vector2.new(0, 0.5),
 		BackgroundTransparency = 1,
 		Parent = gui,
 	}, {
-		UI.new("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }),
+		UI.new("UIGridLayout", {
+			CellSize = UDim2.fromOffset(84, 84),
+			CellPadding = UDim2.fromOffset(12, 28),
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}),
 	})
 	local function open(name: string)
 		return function()
@@ -154,13 +171,13 @@ function Hud.init()
 			end
 		end
 	end
-	sideButton("🐾 Animales", UI.colors.yellow, UI.colors.yellowDark, 1, open("animals"))
-	sideButton("⬆️ Mejoras", UI.colors.green, UI.colors.greenDark, 2, open("upgrades"))
-	sideButton("📖 Índice", UI.colors.blue, UI.colors.blueDark, 3, open("index"))
-	sideButton("🏠 Mi parcela", UI.colors.purple, UI.colors.purpleDark, 4, function()
+	sideButton("Animales", "pet:zorro", UI.colors.yellow, UI.colors.yellowDark, 1, open("animals"))
+	sideButton("Mejoras", "Arrow", UI.colors.green, UI.colors.greenDark, 2, open("upgrades"))
+	sideButton("Índice", "Book", UI.colors.blue, UI.colors.blueDark, 3, open("index"))
+	sideButton("Parcela", "House", UI.colors.purple, UI.colors.purpleDark, 4, function()
 		Net.event("Teleport"):FireServer("home")
 	end)
-	sideButton("🚀 Lanzar", UI.colors.red, UI.colors.redDark, 5, function()
+	sideButton("Lanzar", "rocket", UI.colors.red, UI.colors.redDark, 5, function()
 		Net.event("Teleport"):FireServer("pads")
 	end)
 
@@ -191,7 +208,7 @@ function Hud.init()
 		Parent = gui,
 	}, {
 		UI.new("UIListLayout", {
-			Padding = UDim.new(0, 8),
+			Padding = UDim.new(0, 12),
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			SortOrder = Enum.SortOrder.LayoutOrder,
 		}),

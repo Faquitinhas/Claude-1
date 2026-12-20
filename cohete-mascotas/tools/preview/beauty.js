@@ -201,7 +201,7 @@ export function renderIcon(icons, name, size) {
   const sphereB = box.getBoundingSphere(new THREE.Sphere());
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
   // Los modelos de Roblox miran hacia -Z: a los animales se los mira de frente.
-  const dir = new THREE.Vector3(0.75, 0.42, name.startsWith("pet_") ? -1 : 1).normalize();
+  const dir = new THREE.Vector3(0.75, 0.42, name.startsWith("pet_") || name.startsWith("ui_") ? -1 : 1).normalize();
   if (name === "rocket") dir.set(0.6, 0.15, 1).normalize();
   if (PROPS[name]) dir.set(0.35, 0.3, 1).normalize();
   const dist = sphereB.radius / Math.sin(THREE.MathUtils.degToRad(15)) * 1.02;

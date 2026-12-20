@@ -77,6 +77,9 @@ end
 for _, pet in assets.Pets:GetChildren() do
 	icons["pet_" .. pet.Name] = export(pet, pivotOf(pet):Inverse())
 end
+for _, icon in assets.Icons:GetChildren() do
+	icons["ui_" .. icon.Name] = export(icon, roblox.CFrame.new())
+end
 
 fs.writeDir("tools/preview/data")
 fs.writeFile("tools/preview/data/icons.json", serde.encode("json", icons))

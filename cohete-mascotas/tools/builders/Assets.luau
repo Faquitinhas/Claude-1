@@ -12,6 +12,7 @@ function Assets.build()
 	local root = Kit.Instance.new("Folder")
 	root.Name = "Assets"
 	Props.rocket(root, "Rocket")
+	Props.icons(root)
 	local eggs = Kit.folder(root, "Eggs")
 	for _, zone in Zones.list do
 		Props.egg(eggs, zone.id, Props.eggStyles[zone.id])

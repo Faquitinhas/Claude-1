@@ -30,7 +30,7 @@ En Studio sin publicar, el juego anda pero **no guarda** (avisa con un cartel). 
 | **Lanzamiento** | Zonas vacías: al entrar aparece el cohete con animación y lo tirás con la cuerda |
 | **Animales** | 28 (7 por zona), 4 rarezas, 5 tamaños, variantes Dorado y Arcoíris. Versión en piezas y versión en mallas de Blender |
 | **Mejoras** | Cuerda (alcance), Suerte, Huevo Fértil, Parcela |
-| **Interfaz** | Monedas, paneles de Animales / Mejoras / Índice, modo lanzamiento, tarjeta del animal |
+| **Interfaz** | Estilo 3D: botones con canto y brillo, íconos 3D de los modelos (moneda, cohete, animales, huevos). Monedas, paneles de Animales / Mejoras / Índice, modo lanzamiento, tarjeta del animal |
 | **Datos** | Guardado con DataStore, bloqueo de sesión y autoguardado |
 
 El diseño completo está en **`docs/GDD/`** (abrí esa carpeta como *vault* en Obsidian; empezá por `Inicio.md`).
@@ -41,7 +41,7 @@ El diseño completo está en **`docs/GDD/`** (abrí esa carpeta como *vault* en 
 |---|---|
 | **Roblox Studio** | Desde esta sesión en la nube no hay conexión a tu Studio, así que el juego se armó como proyecto [Rojo](https://rojo.space) y se compiló a `build/CoheteMascotas.rbxl` para abrirlo directo. |
 | **Obsidian** | Documento de diseño en `docs/GDD/`: 12 notas enlazadas, un lienzo (`Bucle de juego.canvas`) y capturas. |
-| **Figma** | Maqueta de la interfaz (lobby, barra de fuerza, huevo, tarjeta del animal, mejoras) con componentes y la paleta del juego: <https://www.figma.com/design/lhTCQy6g8OrZc82moqXCNA> |
+| **Figma** | <https://www.figma.com/design/lhTCQy6g8OrZc82moqXCNA>. Página "Versión plana (anterior)": la primera maqueta (5 pantallas y componentes). Página "Interfaz 3D": fondos renderizados e íconos 3D subidos para el rediseño; las pantallas nuevas quedaron pendientes porque el plan Starter de Figma llegó al límite de llamadas. |
 | **SFXMint** | Página para escuchar y elegir los 15 efectos de sonido. Ver [`SOUNDS.md`](SOUNDS.md). |
 | **Blender** | Tu Blender conectado no se alcanza desde esta sesión en la nube, así que se usó Blender 5.3 como módulo de Python acá. `tools/blender/modelos.py` genera el cohete, los 4 huevos y los 28 animales en mallas suaves y los exporta a `assets/blender/CoheteMascotas_Modelos.fbx`. Ver [Modelos de Blender](#modelos-de-blender). |
 

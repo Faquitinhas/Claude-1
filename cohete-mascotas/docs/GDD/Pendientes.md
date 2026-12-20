@@ -18,6 +18,8 @@ tags:
 
 ## Contenido y pulido
 
+- [ ] Rearmar las 5 pantallas en Figma con el estilo 3D (página "Interfaz 3D", los renders ya están subidos). Se cortó por el límite del plan Starter de Figma.
+- [ ] Ver en Studio que los botones 3D y los íconos en `ViewportFrame` se vean bien en pantallas chicas (celular).
 - [ ] Elegir y subir los [[Sonidos]].
 - [ ] Música del lobby.
 - [ ] Ajustar [[Mejoras y economía|el balance]] con jugadores reales.

@@ -102,7 +102,96 @@ function UI.label(props: { [string]: any }): TextLabel
 	return label
 end
 
--- Botón con degradé, borde y animación al apretar.
+-- Profundidad de los botones y paneles: el "canto" oscuro que asoma abajo.
+UI.DEPTH = 6
+
+local function shade(color: Color3, dark: Color3): ColorSequence
+	return ColorSequence.new({
+		ColorSequenceKeypoint.new(0, color:Lerp(UI.colors.white, 0.42)),
+		ColorSequenceKeypoint.new(0.5, color),
+		ColorSequenceKeypoint.new(1, color:Lerp(dark, 0.6)),
+	})
+end
+
+-- Bloque 3D dentro de `container`: un canto oscuro abajo ("Lip") y la cara arriba
+-- ("Face") con degradé, borde y un brillo. El contenido va dentro de la cara.
+function UI.slab(container: GuiObject, color: Color3, dark: Color3, radius: number?, depth: number?): Frame
+	local r = radius or 14
+	local d = depth or UI.DEPTH
+	container.BackgroundTransparency = 1
+	UI.new("Frame", {
+		Name = "Lip",
+		Size = UDim2.fromScale(1, 1),
+		Position = UDim2.fromOffset(0, d),
+		BackgroundColor3 = dark:Lerp(UI.colors.ink, 0.2),
+		ZIndex = 0,
+		Parent = container,
+	}, { UI.corner(r), UI.stroke(3) })
+	local face = UI.new("Frame", {
+		Name = "Face",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = UI.colors.white,
+		ZIndex = 1,
+		Parent = container,
+	}, {
+		UI.corner(r),
+		UI.stroke(3),
+		UI.new("UIGradient", { Name = "Shade", Rotation = 90, Color = shade(color, dark) }),
+	})
+	UI.new("Frame", {
+		Name = "Gloss",
+		Size = UDim2.new(1, -12, 0.4, 0),
+		Position = UDim2.fromOffset(6, 4),
+		BackgroundColor3 = UI.colors.white,
+		ZIndex = 0,
+		Parent = face,
+	}, {
+		UI.corner(math.max(4, r - 4)),
+		UI.new("UIGradient", {
+			Rotation = 90,
+			Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0.45),
+				NumberSequenceKeypoint.new(1, 1),
+			}),
+		}),
+	})
+	return face
+end
+
+-- Cambia los colores de un bloque hecho con UI.slab.
+function UI.recolor(container: Instance, color: Color3, dark: Color3)
+	local face = container:FindFirstChild("Face")
+	local gradient = face and face:FindFirstChild("Shade")
+	if gradient and gradient:IsA("UIGradient") then
+		gradient.Color = shade(color, dark)
+	end
+	local lip = container:FindFirstChild("Lip")
+	if lip and lip:IsA("Frame") then
+		lip.BackgroundColor3 = dark:Lerp(UI.colors.ink, 0.2)
+	end
+end
+
+-- Animaciones de un botón 3D: crece al pasar el mouse y la cara baja al apretar.
+local function animateButton(button: GuiButton, face: Frame, depth: number)
+	local scale = UI.new("UIScale", { Parent = button })
+	local up = UDim2.fromOffset(0, 0)
+	local down = UDim2.fromOffset(0, depth - 2)
+	button.MouseEnter:Connect(function()
+		TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1.05 }):Play()
+	end)
+	button.MouseLeave:Connect(function()
+		TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1 }):Play()
+		TweenService:Create(face, TweenInfo.new(0.08), { Position = up }):Play()
+	end)
+	button.MouseButton1Down:Connect(function()
+		TweenService:Create(face, TweenInfo.new(0.05), { Position = down }):Play()
+	end)
+	button.MouseButton1Up:Connect(function()
+		TweenService:Create(face, TweenInfo.new(0.12, Enum.EasingStyle.Back), { Position = up }):Play()
+	end)
+end
+
+-- Botón 3D con degradé, borde, canto y brillo.
 function UI.button(props: {
 	Text: string,
 	Color: Color3?,
@@ -121,61 +210,89 @@ function UI.button(props: {
 		Size = props.Size or UDim2.fromOffset(160, 50),
 		Position = props.Position or UDim2.new(),
 		AnchorPoint = props.AnchorPoint or Vector2.zero,
-		BackgroundColor3 = UI.colors.white,
+		BackgroundTransparency = 1,
 		AutoButtonColor = false,
 		Text = "",
 		LayoutOrder = props.LayoutOrder or 0,
 		Parent = props.Parent,
-	}, {
-		UI.corner(12),
-		UI.stroke(3),
-		UI.gradient(color, dark),
 	})
+	local face = UI.slab(button, color, dark, 14)
 	local label = UI.label({
 		Name = "Label",
 		Text = props.Text,
 		Size = UDim2.new(1, -12, 1, -8),
 		Position = UDim2.fromOffset(6, 4),
-		Parent = button,
+		Parent = face,
 	})
 	if props.TextSize then
 		label.TextScaled = false
 		label.TextSize = props.TextSize
 	end
-	local scale = UI.new("UIScale", { Parent = button })
-	button.MouseEnter:Connect(function()
-		TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1.06 }):Play()
-	end)
-	button.MouseLeave:Connect(function()
-		TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1 }):Play()
-	end)
-	button.MouseButton1Down:Connect(function()
-		TweenService:Create(scale, TweenInfo.new(0.06), { Scale = 0.94 }):Play()
-	end)
-	button.MouseButton1Up:Connect(function()
-		TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1.06 }):Play()
-	end)
+	animateButton(button, face, UI.DEPTH)
 	if props.OnClick then
 		button.Activated:Connect(props.OnClick)
 	end
 	return button
 end
 
+-- Botón cuadrado con un ícono 3D (ViewportFrame) que sale por arriba y el nombre abajo.
+-- Devuelve el botón y el ViewportFrame para ponerle el modelo.
+function UI.iconButton(props: {
+	Text: string,
+	Color: Color3,
+	ColorDark: Color3,
+	Size: number?,
+	LayoutOrder: number?,
+	Parent: Instance?,
+	OnClick: (() -> ())?,
+}): (TextButton, ViewportFrame)
+	local size = props.Size or 84
+	local button = UI.new("TextButton", {
+		Size = UDim2.fromOffset(size, size),
+		BackgroundTransparency = 1,
+		AutoButtonColor = false,
+		Text = "",
+		LayoutOrder = props.LayoutOrder or 0,
+		Parent = props.Parent,
+	})
+	local face = UI.slab(button, props.Color, props.ColorDark, 18)
+	local view = UI.new("ViewportFrame", {
+		Name = "Icon",
+		Size = UDim2.fromScale(1.08, 1.08),
+		Position = UDim2.new(0.5, 0, 0, -size * 0.2),
+		AnchorPoint = Vector2.new(0.5, 0),
+		BackgroundTransparency = 1,
+		ZIndex = 2,
+		Parent = face,
+	})
+	UI.label({
+		Name = "Label",
+		Text = props.Text,
+		Size = UDim2.new(1, -6, 0, math.floor(size * 0.26)),
+		Position = UDim2.new(0, 3, 1, -math.floor(size * 0.29)),
+		ZIndex = 3,
+		StrokeThickness = 2.5,
+		Parent = face,
+	})
+	animateButton(button, face, UI.DEPTH)
+	if props.OnClick then
+		button.Activated:Connect(props.OnClick)
+	end
+	return button, view
+end
+
 function UI.setButtonText(button: TextButton, text: string)
-	local label = button:FindFirstChild("Label")
+	local label = button:FindFirstChild("Label", true)
 	if label and label:IsA("TextLabel") then
 		label.Text = text
 	end
 end
 
 function UI.setButtonColor(button: TextButton, top: Color3, bottom: Color3)
-	local gradient = button:FindFirstChildOfClass("UIGradient")
-	if gradient then
-		gradient.Color = ColorSequence.new(top, bottom)
-	end
+	UI.recolor(button, top, bottom)
 end
 
--- Panel con título y botón de cerrar. Devuelve (frame, contenido).
+-- Panel 3D con título y botón de cerrar. Devuelve (frame, contenido).
 function UI.panel(props: {
 	Title: string,
 	Size: UDim2,
@@ -190,29 +307,37 @@ function UI.panel(props: {
 		Size = props.Size,
 		Position = props.Position or UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = props.AnchorPoint or Vector2.new(0.5, 0.5),
-		BackgroundColor3 = UI.colors.panel,
 		Visible = false,
 		Parent = props.Parent,
 	}, {
-		UI.corner(18),
-		UI.stroke(4),
 		UI.new("UIScale", { Name = "PopScale" }),
 	})
-	local header = UI.new("Frame", {
+	-- cuerpo crema con canto
+	local body = UI.slab(frame, UI.colors.panel, UI.colors.panelDark, 22, 8)
+	local bodyShade = body:FindFirstChild("Shade")
+	if bodyShade and bodyShade:IsA("UIGradient") then
+		bodyShade.Color = ColorSequence.new(UI.colors.white, UI.colors.panel)
+	end
+	local gloss = body:FindFirstChild("Gloss")
+	if gloss then
+		gloss:Destroy()
+	end
+	local headerColor = props.Color or UI.colors.yellow
+	local headerHolder = UI.new("Frame", {
 		Name = "Header",
-		Size = UDim2.new(1, 0, 0, 56),
-		BackgroundColor3 = UI.colors.white,
-		Parent = frame,
-	}, {
-		UI.corner(18),
-		UI.gradient(props.Color or UI.colors.yellow, UI.colors.yellowDark),
+		Size = UDim2.new(1, -16, 0, 58),
+		Position = UDim2.fromOffset(8, 8),
+		ZIndex = 2,
+		Parent = body,
 	})
+	local header = UI.slab(headerHolder, headerColor, headerColor:Lerp(UI.colors.ink, 0.35), 16, 5)
 	UI.label({
 		Text = props.Title,
 		Size = UDim2.new(1, -90, 0, 40),
 		Position = UDim2.fromOffset(18, 8),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		StrokeThickness = 3,
+		ZIndex = 2,
 		Parent = header,
 	})
 	UI.button({
@@ -220,7 +345,7 @@ function UI.panel(props: {
 		Color = UI.colors.red,
 		ColorDark = UI.colors.redDark,
 		Size = UDim2.fromOffset(44, 44),
-		Position = UDim2.new(1, -8, 0, 6),
+		Position = UDim2.new(1, -8, 0, 4),
 		AnchorPoint = Vector2.new(1, 0),
 		Parent = header,
 		OnClick = function()
@@ -233,10 +358,11 @@ function UI.panel(props: {
 	})
 	local content = UI.new("Frame", {
 		Name = "Content",
-		Size = UDim2.new(1, -24, 1, -72),
-		Position = UDim2.fromOffset(12, 64),
+		Size = UDim2.new(1, -24, 1, -88),
+		Position = UDim2.fromOffset(12, 78),
 		BackgroundTransparency = 1,
-		Parent = frame,
+		ZIndex = 2,
+		Parent = body,
 	})
 	return frame, content
 end

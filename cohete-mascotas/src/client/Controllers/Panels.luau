@@ -242,6 +242,14 @@ end
 ---------------------------------------------------------------------------
 -- Mejoras
 ---------------------------------------------------------------------------
+-- Ícono 3D de cada mejora (modelos de Assets.Icons, o el huevo de la pradera).
+local UPGRADE_ICONS = {
+	rope = "Rope",
+	luck = "Clover",
+	growth = "egg:pradera",
+	slots = "House",
+}
+
 local function buildUpgrades(gui: ScreenGui)
 	local frame, content = UI.panel({
 		Title = "⬆️ Mejoras",
@@ -251,16 +259,23 @@ local function buildUpgrades(gui: ScreenGui)
 		OnClose = close,
 	})
 	panels.upgrades = frame
-	UI.new("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = content })
+	UI.new("UIListLayout", { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder, Parent = content })
 	local rows = {}
 	for order, upgrade in Upgrades.list do
-		local row = UI.new("Frame", {
-			Size = UDim2.new(1, 0, 0, 100),
-			BackgroundColor3 = UI.colors.white,
+		local holder = UI.new("Frame", {
+			Size = UDim2.new(1, 0, 0, 96),
 			LayoutOrder = order,
 			Parent = content,
-		}, { UI.corner(12), UI.stroke(3) })
-		UI.label({ Text = upgrade.icon, Size = UDim2.fromOffset(70, 70), Position = UDim2.fromOffset(10, 15), NoStroke = true, Parent = row })
+		})
+		local row = UI.slab(holder, UI.colors.white, Color3.fromRGB(215, 200, 170), 14, 5)
+		local iconView = UI.new("ViewportFrame", {
+			Name = "Icon",
+			Size = UDim2.fromOffset(84, 84),
+			Position = UDim2.fromOffset(4, 6),
+			BackgroundTransparency = 1,
+			Parent = row,
+		})
+		Viewport.icon(iconView, UPGRADE_ICONS[upgrade.id] or "Arrow", { fov = 30, yaw = 26, pitch = 14, fill = 0.7 })
 		local title = UI.label({
 			Text = upgrade.name,
 			Size = UDim2.new(1, -260, 0, 30),
