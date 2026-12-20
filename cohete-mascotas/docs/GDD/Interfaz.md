@@ -36,6 +36,7 @@ Estilo 3D de juguete: letra redondeada (Fredoka One), bordes gruesos oscuros y e
 > [!info] Maqueta en Figma
 > <https://www.figma.com/design/lhTCQy6g8OrZc82moqXCNA>
 > - Página **Versión plana (anterior)**: las 5 pantallas y componentes del primer diseño.
-> - Página **Interfaz 3D**: los fondos renderizados del juego y los íconos 3D (Blender y three.js) ya subidos. Faltan las pantallas en el estilo nuevo: el plan Starter de Figma llegó al límite de llamadas del conector a mitad del trabajo.
+> - Página **Interfaz 3D**: los fondos renderizados del juego y los íconos 3D (Blender y three.js) ya subidos. Faltan los componentes y las pantallas en el estilo nuevo: el plan Starter de Figma da 20 llamadas por mes al conector y se agotaron.
+> - El script `tools/figma/pantallas-3d.js` arma todo en **una sola llamada**: 11 componentes 3D (botón en 5 colores, botón lateral, botón TIRAR, contador de monedas, aviso, panel, fila de mejora, barra de fuerza, chips de tamaño, tarjetas por rareza y etiqueta) y 6 pantallas de 1280x720 (Lobby, Lanzamiento, Huevo creciendo, Animal revelado, Mejoras y Animales). Se prueba sin Figma con `node tools/figma/simulador.cjs tools/figma/pantallas-3d.js`.
 
 Relacionado: [[Lanzamiento]], [[Huevos y tamaños]].

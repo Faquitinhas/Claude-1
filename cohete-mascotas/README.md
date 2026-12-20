@@ -41,7 +41,7 @@ El diseño completo está en **`docs/GDD/`** (abrí esa carpeta como *vault* en 
 |---|---|
 | **Roblox Studio** | Desde esta sesión en la nube no hay conexión a tu Studio, así que el juego se armó como proyecto [Rojo](https://rojo.space) y se compiló a `build/CoheteMascotas.rbxl` para abrirlo directo. |
 | **Obsidian** | Documento de diseño en `docs/GDD/`: 12 notas enlazadas, un lienzo (`Bucle de juego.canvas`) y capturas. |
-| **Figma** | <https://www.figma.com/design/lhTCQy6g8OrZc82moqXCNA>. Página "Versión plana (anterior)": la primera maqueta (5 pantallas y componentes). Página "Interfaz 3D": fondos renderizados e íconos 3D subidos para el rediseño; las pantallas nuevas quedaron pendientes porque el plan Starter de Figma llegó al límite de llamadas. |
+| **Figma** | <https://www.figma.com/design/lhTCQy6g8OrZc82moqXCNA>. Página "Versión plana (anterior)": la primera maqueta (5 pantallas y componentes). Página "Interfaz 3D": fondos renderizados e íconos 3D subidos para el rediseño. Los componentes y las 6 pantallas nuevas están listos en `tools/figma/pantallas-3d.js` (una sola llamada), pendientes porque el plan Starter de Figma agotó sus 20 llamadas del mes. |
 | **SFXMint** | Página para escuchar y elegir los 15 efectos de sonido. Ver [`SOUNDS.md`](SOUNDS.md). |
 | **Blender** | Tu Blender conectado no se alcanza desde esta sesión en la nube, así que se usó Blender 5.3 como módulo de Python acá. `tools/blender/modelos.py` genera el cohete, los 4 huevos y los 28 animales en mallas suaves y los exporta a `assets/blender/CoheteMascotas_Modelos.fbx`. Ver [Modelos de Blender](#modelos-de-blender). |
 

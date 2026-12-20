@@ -18,7 +18,7 @@ tags:
 
 ## Contenido y pulido
 
-- [ ] Rearmar las 5 pantallas en Figma con el estilo 3D (página "Interfaz 3D", los renders ya están subidos). Se cortó por el límite del plan Starter de Figma.
+- [ ] Correr `tools/figma/pantallas-3d.js` en Figma (una llamada) para armar los componentes y las 6 pantallas 3D. Está frenado por el límite del plan Starter de Figma (20 llamadas del conector por mes).
 - [ ] Ver en Studio que los botones 3D y los íconos en `ViewportFrame` se vean bien en pantallas chicas (celular).
 - [ ] Elegir y subir los [[Sonidos]].
 - [ ] Música del lobby.
