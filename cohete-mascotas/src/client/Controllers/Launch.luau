@@ -292,9 +292,9 @@ local function buildGui(gui: ScreenGui)
 		Size = UDim2.fromOffset(170, 170),
 		Position = UDim2.new(1, -40, 1, -110),
 		AnchorPoint = Vector2.new(1, 1),
+		Radius = 85, -- redondo
 		Parent = launchGui,
 	})
-	pullButton:FindFirstChildOfClass("UICorner").CornerRadius = UDim.new(1, 0)
 
 	popText = UI.label({
 		Text = "",

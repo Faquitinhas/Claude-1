@@ -202,6 +202,7 @@ function UI.button(props: {
 	Parent: Instance?,
 	TextSize: number?,
 	LayoutOrder: number?,
+	Radius: number?,
 	OnClick: (() -> ())?,
 }): TextButton
 	local color = props.Color or UI.colors.green
@@ -216,7 +217,7 @@ function UI.button(props: {
 		LayoutOrder = props.LayoutOrder or 0,
 		Parent = props.Parent,
 	})
-	local face = UI.slab(button, color, dark, 14)
+	local face = UI.slab(button, color, dark, props.Radius or 14)
 	local label = UI.label({
 		Name = "Label",
 		Text = props.Text,

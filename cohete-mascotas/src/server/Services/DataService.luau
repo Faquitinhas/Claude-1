@@ -145,8 +145,10 @@ local function load(player: Player): (Data, boolean)
 		end
 		if not ok then
 			warn(string.format("[Datos] Error cargando a %s (intento %d): %s", player.Name, attempt, tostring(err)))
-			if string.find(tostring(err), "403") or string.find(tostring(err), "Studio") then
-				-- Studio sin acceso a la API: seguir sin guardar
+			local message = string.lower(tostring(err))
+			local offline = string.find(message, "403") or string.find(message, "studio") or string.find(message, "publish") or string.find(message, "api")
+			if offline or RunService:IsStudio() then
+				-- Studio sin acceso a la API o lugar sin publicar: seguir sin guardar
 				return defaultData(), false
 			end
 		end
