@@ -367,6 +367,8 @@ local function runSequence(player: Player, pad: Pad, info: any)
 		position = info.ground,
 		rarity = roll.rarityId,
 		owner = player.UserId,
+		zone = zone.id,
+		scale = Rarities.sizes[roll.sizeIndex].scale,
 	})
 	if roll.rarityId == "legendario" or roll.odds >= 1000 then
 		announce(player, fullTitle, roll.odds)

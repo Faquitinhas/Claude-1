@@ -27,6 +27,7 @@ local Sound = require(script.Parent:WaitForChild("Sound"))
 local Rockets = require(script.Parent:WaitForChild("Rockets"))
 local Pads = require(script.Parent:WaitForChild("Pads"))
 local Scope = require(script.Parent:WaitForChild("Scope"))
+local Effects = require(script.Parent:WaitForChild("Effects"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -886,10 +887,17 @@ local function onEggGrew(info: any)
 		stageTitle.TextColor3 = Color3.new(1, 1, 1)
 		Sound.play("egg_crack")
 		camShake = 0.6
+		if eggInfo then
+			Effects.crack(eggInfo.position, Effects.eggColors(eggInfo.zone), eggScale)
+		end
 		return
 	end
 	local size = Rarities.sizes[info.stage]
 	eggScale = if size then size.scale else eggScale
+	if eggInfo then
+		local color = Color3.fromRGB(info.color[1], info.color[2], info.color[3])
+		Effects.grow(eggInfo.position + Vector3.new(0, EGG_BASE_HEIGHT * eggScale, 0), color, eggScale)
+	end
 	stageTitle.Text = "¡" .. info.name .. "!"
 	stageTitle.TextColor3 = Color3.fromRGB(info.color[1], info.color[2], info.color[3])
 	stageOdds.Text = "[" .. PetUtil.oddsText(info.odds) .. "]"

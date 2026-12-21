@@ -45,6 +45,21 @@ El servidor lleva el estado de cada plataforma (`none`, `summon`, `ready`, `laun
 | Suerte | ×1,5 |
 | Chance de crecer del huevo | ×1,25 |
 
+## Efectos
+
+Los arma `src/client/Controllers/Effects.luau` siguiendo la skill **roblox-vfx**: cada efecto es una lista de capas de partículas (con los atributos `EmitCount`, `EmitDelay` y `EmitDuration` que usan los editores de VFX). Primero un destello de un par de cuadros, más grande que todo; a los 0,03 s el cuerpo; al final el humo y el polvo, más lentos. La intensidad sólo baja. Sólo usa texturas que vienen con Roblox, así que no hay que subir nada.
+
+| Momento | Capas |
+|---|---|
+| **Despegue** (en la plataforma) | Destello, fondo oscuro, bocanadas de fuego que terminan oscuras, aro en el piso, chispas en fuente, humo que sale para los costados y tierrita; luz naranja 0,6 s |
+| **Estela** (en vuelo) | Lenguas de fuego, brillo en la tobera, humo que arranca naranja y se pone gris, brasas, una línea de velocidad (Trail) y luz |
+| **Caída del huevo** | Destello con línea, fondo negro, estrellas de color + gemelo negro + núcleo blanco, bolas de fuego que se hinchan y suben, aro, chispas que salen y frenan, columna y falda de polvo **del color del piso donde cae**, tierrita, brasas y 7 bloquecitos de tierra que saltan y rebotan |
+| **El huevo crece** | Destello, fondo del color oscuro del tamaño, aro y estrellitas del color del tamaño |
+| **Se agrieta** | 4 pedacitos de cáscara con los colores del huevo de la zona |
+| **Nace** | Destello con línea, fondo del color oscuro de la rareza, estrellas y su gemelo apagado, aro en el piso, halo que gira, confites, nubecita pastel, 10 a 16 pedazos de cáscara y luz. Épico y legendario suman una columna de luz y lucecitas que suben. Todo crece con la rareza y el tamaño del huevo |
+
+`lune run tools/tests/effects` arma cada efecto con instancias de Lune y revisa esas reglas: el destello primero y corto, el resto escalonado, nada más brillante que el destello después del golpe, algo oscuro en cada efecto, capas planas con velocidad, como mucho 300 partículas y que todo se borre antes de 3,5 s.
+
 > [!info] Servidor manda
 > El cliente sólo envía el valor de la barra (0 a 1). La distancia, la zona, el animal y el tamaño los decide el servidor (`LaunchService` y `PetService`), así no se puede hacer trampa eligiendo el resultado.
 

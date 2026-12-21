@@ -4,7 +4,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local Debris = game:GetService("Debris")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Net = require(Shared:WaitForChild("Net"))
@@ -13,6 +12,7 @@ local Rarities = require(Config:WaitForChild("Rarities"))
 
 local Sound = require(script.Parent:WaitForChild("Sound"))
 local Pads = require(script.Parent:WaitForChild("Pads"))
+local Effects = require(script.Parent:WaitForChild("Effects"))
 
 local player = Players.LocalPlayer
 
@@ -27,36 +27,13 @@ local folder: Folder
 local function addTrail(rocket: Model)
 	local body = rocket:FindFirstChild("Body")
 	local exhaust = body and body:FindFirstChild("Exhaust")
-	if not exhaust then
-		return
+	if exhaust and exhaust:IsA("Attachment") then
+		Effects.attachExhaust(exhaust)
 	end
-	local fire = Instance.new("Fire")
-	fire.Size = 4
-	fire.Heat = 12
-	fire.Color = Color3.fromRGB(255, 160, 40)
-	fire.SecondaryColor = Color3.fromRGB(255, 240, 120)
-	fire.Parent = exhaust
-	local smoke = Instance.new("ParticleEmitter")
-	smoke.Texture = "rbxasset://textures/particles/smoke_main.dds"
-	smoke.Rate = 60
-	smoke.Lifetime = NumberRange.new(0.8, 1.4)
-	smoke.Speed = NumberRange.new(2, 4)
-	smoke.SpreadAngle = Vector2.new(15, 15)
-	smoke.EmissionDirection = Enum.NormalId.Left -- -X del cilindro = hacia la tobera
-	smoke.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.2), NumberSequenceKeypoint.new(1, 4) })
-	smoke.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
-	smoke.Color = ColorSequence.new(Color3.fromRGB(240, 240, 245))
-	smoke.Parent = exhaust
 end
 
 local function boom(position: Vector3)
-	local explosion = Instance.new("Explosion")
-	explosion.Position = position
-	explosion.BlastRadius = 6
-	explosion.BlastPressure = 0
-	explosion.DestroyJointRadiusPercent = 0
-	explosion.ExplosionType = Enum.ExplosionType.NoCraters
-	explosion.Parent = workspace
+	Effects.landing(position)
 	Sound.playAt("land", position)
 end
 
@@ -87,6 +64,7 @@ local function fly(info: any)
 	end
 	local flightSound = Sound.loop("flight", rocket.PrimaryPart)
 	Sound.playAt("launch", info.from)
+	Effects.liftoff(info.from)
 
 	local from: Vector3 = info.from
 	local to: Vector3 = info.to
@@ -129,32 +107,8 @@ local function hatchEffect(info: any)
 	local position: Vector3 = info.position
 	local rarity = Rarities.byId[info.rarity]
 	local color = if rarity then Color3.fromRGB(rarity.color[1], rarity.color[2], rarity.color[3]) else Color3.new(1, 1, 1)
-	local holder = Instance.new("Part")
-	holder.Anchored = true
-	holder.CanCollide = false
-	holder.CanQuery = false
-	holder.Transparency = 1
-	holder.Size = Vector3.one
-	holder.Position = position + Vector3.new(0, 2, 0)
-	holder.Parent = folder
-	local burst = Instance.new("ParticleEmitter")
-	burst.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-	burst.Rate = 0
-	burst.Speed = NumberRange.new(12, 24)
-	burst.SpreadAngle = Vector2.new(180, 180)
-	burst.Lifetime = NumberRange.new(0.8, 1.4)
-	burst.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.2), NumberSequenceKeypoint.new(1, 0) })
-	burst.Color = ColorSequence.new(color, Color3.new(1, 1, 1))
-	burst.LightEmission = 0.6
-	burst.Acceleration = Vector3.new(0, -20, 0)
-	burst.Parent = holder
-	burst:Emit(60)
-	local light = Instance.new("PointLight")
-	light.Color = color
-	light.Range = 24
-	light.Brightness = 4
-	light.Parent = holder
-	Debris:AddItem(holder, 2.5)
+	local scale = if type(info.scale) == "number" then info.scale else 1
+	Effects.hatch(position, color, if rarity then rarity.tier else 0, scale, Effects.eggColors(info.zone))
 	if info.owner ~= player.UserId then
 		Sound.playAt("hatch", position)
 	end

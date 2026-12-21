@@ -81,6 +81,7 @@ lune run tools/tests/run          # 15 tests de fórmulas, datos y del cargador 
 lune run tools/tests/api_check    # chequea propiedades, enums y servicios contra la API de Roblox
 lune run tools/tests/balance      # simula una partida y muestra cuándo se llega a cada zona
 lune run tools/tests/corrals      # 160 animales paseando 40 s: que caminen, no se encimen y cuánto cuesta por cuadro
+lune run tools/tests/effects      # arma los efectos de partículas y revisa destello, orden, oscuros y presupuesto
 selene src                        # lint
 ```
 
