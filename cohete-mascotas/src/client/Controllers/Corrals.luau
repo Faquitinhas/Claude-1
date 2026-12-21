@@ -6,8 +6,13 @@
 -- punto, camina hasta ahí esquivando a los otros y a los jugadores, se queda un
 -- rato mirando alrededor y a veces pega un saltito de contento.
 --
--- Las piezas están ancladas y se mueven con workspace:BulkMoveTo. Las que tienen
--- el atributo Limb se mueven además alrededor de su articulación:
+-- Para no mover cientos de bloques por animal, cada cliente los suelda (sólo en
+-- su copia) a la pieza Root del modelo, y los de cada pata a una articulación
+-- invisible: por cuadro se mueven Root y las articulaciones con
+-- workspace:BulkMoveTo, y los bloques soldados las siguen. Si al primer cuadro
+-- los bloques no siguieron, se deshace todo y se mueve pieza por pieza como
+-- antes. Las piezas con el atributo Limb se mueven además alrededor de su
+-- articulación:
 --   FL FR BL BR   patas de cuadrúpedo (trote cruzado)
 --   L R           patas de ave
 --   WL WR         alas o aletas
@@ -31,6 +36,8 @@ local Corrals = {}
 type Piece = { part: BasePart, rel: CFrame, limb: number }
 type Limb = { kind: string, hip: Vector3, sign: number }
 type Pen = { model: Model, walk: BasePart, walkers: { Walker } }
+-- Soldaduras de la copia local: Root mueve el cuerpo, cada articulación su pata.
+type Rig = { root: BasePart, rootRel: CFrame, joints: { BasePart }, welds: { Instance }, loose: { BasePart } }
 export type Walker = {
 	model: Model,
 	pen: Pen,
@@ -58,17 +65,23 @@ export type Walker = {
 	accum: number,
 	limbCf: { CFrame },
 	rng: Random,
+	rig: Rig?,
 }
 
 local pens: { Pen } = {}
 local walkerOf: { [Model]: Walker } = {}
 local ready = false
+-- ¿los bloques soldados siguen a Root? "untested" hasta el primer cuadro
+local rigState: "untested" | "ok" | "broken" = "untested"
+local probe: Walker? = nil
 
 local TURN_RATE = 5 -- qué tan rápido gira hacia donde camina
-local NEAR = 90 -- hasta acá se anima en cada cuadro
-local FAR = 200 -- hasta acá, 20 veces por segundo; más lejos, 8
+local NEAR = 50 -- hasta acá (tu corral) se anima en cada cuadro
+local MID = 110 -- hasta acá (los corrales vecinos), 30 veces por segundo
+local FAR = 200 -- hasta acá, 20 veces por segundo (IDLE_RATE); más lejos, 8
 local HIDDEN = 360 -- más lejos que esto no se anima
 local OFFSCREEN_RATE = 1 / 5 -- fuera de la pantalla sólo se actualiza el paseo
+local IDLE_RATE = 1 / 20 -- lejos, o cerca pero quieto
 
 local function now(): number
 	return os.clock()
@@ -123,6 +136,108 @@ local function poof(at: Vector3, color: Color3)
 	holder.Parent = workspace
 	emitter:Emit(24)
 	Debris:AddItem(holder, 1.5)
+end
+
+-- Suelda los bloques: los del cuerpo a Root, los de cada pata a su articulación.
+local function rig(walker: Walker, pivot: CFrame)
+	local root = walker.model.PrimaryPart
+	if not root then
+		return
+	end
+	local joints: { BasePart } = {}
+	for i, limb in walker.limbs do
+		local joint = Instance.new("Part")
+		joint.Name = "Joint" .. limb.kind
+		joint.Size = Vector3.new(0.2, 0.2, 0.2)
+		joint.Transparency = 1
+		joint.Anchored = true
+		joint.CanCollide = false
+		joint.CanQuery = false
+		joint.CanTouch = false
+		joint.CFrame = pivot
+		joint.Parent = walker.model
+		joints[i] = joint
+	end
+	local welds: { Instance } = {}
+	local loose: { BasePart } = {}
+	local rootRel = CFrame.identity
+	for _, piece in walker.pieces do
+		local part = piece.part
+		if part == root then
+			rootRel = piece.rel
+			continue
+		end
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = if piece.limb == 0 then root else joints[piece.limb]
+		weld.Part1 = part
+		weld.Parent = part
+		table.insert(welds, weld)
+		table.insert(loose, part)
+	end
+	-- recién cuando están soldados se sueltan (anclado a Root, no se caen)
+	for _, part in loose do
+		part.Anchored = false
+	end
+	root.Anchored = true
+	walker.rig = { root = root, rootRel = rootRel, joints = joints, welds = welds, loose = loose }
+	walker.parts = { root }
+	for _, joint in joints do
+		table.insert(walker.parts, joint)
+	end
+	walker.cframes = table.create(#walker.parts) :: { CFrame }
+end
+
+-- Deshace las soldaduras: vuelve a mover pieza por pieza.
+local function unrig(walker: Walker)
+	local r = walker.rig
+	if not r then
+		return
+	end
+	walker.rig = nil
+	for _, weld in r.welds do
+		weld:Destroy()
+	end
+	for _, joint in r.joints do
+		joint:Destroy()
+	end
+	for _, part in r.loose do
+		part.Anchored = true
+	end
+	walker.parts = {}
+	for _, piece in walker.pieces do
+		table.insert(walker.parts, piece.part)
+	end
+	walker.cframes = table.create(#walker.parts) :: { CFrame }
+end
+
+-- Revisa en el cuadro siguiente si los bloques siguieron a Root y a las
+-- articulaciones. Si no, no se suelda más y se deshace lo hecho.
+local function checkProbe()
+	local walker = probe
+	if not walker then
+		return
+	end
+	probe = nil
+	local r = walker.rig
+	if not r or not walkerOf[walker.model] then
+		return -- se fue antes de poder mirarlo; se prueba con otro
+	end
+	local base = r.root.CFrame * r.rootRel:Inverse()
+	local worst = 0
+	for _, piece in walker.pieces do
+		local mover = if piece.limb == 0 then base else r.joints[piece.limb].CFrame
+		local expected = mover * piece.rel
+		worst = math.max(worst, (piece.part.CFrame.Position - expected.Position).Magnitude)
+	end
+	if worst < 0.05 then
+		rigState = "ok"
+		return
+	end
+	rigState = "broken"
+	warn(string.format("Corrales: los bloques soldados no siguieron (%.2f studs); se mueven uno por uno", worst))
+	for _, w in walkerOf do
+		unrig(w)
+	end
 end
 
 local function setup(pen: Pen, model: Model, arriving: boolean)
@@ -215,6 +330,9 @@ local function setup(pen: Pen, model: Model, arriving: boolean)
 		limbCf = table.create(#limbs, CFrame.identity),
 		rng = rng,
 	}
+	if rigState ~= "broken" then
+		rig(walker, pivot)
+	end
 	walkerOf[model] = walker
 	table.insert(pen.walkers, walker)
 	if arriving then
@@ -229,6 +347,7 @@ local function remove(model: Model)
 		return
 	end
 	walkerOf[model] = nil
+	unrig(walker)
 	local list = walker.pen.walkers
 	local index = table.find(list, walker)
 	if index then
@@ -411,6 +530,14 @@ local function pose(walker: Walker, t: number, dt: number)
 	end
 
 	local cframes = walker.cframes
+	local r = walker.rig
+	if r then
+		cframes[1] = base * r.rootRel
+		for i in walker.limbs do
+			cframes[i + 1] = base * limbCf[i]
+		end
+		return
+	end
 	for i, piece in walker.pieces do
 		if piece.limb == 0 then
 			cframes[i] = base * piece.rel
@@ -423,6 +550,9 @@ end
 local function step(dt: number)
 	if not ready then
 		return
+	end
+	if rigState == "untested" then
+		checkProbe()
 	end
 	local t = now()
 	local camera = workspace.CurrentCamera
@@ -449,7 +579,14 @@ local function step(dt: number)
 			end
 			walker.accum += dt
 			local onScreen = dist < 12 or offset:Dot(camLook) > dist * 0.3
-			local interval = if not onScreen then OFFSCREEN_RATE elseif dist > FAR then 1 / 8 elseif dist > NEAR then 1 / 20 else 0
+			-- quieto (sólo respira y mira) alcanza con 20 veces por segundo
+			local idle = walker.gait ~= "fly" and not walker.hopStart and walker.vel.Magnitude < 0.3
+			local interval = if not onScreen
+				then OFFSCREEN_RATE
+				elseif dist > FAR then 1 / 8
+				elseif dist > MID or idle then IDLE_RATE
+				elseif dist > NEAR then 1 / 30
+				else 0
 			if walker.dropStart and onScreen then
 				interval = 0 -- la llegada se ve siempre fluida
 			end
@@ -460,6 +597,9 @@ local function step(dt: number)
 			walker.accum = 0
 			think(walker, t, wdt, avoid)
 			pose(walker, t, wdt)
+			if rigState == "untested" and not probe and walker.rig then
+				probe = walker
+			end
 			table.move(walker.parts, 1, #walker.parts, #allParts + 1, allParts)
 			table.move(walker.cframes, 1, #walker.cframes, #allCframes + 1, allCframes)
 		end

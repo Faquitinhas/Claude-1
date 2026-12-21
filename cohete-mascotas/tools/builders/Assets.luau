@@ -3,6 +3,7 @@
 local Kit = require("./Kit")
 local Props = require("./Props")
 local Animals = require("./Animals")
+local Voxels = require("./Voxels")
 local Pets = require("../../src/shared/Config/Pets")
 local Zones = require("../../src/shared/Config/Zones")
 
@@ -19,7 +20,8 @@ function Assets.build()
 	end
 	local pets = Kit.folder(root, "Pets")
 	for _, pet in Pets.list do
-		local model = Animals.build(pets, pet.id)
+		-- los de bloques (tools/blender/voxeles.py); si faltan, los viejos de piezas
+		local model = if Voxels.has(pet.id) then Voxels.build(pets, pet.id) else Animals.build(pets, pet.id)
 		model:SetAttribute("DisplayName", pet.name)
 	end
 	return root

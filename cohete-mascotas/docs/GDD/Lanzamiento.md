@@ -22,6 +22,9 @@ El servidor lleva el estado de cada plataforma (`none`, `summon`, `ready`, `laun
 ## La cuerda y la barra
 
 - Con el cohete listo, la cámara se pone detrás mirando el cañón.
+- Al empezar a apuntar, la cámara **vuela por encima del hombro** (1,1 s, en curva) hasta quedar arriba del jugador mirando al suelo del cañón, y se abre una **mira circular** (`src/client/Controllers/Scope.luau`): fuera del círculo todo queda negro, con borde metálico, cruz y punto rojo.
+- La mira sigue a la barra: con más fuerza el zoom se cierra (de 62° a 28° de campo visual) y apunta más lejos. En el suelo se ve un **aro de neón** del color de la zona donde caería, y arriba de la mira el título y una pastilla con la zona y los metros. Mientras tirás, la mira tiembla un poco.
+- Al soltar, la mira se cierra en 0,16 s y la cámara sigue al cohete.
 - Mientras se mantiene apretado, la barra de **FUERZA** (a la izquierda) oscila: `fuerza = 0,5 − 0,5·cos(2π·fase)`. Cada vuelta tarda 1,45 s y se acelera hasta 0,75 s, así que esperar no es gratis.
 - El personaje se inclina hacia atrás, la cuerda se tensa y el cohete tiembla más cuanto más alta está la barra.
 - La barra está pintada con las **franjas de cada zona** que alcanza la cuerda actual, y la franja blanca de arriba es la de ==PERFECTO== (≥ 90 %).

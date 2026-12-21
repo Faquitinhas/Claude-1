@@ -56,15 +56,21 @@ rojo build -o build/CoheteMascotas.rbxl # arma el place
 
 Para editar con Studio abierto: `rojo serve` y conectá el plugin de Rojo en Studio.
 
-### Modelos de Blender
+### Animales
+
+![Los 28 animales de bloques](docs/GDD/img/animales-bloques.jpg)
+
+Los animales vienen adentro del juego como bloques de plástico con studs: no hay que importar nada. Salen de los mismos diseños de Blender con `tools/blender/voxeles.py` (con el Python que tiene bpy), que escribe `tools/builders/data/voxel_pets.json`; después `lune run tools/build-assets` arma `Assets.rbxm`.
+
+### Modelos de Blender (opcional)
 
 ![Animales de la pradera](docs/GDD/img/blender/zona_pradera.png)
 
-Para usarlos en el juego:
+Para usar las mallas suaves en lugar de los bloques:
 
 1. En Studio: *Archivo → Importar 3D* → `assets/blender/CoheteMascotas_Modelos.fbx` (sin unir las mallas en una sola y sin marcar *Ignore Vertex Colors*).
 2. Mové lo importado a **ServerStorage** y llamalo `BlenderModels`.
-3. Play: el servidor reemplaza los modelos de piezas por los de Blender (`src/server/Services/BlenderModels.luau`). Si no importás nada, quedan los de piezas.
+3. Play: el servidor reemplaza los animales de bloques por los de Blender (`src/server/Services/BlenderModels.luau`). Si no importás nada, quedan los de bloques.
 
 Para regenerarlos: `pip install bpy scikit-image` y `python tools/blender/modelos.py` (opciones: `--solo pet_zorro`, `--sin-render`, `--muestras 32`). Detalles en `docs/GDD/Modelos 3D (Blender).md`.
 
@@ -74,6 +80,7 @@ Para regenerarlos: `pip install bpy scikit-image` y `python tools/blender/modelo
 lune run tools/tests/run          # 15 tests de fórmulas, datos y del cargador de Blender
 lune run tools/tests/api_check    # chequea propiedades, enums y servicios contra la API de Roblox
 lune run tools/tests/balance      # simula una partida y muestra cuándo se llega a cada zona
+lune run tools/tests/corrals      # 160 animales paseando 40 s: que caminen, no se encimen y cuánto cuesta por cuadro
 selene src                        # lint
 ```
 

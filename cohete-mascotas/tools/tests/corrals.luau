@@ -64,6 +64,43 @@ end
 function fakePart:IsA(class)
 	return class == "BasePart" or class == "Part"
 end
+function fakePart:Destroy()
+	self.destroyed = true
+end
+
+-- Soldaduras falsas: al mover Part0 con BulkMoveTo, Part1 lo sigue (como en
+-- Roblox). Con el argumento "sinsoldar" no lo siguen, para probar que el
+-- controlador se da cuenta y vuelve a mover pieza por pieza.
+local FOLLOW = process.args[4] ~= "sinsoldar"
+local weldsOf = {}
+local weldCount = 0
+local function newWeld()
+	local w = { destroyed = false }
+	function w:Destroy()
+		self.destroyed = true
+		weldCount -= 1
+	end
+	return setmetatable(w, {
+		__newindex = function(self, k, v)
+			rawset(self, k, v)
+			if k == "Parent" and v and self.Part0 and self.Part1 then
+				self.offset = self.Part0.CFrame:ToObjectSpace(self.Part1.CFrame)
+				weldsOf[self.Part0] = weldsOf[self.Part0] or {}
+				table.insert(weldsOf[self.Part0], self)
+				weldCount += 1
+			end
+		end,
+	})
+end
+local function newInstance(class)
+	if class == "WeldConstraint" then
+		return newWeld()
+	elseif class == "Part" then
+		local p = setmetatable({ attrs = {}, Transparency = 0, CFrame = CFrame.identity, Size = Vector3.one }, fakePart)
+		return p
+	end
+	return anything()
+end
 function fakePart:GetAttribute(name)
 	return self.attrs[name]
 end
@@ -189,6 +226,14 @@ function fakeWorkspace:BulkMoveTo(parts, cframes, _mode)
 		assert(cf ~= nil, "BulkMoveTo: CFrame nil")
 		part.CFrame = cf
 		part.Position = cf.Position
+		if FOLLOW then
+			for _, w in weldsOf[part] or {} do
+				if not w.destroyed then
+					w.Part1.CFrame = cf * w.offset
+					w.Part1.Position = w.Part1.CFrame.Position
+				end
+			end
+		end
 	end
 	moved += #parts
 end
@@ -238,9 +283,10 @@ local env = {
 	NumberSequenceKeypoint = roblox.NumberSequenceKeypoint,
 	NumberRange = roblox.NumberRange,
 	Enum = { BulkMoveMode = { FireCFrameChanged = "FireCFrameChanged" } },
-	Instance = { new = function()
-		return anything()
-	end },
+	Instance = { new = newInstance },
+	warn = function(...)
+		print("  aviso:", ...)
+	end,
 	os = { clock = function()
 		return clock
 	end },
@@ -416,6 +462,24 @@ for _, info in fakePens do
 	end
 end
 check(legMoves > 0, "ninguna pata delantera se movió respecto del cuerpo")
+
+-- soldaduras: andando quedan puestas; si no siguen, se deshacen todas
+local loose = 0
+for _, info in fakePens do
+	for _, model in info.animals.children do
+		for _, part in model.parts do
+			if part.Anchored == false then
+				loose += 1
+			end
+		end
+	end
+end
+if FOLLOW then
+	check(weldCount > 0 and loose > 0, "no se soldaron los bloques (" .. weldCount .. " soldaduras)")
+else
+	check(weldCount == 0, weldCount .. " soldaduras quedaron puestas aunque no andaban")
+	check(loose == 0, loose .. " bloques quedaron sin anclar")
+end
 
 local perFrame = elapsed / frames * 1000
 print(string.format("  %d animales, %d piezas movidas por cuadro, %.2f ms por cuadro en Lune", Corrals.count(), moved // (frames + 111), perFrame))

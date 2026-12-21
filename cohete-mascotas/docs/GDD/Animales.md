@@ -6,7 +6,7 @@ tags:
 
 # Animales
 
-28 animales, 7 por [[Zonas|zona]]: 3 comunes, 2 raros, 1 épico y 1 legendario. Hay dos versiones: una con piezas de Roblox, que viene en el juego, y otra en mallas suaves de Blender que la reemplaza al importarla (ver [[Modelos 3D (Blender)]]). Las dos se generan por código con los mismos colores y tamaños.
+28 animales, 7 por [[Zonas|zona]]: 3 comunes, 2 raros, 1 épico y 1 legendario. Vienen en el juego como **bloques de plástico con studs**, convertidos desde los diseños de Blender, y hay una versión opcional en mallas suaves que los reemplaza al importarla (ver [[Modelos 3D (Blender)]]). Las dos salen de las mismas formas, colores y tamaños.
 
 ![[zona_pradera.png]]
 
