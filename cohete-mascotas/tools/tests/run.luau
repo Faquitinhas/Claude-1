@@ -269,6 +269,10 @@ test("los modelos de Blender reemplazan a los de piezas sin importar cómo los r
 	wrapper.Name = "pet_zorro__1__F08232"
 	wrapper.Parent = source
 	piece("Mesh", CFrame.new(20, 1.5, 0), Vector3.new(2, 3, 2)).Parent = wrapper
+	-- piezas de los animales esculpidos: blancas (colores por vértice), con Limb y Fixed
+	piece("pet_zorro__2__FFFFFF__LimbFL", CFrame.new(19.6, 0.5, -0.5), Vector3.new(0.5, 1, 0.5))
+	piece("pet_zorro__3__FFFFFF__Neon__Fixed", CFrame.new(19.7, 2.4, -0.9), Vector3.new(0.1, 0.1, 0.1))
+	piece("pet_zorro__4__FFFFFF__Bubble", CFrame.new(20, 1.5, 0), Vector3.new(2, 2, 2))
 	markers("pet_zorro", Vector3.new(20, 0, 0))
 	piece("sin_convencion", CFrame.new(), Vector3.new(1, 1, 1))
 
@@ -299,6 +303,14 @@ test("los modelos de Blender reemplazan a los de piezas sin importar cómo los r
 	check(zorroNew:GetAttribute("DisplayName") == "Zorro", "se perdió DisplayName")
 	check(near(zorroNew:GetAttribute("Height"), 3, 1e-2), "Height = " .. tostring(zorroNew:GetAttribute("Height")))
 	check(zorroNew:FindFirstChild("pet_zorro__1__F08232") ~= nil, "no encontró la malla envuelta en un Model")
+	local legFL = zorroNew:FindFirstChild("pet_zorro__2__FFFFFF__LimbFL")
+	check(legFL and legFL:GetAttribute("Limb") == "FL", "la pata no quedó marcada con Limb")
+	check(legFL.Material == roblox.Enum.Material.SmoothPlastic, "tomó Limb como material")
+	check(legFL.Color == roblox.Color3.new(1, 1, 1), "la pieza con colores por vértice no quedó blanca")
+	local shine = zorroNew:FindFirstChild("pet_zorro__3__FFFFFF__Neon__Fixed")
+	check(shine and shine:GetAttribute("Fixed") == true and shine.Material == roblox.Enum.Material.Neon, "brillo sin Fixed o sin Neon")
+	local bubble = zorroNew:FindFirstChild("pet_zorro__4__FFFFFF__Bubble")
+	check(bubble and bubble.Material == roblox.Enum.Material.Glass and bubble.Transparency > 0.5, "el casco no quedó de vidrio transparente")
 
 	-- sin marcadores no se toca nada
 	local lonely = Instance.new("Folder")

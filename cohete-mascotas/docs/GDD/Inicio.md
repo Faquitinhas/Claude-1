@@ -10,7 +10,7 @@ fecha: 2026-12-20
 
 # 🚀 Cohetes y Mascotas
 
-Juego de Roblox: tirás de la cuerda de un mini cohete con una barra de timing, el cohete cae en una zona del cañón, aparece un **huevo que puede crecer** y sale un **animal aleatorio de esa zona**. Los animales se ponen en tu parcela y generan monedas para comprar mejoras y llegar más lejos.
+Juego de Roblox: tirás de la cuerda de un mini cohete con una barra de timing, el cohete cae en una zona del cañón, aparece un **huevo que puede crecer** y sale un **animal aleatorio de esa zona**. Los animales pasean por tu corral y generan monedas para comprar mejoras y llegar más lejos.
 
 ![[desde-arriba.jpg]]
 
@@ -34,4 +34,4 @@ Juego de Roblox: tirás de la cuerda de un mini cohete con una barra de timing, 
 
 ## Inspiración
 
-El lobby y el ritmo se inspiran en el video de referencia (lobby verde a cuadros con colinas de bloques, parcelas con animales que dan plata por segundo, un cañón recto con zonas cada vez mejores y un huevo que crece por etapas con "1 en N"). En vez de un arma, acá hay un **cohete que se arranca tirando de una cuerda**. Los nombres, modelos, textos e interfaz son propios.
+El lobby y el ritmo se inspiran en el video de referencia (lobby verde a cuadros con colinas de bloques, corrales con animales que pasean y dan plata por segundo, un cañón recto con zonas cada vez mejores y un huevo que crece por etapas con "1 en N"). En vez de un arma, acá hay un **cohete que se arranca tirando de una cuerda**. Los nombres, modelos, textos e interfaz son propios.

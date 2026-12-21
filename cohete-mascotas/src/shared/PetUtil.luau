@@ -64,14 +64,15 @@ local function isDark(color: Color3): boolean
 	return color.R + color.G + color.B < 0.35
 end
 
--- Pinta el modelo según la variante (dorado o arcoíris). Los ojos (oscuros) quedan igual.
+-- Pinta el modelo según la variante (dorado o arcoíris). Los ojos (oscuros, o
+-- marcados Fixed en los modelos de Blender) quedan igual.
 function PetUtil.applyVariant(model: Model, variant: string)
 	if variant == "normal" or variant == "" then
 		return
 	end
 	local index = 0
 	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") and d.Transparency < 1 and not isDark(d.Color) then
+		if d:IsA("BasePart") and d.Transparency < 1 and not isDark(d.Color) and not d:GetAttribute("Fixed") then
 			index += 1
 			if variant == "dorado" then
 				d.Color = d.Color:Lerp(GOLD, 0.75)

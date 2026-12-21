@@ -12,12 +12,12 @@ tags:
 4. **Vuelo**: la cámara sigue al cohete por el cañón hasta que cae en una [[Zonas|zona]].
 5. **Huevo**: donde cae aparece un huevo de la zona. Cada 1,5 s intenta crecer: GRANDE → ENORME → GIGANTE → COLOSAL. Ver [[Huevos y tamaños]].
 6. **Sale el animal**: tarjeta con nombre, rareza, tamaño, variante y "1 en N". Opción de **vender** al instante o quedárselo.
-7. **Parcela**: el animal se coloca solo si hay lugar (o reemplaza al peor). Cada animal genera monedas por segundo. Ver [[Animales]].
-8. **Mejoras**: con las monedas se compran [[Mejoras y economía|mejoras]]: Cuerda (más alcance → zonas nuevas), Suerte, Huevo Fértil y Parcela.
+7. **Corral**: el animal se suelta en tu corral si hay lugar (o reemplaza al peor) y se pone a pasear. Cada animal genera monedas por segundo. Ver [[Animales]].
+8. **Mejoras**: con las monedas se compran [[Mejoras y economía|mejoras]]: Cuerda (más alcance → zonas nuevas), Suerte, Huevo Fértil y Corral.
 9. Volver al paso 2, cada vez más lejos.
 
 > [!tip] Por qué engancha
-> Cada tiro tiene dos momentos de tensión (soltar a tiempo y ver si el huevo crece) y la recompensa siempre suma algo: monedas al toque, un animal nuevo para el [[Interfaz#Paneles|índice]] o uno mejor para la parcela.
+> Cada tiro tiene dos momentos de tensión (soltar a tiempo y ver si el huevo crece) y la recompensa siempre suma algo: monedas al toque, un animal nuevo para el [[Interfaz#Paneles|índice]] o uno mejor para el corral.
 
 ```mermaid
 graph LR
@@ -26,7 +26,7 @@ graph LR
     C --> D[Vuelo del cohete]
     D --> E[Huevo crece]
     E --> F[Sale el animal]
-    F --> G[Parcela: monedas/s]
+    F --> G[Corral: monedas/s]
     G --> H[Mejoras]
     H --> B
 ```

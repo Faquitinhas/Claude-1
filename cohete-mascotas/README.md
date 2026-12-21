@@ -1,6 +1,6 @@
 # 🚀 Cohetes y Mascotas (Roblox)
 
-Tirás de la cuerda de un mini cohete con una **barra de timing**: cuanto más arriba la soltás, más lejos vuela. Donde cae aparece un **huevo que puede crecer** (GRANDE, ENORME, GIGANTE, COLOSAL) y de ahí sale un **animal de esa zona**. Los animales van a tu parcela y generan monedas para comprar mejoras y llegar a zonas mejores.
+Tirás de la cuerda de un mini cohete con una **barra de timing**: cuanto más arriba la soltás, más lejos vuela. Donde cae aparece un **huevo que puede crecer** (GRANDE, ENORME, GIGANTE, COLOSAL) y de ahí sale un **animal de esa zona**. Los animales pasean por tu corral y generan monedas para comprar mejoras y llegar a zonas mejores.
 
 ![Lobby](docs/GDD/img/plataformas.jpg)
 
@@ -19,17 +19,17 @@ En Studio sin publicar, el juego anda pero **no guarda** (avisa con un cartel). 
 
 1. *File → Publish to Roblox*.
 2. *Game Settings → Security → Enable Studio Access to API Services* (para probar el guardado en Studio).
-3. *Game Settings → Places → Max Players = 8* (hay 8 plataformas y 8 parcelas).
+3. *Game Settings → Places → Max Players = 8* (hay 8 plataformas y 8 corrales).
 
 ## Qué hay
 
 | | |
 |---|---|
-| **Lobby** | Piso a cuadros con colinas de bloques, 8 plataformas de lanzamiento, 8 parcelas, carteles de mejoras |
+| **Lobby** | Piso a cuadros con colinas de bloques, 8 plataformas de lanzamiento, 8 corrales con cerco de colores donde los animales pasean, carteles de mejoras |
 | **Cañón** | 4 zonas en línea recta: Pradera, Bosque, Nieve y Cráter Lunar |
 | **Lanzamiento** | Zonas vacías: al entrar aparece el cohete con animación y lo tirás con la cuerda |
 | **Animales** | 28 (7 por zona), 4 rarezas, 5 tamaños, variantes Dorado y Arcoíris. Versión en piezas y versión en mallas de Blender |
-| **Mejoras** | Cuerda (alcance), Suerte, Huevo Fértil, Parcela |
+| **Mejoras** | Cuerda (alcance), Suerte, Huevo Fértil, Corral |
 | **Interfaz** | Estilo 3D: botones con canto y brillo, íconos 3D de los modelos (moneda, cohete, animales, huevos). Monedas, paneles de Animales / Mejoras / Índice, modo lanzamiento, tarjeta del animal |
 | **Datos** | Guardado con DataStore, bloqueo de sesión y autoguardado |
 
@@ -43,7 +43,7 @@ El diseño completo está en **`docs/GDD/`** (abrí esa carpeta como *vault* en 
 | **Obsidian** | Documento de diseño en `docs/GDD/`: 12 notas enlazadas, un lienzo (`Bucle de juego.canvas`) y capturas. |
 | **Figma** | <https://www.figma.com/design/lhTCQy6g8OrZc82moqXCNA>. Página "Versión plana (anterior)": la primera maqueta (5 pantallas y componentes). Página "Interfaz 3D": fondos renderizados e íconos 3D subidos para el rediseño. Los componentes y las 6 pantallas nuevas están listos en `tools/figma/pantallas-3d.js` (una sola llamada), pendientes porque el plan Starter de Figma agotó sus 20 llamadas del mes. |
 | **SFXMint** | Página para escuchar y elegir los 15 efectos de sonido. Ver [`SOUNDS.md`](SOUNDS.md). |
-| **Blender** | Tu Blender conectado no se alcanza desde esta sesión en la nube, así que se usó Blender 5.3 como módulo de Python acá. `tools/blender/modelos.py` genera el cohete, los 4 huevos y los 28 animales en mallas suaves y los exporta a `assets/blender/CoheteMascotas_Modelos.fbx`. Ver [Modelos de Blender](#modelos-de-blender). |
+| **Blender** | Tu Blender conectado no se alcanza desde esta sesión en la nube, así que se usó Blender 5.3 como módulo de Python acá. `tools/blender/modelos.py` genera el cohete, los 4 huevos y los 28 animales (esculpidos con formas fundidas, pintados por vértice, con patas y colas separadas para que caminen) y los exporta a `assets/blender/CoheteMascotas_Modelos.fbx`. Ver [Modelos de Blender](#modelos-de-blender). |
 
 ## Desarrollo
 
@@ -62,11 +62,11 @@ Para editar con Studio abierto: `rojo serve` y conectá el plugin de Rojo en Stu
 
 Para usarlos en el juego:
 
-1. En Studio: *Archivo → Importar 3D* → `assets/blender/CoheteMascotas_Modelos.fbx` (sin unir las mallas en una sola).
+1. En Studio: *Archivo → Importar 3D* → `assets/blender/CoheteMascotas_Modelos.fbx` (sin unir las mallas en una sola y sin marcar *Ignore Vertex Colors*).
 2. Mové lo importado a **ServerStorage** y llamalo `BlenderModels`.
 3. Play: el servidor reemplaza los modelos de piezas por los de Blender (`src/server/Services/BlenderModels.luau`). Si no importás nada, quedan los de piezas.
 
-Para regenerarlos: `pip install bpy` y `python tools/blender/modelos.py` (opciones: `--solo pet_zorro`, `--sin-render`, `--muestras 32`). Detalles en `docs/GDD/Modelos 3D (Blender).md`.
+Para regenerarlos: `pip install bpy scikit-image` y `python tools/blender/modelos.py` (opciones: `--solo pet_zorro`, `--sin-render`, `--muestras 32`). Detalles en `docs/GDD/Modelos 3D (Blender).md`.
 
 ### Verificación
 

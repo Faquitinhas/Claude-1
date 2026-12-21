@@ -11,9 +11,9 @@ tags:
 | Carpeta | Va a | Qué tiene |
 |---|---|---|
 | `src/shared/` | ReplicatedStorage.Shared | Configuración (zonas, animales, rarezas, mejoras, economía, sonidos) y utilidades |
-| `src/server/` | ServerScriptService.Server | Datos guardados, lanzamientos, mascotas, parcelas, mejoras |
+| `src/server/` | ServerScriptService.Server | Datos guardados, lanzamientos, mascotas, corrales, mejoras |
 | `src/client/` | StarterPlayerScripts.Client | HUD, paneles, barra de timing, cámara, efectos |
-| `assets/Map.rbxm` | Workspace.Map | Lobby, plataformas, parcelas y cañón (generado) |
+| `assets/Map.rbxm` | Workspace.Map | Lobby, plataformas, corrales y cañón (generado) |
 | `assets/Assets.rbxm` | ReplicatedStorage.Assets | Cohete, 4 huevos y 28 animales (generado) |
 | `assets/blender/` | se importa a mano en Studio | Los mismos modelos en mallas de Blender (FBX y .blend). Ver [[Modelos 3D (Blender)]] |
 
@@ -23,7 +23,8 @@ tags:
 - **DataService**: DataStore con bloqueo de sesión, autoguardado cada 90 s y al cerrar, leaderstats.
 - **LaunchService**: zonas de lanzamiento, aparición del cohete, cuerda, lanzamiento, huevo por etapas, nacimiento.
 - **PetService**: sorteo (rareza, tamaño, variante), inventario, colocar/vender.
-- **PlotService**: asigna parcelas, muestra los animales y cobra el ingreso cada segundo.
+- **PlotService**: asigna corrales, suelta los animales en un lugar al azar y cobra el ingreso cada segundo.
+- **Corrals** (cliente): hace pasear a los animales de todos los corrales (caminar, saltar, aletear, deslizarse) moviendo las piezas con `workspace:BulkMoveTo`.
 - **UpgradeService**: compra de mejoras (panel y carteles).
 
 Toda la comunicación usa RemoteEvents en `ReplicatedStorage.Remotes` (ver `src/shared/Net.luau`). El servidor valida todo y limita la frecuencia de cada pedido.

@@ -7,10 +7,14 @@
 -- acepta el nombre del archivo importado (CoheteMascotas_Modelos, cohete_y_huevos,
 -- animales_<zona>).
 --
--- Nombres que escribe tools/blender/kit.py:
---   <id>__<n>__<RRGGBB>[__<Material>]   una malla de un solo color
+-- Nombres que escriben tools/blender/kit.py (cohete y huevos) y bichos.py (animales):
+--   <id>__<n>__<RRGGBB>[__<Material>][__Limb<parte>][__Fixed]
 --   <id>__Root / <id>__Up / <id>__Front  marcadores: pivote, 1 stud arriba, 1 stud adelante
 -- ids: rocket, egg_<zona>, pet_<mascota>
+-- Los animales vienen pintados con colores por vértice (el color del nombre es
+-- FFFFFF y la pieza queda blanca para que se vean). Limb<parte> marca lo que el
+-- corral mueve al caminar (FL, FR, BL, BR, L, R, WL, WR, T) y Fixed lo que no se
+-- tiñe en las variantes dorada y arcoíris (ojos, nariz, boca).
 --
 -- Con los marcadores se recupera el sistema de coordenadas de cada modelo, así que
 -- no importa cómo lo rote o escale el importador. Lo que el código usa de los modelos
@@ -35,12 +39,26 @@ local MATERIALS: { [string]: Enum.Material } = {
 	Ice = Enum.Material.Ice,
 	Metal = Enum.Material.Metal,
 	Fabric = Enum.Material.Fabric,
+	Bubble = Enum.Material.Glass, -- vidrio bien transparente (casco del gatonauta)
+}
+
+local TRANSPARENCY: { [string]: number } = {
+	Glass = 0.2,
+	Bubble = 0.65,
 }
 
 -- hijos de una pieza vieja que no hace falta copiar (forma o uniones de la pieza)
 local SKIP_CHILDREN = { "DataModelMesh", "Decal", "Texture", "SurfaceAppearance", "JointInstance", "WeldConstraint" }
 
-type Piece = { part: BasePart, name: string, color: Color3?, material: Enum.Material }
+type Piece = {
+	part: BasePart,
+	name: string,
+	color: Color3?,
+	material: Enum.Material,
+	transparency: number,
+	limb: string?,
+	fixed: boolean,
+}
 export type Entry = { pieces: { Piece }, markers: { [string]: BasePart } }
 
 -- "rocket__3__FF8800__Neon" → id, resto
@@ -90,11 +108,17 @@ function BlenderModels.collect(sources: { Instance }): { [string]: Entry }
 				continue
 			end
 			local materialName = string.match(rest, "^%d+__%x%x%x%x%x%x__(%a+)")
+			if materialName and (string.sub(materialName, 1, 4) == "Limb" or materialName == "Fixed") then
+				materialName = nil
+			end
 			table.insert(entryFor(id).pieces, {
 				part = d,
 				name = name,
 				color = parseColor(hex),
 				material = materialName and MATERIALS[materialName] or Enum.Material.SmoothPlastic,
+				transparency = materialName and TRANSPARENCY[materialName] or 0,
+				limb = string.match(rest, "__Limb(%u+)"),
+				fixed = string.find(rest, "__Fixed", 1, true) ~= nil,
 			})
 		end
 	end
@@ -207,7 +231,13 @@ function BlenderModels.rebuild(old: Model, entry: Entry): Model?
 		end
 		part.Color = piece.color or part.Color
 		part.Material = piece.material
-		part.Transparency = if piece.material == Enum.Material.Glass then 0.2 else 0
+		part.Transparency = piece.transparency
+		if piece.limb then
+			part:SetAttribute("Limb", piece.limb)
+		end
+		if piece.fixed then
+			part:SetAttribute("Fixed", true)
+		end
 		part.Reflectance = 0
 		part.Anchored = true
 		part.CanCollide = false

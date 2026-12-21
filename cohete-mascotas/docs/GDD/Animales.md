@@ -46,5 +46,5 @@ La **Suerte** multiplica el peso de cada rareza por `suerte ^ nivel de rareza`: 
 
 Ver [[Huevos y tamaños]] para los tamaños y [[Mejoras y economía]] para el balance.
 
-> [!note] Parcela
-> Cada animal colocado aparece sobre un pedestal en tu parcela, mirando a la avenida, con su ingreso flotando arriba. Si la parcela está llena, un animal mejor reemplaza al peor automáticamente. El inventario guarda hasta 150; los que sobran se venden solos.
+> [!note] Corral
+> Cada animal colocado se suelta en tu corral y pasea por ahí, con su ingreso flotando arriba (ver [[Mapa y lobby#Corrales]]). Si el corral está lleno, un animal mejor reemplaza al peor automáticamente. El inventario guarda hasta 150; los que sobran se venden solos.

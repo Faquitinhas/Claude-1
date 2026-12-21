@@ -18,7 +18,7 @@ Cuando el cohete cae aparece el huevo de la zona (cada zona tiene su color y man
 
 - La mejora **Huevo Fértil** multiplica estas chances (hasta ×2 al nivel 10), con un tope de 85 % por etapa para que nunca sea seguro.
 - El "1 en N" que se muestra al final combina rareza del animal, tamaño y variante (ej.: un Unicornio Dorado ENORME).
-- Los animales que salen de huevos grandes también **se ven más grandes** en la parcela.
+- Los animales que salen de huevos grandes también **se ven más grandes** en el corral.
 
 > [!example] Ejemplo
 > Cae en el Bosque → GRANDE (1 en 4) → ENORME (1 en 16) → se abre: **Zorro ENORME**, Raro, +$/s ×4.

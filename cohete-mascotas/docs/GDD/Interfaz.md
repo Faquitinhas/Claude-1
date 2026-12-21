@@ -16,7 +16,7 @@ Estilo 3D de juguete: letra redondeada (Fredoka One), bordes gruesos oscuros y e
 ## En el lobby
 
 - **Monedas** abajo a la izquierda: moneda 3D sobre una pastilla azul oscuro, el total (con animación al subir) y el ingreso **+$X/s** debajo.
-- **Botones laterales** a la izquierda, cuadrados en 2 columnas, con el ícono 3D saliendo por arriba: Animales (zorro), Mejoras (flecha), Índice (libro), Parcela (casa) y Lanzar (cohete, te lleva a las zonas de lanzamiento).
+- **Botones laterales** a la izquierda, cuadrados en 2 columnas, con el ícono 3D saliendo por arriba: Animales (zorro), Mejoras (flecha), Índice (libro), Corral (casa) y Lanzar (cohete, te lleva a las zonas de lanzamiento).
 - Botón de sonido arriba a la derecha.
 - **Avisos** (toasts) arriba al centro: compras, errores, animales raros de otros jugadores.
 

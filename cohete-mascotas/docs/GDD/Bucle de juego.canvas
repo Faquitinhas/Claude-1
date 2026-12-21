@@ -63,7 +63,7 @@
 			"y": -64,
 			"width": 300,
 			"height": 130,
-			"text": "🏡 **Parcela**\nGenera monedas por segundo",
+			"text": "🏡 **Corral**\nLos animales pasean y generan monedas por segundo",
 			"color": "4"
 		},
 		{
@@ -73,7 +73,7 @@
 			"y": -292,
 			"width": 300,
 			"height": 130,
-			"text": "⬆️ **Mejoras**\nCuerda · Suerte · Huevo Fértil · Parcela",
+			"text": "⬆️ **Mejoras**\nCuerda · Suerte · Huevo Fértil · Corral",
 			"color": "6"
 		},
 		{

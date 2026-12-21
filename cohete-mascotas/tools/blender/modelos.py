@@ -30,6 +30,8 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import animales  # noqa: E402
+import bichos  # noqa: E402
 import criaturas  # noqa: E402
 from kit import build_objects, to_blender  # noqa: E402
 
@@ -94,11 +96,20 @@ def build(assets):
         if i and i % per_row == 0:
             row_z += 10.0
             col_x = 0.0
-        lo, hi = asset.bounds()
-        offset = Vector((col_x - lo.x, 0, row_z))
         col = bpy.data.collections.new(asset.id)
         root.children.link(col)
-        groups[asset.id] = (col, build_objects(asset, offset, col), offset, (lo, hi))
+        if isinstance(asset, bichos.Creature):
+            # animales esculpidos: se mallan en el origen y después se corren a su lugar
+            t = time.time()
+            objects, (lo, hi) = bichos.build_creature(asset, col)
+            offset = Vector((col_x - lo.x, 0, row_z))
+            bichos.shift(objects, offset)
+            print(f"  {asset.id}: {len(objects)} piezas, alto {hi.y:.2f} ({time.time() - t:.1f}s)")
+        else:
+            lo, hi = asset.bounds()
+            offset = Vector((col_x - lo.x, 0, row_z))
+            objects = build_objects(asset, offset, col)
+        groups[asset.id] = (col, objects, offset, (lo, hi))
         width_max = max(width_max, hi.x - lo.x)
         col_x += (hi.x - lo.x) + 2.5
     return groups
@@ -131,6 +142,7 @@ def export_fbx(path, objects):
         add_leaf_bones=False,
         path_mode="STRIP",
         embed_textures=False,
+        colors_type="SRGB",
     )
 
 
@@ -337,9 +349,13 @@ def main():
     opts = args()
     t0 = time.time()
     scene = reset()
-    assets = criaturas.all_assets()
+    # cohete y huevos: piezas de kit.py; animales: esculpidos (animales.py)
+    assets = [a for a in criaturas.all_assets() if not a.id.startswith("pet_")]
+    pet_ids = [p for pets in ZONES.values() for p in pets]
     if opts["solo"]:
         assets = [a for a in assets if a.id in opts["solo"]]
+        pet_ids = [p for p in pet_ids if "pet_" + p in opts["solo"]]
+    assets += animales.all_creatures(pet_ids) if pet_ids else []
     groups = build(assets)
     tris = 0
     for _, obs, _, _ in groups.values():

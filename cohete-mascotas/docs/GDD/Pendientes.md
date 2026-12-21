@@ -8,13 +8,13 @@ tags:
 
 ## Probar en Roblox Studio
 
-- [ ] Abrir `build/CoheteMascotas.rbxl` y darle Play: que aparezcan la interfaz, la parcela asignada y las plataformas.
+- [ ] Abrir `build/CoheteMascotas.rbxl` y darle Play: que aparezcan la interfaz, el corral asignado y las plataformas; entrar a una zona de lanzamiento y ver la barra de timing; soltar un animal y verlo pasear.
 - [ ] Entrar a una zona de lanzamiento vacía: que aparezca el cohete con su animación y quede la cuerda en la mano.
 - [ ] Tirar de la cuerda con mouse, teclado y en modo celular (emulador de Studio).
 - [ ] Que la cámara siga al cohete, al huevo y al animal sin saltos raros.
 - [ ] Que el huevo crezca y se vea bien a cada tamaño.
 - [ ] Publicar el juego y activar *Enable Studio Access to API Services* para probar el guardado.
-- [ ] Probar con 2 jugadores (Test → Clients and Servers) que cada uno tenga su parcela.
+- [ ] Probar con 2 jugadores (Test → Clients and Servers) que cada uno tenga su corral.
 
 ## Contenido y pulido
 
