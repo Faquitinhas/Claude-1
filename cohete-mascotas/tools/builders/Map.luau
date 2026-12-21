@@ -1,5 +1,5 @@
--- Mapa completo: lobby (parcelas, carteles de mejoras, plataformas de
--- lanzamiento) y el cañón con las zonas en línea recta hacia -Z.
+-- Mapa completo: lobby (Lobby.luau), corrales, plataformas de lanzamiento
+-- y el cañón con las zonas en línea recta hacia -Z.
 --
 -- Convenciones que lee el código del juego (src/server):
 --   Map.LaunchOrigin                     marcador: z = 0, mira hacia el cañón
@@ -8,13 +8,12 @@
 --       SignAnchor.ZoneSign; sin cohete: aparece al entrar a la zona
 --   Map.Plots.PlotN                      Model (corral), atributo PlotIndex
 --       Walkable (zona del paseo), Sign, IncomeBoard, CapacityBoard, Home
---   Map.Lobby.UpgradeBoards.<id>         atributo UpgradeId, ProximityPrompt
---   Map.Lobby.Spawn                      SpawnLocation
+--   Map.Lobby.*                          ver tools/builders/Lobby.luau
 
 local Kit = require("./Kit")
 local Props = require("./Props")
+local Lobby = require("./Lobby")
 local Zones = require("../../src/shared/Config/Zones")
-local Upgrades = require("../../src/shared/Config/Upgrades")
 
 local Vector3, CFrame, Instance, Enum = Kit.Vector3, Kit.CFrame, Kit.Instance, Kit.Enum
 local V = Vector3.new
@@ -44,110 +43,6 @@ local function studTile(parent, cx, cz, sx, sz, color)
 	})
 	p.TopSurface = Enum.SurfaceType.Studs
 	return p
-end
-
----------------------------------------------------------------------------
--- Colinas de cubos (bordes del lobby y paredes del cañón)
----------------------------------------------------------------------------
--- Escalones de una pared que corre a lo largo de "along" (vector unitario)
--- y crece hacia "out". start = punto en el borde interno.
-local function voxelWall(parent, start, along, out, length, steps, topColor, sideColors, rng, segment)
-	segment = segment or 10
-	local segments = math.max(1, math.floor(length / segment + 0.5))
-	local seg = length / segments
-	local rot = CFrame.lookAt(V(0, 0, 0), along) -- -Z local = along
-	for s = 0, segments - 1 do
-		local alongOffset = along * (seg * (s + 0.5))
-		local inner = 0
-		for k, step in steps do
-			local h = step.height + (rng and rng.int(-1, 1) * 2 or 0)
-			local w = step.width
-			local center = start + alongOffset + out * (inner + w / 2) + V(0, h / 2, 0)
-			local cf = CFrame.new(center) * rot
-			local side = sideColors[((s + k) % 2) + 1]
-			Kit.block(parent, V(w, h - 2, seg), cf * C(0, -1, 0), side, { name = "Wall", material = "Plastic" })
-			local top = Kit.block(parent, V(w, 2, seg), cf * C(0, h / 2 - 1, 0), Kit.shade(topColor, ((s + k) % 2) * -0.06), {
-				name = "WallTop",
-				material = "Plastic",
-			})
-			top.TopSurface = Enum.SurfaceType.Studs
-			inner += w
-		end
-	end
-end
-
----------------------------------------------------------------------------
--- Lobby
----------------------------------------------------------------------------
-local function buildLobbyGround(map)
-	local ground = Kit.folder(map, "Ground")
-	local greens = { { 104, 214, 66 }, { 92, 198, 56 } }
-	local yellows = { { 255, 206, 64 }, { 255, 178, 48 } }
-	local ix = 0
-	for x = -LOBBY_HALF_X + TILE / 2, LOBBY_HALF_X - TILE / 2, TILE do
-		local iz = 0
-		for z = TILE / 2, LOBBY_DEPTH - TILE / 2, TILE do
-			local checker = ((ix + iz) % 2) + 1
-			local color = greens[checker]
-			if z < 14 and math.abs(x) < 55 then
-				color = yellows[checker]
-			end
-			studTile(ground, x, z, TILE, TILE, color)
-			iz += 1
-		end
-		ix += 1
-	end
-	-- borde blanco de la línea de lanzamiento
-	Kit.block(ground, V(110, 0.4, 1.2), C(0, 0.2, 14.6), { 255, 255, 255 }, { name = "Line", material = "Neon", collide = false })
-end
-
-local function buildHills(map, rng)
-	local hills = Kit.folder(map, "Hills")
-	local steps = { { width = 10, height = 12 }, { width = 12, height = 22 }, { width = 16, height = 34 } }
-	local top = { 104, 214, 66 }
-	local sides = { { 150, 102, 62 }, { 134, 90, 54 } }
-	-- fondo (detrás del spawn)
-	voxelWall(hills, V(LOBBY_HALF_X, 0, LOBBY_DEPTH), V(-1, 0, 0), V(0, 0, 1), LOBBY_HALF_X * 2, steps, top, sides, rng)
-	-- costados del lobby
-	voxelWall(hills, V(-LOBBY_HALF_X, 0, LOBBY_DEPTH), V(0, 0, -1), V(-1, 0, 0), LOBBY_DEPTH + 20, steps, top, sides, rng)
-	voxelWall(hills, V(LOBBY_HALF_X, 0, -20), V(0, 0, 1), V(1, 0, 0), LOBBY_DEPTH + 20, steps, top, sides, rng)
-	-- frente: entre el cañón y los costados
-	for _, sign in { -1, 1 } do
-		local width = LOBBY_HALF_X - CANYON_HALF
-		local floor = Kit.block(hills, V(width + 40, 2, 20), C(sign * (CANYON_HALF + (width + 40) / 2), -1, -10), top, {
-			name = "Tile",
-			material = "Plastic",
-		})
-		floor.TopSurface = Enum.SurfaceType.Studs
-		voxelWall(
-			hills,
-			V(sign * CANYON_HALF, 0, -20),
-			V(sign, 0, 0),
-			V(0, 0, -1),
-			width + 40,
-			{ { width = 14, height = 14 }, { width = 14, height = 26 }, { width = 20, height = 40 } },
-			top,
-			sides,
-			rng
-		)
-	end
-	-- arbolitos arriba de las colinas
-	for i = 1, 26 do
-		local side = rng.int(1, 3)
-		local pos
-		if side == 1 then
-			pos = V(rng.range(-LOBBY_HALF_X + 10, LOBBY_HALF_X - 10), 34, LOBBY_DEPTH + rng.range(24, 36))
-		elseif side == 2 then
-			pos = V(-LOBBY_HALF_X - rng.range(24, 36), 34, rng.range(0, LOBBY_DEPTH))
-		else
-			pos = V(LOBBY_HALF_X + rng.range(24, 36), 34, rng.range(0, LOBBY_DEPTH))
-		end
-		if i % 3 == 0 then
-			Props.pine(hills, C(pos), rng, { 60, 150, 70 }, false)
-		else
-			Props.tree(hills, C(pos), rng, { 90, 200, 70 })
-		end
-	end
 end
 
 local function buildPads(map)
@@ -413,90 +308,6 @@ local function buildPens(map)
 	end
 end
 
-local function buildUpgradeBoards(lobby)
-	local boards = Kit.folder(lobby, "UpgradeBoards")
-	local spots = {
-		{ id = "rope", pos = V(-24, 0, 34), dir = V(1, 0, 0) },
-		{ id = "luck", pos = V(-24, 0, 58), dir = V(1, 0, 0) },
-		{ id = "growth", pos = V(24, 0, 34), dir = V(-1, 0, 0) },
-		{ id = "slots", pos = V(24, 0, 58), dir = V(-1, 0, 0) },
-	}
-	for _, spot in spots do
-		local upgrade = Upgrades.byId[spot.id]
-		local cf = facing(spot.pos, spot.dir)
-		local m = Kit.model(boards, spot.id)
-		m:SetAttribute("UpgradeId", spot.id)
-		for _, sx in { -1, 1 } do
-			Kit.block(m, V(0.8, 6, 0.8), cf * C(sx * 5, 3, 0.4), { 120, 85, 55 }, { name = "Post", material = "Wood" })
-		end
-		local board = Kit.sign(m, upgrade.icon .. " " .. string.upper(upgrade.name), 12, 6.5, cf * C(0, 7.5, 0), {
-			name = "Board",
-			bg = { 150, 105, 60 },
-			material = "Wood",
-			pixels = 30,
-		})
-		board:SetAttribute("UpgradeId", spot.id)
-		local prompt = Instance.new("ProximityPrompt")
-		prompt.Name = "UpgradePrompt"
-		prompt.ActionText = "Mejorar"
-		prompt.ObjectText = upgrade.name
-		prompt.HoldDuration = 0
-		prompt.MaxActivationDistance = 12
-		prompt.RequiresLineOfSight = false
-		prompt.Parent = board
-		m.PrimaryPart = board
-	end
-end
-
-local function buildLobbyDecor(lobby, rng)
-	-- estatua central: un cohete gigante sobre una fuente
-	local statue = Kit.model(lobby, "RocketStatue")
-	local center = C(0, 0, 110)
-	Kit.cyl(statue, 1.6, 30, center * C(0, 0.8, 0), { 225, 225, 235 }, { name = "Fountain", material = "Plastic" })
-	Kit.cyl(statue, 1.2, 26, center * C(0, 1.3, 0), { 80, 180, 255 }, { name = "Water", material = "Glass", transparency = 0.3, collide = false })
-	Kit.cyl(statue, 4, 8, center * C(0, 2, 0), { 255, 196, 40 }, { name = "Plinth", material = "Plastic" })
-	local rocket = Props.rocket(statue, "BigRocket", { body = { 250, 250, 255 }, accent = { 255, 80, 80 } }, 3.2)
-	Kit.transform(rocket, center * C(0, 4, 0))
-	statue.PrimaryPart = statue:FindFirstChild("Plinth")
-	local sign = Kit.sign(lobby, "🚀 COHETES & MASCOTAS 🐾", 34, 7, facing(V(0, 30, 196), V(0, 0, -1)), {
-		name = "TitleSign",
-		bg = { 255, 196, 40 },
-		fg = { 255, 255, 255 },
-		pixels = 24,
-	})
-	sign.CanCollide = false
-	-- faroles a lo largo de la avenida
-	for z = 24, 186, 27 do
-		Props.lamp(lobby, C(-17, 0, z), { 255, 236, 170 })
-		Props.lamp(lobby, C(17, 0, z), { 255, 236, 170 })
-	end
-	-- flores
-	for _ = 1, 50 do
-		local x = rng.range(-110, 110)
-		local z = rng.range(16, 196)
-		local inPlotArea = math.abs(x) > 50 and math.abs(x) < 95
-		if math.abs(x) > 20 and not inPlotArea then
-			Props.flower(lobby, C(x, 0, z), rng, { { 255, 110, 140 }, { 255, 255, 255 }, { 160, 120, 255 }, { 255, 170, 60 } })
-		end
-	end
-	-- spawn
-	local spawn = Instance.new("SpawnLocation")
-	spawn.Name = "Spawn"
-	spawn.Anchored = true
-	spawn.Size = V(14, 1, 14)
-	spawn.CFrame = C(0, 0.5, 170)
-	spawn.Color = Kit.color({ 255, 255, 255 })
-	spawn.Material = Enum.Material.Plastic
-	spawn.TopSurface = Enum.SurfaceType.Studs
-	spawn.Duration = 0
-	spawn.Neutral = true
-	spawn.Parent = lobby
-	local decal = Instance.new("Decal")
-	decal.Face = Enum.NormalId.Top
-	decal.Transparency = 1
-	decal.Parent = spawn
-end
-
 ---------------------------------------------------------------------------
 -- Cañón
 ---------------------------------------------------------------------------
@@ -525,41 +336,47 @@ local function buildCanyonFloor(canyon)
 	end
 end
 
-local function buildCanyonWalls(canyon, rng)
+-- Paredes del cañón: colinas de cubos a cuadros con los colores de cada zona.
+-- Devuelve los topes de las columnas para poner carteles y adornos arriba.
+local CANYON_ROWS = 5
+local function buildCanyonWalls(canyon)
 	local walls = Kit.folder(canyon, "Walls")
-	local steps = { { width = 10, height = 14 }, { width = 13, height = 26 }, { width = 17, height = 40 } }
+	local tops = {}
+	local function add(list)
+		for _, t in list do
+			table.insert(tops, t)
+		end
+	end
+	local function palette(zone)
+		return { tops = { zone.wallTop, Kit.shade(zone.wallTop, -0.08) }, sides = zone.wallSide, lift = 1 }
+	end
 	for _, zone in Zones.list do
 		local from = zone.from
 		local to = if zone.order == #Zones.list then CANYON_END else zone.to
-		for _, sign in { -1, 1 } do
-			voxelWall(walls, V(sign * CANYON_HALF, 0, -from), V(0, 0, -1), V(sign, 0, 0), to - from, steps, zone.wallTop, zone.wallSide, rng)
-		end
+		local opts = palette(zone)
+		add(Lobby.hills(walls, V(-CANYON_HALF, 0, -from), V(0, 0, -1), V(-1, 0, 0), to - from, CANYON_ROWS, zone.order * 1.9, opts))
+		add(Lobby.hills(walls, V(CANYON_HALF, 0, -to), V(0, 0, 1), V(1, 0, 0), to - from, CANYON_ROWS, zone.order * 2.7 + 1, opts))
 	end
 	-- pared del fondo
-	voxelWall(
-		walls,
-		V(-CANYON_HALF - 40, 0, -CANYON_END),
-		V(1, 0, 0),
-		V(0, 0, -1),
-		CANYON_HALF * 2 + 80,
-		steps,
-		Zones.list[#Zones.list].wallTop,
-		Zones.list[#Zones.list].wallSide,
-		rng
-	)
+	local last = Zones.list[#Zones.list]
+	local width = CANYON_HALF + CANYON_ROWS * 8
+	add(Lobby.hills(walls, V(-width, 0, -CANYON_END), V(1, 0, 0), V(0, 0, -1), width * 2, CANYON_ROWS, 9.1, palette(last)))
+	return tops
 end
 
+-- Túnel en la pared del cañón: agujero oscuro con marco celeste en arco.
 local function burrow(parent, cf, frameColor)
 	local m = Kit.model(parent, "Burrow")
-	Kit.block(m, V(5, 6, 0.6), cf * C(0, 3, 0), { 20, 18, 26 }, { name = "Hole", collide = false })
-	Kit.block(m, V(1, 7, 1), cf * C(-3, 3.5, -0.2), frameColor, { collide = false })
-	Kit.block(m, V(1, 7, 1), cf * C(3, 3.5, -0.2), frameColor, { collide = false })
-	Kit.block(m, V(7, 1, 1), cf * C(0, 7, -0.2), frameColor, { collide = false })
-	Kit.block(m, V(5, 1, 1), cf * C(0, 7.8, -0.2), frameColor, { collide = false })
+	local dark = { 22, 20, 30 }
+	Kit.block(m, V(8, 5, 0.8), cf * C(0, 2.5, -0.1), frameColor, { name = "Frame", collide = false })
+	Kit.cylZ(m, 0.8, 8, cf * C(0, 5, -0.1), frameColor, { name = "Frame", collide = false })
+	Kit.block(m, V(5.6, 5, 0.9), cf * C(0, 2.5, -0.25), dark, { name = "Hole", collide = false })
+	Kit.cylZ(m, 0.9, 5.6, cf * C(0, 5, -0.25), dark, { name = "Hole", collide = false })
+	Kit.block(m, V(9, 0.8, 1.4), cf * C(0, 0.4, -0.3), Kit.shade(frameColor, -0.15), { name = "Sill", collide = false })
 	return m
 end
 
-local function buildCanyonDecor(canyon, rng)
+local function buildCanyonDecor(canyon, rng, tops)
 	local decor = Kit.folder(canyon, "Decor")
 	local signs = Kit.folder(canyon, "ZoneSigns")
 	for _, zone in Zones.list do
@@ -567,12 +384,14 @@ local function buildCanyonDecor(canyon, rng)
 		-- madrigueras en las paredes
 		for d = from + 20, to - 10, 38 do
 			for _, sign in { -1, 1 } do
-				burrow(decor, facing(V(sign * (CANYON_HALF - 0.2), 0, -d - rng.range(-6, 6)), V(-sign, 0, 0)), Kit.shade(zone.wallSide[1], 0.35))
+				burrow(decor, facing(V(sign * (CANYON_HALF - 0.2), 0, -d - rng.range(-6, 6)), V(-sign, 0, 0)), { 140, 205, 255 })
 			end
 		end
-		-- cartel grande de la zona arriba de las paredes, mirando hacia el lobby
+		-- cartel grande de la zona arriba de las colinas, mirando hacia el lobby
 		for _, sign in { -1, 1 } do
-			local s = Kit.sign(signs, string.upper(zone.name), 26, 7, facing(V(sign * (CANYON_HALF + 14), 34, -from - 4), V(0, 0, 1)), {
+			local cx = sign * (CANYON_HALF + 14)
+			local top = Lobby.topAt(tops, cx - 13, cx + 13, -from - 8, -from)
+			local s = Kit.sign(signs, string.upper(zone.name), 26, 7, facing(V(cx, top + 4.6, -from - 4), V(0, 0, 1)), {
 				name = "ZoneSign",
 				bg = zone.accent,
 				fg = { 255, 255, 255 },
@@ -600,7 +419,7 @@ local function buildCanyonDecor(canyon, rng)
 			local sign = if i % 2 == 0 then 1 else -1
 			local onTop = rng.next() < 0.5
 			local x = if onTop then sign * rng.range(CANYON_HALF + 25, CANYON_HALF + 38) else sign * rng.range(CANYON_HALF - 9, CANYON_HALF - 3)
-			local y = if onTop then 40 else 0
+			local y = if onTop then Lobby.topAt(tops, x, x, -d, -d) else 0
 			local cf = C(x, y, -d)
 			if zone.id == "pradera" then
 				local r = rng.next()
@@ -679,18 +498,14 @@ function Map.build(parent)
 	local origin = Kit.marker(map, "LaunchOrigin", C(0, 0.5, 0))
 	origin:SetAttribute("MaxRange", Zones.maxRange)
 
-	local lobby = Kit.folder(map, "Lobby")
-	buildLobbyGround(lobby)
-	buildHills(lobby, rng)
-	buildUpgradeBoards(lobby)
-	buildLobbyDecor(lobby, rng)
+	Lobby.build(map, rng)
 	buildPads(map)
 	buildPens(map)
 
 	local canyon = Kit.folder(map, "Canyon")
 	buildCanyonFloor(canyon)
-	buildCanyonWalls(canyon, rng)
-	buildCanyonDecor(canyon, rng)
+	local tops = buildCanyonWalls(canyon)
+	buildCanyonDecor(canyon, rng, tops)
 
 	-- paredes invisibles para no caerse del mapa
 	local bounds = Kit.folder(map, "Bounds")

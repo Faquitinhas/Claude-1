@@ -16,6 +16,10 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 // Cámaras de las escenas. "extras" agrega modelos de icons.json en el mapa.
 export const VIEWS = {
   lobby: { pos: [38, 26, 120], target: [-10, 2, 40] },
+  plaza: { pos: [0, 13, 194], target: [0, 5, 60], extras: [{ name: "pet_dragon", at: [-30, 142], scale: 4, rotY: -2.07 }, { name: "pet_unicornio", at: [30, 142], scale: 4.4, rotY: 2.07 }] },
+  aerial: { pos: [0, 190, 310], target: [0, 0, 70], extras: [{ name: "pet_dragon", at: [-30, 142], scale: 4, rotY: -2.07 }, { name: "pet_unicornio", at: [30, 142], scale: 4.4, rotY: 2.07 }] },
+  shop: { pos: [6, 11, 70], target: [-30, 12, 34] },
+  launch: { pos: [0, 16, 40], target: [0, 4, -120] },
   pads: { pos: [9, 9, 26], target: [-4, 5, -40], extras: [{ name: "rocket", at: [6, 5.5], rotY: Math.PI - 0.6 }] },
   canyon: { pos: [0, 40, 40], target: [0, 0, -260] },
   plot: { pos: [-28, 18, 62], target: [-72, 2, 42] },

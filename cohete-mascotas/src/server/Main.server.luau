@@ -10,6 +10,7 @@ local PetService = require(Services:WaitForChild("PetService"))
 local PlotService = require(Services:WaitForChild("PlotService"))
 local UpgradeService = require(Services:WaitForChild("UpgradeService"))
 local LaunchService = require(Services:WaitForChild("LaunchService"))
+local LobbyService = require(Services:WaitForChild("LobbyService"))
 
 -- nubes (Terrain no se puede preparar desde Rojo, así que se crean acá)
 if not workspace.Terrain:FindFirstChildOfClass("Clouds") then
@@ -32,5 +33,6 @@ PetService.init()
 PlotService.init()
 UpgradeService.init()
 LaunchService.init()
+LobbyService.init()
 
 print("[Cohetes & Mascotas] servidor listo")

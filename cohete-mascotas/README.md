@@ -83,7 +83,7 @@ selene src                        # lint
 
 ```
 src/shared/Config/   zonas, animales, rarezas, mejoras, economía, sonidos (todo el balance está acá)
-src/server/          BlenderModels, DataService, LaunchService, PetService, PlotService, UpgradeService
+src/server/          BlenderModels, DataService, LaunchService, LobbyService, PetService, PlotService, UpgradeService
 src/client/          HUD, paneles, barra de timing y cámara (Controllers/Launch.luau), efectos
 tools/builders/      generadores del mapa y los modelos (Lune)
 assets/              modelos generados (.rbxm) y assets/blender/ (FBX y .blend)

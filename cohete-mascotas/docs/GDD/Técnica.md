@@ -25,7 +25,9 @@ tags:
 - **PetService**: sorteo (rareza, tamaño, variante), inventario, colocar/vender.
 - **PlotService**: asigna corrales, suelta los animales en un lugar al azar y cobra el ingreso cada segundo.
 - **Corrals** (cliente): hace pasear a los animales de todos los corrales (caminar, saltar, aletear, deslizarse) moviendo las piezas con `workspace:BulkMoveTo`.
-- **UpgradeService**: compra de mejoras (panel y carteles).
+- **UpgradeService**: compra de mejoras (panel y puestos del lobby).
+- **LobbyService**: pone las estatuas gigantes de mascotas en sus pedestales.
+- **Lobby** (cliente): hace girar el remolino del portal de la tienda y abre las mejoras o el panel de animales desde el portal y el puesto de venta.
 
 Toda la comunicación usa RemoteEvents en `ReplicatedStorage.Remotes` (ver `src/shared/Net.luau`). El servidor valida todo y limita la frecuencia de cada pedido.
 

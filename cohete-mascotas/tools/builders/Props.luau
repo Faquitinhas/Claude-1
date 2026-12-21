@@ -374,6 +374,17 @@ function ICONS.Rope(m)
 	Kit.cylZ(m, 1.4, 0.45, C(1.3, 0.3, -0.6) * CFrame.Angles(0, rad(50), 0), { 255, 110, 100 }, NOCOL)
 end
 
+-- Un ícono suelto como adorno del mapa (por ejemplo, sobre un mostrador).
+function Props.icon(parent, name, cf, scale)
+	local m = Kit.model(parent, name .. "Icon")
+	ICONS[name](m)
+	if scale and scale ~= 1 then
+		Kit.scale(m, scale, C())
+	end
+	Kit.transform(m, cf)
+	return m
+end
+
 function Props.icons(parent)
 	local folder = Kit.folder(parent, "Icons")
 	for name, build in ICONS do
