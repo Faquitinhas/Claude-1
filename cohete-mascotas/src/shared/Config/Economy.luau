@@ -10,7 +10,7 @@ Economy.perfectGrowth = 1.25 -- chance extra de que el huevo crezca
 Economy.maxGrowthChance = 0.85 -- tope por etapa para que nunca sea seguro
 Economy.hatchBonusSeconds = 15 -- al abrir el huevo cobrás 15 s de lo que genera
 Economy.sellSeconds = 60 -- vender un animal paga 60 s de lo que genera
-Economy.incomeTick = 1 -- cada cuántos segundos se cobra la parcela
+Economy.incomeTick = 1 -- cada cuántos segundos se cobra el corral
 
 -- Distancia del cohete según la barra (0..1) y el alcance de la cuerda.
 function Economy.launchDistance(power: number, ropeRange: number, minDistance: number, mapMax: number): (number, boolean)

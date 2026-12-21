@@ -172,7 +172,7 @@ function PetService.place(player: Player, uid: string)
 		return
 	end
 	if PetService.placedCount(player) >= PetService.slotCount(player) then
-		DataService.notify(player, "Tu parcela está llena. Sacá un animal o comprá más lugar.", "warn")
+		DataService.notify(player, "Tu corral está lleno. Sacá un animal o comprá más lugar.", "warn")
 		return
 	end
 	pet.placed = true

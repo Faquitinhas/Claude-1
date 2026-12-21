@@ -55,8 +55,8 @@ Upgrades.list = {
 	},
 	{
 		id = "slots",
-		name = "Parcela",
-		description = "Más lugares en tu parcela para animales que generan plata.",
+		name = "Corral",
+		description = "Más lugar en tu corral para animales que generan plata.",
 		icon = "🐾",
 		maxLevel = 7,
 		baseCost = 1000,

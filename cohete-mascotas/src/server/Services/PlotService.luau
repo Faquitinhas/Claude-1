@@ -1,6 +1,7 @@
 --!strict
--- Parcelas del lobby: cada jugador recibe una, sus animales colocados se
--- muestran sobre los pedestales y generan monedas cada segundo.
+-- Corrales del lobby: cada jugador recibe uno. Sus animales colocados aparecen
+-- sueltos adentro (el paseo lo anima cada cliente, ver Controllers/Corrals) y
+-- generan monedas cada segundo.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -22,15 +23,14 @@ type Plot = {
 	index: number,
 	owner: Player?,
 	pets: Folder,
-	pedestals: { BasePart },
+	walk: BasePart?,
 }
 
 local plots: { Plot } = {}
 local plotOf: { [Player]: Plot } = {}
 local incomeCache: { [Player]: number } = {}
 
-local UNLOCKED = Color3.fromRGB(225, 225, 235)
-local LOCKED = Color3.fromRGB(150, 150, 160)
+local spawnRng = Random.new()
 
 local function setSignText(part: Instance?, text: string, color: Color3?)
 	if not part then
@@ -75,6 +75,19 @@ local function incomeBillboard(model: Model, income: number, color: Color3)
 	gui.Parent = root
 end
 
+-- Lugar al azar dentro de la zona del paseo (en el piso, mirando a cualquier lado).
+local function randomSpot(plot: Plot): CFrame
+	local walk = plot.walk
+	if not walk then
+		return plot.model:GetPivot()
+	end
+	local half = walk.Size / 2
+	local x = spawnRng:NextNumber(-half.X + 2, half.X - 2)
+	local z = spawnRng:NextNumber(-half.Z + 2, half.Z - 2)
+	local pos = walk.CFrame:PointToWorldSpace(Vector3.new(x, 0, z))
+	return CFrame.new(pos) * CFrame.Angles(0, spawnRng:NextNumber(0, math.pi * 2), 0)
+end
+
 function PlotService.refresh(player: Player)
 	local plot = plotOf[player]
 	local data = DataService.get(player)
@@ -82,12 +95,7 @@ function PlotService.refresh(player: Player)
 	if not plot or not data then
 		return
 	end
-	plot.pets:ClearAllChildren()
 	local slots = PetService.slotCount(player)
-	for i, pedestal in plot.pedestals do
-		pedestal.Color = if i <= slots then UNLOCKED else LOCKED
-		pedestal.Material = if i <= slots then Enum.Material.Plastic else Enum.Material.Slate
-	end
 	local placed = {}
 	for uid, pet in data.pets do
 		if pet.placed then
@@ -97,25 +105,38 @@ function PlotService.refresh(player: Player)
 	table.sort(placed, function(a, b)
 		return a.income > b.income
 	end)
+	local wanted = {}
+	local count = 0
 	for i, entry in placed do
-		local pedestal = plot.pedestals[i]
-		if not pedestal or i > slots then
+		if i > slots then
 			break
+		end
+		wanted[entry.uid] = entry
+		count += 1
+	end
+	-- sólo se tocan los animales que cambiaron: los demás siguen paseando
+	for _, child in plot.pets:GetChildren() do
+		if not wanted[child.Name] then
+			child:Destroy()
+		end
+	end
+	for uid, entry in wanted do
+		if plot.pets:FindFirstChild(uid) then
+			continue
 		end
 		local model = PetUtil.createModel(entry.pet, PetUtil.plotScale(entry.pet))
 		if model then
-			model.Name = entry.uid
-			local top = pedestal.Position + Vector3.new(0, pedestal.Size.X / 2, 0)
-			-- mirar hacia la avenida (el frente de la parcela)
-			local look = plot.model:GetPivot().LookVector
-			model:PivotTo(CFrame.lookAt(top, top + look))
+			model.Name = uid
+			model:PivotTo(randomSpot(plot))
+			model:SetAttribute("PetId", entry.pet.id)
+			model:SetAttribute("OwnerId", player.UserId)
 			incomeBillboard(model, entry.income, PetUtil.rarityColor(entry.pet))
 			model.Parent = plot.pets
 		end
 	end
-	local sign = plot.model:FindFirstChild("Sign")
-	setSignText(sign, "Parcela de " .. player.DisplayName)
+	setSignText(plot.model:FindFirstChild("Sign"), "Corral de " .. player.DisplayName)
 	setSignText(plot.model:FindFirstChild("IncomeBoard"), "$" .. Format.number(incomeCache[player]) .. "/s")
+	setSignText(plot.model:FindFirstChild("CapacityBoard"), string.format("🐾 %d/%d", count, slots))
 end
 
 function PlotService.incomeOf(player: Player): number
@@ -150,7 +171,7 @@ local function assign(player: Player)
 			return
 		end
 	end
-	DataService.notify(player, "No quedan parcelas libres en este servidor: tus animales no generan hasta que se libere una.", "warn")
+	DataService.notify(player, "No quedan corrales libres en este servidor: tus animales no generan hasta que se libere una.", "warn")
 end
 
 local function release(player: Player)
@@ -163,12 +184,9 @@ local function release(player: Player)
 	plot.owner = nil
 	plot.model:SetAttribute("OwnerId", nil)
 	plot.pets:ClearAllChildren()
-	for _, pedestal in plot.pedestals do
-		pedestal.Color = UNLOCKED
-		pedestal.Material = Enum.Material.Plastic
-	end
 	setSignText(plot.model:FindFirstChild("Sign"), "Libre")
 	setSignText(plot.model:FindFirstChild("IncomeBoard"), "$0/s")
+	setSignText(plot.model:FindFirstChild("CapacityBoard"), "🐾 0/6")
 end
 
 function PlotService.init()
@@ -176,18 +194,7 @@ function PlotService.init()
 	local folder = map:WaitForChild("Plots")
 	for _, model in folder:GetChildren() do
 		if model:IsA("Model") then
-			local pedestals = {}
-			local pedestalFolder = model:FindFirstChild("Pedestals")
-			if pedestalFolder then
-				for _, p in pedestalFolder:GetChildren() do
-					if p:IsA("BasePart") then
-						table.insert(pedestals, p)
-					end
-				end
-			end
-			table.sort(pedestals, function(a, b)
-				return ((a:GetAttribute("Slot") :: number?) or 0) < ((b:GetAttribute("Slot") :: number?) or 0)
-			end)
+			local walk = model:FindFirstChild("Walkable")
 			local pets = Instance.new("Folder")
 			pets.Name = "Animals"
 			pets.Parent = model
@@ -196,7 +203,7 @@ function PlotService.init()
 				index = (model:GetAttribute("PlotIndex") :: number?) or (#plots + 1),
 				owner = nil,
 				pets = pets,
-				pedestals = pedestals,
+				walk = if walk and walk:IsA("BasePart") then walk else nil,
 			})
 		end
 	end

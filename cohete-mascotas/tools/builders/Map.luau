@@ -6,8 +6,8 @@
 --   Map.LaunchPads.PadN                  Model, atributo PadIndex
 --       Base, RocketSpot, PlayerSpot, ZoneRim, ZoneField, SummonCore,
 --       SignAnchor.ZoneSign; sin cohete: aparece al entrar a la zona
---   Map.Plots.PlotN                      Model, atributo PlotIndex
---       Pedestals.SlotK (atributo Slot), Sign, IncomeBoard, Home
+--   Map.Plots.PlotN                      Model (corral), atributo PlotIndex
+--       Walkable (zona del paseo), Sign, IncomeBoard, CapacityBoard, Home
 --   Map.Lobby.UpgradeBoards.<id>         atributo UpgradeId, ProximityPrompt
 --   Map.Lobby.Spawn                      SpawnLocation
 
@@ -31,8 +31,6 @@ local CANYON_END = Zones.maxRange + 40
 local PAD_COUNT = 8
 local PAD_SPACING = 12
 local PLOT_COUNT = 8
-local PLOT_COLS, PLOT_ROWS = 5, 4
-local SLOT_SPACING = 6.5
 
 local function facing(pos, dir)
 	return CFrame.lookAt(pos, pos + dir)
@@ -245,72 +243,172 @@ local function plotOrigin(index)
 	return facing(V(x, 0, z), V(-side, 0, 0)), side
 end
 
-local function buildPlots(map)
+-- Cerca de bloques de juguete: postes blancos con botón y dos travesaños de
+-- colores que van cambiando por tramo (como las cercas del video de referencia).
+local FENCE_COLORS = {
+	{ 150, 95, 235 },
+	{ 255, 205, 45 },
+	{ 70, 150, 255 },
+	{ 245, 85, 100 },
+	{ 80, 205, 120 },
+}
+
+local function brickFence(parent, from, to, colorIndex)
+	local m = Kit.model(parent, "Fence")
+	local delta = to - from
+	local length = delta.Magnitude
+	local look = CFrame.lookAt(from, to)
+	local rot = look - look.Position
+	local posts = math.max(2, math.floor(length / 4.5 + 0.5) + 1)
+	local step = length / (posts - 1)
+	local white = { 250, 250, 252 }
+	for i = 0, posts - 1 do
+		local cf = CFrame.new(from + delta.Unit * (step * i)) * rot
+		Kit.block(m, V(1.3, 3.8, 1.3), cf * C(0, 1.9, 0), white, { material = "Plastic", name = "Post" })
+		Kit.cyl(m, 0.35, 0.85, cf * C(0, 3.97, 0), white, { material = "Plastic", name = "Stud" })
+		if i < posts - 1 then
+			local color = FENCE_COLORS[(colorIndex + i) % #FENCE_COLORS + 1]
+			local mid = cf * C(0, 0, -step / 2)
+			for _, y in { 1.25, 2.75 } do
+				local rail = Kit.block(m, V(0.75, 0.85, step - 1.3), mid * C(0, y, 0), color, {
+					material = "Plastic",
+					name = "Rail",
+				})
+				rail.TopSurface = Enum.SurfaceType.Studs
+			end
+		end
+	end
+	return m
+end
+
+-- Corral del jugador: los animales que coloca caminan sueltos adentro.
+-- X local = a lo ancho, -Z local = hacia la avenida (ahí está el portón).
+local PEN_SIZE = 36
+local PEN_GATE = 9
+local PEN_FLOOR_Y = 0.8 -- altura del pasto (donde apoyan las patas)
+
+local function buildPens(map)
 	local plots = Kit.folder(map, "Plots")
-	local width = (PLOT_COLS - 1) * SLOT_SPACING + 8
-	local depth = (PLOT_ROWS - 1) * SLOT_SPACING + 8
+	local half = PEN_SIZE / 2
+	local rng = Kit.rng(4242)
 	for i = 1, PLOT_COUNT do
 		local origin = plotOrigin(i)
 		local m = Kit.model(plots, "Plot" .. i)
 		m:SetAttribute("PlotIndex", i)
-		-- plataforma (X local = columnas, Z local = filas; -Z local = hacia la avenida)
-		local floor = Kit.block(m, V(width, 0.6, depth), origin * C(0, 0.3, 0), { 245, 240, 228 }, {
+
+		-- base de tierra y pasto a cuadros con botones
+		local floor = Kit.block(m, V(PEN_SIZE + 3, 0.5, PEN_SIZE + 3), origin * C(0, 0.25, 0), { 186, 140, 92 }, {
 			name = "Floor",
 			material = "Plastic",
 		})
 		floor.TopSurface = Enum.SurfaceType.Studs
-		local border = Kit.block(m, V(width + 1.6, 0.4, depth + 1.6), origin * C(0, 0.2, 0), { 180, 180, 190 }, {
-			name = "Border",
-			material = "Plastic",
-		})
-		border.CanCollide = false
-		local pedestals = Kit.folder(m, "Pedestals")
-		local slot = 0
-		for row = 1, PLOT_ROWS do
-			for col = 1, PLOT_COLS do
-				slot += 1
-				local lx = (col - (PLOT_COLS + 1) / 2) * SLOT_SPACING
-				local lz = (row - (PLOT_ROWS + 1) / 2) * SLOT_SPACING
-				local p = Kit.cyl(pedestals, 0.8, 4.4, origin * C(lx, 1, lz), { 225, 225, 235 }, {
-					name = "Slot" .. slot,
-					material = "Plastic",
-				})
-				p:SetAttribute("Slot", slot)
+		local tiles = 6
+		local t = PEN_SIZE / tiles
+		for a = 1, tiles do
+			for b = 1, tiles do
+				local light = (a + b) % 2 == 0
+				local tile = Kit.block(
+					m,
+					V(t, 0.3, t),
+					origin * C((a - (tiles + 1) / 2) * t, PEN_FLOOR_Y - 0.15, (b - (tiles + 1) / 2) * t),
+					if light then { 140, 226, 96 } else { 116, 206, 80 },
+					{ name = "Grass", material = "Plastic" }
+				)
+				tile.TopSurface = Enum.SurfaceType.Studs
 			end
 		end
-		-- cartel del dueño, del lado de la avenida
-		local signCf = origin * C(0, 7, -depth / 2 - 2)
-		for _, sx in { -1, 1 } do
-			Kit.block(m, V(0.6, 7, 0.6), origin * C(sx * 6.5, 3.5, -depth / 2 - 2), { 120, 85, 55 }, {
-				name = "Post",
-				material = "Wood",
-			})
+
+		-- cerca: atrás y a los costados entera, adelante con el portón
+		local y = PEN_FLOOR_Y
+		local fh = half + 0.6
+		local function at(x, z)
+			return (origin * C(x, y, z)).Position
 		end
-		local sign = Kit.sign(m, "Libre", 14, 4, signCf, {
+		local fences = Kit.folder(m, "Fences")
+		brickFence(fences, at(-fh, fh), at(fh, fh), i)
+		brickFence(fences, at(-fh, -fh), at(-fh, fh), i + 1)
+		brickFence(fences, at(fh, -fh), at(fh, fh), i + 2)
+		brickFence(fences, at(-fh, -fh), at(-PEN_GATE / 2 - 0.9, -fh), i + 3)
+		brickFence(fences, at(fh, -fh), at(PEN_GATE / 2 + 0.9, -fh), i + 4)
+
+		-- portón con el nombre del dueño arriba
+		local gate = Kit.model(m, "Gate")
+		local wood = { 150, 100, 62 }
+		for _, side in { -1, 1 } do
+			local px = side * (PEN_GATE / 2 + 0.9)
+			Kit.block(gate, V(1.9, 10, 1.9), origin * C(px, y + 5, -fh), wood, { material = "WoodPlanks", name = "Pillar" })
+			Kit.cyl(gate, 0.45, 1.3, origin * C(px, y + 10.2, -fh), { 255, 205, 45 }, { material = "Plastic" })
+		end
+		Kit.block(gate, V(PEN_GATE + 4.4, 1.6, 2.2), origin * C(0, y + 9.4, -fh), { 235, 70, 85 }, {
+			material = "Plastic",
+			name = "Beam",
+		})
+		local signCf = origin * C(0, y + 12, -fh)
+		local sign = Kit.sign(m, "Libre", 14, 3.4, signCf, {
 			name = "Sign",
-			bg = { 120, 85, 55 },
+			bg = { 255, 246, 225 },
+			fg = { 120, 70, 40 },
 			both = true,
-			material = "Wood",
+			material = "Plastic",
 			pixels = 30,
+			thickness = 0.8,
 		})
 		sign:SetAttribute("PlotIndex", i)
-		local board = Kit.sign(m, "$0/s", 10, 2.2, signCf * C(0, -3.6, 0), {
-			name = "IncomeBoard",
-			bg = { 40, 44, 60 },
-			fg = { 140, 255, 140 },
-			both = true,
-			pixels = 30,
+		-- alfombra amarilla en la entrada
+		local mat = Kit.block(m, V(PEN_GATE, 0.2, 4), origin * C(0, y + 0.1, -half + 1.5), { 255, 214, 80 }, {
+			name = "Doormat",
+			material = "Plastic",
+			collide = false,
 		})
-		board.CanCollide = false
-		Kit.marker(m, "Home", origin * C(0, 3, -depth / 2 - 6) * CFrame.Angles(0, math.pi, 0))
-		-- cerquita alrededor
-		local corners = {
-			origin * C(-width / 2 - 1, 0, depth / 2 + 1),
-			origin * C(width / 2 + 1, 0, depth / 2 + 1),
-		}
-		Props.fence(m, corners[1].Position, corners[2].Position, { 235, 235, 240 })
-		Props.fence(m, (origin * C(-width / 2 - 1, 0, -depth / 2 + 3)).Position, corners[1].Position, { 235, 235, 240 })
-		Props.fence(m, (origin * C(width / 2 + 1, 0, -depth / 2 + 3)).Position, corners[2].Position, { 235, 235, 240 })
+		mat.TopSurface = Enum.SurfaceType.Studs
+
+		-- carteles a los costados del portón: plata por segundo y lugares
+		local function standSign(name, text, x, bg, fg)
+			local cf = origin * C(x, 0, -fh - 2.2)
+			Kit.block(m, V(0.6, 3.4, 0.6), cf * C(0, 1.7, 0), wood, { material = "WoodPlanks", name = "Post" })
+			local board = Kit.sign(m, text, 7, 2.6, cf * C(0, 4.1, 0), {
+				name = name,
+				bg = bg,
+				fg = fg,
+				both = true,
+				pixels = 30,
+				thickness = 0.5,
+			})
+			board.CanCollide = false
+			return board
+		end
+		standSign("IncomeBoard", "$0/s", -(PEN_GATE / 2 + 5.5), { 40, 44, 60 }, { 140, 255, 140 })
+		standSign("CapacityBoard", "🐾 0/6", PEN_GATE / 2 + 5.5, { 150, 100, 62 }, { 255, 255, 255 })
+		Kit.marker(m, "Home", origin * C(0, 3, -half - 7) * CFrame.Angles(0, math.pi, 0))
+
+		-- adornos al fondo: bebedero, fardos, árbol y flores
+		local decor = Kit.folder(m, "Decor")
+		local trough = Kit.model(decor, "Trough")
+		Kit.block(trough, V(7, 1.6, 2.6), origin * C(-7, y + 0.8, half - 2.6), { 140, 95, 60 }, { material = "WoodPlanks" })
+		Kit.block(trough, V(6.2, 0.3, 1.8), origin * C(-7, y + 1.5, half - 2.6), { 90, 185, 255 }, {
+			material = "Glass",
+			transparency = 0.15,
+			collide = false,
+		})
+		Props.hay(decor, origin * C(6, y, half - 2.8))
+		Props.hay(decor, origin * C(9.6, y, half - 2.8) * CFrame.Angles(0, 0.25, 0))
+		Props.hay(decor, origin * C(7.8, y + 3.2, half - 2.8) * CFrame.Angles(0, -0.1, 0))
+		Props.tree(decor, origin * C(-half + 2.8, y, half - 2.8), rng, { 90, 200, 90 })
+		Props.tree(decor, origin * C(half - 2.8, y, half - 2.8), rng, { 110, 210, 80 })
+		for _ = 1, 6 do
+			local fx = rng.range(-half + 1.5, half - 1.5)
+			local side = if rng.next() < 0.5 then -1 else 1
+			Props.flower(decor, origin * C(side * (half - 1.2), y, rng.range(-half + 3, half - 6)) * C(0, 0, 0), rng, {
+				{ 255, 110, 140 },
+				{ 255, 255, 255 },
+				{ 160, 120, 255 },
+			})
+			Props.flower(decor, origin * C(fx, y, half - 0.9), rng, { { 255, 170, 60 }, { 255, 110, 140 } })
+		end
+
+		-- zona donde caminan los animales (el cliente la usa para el paseo)
+		local walk = Kit.marker(m, "Walkable", origin * C(0, y, -2.5), V(PEN_SIZE - 6, 0.2, PEN_SIZE - 12))
+		walk:SetAttribute("FloorY", y)
 		m.PrimaryPart = floor
 	end
 end
@@ -587,7 +685,7 @@ function Map.build(parent)
 	buildUpgradeBoards(lobby)
 	buildLobbyDecor(lobby, rng)
 	buildPads(map)
-	buildPlots(map)
+	buildPens(map)
 
 	local canyon = Kit.folder(map, "Canyon")
 	buildCanyonFloor(canyon)
@@ -611,7 +709,7 @@ end
 Map.constants = {
 	padCount = PAD_COUNT,
 	plotCount = PLOT_COUNT,
-	slotsPerPlot = PLOT_COLS * PLOT_ROWS,
+	penSize = PEN_SIZE,
 	canyonHalf = CANYON_HALF,
 	canyonEnd = CANYON_END,
 }

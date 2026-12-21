@@ -27,6 +27,23 @@ local function opts(extra)
 	return o
 end
 
+-- Marca las piezas agregadas desde "from" con el miembro que mueve el paseo del
+-- corral (Controllers/Corrals): FL/FR/BL/BR patas, L/R patas de ave, WL/WR alas
+-- o aletas, T cola.
+local function tagLimb(m, from, limb)
+	local children = m:GetChildren()
+	for i = from + 1, #children do
+		local d = children[i]
+		if d:IsA("BasePart") then
+			d:SetAttribute("Limb", limb)
+		end
+	end
+end
+
+local function count(m)
+	return #m:GetChildren()
+end
+
 ---------------------------------------------------------------------------
 -- Piezas comunes
 ---------------------------------------------------------------------------
@@ -124,10 +141,18 @@ local function snout(m, head, hs, spec)
 	end
 end
 
+local tailParts
+
 local function tail(m, body, bs, spec)
 	if not spec then
 		return
 	end
+	local from = count(m)
+	tailParts(m, body, bs, spec)
+	tagLimb(m, from, "T")
+end
+
+function tailParts(m, body, bs, spec)
 	local t = spec.type
 	local back = body * C(0, bs.Y * (spec.up or 0.15), bs.Z * 0.46)
 	local color = spec.color
@@ -186,11 +211,13 @@ local function legs(m, bs, spec, bodyY)
 	local fz = bs.Z * (spec.depth or 0.3)
 	for _, sx in { -1, 1 } do
 		for _, sz in { -1, 1 } do
+			local from = count(m)
 			local h = len + (bodyY - len) * 0.6
 			Kit.cyl(m, h, d, C(sx * fx, h / 2, sz * fz), spec.color, NOCOLLIDE)
 			if spec.hoof then
 				Kit.cyl(m, 0.3, d * 1.08, C(sx * fx, 0.15, sz * fz), spec.hoof, NOCOLLIDE)
 			end
+			tagLimb(m, from, (if sz < 0 then "F" else "B") .. (if sx < 0 then "L" else "R"))
 		end
 	end
 end
@@ -269,12 +296,15 @@ function Animals.bird(parent, name, p)
 	end
 	-- patas
 	for _, side in { -1, 1 } do
+		local from = count(m)
 		Kit.cyl(m, legH + 0.2, 0.18, C(side * bs.X * 0.2, (legH + 0.2) / 2, 0), p.feet or { 255, 150, 40 }, NOCOLLIDE)
 		Kit.ellipsoid(m, V(0.45, 0.2, 0.6), C(side * bs.X * 0.2, 0.1, -0.15), p.feet or { 255, 150, 40 }, NOCOLLIDE)
+		tagLimb(m, from, if side < 0 then "L" else "R")
 	end
 	-- alas
 	local wingColor = p.wings or Kit.shade(p.color, -0.12)
 	for _, side in { -1, 1 } do
+		local from = count(m)
 		Kit.ellipsoid(
 			m,
 			V(0.3, bs.Y * 0.6, bs.Z * 0.6),
@@ -282,6 +312,7 @@ function Animals.bird(parent, name, p)
 			wingColor,
 			opts({ material = p.wingMaterial })
 		)
+		tagLimb(m, from, if side < 0 then "WL" else "WR")
 	end
 	local hd = p.headSize or 1.6
 	local hs = V(hd, hd, hd)
@@ -304,6 +335,7 @@ function Animals.bird(parent, name, p)
 	Kit.part(m, V(hs.X * 0.25, hs.X * 0.25, beakLen), beak * C(0, 0, -beakLen * 0.35) * A(0, 0, rad(45)), p.beak or { 255, 160, 40 }, opts())
 	-- cola
 	if p.tail then
+		local from = count(m)
 		for i = -1, 1 do
 			Kit.ellipsoid(
 				m,
@@ -313,6 +345,7 @@ function Animals.bird(parent, name, p)
 				opts({ material = p.tail.material })
 			)
 		end
+		tagLimb(m, from, "T")
 	end
 	local ctx = { model = m, body = body, bs = bs, head = head, hs = hs, bodyY = bodyY }
 	if p.extra then
@@ -339,8 +372,12 @@ function Animals.seal(parent, name, p)
 	eyes(m, head, hs, p.eyes or { size = 0.22, spread = 0.24 })
 	snout(m, head, hs, p.snout or { color = p.muzzle or Kit.shade(p.color, 0.25), size = { 0.55, 0.32, 0.3 }, noseSize = 0.3 })
 	for _, side in { -1, 1 } do
+		local from = count(m)
 		Kit.ellipsoid(m, V(0.3, 0.5, 1.3), C(side * bs.X * 0.5, 0.3, -bs.Z * 0.15) * A(0, side * rad(30), side * rad(-60)), Kit.shade(p.color, -0.1), NOCOLLIDE)
+		tagLimb(m, from, if side < 0 then "WL" else "WR")
+		from = count(m)
 		Kit.ellipsoid(m, V(0.9, 0.2, 1.1), C(side * 0.45, 0.2, bs.Z * 0.55) * A(0, side * rad(35), 0), Kit.shade(p.color, -0.1), NOCOLLIDE)
+		tagLimb(m, from, "T")
 	end
 	local ctx = { model = m, body = body, bs = bs, head = head, hs = hs }
 	if p.extra then
@@ -406,8 +443,10 @@ end
 local function wings(ctx, color, material, size)
 	size = size or 1
 	for _, side in { -1, 1 } do
+		local from = count(ctx.model)
 		local base = ctx.body * C(side * ctx.bs.X * 0.35, ctx.bs.Y * 0.4, 0) * A(0, 0, -side * rad(35))
 		Kit.triangle(ctx.model, 2.4 * size, 2.0 * size, 0.15, base * A(0, rad(90), 0), color, opts({ material = material }))
+		tagLimb(ctx.model, from, if side < 0 then "WL" else "WR")
 	end
 end
 

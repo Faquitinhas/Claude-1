@@ -22,11 +22,15 @@
   const params = new URLSearchParams(location.search);
   const which = params.get("data") || "map";
   const parts = await (await fetch(`data/${which}.json`)).json();
-  const views = which === "map" ? [
+  const views = which === "corral" ? [
+    { name: "Corral", pos: [-38, 20, 30], target: [-72, 2, 44] },
+    { name: "Entrada", pos: [-44, 9, 42], target: [-60, 5, 42] },
+    { name: "Corrales", pos: [-10, 60, 20], target: [-72, 0, 80] },
+  ] : which === "map" ? [
     { name: "Lobby", pos: [0, 90, 260], target: [0, 0, 80] },
     { name: "Plataformas", pos: [0, 22, 40], target: [0, 4, -40] },
     { name: "Cañón", pos: [0, 70, 60], target: [0, 0, -300] },
-    { name: "Parcela", pos: [-25, 30, 60], target: [-72, 0, 42] },
+    { name: "Corral", pos: [-25, 30, 60], target: [-72, 0, 42] },
     { name: "Desde arriba", pos: [0, 900, -260], target: [0, 0, -261] },
     { name: "Zona lunar", pos: [0, 50, -480], target: [0, 10, -650] },
   ] : [

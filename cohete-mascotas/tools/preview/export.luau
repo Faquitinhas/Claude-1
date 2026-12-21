@@ -81,7 +81,40 @@ for _, icon in assets.Icons:GetChildren() do
 	icons["ui_" .. icon.Name] = export(icon, roblox.CFrame.new())
 end
 
+-- corral con animales sueltos (como los deja el servidor al azar)
+local corral = export(map)
+do
+	local seed = 99
+	local function rand()
+		seed = (seed * 1103515245 + 12345) % 2147483648
+		return seed / 2147483648
+	end
+	local pets = assets.Pets:GetChildren()
+	for _, plotName in { "Plot1", "Plot2", "Plot5" } do
+		local walk = map.Plots[plotName].Walkable
+		local half = walk.Size / 2
+		for i = 1, 12 do
+			local pet = pets[(i * 5 + #plotName) % #pets + 1]
+			local at = walk.CFrame
+				* roblox.CFrame.new((rand() * 2 - 1) * (half.X - 3), 0, (rand() * 2 - 1) * (half.Z - 3))
+				* roblox.CFrame.Angles(0, rand() * 6.28, 0)
+			local scale = 0.85 + (i % 4) * 0.25
+			local pivot = pivotOf(pet)
+			for _, part in export(pet, nil) do
+				local c = part.c
+				local cf = roblox.CFrame.new(table.unpack(c))
+				local rel = pivot:ToObjectSpace(cf)
+				local placed = at * (roblox.CFrame.new(rel.Position * scale) * (rel - rel.Position))
+				part.c = { placed:GetComponents() }
+				part.z = { part.z[1] * scale, part.z[2] * scale, part.z[3] * scale }
+				table.insert(corral, part)
+			end
+		end
+	end
+end
+
 fs.writeDir("tools/preview/data")
+fs.writeFile("tools/preview/data/corral.json", serde.encode("json", corral))
 fs.writeFile("tools/preview/data/icons.json", serde.encode("json", icons))
 fs.writeFile("tools/preview/data/map.json", serde.encode("json", export(map)))
 fs.writeFile("tools/preview/data/lineup.json", serde.encode("json", lineup))

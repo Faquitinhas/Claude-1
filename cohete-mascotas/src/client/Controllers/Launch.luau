@@ -589,7 +589,7 @@ local function showReveal(info: any)
 	local size = Rarities.sizeById[info.size]
 	revealSize.Text = if size and size.id ~= "normal" then size.name else ""
 	revealSize.TextColor3 = if size then PetUtil.toColor(size.color) else Color3.new(1, 1, 1)
-	local where = if info.placed then "en tu parcela" else "(guardado: tu parcela está llena)"
+	local where = if info.placed then "suelto en tu corral" else "(guardado: tu corral está lleno)"
 	revealIncome.Text = string.format("+$%s/s %s   ·   +$%s ya!", Format.number(info.income), where, Format.number(info.bonus))
 	revealNew.Visible = info.isNew == true
 	sellButton.Visible = info.uid ~= nil

@@ -31,6 +31,7 @@ local Sounds: { [string]: SoundDef } = {
 	egg_crack = { id = "rbxasset://sounds/snap.wav", volume = 0.8 },
 	hatch = { id = "rbxasset://sounds/swoosh.wav", volume = 0.8, pitch = 0.8 },
 	coins = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.6, pitch = 2 },
+	pet_arrive = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.6, pitch = 1.7 },
 	rare = { id = "rbxasset://sounds/victory.wav", volume = 0.8 },
 	unlock = { id = "rbxasset://sounds/victory.wav", volume = 0.8 },
 	music_lobby = { id = "", volume = 0.25, looped = true },

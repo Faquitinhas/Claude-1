@@ -77,7 +77,7 @@ local function buildAnimals(gui: ScreenGui)
 	})
 	panels.animals = frame
 	local header = UI.label({
-		Text = "En tu parcela 0/6",
+		Text = "En tu corral 0/6",
 		Size = UDim2.new(1, 0, 0, 30),
 		TextColor3 = UI.colors.ink,
 		NoStroke = true,
@@ -138,7 +138,7 @@ local function buildAnimals(gui: ScreenGui)
 			table.insert(parts, pet.uid .. (if pet.placed then "+" else "-"))
 		end
 		local slots = Upgrades.value(Upgrades.byId.slots, (Store.data.upgrades or {}).slots or 0)
-		header.Text = string.format("En tu parcela %d/%d   ·   Total %d", placed, slots, #pets)
+		header.Text = string.format("En tu corral %d/%d   ·   Total %d", placed, slots, #pets)
 		empty.Visible = #pets == 0
 		local signature = table.concat(parts, ",")
 		if signature == lastSignature then
