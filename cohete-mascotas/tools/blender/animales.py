@@ -216,7 +216,7 @@ def quad(cid, base, s=1.0, **o):
         ex, ey = o.get("ear_at", (0.5, 0.62))
         base_p = head_c + vec(hx * ex, hy * ey, hz * 0.05)
         tip = base_p + vec(out * s, tall * s, o.get("ear_back", 0.05) * s)
-        inner = ear_pointy(head, base_p, tip, w * s, o.get("ear_tip", 0.05) * s, o.get("ear_thick", 0.11) * s, cup=True, k=ear_k)
+        inner = ear_pointy(head, base_p, tip, w * s, o.get("ear_tip", 0.07) * s, o.get("ear_thick", 0.15) * s, cup=True, k=ear_k)
     elif ears == "round":
         r = o.get("ear", 0.3) * s
         ex, ey = o.get("ear_at", (0.62, 0.74))
@@ -244,7 +244,7 @@ def quad(cid, base, s=1.0, **o):
         base_p = head_c + vec(hx * ex, hy * ey, hz * ez)
         tip = base_p + _norm(d) * length * s
         inner = ear_pointy(
-            head, base_p, tip, w0 * s, w1 * s, o.get("ear_thick", 0.075) * s, cup=True, k=0.08 * s, face=o.get("ear_face", (0.3, -0.5, -1.0) if ears == "flap" else (0.0, 0.25, -1.0))
+            head, base_p, tip, w0 * s, w1 * s, o.get("ear_thick", 0.14) * s, cup=True, k=0.08 * s, face=o.get("ear_face", (0.3, -0.5, -1.0) if ears == "flap" else (0.0, 0.25, -1.0))
         )
     body.add(head, o.get("head_k", 0.25) * s)
 
@@ -266,6 +266,8 @@ def quad(cid, base, s=1.0, **o):
         size=tuple(v * s for v in eye),
         iris=o.get("iris", (120, 72, 40)),
         tilt=o.get("eye_tilt", 0.0),
+        white=o.get("eye_white"),
+        brow=o.get("brow"),
     )
     nose = o.get("nose", (0.14, 0.095, 0.09))
     if nose:
@@ -275,7 +277,7 @@ def quad(cid, base, s=1.0, **o):
             muzzle_c + vec(0, my * o.get("nose_up", 0.25), 0),
             nose=tuple(v * s for v in nose),
             color=o.get("nose_color", (55, 38, 42)),
-            mouth=o.get("mouth", True),
+            mouth=o.get("mouth", False),
             mouth_w=o.get("mouth_w", 0.15) * s,
             line=0.022 * s,
             smile=o.get("smile", False),
@@ -855,9 +857,9 @@ def cerdito():
         muzzle=(0.34, 0.27, 0.24),
         muzzle_at=(-0.32, -0.88),
         ears="flap",
-        ear=(0.15, 0.2, 0.55),
+        ear=(0.22, 0.34, 0.72),
         ear_at=(0.5, 0.72, 0.0),
-        ear_dir=(0.5, 0.35, -0.8),
+        ear_dir=(0.55, 0.3, -0.8),
         nose=(0.26, 0.2, 0.06),
         nose_up=0.0,
         nose_color=(255, 150, 175),
@@ -892,7 +894,7 @@ def oveja():
 
     return quad(
         "oveja",
-        (248, 228, 210),
+        (245, 243, 236),
         leg=0.7,
         body=(0.85, 0.74, 1.0),
         head=(0.82, 0.82, 0.78),
@@ -904,7 +906,7 @@ def oveja():
         ear=(0.12, 0.2, 0.55),
         ear_at=(0.85, 0.2, 0.0),
         nose=(0.12, 0.08, 0.07),
-        nose_color=(150, 95, 100),
+        nose_color=(40, 30, 32),
         iris=(70, 55, 45),
         leg_r=(0.2, 0.16),
         paw=(0.2, 0.16, 0.24),
@@ -912,8 +914,12 @@ def oveja():
         hoof=True,
         extra_body=wool,
         tail=tail_puff(0.3, color=(250, 250, 246)),
-        paints=[p_socks((95, 80, 85), 0.55, 0.12)],
-        inner_ear=(240, 175, 175),
+        paints=[
+            (lambda info: inside(ellipsoid(info["head_c"], tuple(r * 1.25 for r in info["head_r"])), 0.06), (92, 74, 70), 1.0, {"body"}),
+            p_socks((70, 56, 54), 0.55, 0.12),
+        ],
+        eye_white=True,
+        inner_ear=(200, 140, 140),
     )
 
 
@@ -948,7 +954,7 @@ def vaca():
         muzzle_k=0.25,
         cheeks=0.25,
         ears="floppy",
-        ear=(0.12, 0.2, 0.5),
+        ear=(0.16, 0.26, 0.58),
         ear_at=(0.85, 0.38, 0.05),
         ear_dir=(1.0, -0.2, 0.0),
         nose=(0.05, 0.04, 0.04),
@@ -1084,7 +1090,6 @@ def ardilla():
         back_hip=-0.1,
         tail=big_tail,
         tail_up=0.0,
-        extra=ear_tufts,
         paints=[p_belly((250, 222, 180), dy=-0.35), p_muzzle((250, 225, 190)), p_chest((250, 222, 180), r=0.45)],
         inner_ear=(240, 170, 140),
     )
@@ -1246,9 +1251,11 @@ def ciervo_mistico():
         muzzle_at=(-0.42, -0.82),
         cheeks=0.3,
         ears="pointy",
-        ear=(0.22, 0.55, 0.5),
+        ear=(0.28, 0.5, 0.48),
         ear_at=(0.6, 0.45),
         ear_back=0.1,
+        ear_thick=0.22,
+        ear_tip=0.1,
         nose=(0.12, 0.08, 0.08),
         nose_color=(70, 160, 230),
         iris=(40, 130, 210),
@@ -1348,10 +1355,10 @@ def mamut():
         i = cr.info
         bc, br = i["body_c"], i["body_r"]
         rng = np.random.default_rng(2)
-        for k in range(22):
-            a = k / 22 * 2 * np.pi
+        for k in range(16):
+            a = k / 16 * 2 * np.pi
             p = bc + vec(np.cos(a) * br[0] * 0.95, -br[1] * 0.55 + rng.random() * 0.1, np.sin(a) * br[2] * 0.95)
-            body.add(round_cone(p, p + vec(np.cos(a) * 0.12, -0.42, np.sin(a) * 0.12), 0.2, 0.06), 0.1)
+            body.add(round_cone(p, p + vec(np.cos(a) * 0.12, -0.42, np.sin(a) * 0.12), 0.27, 0.15), 0.12)
 
     return quad(
         "mamut",
@@ -1364,10 +1371,10 @@ def mamut():
         muzzle_at=(-0.38, -0.78),
         cheeks=0.0,
         ears="floppy",
-        ear=(0.2, 0.34, 0.5),
+        ear=(0.26, 0.42, 0.62),
         ear_at=(0.86, 0.05, 0.15),
         ear_dir=(0.55, -0.8, 0.25),
-        ear_thick=0.08,
+        ear_thick=0.18,
         nose=None,
         iris=(70, 45, 30),
         eye_up=0.2,
@@ -1684,9 +1691,92 @@ BUILDERS = {
 }  # fmt: skip
 
 
+# ---------------------------------------------------------------------------
+# Accesorios por rareza: los épicos llevan collar de oro con gema y los
+# legendarios además una corona (como en los juegos del género: se nota de
+# lejos cuál es el animal valioso del corral)
+# ---------------------------------------------------------------------------
+RARITY = {
+    "caballo": "epico", "oso": "epico", "oso_polar": "epico", "fenix": "epico",
+    "unicornio": "legendario", "ciervo_mistico": "legendario", "mamut": "legendario", "dragon": "legendario",
+}  # fmt: skip
+GOLD = (255, 196, 48)
+GEMS = {"epico": (170, 90, 255), "legendario": (255, 52, 92)}
+
+
+def _local_y(axis):
+    """Rotación cuyo eje Y local apunta a axis (para el toro del collar)."""
+    f = frame(axis)
+    return np.stack([f[:, 0], f[:, 2], -f[:, 1]], axis=1).astype(np.float32)
+
+
+def collar(cr, gem):
+    i = cr.info
+    s = i.get("s", 1.0)
+    if "neck_top" in i:
+        bc, (bx, by, bz) = i["body_c"], i["body_r"]
+        a = bc + vec(0, by * 0.4, -bz * 0.45)
+        b = i["neck_top"]
+        c = a * 0.55 + b * 0.45
+        ax = _norm(b - a)
+    else:
+        hc, hr = i["head_c"], i["head_r"]
+        c = hc - vec(0, hr[1] * 0.78, 0)
+        ax = vec(0, 1, 0)
+    solid = i["body_solid"]
+    Rm = _local_y(ax)
+    radii = []
+    for ang in range(0, 360, 30):
+        d = Rm[:, 0] * np.cos(np.radians(ang)) + Rm[:, 2] * np.sin(np.radians(ang))
+        p, _ = solid.surface(c, d)
+        radii.append(float(np.linalg.norm(p - c)))
+    r = float(np.median(radii))
+    tube_r = 0.1 * s
+    ring = Solid(torus(c, r * 0.97, tube_r, Rm))
+    ring.add(torus(c - ax * tube_r * 0.9, r * 0.99, tube_r * 0.75, Rm), 0.04 * s)
+    cr.piece("collar", ring, tris=700, colors=GOLD, tiles=False, fixed=True, outline=True)
+    front = vec(0, 0, -1) - ax * float(vec(0, 0, -1) @ ax)
+    front = front / np.linalg.norm(front)
+    p = c + front * (r * 0.97 + tube_r * 0.95)
+    cr.piece("gem", Solid(ellipsoid(p, (0.15 * s, 0.17 * s, 0.09 * s), frame(front))), material="Neon", tris=120, colors=gem, fixed=True, outline=True)
+
+
+def crown(cr, gem):
+    i = cr.info
+    s = i.get("s", 1.0)
+    hc, hr = i["head_c"], i["head_r"]
+    top, _ = i["head_solid"].surface(hc, vec(0, 1, 0.15))
+    rc = hr[0] * 0.42
+    h = 0.3 * s
+    base = top - vec(0, 0.12 * s, 0)
+    band = Solid(round_cone(base, base + vec(0, h, 0), rc, rc))
+    band.sub(round_cone(base - vec(0, 0.2 * s, 0), base + vec(0, h + 0.2 * s, 0), rc * 0.8, rc * 0.8), 0.02 * s)
+    for k in range(5):
+        ang = 2 * np.pi * k / 5
+        d = vec(np.sin(ang), 0, -np.cos(ang))
+        p0 = base + vec(0, h * 0.8, 0) + d * rc * 0.9
+        tip = p0 + vec(0, 0.36 * s, 0) + d * 0.06 * s
+        band.add(round_cone(p0, tip, 0.12 * s, 0.035 * s), 0.03 * s)
+        band.add(sphere(tip + vec(0, 0.03 * s, 0), 0.065 * s), 0.02 * s)
+    cr.piece("crown", band, tris=1200, colors=GOLD, tiles=False, fixed=True, outline=True)
+    p = base + vec(0, h * 0.5, 0) + vec(0, 0, -1) * rc * 1.02
+    cr.piece("crowngem", Solid(ellipsoid(p, (0.11 * s, 0.13 * s, 0.07 * s), frame(vec(0, 0, -1)))), material="Neon", tris=100, colors=gem, fixed=True, outline=True)
+
+
+def adorn(cr):
+    rarity = RARITY.get(cr.cid)
+    if not rarity:
+        return cr
+    gem = GEMS[rarity]
+    collar(cr, gem)
+    if rarity == "legendario":
+        crown(cr, gem)
+    return cr
+
+
 def creature(pet_id):
-    return BUILDERS[pet_id]()
+    return adorn(BUILDERS[pet_id]())
 
 
 def all_creatures(ids=None):
-    return [BUILDERS[i]() for i in (ids or BUILDERS)]
+    return [adorn(BUILDERS[i]()) for i in (ids or BUILDERS)]

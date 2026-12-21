@@ -26,6 +26,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+import estilo
 import sdf
 from kit import rbox as kit_rbox
 from kit import to_blender
@@ -79,8 +80,11 @@ def above_y(y, soft=0.05):
 # Criatura: piezas + capas de pintura
 # ---------------------------------------------------------------------------
 class Piece:
-    def __init__(self, name, solid, material="", limb=None, tris=500, colors=None, ao=True, h=None, fixed=False):
+    def __init__(self, name, solid, material="", limb=None, tris=500, colors=None, ao=True, h=None, fixed=False, tiles=None, outline=None, flat=None):
         self.name = name
+        self.tiles = tiles  # None = automático (piel/pelo sí; ojos, metal, vidrio no)
+        self.outline = outline
+        self.flat = flat
         self.fixed = fixed
         self.solid = solid
         self.material = material
@@ -110,7 +114,8 @@ class Creature:
         """Capa de color. only: nombres de piezas o miembros a los que se aplica."""
         self.layers.append((fn, rgb(color), strength, set(only) if only else None))
 
-    def colorize(self, piece, P):
+    def colorize(self, piece, P, crisp=False):
+        """Color en los puntos P. crisp: bordes nítidos entre capas (mosaico)."""
         if piece.colors is not None:
             if callable(piece.colors):
                 return piece.colors(P)
@@ -119,7 +124,10 @@ class Creature:
         for fn, c, s, only in self.layers:
             if only and piece.name not in only and (piece.limb or "") not in only:
                 continue
-            w = np.clip(fn(P) * s, 0, 1)[:, None]
+            w = np.clip(fn(P), 0, 1)
+            if crisp:
+                w = smoothstep(0.38, 0.62, w)
+            w = np.clip(w * s, 0, 1)[:, None]
             col = col * (1 - w) + c * w
         return col
 
@@ -149,31 +157,59 @@ def eye_colors(iris, Rm, c, ry):
     return f
 
 
-def add_eyes(cr, head, center, spread=0.42, up=0.1, size=(0.2, 0.25, 0.11), iris=(110, 70, 45), lid=None, tilt=0.0):
-    """Dos ojos sobre la superficie de head, mirando hacia adelante (-Z)."""
-    rx, ry, rz = size
+EYE_SCALE = 0.6  # ojos chicos y simples (nada de ojos de anime)
+
+
+def add_eyes(cr, head, center, spread=0.42, up=0.1, size=(0.2, 0.25, 0.11), iris=(110, 70, 45), lid=None, tilt=0.0, brow=None, brow_angle=18.0, white=None):
+    """Dos ojos sobre la superficie de head, un poco hacia los costados.
+
+    brow: color de una ceja (bloque inclinado sobre cada ojo) para los que tienen
+    cara de pocos amigos; brow_angle inclina la ceja hacia adentro y abajo."""
+    rx, ry, rz = (v * EYE_SCALE for v in size)
+    spread = spread + 0.14
+    iris = rgb(iris) * 0.35 + EYE_DARK * 0.65
+    if white is None:
+        white = float(cr.base @ np.array([0.3, 0.59, 0.11], dtype=np.float32)) < 0.62
     out = []
     for side in (-1, 1):
         direction = vec(side * spread, up, -1.0)
         p, n = head.surface(center, direction)
-        # un poco hacia adelante para que no queden bizcos
-        n = n * 0.6 + vec(0, 0, -1) * 0.4
+        n = n * 0.75 + vec(0, 0, -1) * 0.25
         n = n / np.linalg.norm(n)
         Rm = frame(n) @ rot(0, 0, -side * tilt)
-        c = p - n * rz * 0.35
+        c = p - n * rz * 0.3
         cr.piece(
             f"eye{side}",
             Solid(ellipsoid(c, (rx, ry, rz), Rm)),
-            tris=280,
+            tris=200,
             colors=eye_colors(iris, Rm, c, ry),
             ao=False,
             fixed=True,
         )
+        if white:
+            cr.piece(
+                f"eyewhite{side}",
+                Solid(ellipsoid(c - n * rz * 0.25, (rx * 1.38, ry * 1.3, rz * 0.8), Rm)),
+                tris=160,
+                colors=(248, 246, 240),
+                ao=False,
+                fixed=True,
+            )
         x, y, z = Rm[:, 0], Rm[:, 1], Rm[:, 2]
-        big = c + x * (side * -0.32 * rx) + y * (0.38 * ry) + z * (0.78 * rz)
-        small = c + x * (side * 0.3 * rx) + y * (-0.42 * ry) + z * (0.82 * rz)
-        cr.piece(f"shine{side}a", Solid(sphere(big, 0.36 * rx)), material="Neon", tris=60, colors=WHITE, ao=False, h=0.012, fixed=True)
-        cr.piece(f"shine{side}b", Solid(sphere(small, 0.17 * rx)), material="Neon", tris=40, colors=WHITE, ao=False, h=0.01, fixed=True)
+        big = c + x * (side * -0.3 * rx) + y * (0.36 * ry) + z * (0.8 * rz)
+        cr.piece(f"shine{side}a", Solid(sphere(big, 0.3 * rx)), material="Neon", tris=40, colors=WHITE, ao=False, h=0.01, fixed=True)
+        if brow is not None:
+            bc = c + y * (ry * 1.05) + z * (rz * 0.15)
+            Rb = Rm @ rot(0, 0, side * brow_angle)
+            cr.piece(
+                f"brow{side}",
+                Solid(sdf.rbox(bc, (rx * 1.25, ry * 0.26, rz * 0.9), min(rx, ry) * 0.18, Rb)),
+                tris=120,
+                colors=brow,
+                ao=False,
+                fixed=True,
+                outline=True,
+            )
         out.append((p, n))
     return out
 
@@ -200,7 +236,10 @@ def add_nose_mouth(cr, head, origin, nose=(0.15, 0.1, 0.09), color=(60, 40, 45),
     return p
 
 
-def blush(cr, head, center, spread=0.62, up=-0.22, size=0.22, color=(255, 150, 165), strength=0.55):
+def blush(cr, head, center, spread=0.62, up=-0.22, size=0.22, color=(255, 150, 165), strength=0.55, force=False):
+    """Mejillas pintadas. El estilo de ladrillitos no las usa salvo force=True."""
+    if not force:
+        return
     for side in (-1, 1):
         p, _ = head.surface(center, vec(side * spread, up, -0.8))
         cr.paint(inside(sphere(p, size), size * 0.6), color, strength, only={"body"})
@@ -282,7 +321,7 @@ def four_legs(cr, front_x, front_z, back_x, back_z, hip_y, r_top, r_low, **kw):
 # Construcción en Blender
 # ---------------------------------------------------------------------------
 LOOK = {
-    "": dict(rough=0.42),
+    "": dict(rough=0.62),
     "Neon": dict(rough=0.4, emit=3.0),
     "Glass": dict(rough=0.04, alpha=0.5, trans=0.6),
     "Bubble": dict(rough=0.03, alpha=0.22),
@@ -305,7 +344,7 @@ def vc_material(kind):
     tree.links.new(attr.outputs["Color"], bsdf.inputs["Base Color"])
     look = LOOK.get(kind, LOOK[""])
     bsdf.inputs["Roughness"].default_value = look.get("rough", 0.4)
-    bsdf.inputs["Coat Weight"].default_value = 0.15
+    bsdf.inputs["Coat Weight"].default_value = 0.0
     if "metal" in look:
         bsdf.inputs["Metallic"].default_value = look["metal"]
     if "emit" in look:
@@ -317,6 +356,41 @@ def vc_material(kind):
         bsdf.inputs["Alpha"].default_value = look["alpha"]
     if "sheen" in look:
         bsdf.inputs["Sheen Weight"].default_value = look["sheen"]
+    # contorno (inverted hull): en Cycles no hay "backface culling", se imita:
+    # las caras del contorno son invisibles salvo para la cámara por el frente
+    out = tree.nodes.get("Material Output")
+    hull = tree.nodes.new("ShaderNodeAttribute")
+    hull.attribute_name = "hull"
+    geo = tree.nodes.new("ShaderNodeNewGeometry")
+    path = tree.nodes.new("ShaderNodeLightPath")
+    front = tree.nodes.new("ShaderNodeMath")
+    front.operation = "SUBTRACT"
+    front.inputs[0].default_value = 1.0
+    tree.links.new(geo.outputs["Backfacing"], front.inputs[1])
+    seen = tree.nodes.new("ShaderNodeMath")
+    seen.operation = "MULTIPLY"
+    tree.links.new(front.outputs[0], seen.inputs[0])
+    tree.links.new(path.outputs["Is Camera Ray"], seen.inputs[1])
+    hide = tree.nodes.new("ShaderNodeMath")
+    hide.operation = "SUBTRACT"
+    hide.inputs[0].default_value = 1.0
+    tree.links.new(seen.outputs[0], hide.inputs[1])
+    gone = tree.nodes.new("ShaderNodeMath")
+    gone.operation = "MULTIPLY"
+    tree.links.new(hull.outputs["Fac"], gone.inputs[0])
+    tree.links.new(hide.outputs[0], gone.inputs[1])
+    ink = tree.nodes.new("ShaderNodeEmission")
+    ink.inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+    body = tree.nodes.new("ShaderNodeMixShader")
+    tree.links.new(hull.outputs["Fac"], body.inputs[0])
+    tree.links.new(bsdf.outputs[0], body.inputs[1])
+    tree.links.new(ink.outputs[0], body.inputs[2])
+    clear = tree.nodes.new("ShaderNodeBsdfTransparent")
+    final = tree.nodes.new("ShaderNodeMixShader")
+    tree.links.new(gone.outputs[0], final.inputs[0])
+    tree.links.new(body.outputs[0], final.inputs[1])
+    tree.links.new(clear.outputs[0], final.inputs[2])
+    tree.links.new(final.outputs[0], out.inputs["Surface"])
     return mat
 
 
@@ -346,14 +420,26 @@ def _hemisphere(n=24):
 DIRS = _hemisphere(16)
 
 
-def _occlusion(ob, bvh, reach):
-    me = ob.data
-    out = np.ones(len(me.vertices), dtype=np.float32)
-    mw = ob.matrix_world
-    for i, v in enumerate(me.vertices):
-        p = mw @ v.co
-        n = (mw.to_3x3() @ v.normal).normalized()
-        origin = p + n * 0.004
+def _set_colors(me, col):
+    attr = me.color_attributes.get("Col") or me.color_attributes.new("Col", "BYTE_COLOR", "POINT")
+    rgba = np.concatenate([np.clip(col, 0, 1), np.ones((len(col), 1), dtype=np.float32)], axis=1)
+    attr.data.foreach_set("color_srgb", rgba.ravel())
+    try:
+        me.color_attributes.active_color = attr
+        me.attributes.default_color_name = "Col"
+    except Exception:
+        pass
+
+
+def _occlusion_points(bvh, P, N, reach):
+    """Oclusión ambiental (1 = libre) en puntos P con normales N (coordenadas de Blender)."""
+    out = np.ones(len(P), dtype=np.float32)
+    for i in range(len(P)):
+        n = Vector(N[i].tolist())
+        if n.length < 1e-6:
+            continue
+        n.normalize()
+        origin = Vector(P[i].tolist()) + n * 0.01
         hit, total = 0.0, 0.0
         for d in DIRS:
             c = d.dot(n)
@@ -368,19 +454,30 @@ def _occlusion(ob, bvh, reach):
     return out
 
 
-def _set_colors(me, col):
-    attr = me.color_attributes.get("Col") or me.color_attributes.new("Col", "BYTE_COLOR", "POINT")
-    rgba = np.concatenate([np.clip(col, 0, 1), np.ones((len(col), 1), dtype=np.float32)], axis=1)
-    attr.data.foreach_set("color_srgb", rgba.ravel())
-    try:
-        me.color_attributes.active_color = attr
-        me.attributes.default_color_name = "Col"
-    except Exception:
-        pass
+def _mesh_arrays(me):
+    co = np.empty(len(me.vertices) * 3, dtype=np.float32)
+    me.vertices.foreach_get("co", co)
+    no = np.empty(len(me.vertices) * 3, dtype=np.float32)
+    me.vertices.foreach_get("normal", no)
+    return co.reshape(-1, 3), no.reshape(-1, 3)
+
+
+def _to_game(co):
+    """Blender (x, y, z) -> juego (x, z, -y)."""
+    return np.stack([co[:, 0], co[:, 2], -co[:, 1]], axis=1)
+
+
+def _style(piece):
+    smooth_mat = piece.material in ("Glass", "Bubble", "Ice")
+    tiles = piece.tiles if piece.tiles is not None else (piece.material in ("", "Fabric") and not piece.fixed)
+    outline = piece.outline if piece.outline is not None else (not piece.fixed and not smooth_mat)
+    flat = piece.flat if piece.flat is not None else not (smooth_mat or piece.name.startswith(("eye", "shine")))
+    return tiles, outline, flat
 
 
 def build_creature(cr, collection):
-    """Malla cada pieza, la reduce, la pinta y agrega los marcadores. Devuelve (objetos, (lo, hi))."""
+    """Malla cada pieza con el acabado de ladrillitos y agrega los marcadores.
+    Devuelve (objetos, (lo, hi)) en coordenadas del juego, en studs."""
     objects = []
     pieces = []
     for n, piece in enumerate(cr.pieces):
@@ -407,63 +504,139 @@ def build_creature(cr, collection):
         ob = bpy.data.objects.new(name, me)
         ob["asset"] = cr.id
         collection.objects.link(ob)
-        _decimate(ob, piece.tris)
-        me.shade_smooth()
-        me.materials.append(vc_material(piece.material))
         objects.append(ob)
         pieces.append(piece)
 
-    # oclusión ambiental contra todo el animal (las patas oscurecen la panza, etc.)
+    # alto final: se escala todo desde el piso (las patas siguen en y = 0)
+    top = max(float(np.max(_mesh_arrays(ob.data)[0][:, 2])) for ob in objects)
+    f = cr.height / top if cr.height and top > 0 else 1.0
+    m = Matrix.Scale(f, 4)
+    for ob in objects:
+        ob.data.transform(m)
+        ob.data.update()
+    cr.info["scale"] = f
+    height = (cr.info.get("height") or top) * f
+    size = estilo.tile_size(height)
+    thickness = 0.05 + 0.008 * height
+
+    # 1) forma final de cada pieza: grilla de baldosas o malla reducida
+    sizes = {}
+    plain = set()
+    for ob, piece in zip(objects, pieces):
+        tiles, _, _ = _style(piece)
+        me = ob.data
+        if not tiles:
+            _decimate(ob, piece.tris)
+            continue
+        ref, _ = _mesh_arrays(me)
+        src = me.copy()
+        t = size
+        for attempt in range(4):
+            estilo.voxel_remesh(ob, t)
+            # si el remallado no deja nada, Blender devuelve la malla sin tocar
+            lost = 1.0 if len(ob.data.vertices) > 0.6 * len(ref) else estilo._lost(ref, ob, t)
+            if lost < 0.04 or attempt == 3:
+                break
+            old = ob.data
+            ob.data = src.copy()
+            bpy.data.meshes.remove(old)
+            t *= 0.75
+        if t < size * 0.6 or lost >= 0.04:
+            # demasiado fina para baldosas: queda facetada, sin mosaico
+            old = ob.data
+            ob.data = src.copy()
+            bpy.data.meshes.remove(old)
+            bpy.data.meshes.remove(src)
+            _decimate(ob, piece.tris)
+            plain.add(ob.name)
+            print(f"  {cr.id}.{piece.name}: sin baldosas (muy fina)")
+            continue
+        if t < size or lost > 0.02:
+            print(f"  {cr.id}.{piece.name}: baldosas de {t:.3f} (pierde {lost:.1%})")
+        # baldosas parejas y pegadas a la forma original (el remallado la achica)
+        sbm = bmesh.new()
+        sbm.from_mesh(src)
+        ref_bvh = BVHTree.FromBMesh(sbm)
+        sbm.free()
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        estilo.drop_crumbs(bm)
+        estilo.relax(bm, ref_bvh)
+        bm.to_mesh(ob.data)
+        bm.free()
+        bpy.data.meshes.remove(src)
+        sizes[ob.name] = t
+
+    # 2) oclusión contra el animal ya armado (las patas oscurecen la panza, etc.)
     bm = bmesh.new()
     for ob in objects:
-        if ob.data.materials[0].name == "VC_Neon":
+        if ob.data.materials and ob.data.materials[0].name == "VC_Neon":
             continue
         bm.from_mesh(ob.data)
     bvh = BVHTree.FromBMesh(bm)
     bm.free()
-    all_lo = np.array([1e9, 1e9, 1e9])
-    all_hi = -all_lo
-    for ob, piece in zip(objects, pieces):
-        me = ob.data
-        co = np.empty(len(me.vertices) * 3, dtype=np.float32)
-        me.vertices.foreach_get("co", co)
-        co = co.reshape(-1, 3)
-        # Blender (x, y, z) -> juego (x, z, -y)
-        P = np.stack([co[:, 0], co[:, 2], -co[:, 1]], axis=1)
-        all_lo = np.minimum(all_lo, P.min(axis=0))
-        all_hi = np.maximum(all_hi, P.max(axis=0))
-        col = cr.colorize(piece, P)
-        if piece.ao:
-            ao = _occlusion(ob, bvh, reach=0.55)
-            col = col * (0.5 + 0.5 * ao[:, None])
-        _set_colors(me, col)
-    height = cr.info.get("height", all_hi[1])
-    # degradé suave: un poco más oscuro abajo (se lee el volumen con luz plana)
-    for ob, piece in zip(objects, pieces):
-        if piece.material == "Neon" or not piece.ao:
-            continue
-        me = ob.data
-        attr = me.color_attributes["Col"]
-        rgba = np.empty(len(me.vertices) * 4, dtype=np.float32)
-        attr.data.foreach_get("color_srgb", rgba)
-        rgba = rgba.reshape(-1, 4)
-        co = np.empty(len(me.vertices) * 3, dtype=np.float32)
-        me.vertices.foreach_get("co", co)
-        y = co.reshape(-1, 3)[:, 2]
-        g = 0.86 + 0.16 * np.clip(y / max(height, 0.1), 0, 1)
-        rgba[:, :3] = np.clip(rgba[:, :3] * g[:, None], 0, 1)
-        attr.data.foreach_set("color_srgb", rgba.ravel())
+    reach = 0.5 * f
 
-    # alto final: se escala todo desde el piso (las patas siguen en y = 0)
-    if cr.height and all_hi[1] > 0:
-        f = cr.height / float(all_hi[1])
-        m = Matrix.Scale(f, 4)
-        for ob in objects:
-            ob.data.transform(m)
-            ob.data.update()
-        all_lo = all_lo * f
-        all_hi = all_hi * f
-        cr.info["scale"] = f
+    # 3) relieve, pintura y contorno
+    rng = np.random.default_rng(abs(hash(cr.id)) % (2**32))
+    for ob, piece in zip(objects, pieces):
+        tiles, outline, flat = _style(piece)
+        tiles = tiles and ob.name not in plain
+        smooth = ob.data.copy() if outline else None
+        if tiles:
+
+            def color_at(Pb, Nb, piece=piece):
+                return cr.colorize(piece, _to_game(Pb) / f, crisp=True)
+
+            def occ_at(Pb, Nb, piece=piece):
+                if not piece.ao:
+                    return np.ones(len(Pb), dtype=np.float32)
+                return _occlusion_points(bvh, Pb, Nb, reach)
+
+            col = estilo.tiles(ob, sizes[ob.name], rng, color_at, occ_at)
+        else:
+            co, no = _mesh_arrays(ob.data)
+            col = cr.colorize(piece, _to_game(co) / f)
+            if piece.ao:
+                ao = _occlusion_points(bvh, co, no, reach)
+                col = col * (0.62 + 0.38 * ao[:, None])
+        # degradé suave: un poco más oscuro abajo (se lee el volumen con luz plana)
+        if piece.material != "Neon" and piece.ao:
+            co, _ = _mesh_arrays(ob.data)
+            g = 0.9 + 0.12 * np.clip(co[:, 2] / max(height, 0.1), 0, 1)
+            col = np.clip(col * g[:, None], 0, 1)
+        first = len(ob.data.vertices)
+        if outline:
+            sbm = bmesh.new()
+            sbm.from_mesh(smooth)
+            area = sum(fc.calc_area() for fc in sbm.faces)
+            bulk = 3.0 * abs(sbm.calc_volume()) / max(area, 1e-6)  # ~radio de la pieza
+            sbm.free()
+            if bulk < 0.1:
+                # colmillos, cuernitos: el contorno los taparía
+                outline = False
+                bpy.data.meshes.remove(smooth)
+        if outline:
+            shell = estilo.hull(smooth, min(thickness, 0.28 * bulk), max(160, min(900, piece.tris // 4)))
+            estilo.append_hull(ob, shell)
+            black = np.tile(np.array(estilo.OUTLINE, dtype=np.float32), (len(ob.data.vertices) - first, 1))
+            col = np.concatenate([col, black], axis=0)
+            bpy.data.meshes.remove(smooth)
+        me = ob.data
+        if flat:
+            me.shade_flat()
+        else:
+            me.shade_smooth()
+        me.materials.clear()
+        me.materials.append(vc_material(piece.material))
+        _set_colors(me, col)
+        estilo.mark_hull(me, first)
+
+    objects = _merge(objects, pieces)
+
+    co_all = np.concatenate([_to_game(_mesh_arrays(ob.data)[0]) for ob in objects], axis=0)
+    all_lo = co_all.min(axis=0)
+    all_hi = co_all.max(axis=0)
 
     for label, local in (("Root", Vector((0, 0, 0))), ("Up", Vector((0, 1, 0))), ("Front", Vector((0, 0, -1)))):
         verts, faces = kit_rbox(0.08, 0.08, 0.08, 0.01, 1)
@@ -477,6 +650,39 @@ def build_creature(cr, collection):
     lo = Vector((float(all_lo[0]), float(all_lo[1]), float(all_lo[2])))
     hi = Vector((float(all_hi[0]), float(all_hi[1]), float(all_hi[2])))
     return objects, (lo, hi)
+
+
+def _merge(objects, pieces):
+    """Junta en una sola malla las piezas que el juego trata igual (mismo material,
+    mismo miembro, fijas o no): menos partes por animal en Roblox."""
+    groups = {}
+    order = []
+    for ob, piece in zip(objects, pieces):
+        key = (piece.material, piece.limb, piece.fixed)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(ob)
+    out = []
+    for key in order:
+        obs = groups[key]
+        first = obs[0]
+        if len(obs) > 1:
+            bm = bmesh.new()
+            for ob in obs:
+                bm.from_mesh(ob.data)
+            bm.to_mesh(first.data)
+            bm.free()
+            first.data.update()
+            for ob in obs[1:]:
+                me = ob.data
+                bpy.data.objects.remove(ob)
+                bpy.data.meshes.remove(me)
+        tris = sum(len(p.vertices) - 2 for p in first.data.polygons)
+        if tris > 19000:
+            print(f"  ¡{first.name}: {tris} triángulos (Roblox acepta 20.000 por malla)!")
+        out.append(first)
+    return out
 
 
 def shift(objects, offset):
