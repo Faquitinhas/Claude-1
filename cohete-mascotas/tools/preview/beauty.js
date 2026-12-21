@@ -26,6 +26,9 @@ export const VIEWS = {
   egg: { pos: [4, 7.5, -218], target: [0, 3.2, -236], extras: [{ name: "egg_bosque", at: [0, -236], scale: 1.75, egg: true }] },
   reveal: { pos: [3, 6, -219], target: [0, 2.6, -236], extras: [{ name: "pet_zorro", at: [0, -236], scale: 1.6, rotY: Math.PI + 0.35 }] },
   moon: { pos: [10, 22, -520], target: [0, 6, -650] },
+  // la mira de lanzamiento (Scope.luau) desde la plataforma 4: cerca y lejos
+  scope_near: { pos: [-6, 14, 19.6], target: [0, 1.5, -120], fov: 48, ring: { at: [0, -120], color: "#7ee07e" } },
+  scope_far: { pos: [-6, 14, 19.6], target: [0, 1.5, -600], fov: 31, ring: { at: [0, -600], color: "#c9b6ff" } },
 };
 
 const geoCache = new Map();
@@ -125,8 +128,8 @@ function makeRenderer(w, h, alpha) {
   return renderer;
 }
 
-function groundY(scene, x, z) {
-  const ray = new THREE.Raycaster(new THREE.Vector3(x, 200, z), new THREE.Vector3(0, -1, 0));
+function groundY(scene, x, z, from = 200) {
+  const ray = new THREE.Raycaster(new THREE.Vector3(x, from, z), new THREE.Vector3(0, -1, 0));
   scene.updateMatrixWorld(true);
   // ignorar piezas transparentes (campos de fuerza, agua): apoyar sobre lo sólido
   const hit = ray.intersectObjects(scene.children, true).find((h) => !(h.object.material && h.object.material.transparent));
@@ -158,8 +161,34 @@ export function renderScene(mapParts, icons, viewName, w, h) {
     scene.add(g);
   }
 
+  if (view.ring) {
+    // aro de neón donde caería el cohete (como el AimRing del juego)
+    const [x, z] = view.ring.at;
+    const y = groundY(map, x, z, 20) + 0.25; // desde abajo de las nubes
+    const neon = new THREE.MeshBasicMaterial({ color: new THREE.Color(view.ring.color).multiplyScalar(1.6) });
+    const ring = new THREE.Group();
+    const count = 32, radius = 22;
+    for (let k = 0; k < count; k++) {
+      const a = (k / count) * Math.PI * 2;
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(((2 * Math.PI * radius) / count) * 0.62, 0.3, 1.3), neon);
+      seg.position.set(Math.sin(a) * radius, 0, Math.cos(a) * radius);
+      seg.rotation.y = a;
+      ring.add(seg);
+    }
+    for (const a of [Math.PI / 4, -Math.PI / 4]) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(9, 0.3, 1.6), neon);
+      bar.rotation.y = a;
+      ring.add(bar);
+    }
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 60, 16), new THREE.MeshBasicMaterial({ color: neon.color, transparent: true, opacity: 0.45 }));
+    beam.position.y = 30;
+    ring.add(beam);
+    ring.position.set(x, y, z);
+    scene.add(ring);
+  }
+
   const target = new THREE.Vector3(...view.target);
-  const camera = new THREE.PerspectiveCamera(50, w / h, 0.3, 3000);
+  const camera = new THREE.PerspectiveCamera(view.fov || 50, w / h, 0.3, 3000);
   camera.position.set(...view.pos);
   camera.lookAt(target);
 

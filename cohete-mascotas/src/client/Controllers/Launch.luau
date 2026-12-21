@@ -1,6 +1,9 @@
 --!strict
 -- Modo lanzamiento: barra de timing, tirar de la cuerda, cámara que sigue
 -- al cohete, el huevo que crece y la pantalla del animal que salió.
+-- Cuando el cohete está listo la cámara pasa por arriba del hombro y se abre
+-- la mira (Scope.luau): mientras la barra sube y baja, la mira recorre el
+-- cañón hasta el punto donde caería el cohete.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -23,6 +26,7 @@ local Panels = require(script.Parent:WaitForChild("Panels"))
 local Sound = require(script.Parent:WaitForChild("Sound"))
 local Rockets = require(script.Parent:WaitForChild("Rockets"))
 local Pads = require(script.Parent:WaitForChild("Pads"))
+local Scope = require(script.Parent:WaitForChild("Scope"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -62,6 +66,19 @@ local eggScale = 1
 local eggEventTime = 0
 local revealInfo: any = nil
 local revealTime = 0
+
+-- mira
+local SWOOP_TIME = 1.1
+local NORMAL_FOV = 70
+type ScopePhase = "none" | "swoop" | "open"
+local scopePhase: ScopePhase = "none"
+local swoopFrom: CFrame? = nil
+local swoopT = 0
+local camDirect: CFrame? = nil -- cámara puesta tal cual, sin suavizar
+local fovTarget = NORMAL_FOV
+local scopeDistance = 0
+local floorParams = RaycastParams.new()
+floorParams.FilterType = Enum.RaycastFilterType.Include
 
 -- interfaz
 local launchGui: Frame
@@ -121,10 +138,21 @@ local function doFlash(strength: number?)
 	TweenService:Create(flash, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 end
 
+local function resetScope()
+	Scope.hide()
+	scopePhase = "none"
+	swoopFrom = nil
+	camDirect = nil
+	scopeDistance = 0
+	fovTarget = NORMAL_FOV
+end
+
 local function setCameraScriptable(on: boolean)
 	if on then
 		camera.CameraType = Enum.CameraType.Scriptable
 	else
+		resetScope()
+		camera.FieldOfView = NORMAL_FOV
 		camera.CameraType = Enum.CameraType.Custom
 		local char = player.Character
 		local humanoid = char and char:FindFirstChildOfClass("Humanoid")
@@ -216,6 +244,7 @@ local function buildGui(gui: ScreenGui)
 		Visible = false,
 		Parent = gui,
 	})
+	Scope.build(launchGui) -- primero: queda debajo de la barra y los botones
 	bar = UI.new("Frame", {
 		Name = "PowerBar",
 		Size = UDim2.fromOffset(56, BAR_HEIGHT),
@@ -465,6 +494,81 @@ local function summonCamera(): CFrame?
 	return CFrame.lookAt(eye, rest.Position + Vector3.new(0, 5, 0))
 end
 
+local function groundAt(position: Vector3): Vector3
+	local result = workspace:Raycast(position + Vector3.new(0, 60, 0), Vector3.new(0, -200, 0), floorParams)
+	if result then
+		return result.Position
+	end
+	return Vector3.new(position.X, origin.Position.Y - origin.Size.Y / 2, position.Z)
+end
+
+-- Más lejos, más zoom.
+local function scopeFov(distance: number): number
+	return 62 - 34 * math.sqrt(math.clamp(distance / Zones.maxRange, 0, 1))
+end
+
+-- La mira: desde arriba y atrás del jugador, mirando el punto de caída.
+local function scopeCamera(distance: number): (CFrame?, Vector3)
+	local ground = groundAt((origin.CFrame * CFrame.new(0, 0, -distance)).Position)
+	local spot = padModel and padModel:FindFirstChild("PlayerSpot")
+	if not spot or not spot:IsA("BasePart") then
+		return nil, ground
+	end
+	local eye = (spot.CFrame * CFrame.new(0, 11, 8)).Position
+	return CFrame.lookAt(eye, ground + Vector3.new(0, 1.5, 0)), ground
+end
+
+-- Pasa de la cámara de costado a la mira por arriba del hombro y después
+-- sigue la fuerza de la barra.
+local function updateScope(dt: number)
+	if not padInfo then
+		return
+	end
+	local distance = previewDistance(power)
+	if scopeDistance <= 0 then
+		scopeDistance = distance
+	end
+	scopeDistance += (distance - scopeDistance) * (1 - math.exp(-dt * 8))
+	local view, ground = scopeCamera(scopeDistance)
+	if not view then
+		return
+	end
+	local zone = Zones.zoneAt(scopeDistance)
+	local color = PetUtil.toColor(zone.accent)
+
+	if scopePhase == "none" then
+		scopePhase = "swoop"
+		swoopFrom = camera.CFrame
+		swoopT = 0
+		Sound.play("ui_open")
+	end
+	if scopePhase == "swoop" then
+		swoopT = math.min(1, swoopT + dt / SWOOP_TIME)
+		local e = swoopT * swoopT * (3 - 2 * swoopT)
+		local from = swoopFrom or camera.CFrame
+		-- arco: sube por encima del jugador y baja hasta el ojo de la mira
+		local _, root = character()
+		local over = (if root then root.Position else from.Position) + Vector3.new(0, 18, 0)
+		local a = from.Position:Lerp(over, e)
+		local b = over:Lerp(view.Position, e)
+		camDirect = CFrame.new(a:Lerp(b, e)) * from.Rotation:Lerp(view.Rotation, e)
+		fovTarget = NORMAL_FOV + (scopeFov(scopeDistance) - NORMAL_FOV) * e
+		if swoopT >= 0.85 then
+			Scope.open()
+		end
+		if swoopT >= 1 then
+			scopePhase = "open"
+		end
+	else
+		local jitter = if state == "pulling" then power * 0.004 else 0
+		camDirect = view * CFrame.Angles((math.random() - 0.5) * jitter, (math.random() - 0.5) * jitter, 0)
+		fovTarget = scopeFov(scopeDistance)
+	end
+	Scope.setInfo(zone.name, scopeDistance, color)
+	Scope.showRing(CFrame.new(ground) * origin.CFrame.Rotation, color)
+	Scope.shake(if state == "pulling" then power else 0)
+end
+
 local function rocketReady(): boolean
 	return padInfo ~= nil and Pads.isReady(padInfo.pad)
 end
@@ -483,6 +587,7 @@ end
 local function enterAiming()
 	state = "aiming"
 	power = 0
+	resetScope()
 	updateMarker()
 	launchGui.Visible = true
 	hint.Visible = true
@@ -535,6 +640,21 @@ local function releasePull()
 	followRocket = nil
 	leaveButton.Visible = false
 	pullButton.Visible = false
+	-- la mira se cierra y la cámara corta atrás del jugador para ver la salida
+	scopePhase = "none"
+	Scope.close(function()
+		if state ~= "flying" or scopePhase ~= "none" then
+			return
+		end
+		camDirect = nil
+		fovTarget = NORMAL_FOV
+		camera.FieldOfView = NORMAL_FOV
+		local back = aimCamera()
+		if back and camera.CameraType == Enum.CameraType.Scriptable then
+			camera.CFrame = back
+			camTarget = if followRocket then camTarget else back
+		end
+	end)
 	if power >= Economy.perfectThreshold then
 		popup("¡PERFECTO!", Color3.fromRGB(255, 240, 90))
 		Sound.play("perfect")
@@ -551,6 +671,7 @@ local function exitLaunch()
 	end
 	launchGui.Visible = false
 	Hud.setSideVisible(true)
+	resetScope()
 	if state == "idle" then
 		setCameraScriptable(false)
 	end
@@ -631,6 +752,9 @@ local function onRender(dt: number)
 		local ready = rocketReady()
 		showRocketState(ready)
 		camTarget = if ready then aimCamera() else summonCamera() or aimCamera()
+		if ready then
+			updateScope(dt)
+		end
 		-- después de un tiro la plataforma queda vacía: pedir el próximo cohete
 		if Pads.state(padInfo.pad) == "none" and os.clock() - lastRocketRequest > 1.5 then
 			lastRocketRequest = os.clock()
@@ -658,6 +782,7 @@ local function onRender(dt: number)
 		if padInfo then
 			Pads.setTension(padInfo.pad, 0.55 + 0.45 * power)
 		end
+		updateScope(dt)
 		if pullTime > 8 then
 			releasePull()
 		end
@@ -699,14 +824,20 @@ local function onRender(dt: number)
 		camTarget = CFrame.lookAt(position + offset * distance + Vector3.new(0, 3 + s * 1.5, 0), position + Vector3.new(0, 1.5 * s, 0))
 	end
 
-	if camera.CameraType == Enum.CameraType.Scriptable and camTarget then
-		local alpha = 1 - math.exp(-dt * (if state == "flying" then 7 else 5))
-		local cf = camera.CFrame:Lerp(camTarget, alpha)
-		if camShake > 0 then
-			camShake = math.max(0, camShake - dt * 2)
-			cf *= CFrame.Angles((math.random() - 0.5) * camShake * 0.05, (math.random() - 0.5) * camShake * 0.05, 0)
+	if camera.CameraType == Enum.CameraType.Scriptable then
+		if camDirect then
+			camera.CFrame = camDirect
+			camera.FieldOfView = fovTarget
+		elseif camTarget then
+			local alpha = 1 - math.exp(-dt * (if state == "flying" then 7 else 5))
+			local cf = camera.CFrame:Lerp(camTarget, alpha)
+			if camShake > 0 then
+				camShake = math.max(0, camShake - dt * 2)
+				cf *= CFrame.Angles((math.random() - 0.5) * camShake * 0.05, (math.random() - 0.5) * camShake * 0.05, 0)
+			end
+			camera.CFrame = cf
+			camera.FieldOfView += (fovTarget - camera.FieldOfView) * (1 - math.exp(-dt * 6))
 		end
-		camera.CFrame = cf
 	end
 end
 
@@ -732,6 +863,7 @@ local function onEggLanded(info: any)
 	eggScale = 1
 	eggEventTime = os.clock()
 	followRocket = nil
+	resetScope()
 	if state == "flying" or state == "idle" then
 		state = "egg"
 		if camera.CameraType ~= Enum.CameraType.Scriptable and onPad then
@@ -780,7 +912,9 @@ end
 function Launch.init()
 	local gui = Hud.gui :: ScreenGui
 	buildGui(gui)
-	origin = workspace:WaitForChild("Map"):WaitForChild("LaunchOrigin") :: BasePart
+	local map = workspace:WaitForChild("Map")
+	origin = map:WaitForChild("LaunchOrigin") :: BasePart
+	floorParams.FilterDescendantsInstances = { map:WaitForChild("Canyon"):WaitForChild("Floor") }
 
 	Rockets.onOwnRocket = function(rocket)
 		followRocket = rocket
