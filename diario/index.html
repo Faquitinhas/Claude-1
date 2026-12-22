@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi diario</title>
 <meta name="description" content="Un calendario para guardar cada día con texto, fotos y notas de voz, y volver a encontrarlo años después.">
@@ -21,7 +20,7 @@
 <header>
 <h1>Mi diario</h1>
 <button id="find">Buscar</button>
-<button id="safe">Copia de seguridad</button>
+<button id="acc">Cuenta</button>
 </header>
 <main>
 <section class="cal" aria-label="Calendario">
@@ -57,8 +56,47 @@
 
 <dialog id="dfind" aria-label="Buscar"><div class="dh"><input id="q" type="search" placeholder="Buscar en tus notas…" aria-label="Buscar en tus notas" autocomplete="off"><button data-close>Cerrar</button></div><div id="res"></div></dialog>
 
+<dialog id="dacc" aria-label="Cuenta"><div class="dh"><h2>Dónde está tu diario</h2><button data-close>Cerrar</button></div>
+<p id="cst" role="status"></p>
+<p id="who" hidden></p>
+<form id="cin">
+<h3 id="ch"></h3>
+<p>Con una cuenta tu diario queda también en la nube, y lo recuperás en cualquier celular o compu.</p>
+<p id="merge" hidden>Lo que ya guardaste en este dispositivo se suma a la cuenta.</p>
+<label for="cuser">Usuario o mail</label><input id="cuser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<div id="fcode" hidden><label for="ccodein">Código de recuperación</label><input id="ccodein" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+<label for="cpass" id="lpass">Contraseña</label><input id="cpass" name="password" type="password" minlength="8" maxlength="200" required>
+<label class="ck"><input type="checkbox" id="see"> Mostrar contraseña</label>
+<p id="cmsg" class="msg" role="alert"></p>
+<button class="main" id="cgo"></button>
+<div class="add"><button type="button" id="tolog">Ya tengo cuenta</button><button type="button" id="tosign">Crear cuenta</button><button type="button" id="toreset">Olvidé la contraseña</button></div>
+</form>
+<div id="ccode" hidden>
+<h3>Guardá este código</h3>
+<p>Es la única forma de entrar si te olvidás la contraseña. No se vuelve a mostrar. Guardalo fuera de este celular: en papel, en un mail o en otro dispositivo.</p>
+<p id="code"></p>
+<div class="add"><button id="ccopy">Copiar</button><button id="cfile">Descargar</button></div>
+<label class="ck"><input type="checkbox" id="cok"> Ya lo guardé en un lugar seguro</label>
+<button class="main" id="cdone" disabled>Listo</button>
+</div>
+<div id="cout" hidden>
+<p id="use"></p>
+<button id="check" class="main">Comprobar ahora</button>
+<details><summary>Opciones de la cuenta</summary>
+<label for="opass">Tu contraseña</label><input id="opass" type="password" autocomplete="current-password">
+<div class="add"><button id="ncode">Crear otro código de recuperación</button><button id="erase">Borrar mi cuenta</button></div>
+<p>Para cerrar sesión no hace falta la contraseña. Se quita el diario de este dispositivo y queda en tu cuenta.</p>
+<button id="exit">Cerrar sesión</button>
+<p id="omsg" class="msg" role="alert"></p>
+</details>
+</div>
+<div class="add foot"><button id="safe">Copia en un archivo</button><button id="trash">Papelera</button></div>
+</dialog>
+
+<dialog id="dtrash" aria-labelledby="trh"><div class="dh"><h2 id="trh">Papelera</h2><button data-close>Cerrar</button></div><p>Lo que borrás queda acá hasta que lo borres para siempre.</p><div id="tlist"></div></dialog>
+
 <dialog id="dsafe" aria-labelledby="sfh"><div class="dh"><h2 id="sfh">Copia de seguridad</h2><button data-close>Cerrar</button></div>
-<p>Tu diario se guarda solo en este dispositivo. Nadie más lo ve, pero si borrás los datos del navegador o cambiás de celular, se pierde. Descargá una copia de vez en cuando.</p>
+<p>Es un archivo con todo tu diario: textos, fotos y audios. Guardalo fuera de este celular y tenés una copia que no depende de nadie, ni siquiera de esta app.</p>
 <p><b>En iPhone:</b> agregá la app a la pantalla de inicio (Compartir → Agregar a inicio) y usala siempre desde ahí. Safari puede borrar los datos de una página que no abrís por varios días.</p>
 <p id="last"></p>
 <div class="add"><button id="exp" class="main">Descargar copia</button><button id="imp">Restaurar una copia</button><input id="impf" type="file" accept=".diario,.json,.txt,application/json,application/octet-stream" hidden></div>
@@ -67,5 +105,6 @@
 <dialog id="dpic" aria-label="Foto"><img id="big" alt=""><button data-close>Cerrar</button></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>Deshacer</button></div>
 <script src="diario.js"></script>
+<script src="cuenta.js"></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+{"name":"mi-diario-servidor","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@vercel/blob":"3.0.1","esbuild":"0.28.2"}}

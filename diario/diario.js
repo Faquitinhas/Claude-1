@@ -51,15 +51,24 @@ const write = async fn => { const db = await open(); return new Promise((ok, no)
 const store = (e, blob) => write((en, me) => { en.put(e); if (blob) me.put(blob, e.id); });
 
 let all = [], byDay = new Map(), today = key(new Date()), sel = today, view = parse(today), editing = null;
-const index = () => { all.sort((a, b) => a.created - b.created); byDay = Map.groupBy ? Map.groupBy(all, e => e.date) : all.reduce((m, e) => m.set(e.date, [...(m.get(e.date) || []), e]), new Map()); };
-const add = async (e, blob) => { await store(e, blob); all = all.filter(x => x.id !== e.id); all.push(e); index(); draw(); };
+const index = () => { all.sort((a, b) => a.created - b.created); byDay = all.filter(e => !e.del).reduce((m, e) => m.set(e.date, [...(m.get(e.date) || []), e]), new Map()); };
+/* Toda modificación pasa por acá: primero al dispositivo y después, si hay cuenta, a la nube. */
+const add = async (e, blob) => {
+  const old = all.find(x => x.id === e.id);
+  e = { ...e, up: old?.up, mup: blob ? 0 : old?.mup, mime: old?.mime, del: e.del || 0, mod: Math.max(Date.now(), (old?.mod || 0) + 1) };
+  // La memoria cambia antes de esperar a la base: así una subida en curso nunca escribe encima la versión vieja.
+  all = all.filter(x => x.id !== e.id); all.push(e);
+  try { await store(e, blob); } catch (x) { all = all.filter(y => y !== e); if (old) all.push(old); throw x; }
+  index(); draw(); drawCloud(); sync();
+};
 const entry = (type, date, more) => ({ id: crypto.randomUUID?.() || Date.now() + "-" + Math.random().toString(36).slice(2), type, date, created: Date.now(), text: "", ...more });
 
 const urls = new Map();
 const thumb = e => { if (!urls.has(e.id)) urls.set(e.id, URL.createObjectURL(e.thumb)); return urls.get(e.id); };
+const dropUrls = id => { for (const m of [urls, full]) if (m.has(id)) { URL.revokeObjectURL(m.get(id)); m.delete(id); } };
 const full = new Map();
 async function mediaUrl(id) {
-  if (!full.has(id)) { const b = await read("media", id); if (!b) throw Error("sin archivo"); full.set(id, URL.createObjectURL(b)); }
+  if (!full.has(id)) { const b = await read("media", id) || await fetchMedia(id); full.set(id, URL.createObjectURL(b)); }
   return full.get(id);
 }
 function freeMedia() { stopAudio(); full.forEach(u => URL.revokeObjectURL(u)); full.clear(); }
@@ -122,7 +131,7 @@ function drawSheet() {
     const txt = editing?.id === e.id
       ? `<textarea id="edit" rows="3" aria-label="Editar texto">${esc(editing.text)}</textarea><div class="add"><button class="main" data-a="ok">Guardar cambios</button><button data-a="no">Cancelar</button></div>`
       : (e.text ? `<p>${esc(e.text)}</p>` : "");
-    return `<article class="e" data-id="${esc(e.id)}">${body}${txt}<div class="meta"><span>${key(c) === e.date ? t : "Agregado el " + c.toLocaleDateString("es")}</span><button data-a="edit">${e.type === "text" || e.text ? "Editar" : "Agregar texto"}</button><button data-a="del">Borrar</button></div></article>`;
+    return `<article class="e" data-id="${esc(e.id)}">${body}${txt}<div class="meta"><span>${key(c) === e.date ? t : "Agregado el " + c.toLocaleDateString("es")}<span data-up="${esc(e.id)}">${where(e)}</span></span><button data-a="edit">${e.type === "text" || e.text ? "Editar" : "Agregar texto"}</button><button data-a="del">Borrar</button></div></article>`;
   }).join("");
   document.querySelectorAll("[data-full]").forEach(i => mediaUrl(i.dataset.full).then(u => i.src = u).catch(() => {}));
 }
@@ -138,14 +147,12 @@ $("list").onclick = async ev => {
     if (a === "ok") {
       const text = editing.text.trim();
       if (!text && e.type === "text") return toast("La nota quedó vacía. Si no la querés, borrala.");
-      const n = { ...e, text }; await store(n); editing = null; await add(n);
+      await add({ ...e, text }); editing = null; drawSheet();
     }
     if (a === "del") {
-      const blob = e.type === "text" ? null : await read("media", id);
-      await write((en, me) => { en.delete(id); me.delete(id); });
-      all = all.filter(x => x.id !== id); if (editing?.id === id) editing = null;
-      index(); draw();
-      toast("Borrado.", () => add(e, blob).catch(x => fail("No se pudo recuperar.", x)));
+      if (editing?.id === id) editing = null;
+      await add({ ...e, del: 1 });
+      toast("Pasó a la papelera.", () => add({ ...all.find(x => x.id === id), del: 0 }).catch(x => fail("No se pudo recuperar.", x)));
     }
   } catch (x) { fail(a === "play" ? "No se pudo reproducir el audio." : "No se pudo completar la acción.", x); }
 };
@@ -194,7 +201,7 @@ $("rec").onclick = async () => {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const type = ["audio/mp4;codecs=mp4a.40.2", "audio/webm;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));
-    const r = new MediaRecorder(stream, type ? { mimeType: type } : {}), parts = [], t0 = Date.now();
+    const r = new MediaRecorder(stream, { audioBitsPerSecond: 64000, ...(type && { mimeType: type }) }), parts = [], t0 = Date.now();
     stopAudio();
     rec = { r, keep: true };
     r.ondataavailable = e => e.data.size && parts.push(e.data);
@@ -274,18 +281,26 @@ function fromData(s, kind) {
   return new Blob([u], { type: m[1] });
 }
 $("safe").onclick = () => { let t; try { t = +localStorage.getItem("mi-diario-copia"); } catch {} $("last").textContent = t ? `Última copia: ${long(key(new Date(t)))}.` : "Todavía no descargaste ninguna copia."; $("dsafe").showModal(); };
+const download = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4); };
+/* Valida una entrada que viene de un archivo o de la nube y deja solo los campos conocidos. */
+function clean(o) {
+  if (typeof o.id !== "string" || !/^[\w-]{8,64}$/.test(o.id) || !["text", "photo", "voice"].includes(o.type) || !/^\d{4}-\d\d-\d\d$/.test(o.date) || key(parse(o.date)) !== o.date) throw Error("entrada");
+  const e = { id: o.id, type: o.type, date: o.date, created: Number(o.created) || Date.now(), text: String(o.text ?? "") };
+  if (o.type === "voice") e.dur = Number(o.dur) || 0;
+  if (o.type === "photo" && o.del !== 2) e.thumb = fromData(o.thumb, "image");
+  return e;
+}
 $("exp").onclick = async () => {
   $("exp").disabled = true;
   try {
     const parts = [JSON.stringify({ app: "mi-diario", v: 1 }) + "\n"];
-    for (const e of all) {
-      const o = { ...e };
-      if (e.type !== "text") { const b = await read("media", e.id); if (!b) throw Error("falta " + e.id); o.media = await toData(b); }
+    for (const e of all.filter(e => !e.del)) {
+      const { up, mup, mod, del, mime, ...o } = e;
+      if (e.type !== "text") { const b = await read("media", e.id) || await fetchMedia(e.id); o.media = await toData(b); }
       if (e.thumb) o.thumb = await toData(e.thumb);
       parts.push(new Blob([JSON.stringify(o) + "\n"]));
     }
-    const u = URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" })), a = document.createElement("a");
-    a.href = u; a.download = `mi-diario-${key(new Date())}.diario`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4);
+    download(new Blob(parts, { type: "application/octet-stream" }), `mi-diario-${key(new Date())}.diario`);
     try { localStorage.setItem("mi-diario-copia", Date.now()); } catch {}
     $("last").textContent = "Copia creada. Guardala en un lugar seguro.";
   } catch (x) { console.error(x); $("last").textContent = "No se pudo crear la copia."; }
@@ -304,24 +319,22 @@ async function* lines(file) {
 $("impf").onchange = async () => {
   const f = $("impf").files[0]; $("impf").value = ""; if (!f) return;
   $("imp").disabled = true; $("last").textContent = "Restaurando…"; let n = 0, head = false;
-  const have = new Set(all.map(e => e.id));
+  const have = new Set(all.filter(e => !e.del).map(e => e.id));
   try {
     for await (const l of lines(f)) {
       if (!l.trim()) continue;
       const o = JSON.parse(l);
       if (!head) { if (o.app !== "mi-diario") throw Error("formato"); head = true; continue; }
       if (have.has(o.id)) continue;
-      if (typeof o.id !== "string" || !o.id || !["text", "photo", "voice"].includes(o.type) || !/^\d{4}-\d\d-\d\d$/.test(o.date) || key(parse(o.date)) !== o.date) throw Error("entrada");
-      const e = { id: o.id, type: o.type, date: o.date, created: Number(o.created) || Date.now(), text: String(o.text ?? "") };
-      if (o.type === "voice") e.dur = Number(o.dur) || 0;
-      if (o.type === "photo") e.thumb = fromData(o.thumb, "image");
+      const e = clean({ ...o, del: 0 }), old = all.find(x => x.id === e.id);
+      Object.assign(e, { del: 0, up: old?.up, mup: 0, mod: Math.max(Date.now(), (old?.mod || 0) + 1) });
       await store(e, o.type === "text" ? null : fromData(o.media, o.type === "photo" ? "image" : "audio"));
-      have.add(e.id); all.push(e); n++;
+      have.add(e.id); all = all.filter(x => x.id !== e.id); all.push(e); n++;
     }
     if (!head) throw Error("vacío");
     $("last").textContent = n ? `Listo: se ${n === 1 ? "agregó 1 entrada" : `agregaron ${n} entradas`}. Lo que ya tenías sigue igual.` : "Ya tenías todo lo que había en esa copia.";
   } catch (x) { console.error(x); $("last").textContent = !head ? "Ese archivo no es una copia de Mi diario." : `La copia tiene un problema y se cortó. Entradas recuperadas: ${n}.`; }
-  index(); draw(); persist(); $("imp").disabled = false;
+  index(); draw(); drawCloud(); sync(); persist(); $("imp").disabled = false;
 };
 
 /* ---------- Inicio ---------- */
@@ -330,5 +343,5 @@ function newDay() { const t = key(new Date()); if (t === today) return; const wa
 document.addEventListener("visibilitychange", () => { if (!document.hidden) newDay(); });
 setInterval(newDay, 60000);
 loadDraft(); draw();
-read("entries").then(r => { all = r; index(); draw(); }).catch(x => fail("Este navegador no deja guardar datos. ¿Estás en modo privado?", x));
+new Promise(ok => addEventListener("DOMContentLoaded", ok)).then(() => read("entries")).then(r => { all = r.map(e => ({ ...e, mod: e.mod || e.created, del: e.del || 0 })); index(); draw(); startCloud(); }).catch(x => fail("Este navegador no deja guardar datos. ¿Estás en modo privado?", x));
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.error);
