@@ -184,7 +184,7 @@ $("file").onchange = async () => {
   if (files.length) toast("Guardando…");
   for (const f of files) {
     const u = URL.createObjectURL(f);
-    try { const i = new Image(); i.src = u; await i.decode(); await add(entry("photo", date, { thumb: await shrink(i, 320, .75) }), await shrink(i, 1800, .85)); }
+    try { const i = new Image(); i.src = u; await i.decode(); await add(entry("photo", date, { thumb: await shrink(i, 320, .75) }), await shrink(i, 1600, .8)); }
     catch (x) { bad++; last = x; } finally { URL.revokeObjectURL(u); }
   }
   if (bad) fail(`No se ${bad === 1 ? "pudo guardar 1 foto" : `pudieron guardar ${bad} fotos`}.`, last);
@@ -280,7 +280,14 @@ function fromData(s, kind) {
   const b = atob(s.slice(m[0].length)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return new Blob([u], { type: m[1] });
 }
-$("safe").onclick = () => { let t; try { t = +localStorage.getItem("mi-diario-copia"); } catch {} $("last").textContent = t ? `Última copia: ${long(key(new Date(t)))}.` : "Todavía no descargaste ninguna copia."; $("dsafe").showModal(); };
+/* Aviso mensual: esta copia es la única que no depende de la nube ni de este dispositivo. */
+function drawCopy() {
+  let t = 0; try { t = +localStorage.getItem("mi-diario-copia"); } catch {}
+  const live = all.filter(e => !e.del), since = t || Math.min(...live.map(e => e.created));
+  $("copy").hidden = !live.length || Date.now() - since < (t ? 30 : 7) * 864e5;
+}
+$("copy").onclick = () => { $("safe").click(); $("exp").click(); };
+$("safe").onclick = () => { $("send").hidden = true; let t; try { t = +localStorage.getItem("mi-diario-copia"); } catch {} $("last").textContent = t ? `Última copia: ${long(key(new Date(t)))}.` : "Todavía no descargaste ninguna copia."; $("dsafe").showModal(); };
 const download = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4); };
 /* Valida una entrada que viene de un archivo o de la nube y deja solo los campos conocidos. */
 function clean(o) {
@@ -300,9 +307,13 @@ $("exp").onclick = async () => {
       if (e.thumb) o.thumb = await toData(e.thumb);
       parts.push(new Blob([JSON.stringify(o) + "\n"]));
     }
-    download(new Blob(parts, { type: "application/octet-stream" }), `mi-diario-${key(new Date())}.diario`);
-    try { localStorage.setItem("mi-diario-copia", Date.now()); } catch {}
-    $("last").textContent = "Copia creada. Guardala en un lugar seguro.";
+    const f = new File(parts, `mi-diario-${key(new Date())}.txt`, { type: "text/plain" });
+    const done = () => { try { localStorage.setItem("mi-diario-copia", Date.now()); } catch {} drawCopy(); };
+    if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [f] })) {
+      // Compartir pide un toque propio: el archivo puede tardar en armarse.
+      $("send").hidden = false; $("last").textContent = "La copia está lista. Mandala a Drive, a tu mail o a Archivos.";
+      $("send").onclick = async () => { try { await navigator.share({ files: [f] }); done(); $("send").hidden = true; $("last").textContent = "Copia enviada."; } catch (x) { if (x.name !== "AbortError") { download(f, f.name); done(); } } };
+    } else { download(f, f.name); done(); $("last").textContent = "Copia descargada. Guardala fuera de este dispositivo."; }
   } catch (x) { console.error(x); $("last").textContent = "No se pudo crear la copia."; }
   $("exp").disabled = false;
 };
@@ -338,7 +349,7 @@ $("impf").onchange = async () => {
 };
 
 /* ---------- Inicio ---------- */
-function draw() { drawCal(); drawSheet(); drawMem(); }
+function draw() { drawCal(); drawSheet(); drawMem(); drawCopy(); }
 function newDay() { const t = key(new Date()); if (t === today) return; const was = sel === today; today = t; if (was && !$("text").value.trim() && !editing) pick(t, false); else draw(); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) newDay(); });
 setInterval(newDay, 60000);

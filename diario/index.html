@@ -32,6 +32,7 @@
 <div class="wk" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
 <div class="days" id="days"></div>
 <p class="count"><span id="count"></span><button id="today">Ir a hoy</button></p>
+<button id="copy" hidden>Guardá la copia de este mes fuera de la app</button>
 </section>
 
 <section class="sheet" id="sheet" aria-labelledby="wd">
@@ -61,19 +62,20 @@
 <p id="who" hidden></p>
 <form id="cin">
 <h3 id="ch"></h3>
-<p>Con una cuenta tu diario queda también en la nube, y lo recuperás en cualquier celular o compu.</p>
+<p>Tu diario queda también en la nube, cifrado: solo se puede leer con tu contraseña o tu código.</p>
 <p id="merge" hidden>Lo que ya guardaste en este dispositivo se suma a la cuenta.</p>
+<div id="fowner" hidden><label for="cowner">Clave de dueño</label><input id="cowner" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
 <label for="cuser">Usuario o mail</label><input id="cuser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <div id="fcode" hidden><label for="ccodein">Código de recuperación</label><input id="ccodein" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-<label for="cpass" id="lpass">Contraseña</label><input id="cpass" name="password" type="password" minlength="8" maxlength="200" required>
+<label for="cpass" id="lpass">Contraseña</label><input id="cpass" name="password" type="password" maxlength="200" required>
 <label class="ck"><input type="checkbox" id="see"> Mostrar contraseña</label>
 <p id="cmsg" class="msg" role="alert"></p>
 <button class="main" id="cgo"></button>
-<div class="add"><button type="button" id="tolog">Ya tengo cuenta</button><button type="button" id="tosign">Crear cuenta</button><button type="button" id="toreset">Olvidé la contraseña</button></div>
+<div class="add"><button type="button" id="tolog">Ya tengo cuenta</button><button type="button" id="tosign">Crear mi cuenta</button><button type="button" id="toreset">Olvidé la contraseña</button></div>
 </form>
 <div id="ccode" hidden>
 <h3>Guardá este código</h3>
-<p>Es la única forma de entrar si te olvidás la contraseña. No se vuelve a mostrar. Guardalo fuera de este celular: en papel, en un mail o en otro dispositivo.</p>
+<p>Es la única forma de entrar si te olvidás la contraseña. Sin ninguno de los dos, nadie puede abrir la copia de la nube. No se vuelve a mostrar. Guardalo fuera de este celular: en papel, en un mail o en otro dispositivo.</p>
 <p id="code"></p>
 <div class="add"><button id="ccopy">Copiar</button><button id="cfile">Descargar</button></div>
 <label class="ck"><input type="checkbox" id="cok"> Ya lo guardé en un lugar seguro</label>
@@ -96,10 +98,10 @@
 <dialog id="dtrash" aria-labelledby="trh"><div class="dh"><h2 id="trh">Papelera</h2><button data-close>Cerrar</button></div><p>Lo que borrás queda acá hasta que lo borres para siempre.</p><div id="tlist"></div></dialog>
 
 <dialog id="dsafe" aria-labelledby="sfh"><div class="dh"><h2 id="sfh">Copia de seguridad</h2><button data-close>Cerrar</button></div>
-<p>Es un archivo con todo tu diario: textos, fotos y audios. Guardalo fuera de este celular y tenés una copia que no depende de nadie, ni siquiera de esta app.</p>
+<p>Es un archivo con todo tu diario: textos, fotos y audios. Guardalo fuera de este celular y tenés una copia que no depende de nadie, ni siquiera de esta app. No está cifrado: quien tenga el archivo puede leerlo.</p>
 <p><b>En iPhone:</b> agregá la app a la pantalla de inicio (Compartir → Agregar a inicio) y usala siempre desde ahí. Safari puede borrar los datos de una página que no abrís por varios días.</p>
 <p id="last"></p>
-<div class="add"><button id="exp" class="main">Descargar copia</button><button id="imp">Restaurar una copia</button><input id="impf" type="file" accept=".diario,.json,.txt,application/json,application/octet-stream" hidden></div>
+<div class="add"><button id="exp" class="main">Crear copia</button><button id="send" class="main" hidden>Enviar copia</button><button id="imp">Restaurar una copia</button><input id="impf" type="file" accept=".diario,.json,.txt,application/json,application/octet-stream" hidden></div>
 </dialog>
 
 <dialog id="dpic" aria-label="Foto"><img id="big" alt=""><button data-close>Cerrar</button></dialog>

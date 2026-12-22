@@ -13,7 +13,7 @@ button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 header button{font-size:.9rem}
 main{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-#memo{width:100%;margin-bottom:14px;background:var(--sun);color:#211413;text-align:left}
+#memo,#copy{width:100%;margin-bottom:14px;background:var(--sun);color:#211413;text-align:left}
 .nav{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .nav select{appearance:none;border:0;background:none;font:400 2.1rem/1.2 Anton,Impact,sans-serif;padding:0 4px 0 0;cursor:pointer;min-height:44px}
 .nav option{font:16px system-ui;color:var(--ink);background:var(--paper)}
@@ -85,3 +85,4 @@ dialog form input:not([type=checkbox]),#opass{width:100%;min-height:44px;border:
 details{margin-top:14px}summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-weight:600}
 .foot{border-top:2px solid var(--line);margin-top:18px;padding-top:14px}
 .tt{max-height:140px!important;width:auto!important;margin-bottom:8px}
+#copy{margin:10px 0 0}
