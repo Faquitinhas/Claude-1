@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi diario</title>
+<meta name="description" content="Un calendario para guardar cada día con texto, fotos y notas de voz, y volver a encontrarlo años después.">
+<meta name="theme-color" content="#d42a18" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2c0b07" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi diario">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="diario.css">
+</head>
+<body>
+<header>
+<h1>Mi diario</h1>
+<button id="find">Buscar</button>
+<button id="safe">Copia de seguridad</button>
+</header>
+<main>
+<section class="cal" aria-label="Calendario">
+<button id="memo" hidden></button>
+<div class="nav">
+<select id="mon" aria-label="Mes"></select><select id="yr" aria-label="Año"></select>
+<button id="prev" aria-label="Mes anterior">‹</button><button id="next" aria-label="Mes siguiente">›</button>
+</div>
+<div class="wk" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
+<div class="days" id="days"></div>
+<p class="count"><span id="count"></span><button id="today">Ir a hoy</button></p>
+</section>
+
+<section class="sheet" id="sheet" aria-labelledby="wd">
+<div class="date"><b id="num"></b><div><h2 id="wd"></h2><p id="my"></p><p id="ago"></p></div></div>
+<label for="text" id="ask"></label>
+<textarea id="text" rows="3" placeholder="Escribí lo que quieras recordar…"></textarea>
+<div class="add">
+<button id="save" class="main">Guardar texto</button>
+<button id="rec">Grabar voz</button>
+<button id="pic">Agregar foto</button>
+<input id="file" type="file" accept="image/*" multiple hidden>
+</div>
+<div class="recbar" id="recbar" hidden><i></i><span id="rect" role="timer">0:00</span><button id="recx">Descartar</button><button id="recs" class="main">Terminar y guardar</button></div>
+<div id="list"></div>
+</section>
+
+<section class="mem" id="mem" aria-labelledby="memh">
+<div class="memt"><h2 id="memh"></h2><button id="rand" hidden>Un recuerdo al azar</button></div>
+<div id="mems"></div>
+</section>
+</main>
+
+<dialog id="dfind" aria-label="Buscar"><div class="dh"><input id="q" type="search" placeholder="Buscar en tus notas…" aria-label="Buscar en tus notas" autocomplete="off"><button data-close>Cerrar</button></div><div id="res"></div></dialog>
+
+<dialog id="dsafe" aria-labelledby="sfh"><div class="dh"><h2 id="sfh">Copia de seguridad</h2><button data-close>Cerrar</button></div>
+<p>Tu diario se guarda solo en este dispositivo. Nadie más lo ve, pero si borrás los datos del navegador o cambiás de celular, se pierde. Descargá una copia de vez en cuando.</p>
+<p><b>En iPhone:</b> agregá la app a la pantalla de inicio (Compartir → Agregar a inicio) y usala siempre desde ahí. Safari puede borrar los datos de una página que no abrís por varios días.</p>
+<p id="last"></p>
+<div class="add"><button id="exp" class="main">Descargar copia</button><button id="imp">Restaurar una copia</button><input id="impf" type="file" accept=".diario,.json,.txt,application/json,application/octet-stream" hidden></div>
+</dialog>
+
+<dialog id="dpic" aria-label="Foto"><img id="big" alt=""><button data-close>Cerrar</button></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Deshacer</button></div>
+<script src="diario.js"></script>
+</body>
+</html>
