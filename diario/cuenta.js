@@ -4,7 +4,9 @@
    up (el mod que la nube confirmó) y mup (partes del archivo que la nube confirmó). */
 const PART = 3.5 * 1024 * 1024;
 const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-let owner = LS.get("mi-diario-cuenta"), cloud = owner ? "wait" : "none", busy = null, again = false, timer, wait = 15e3, lastPull = 0;
+let owner = LS.get("mi-diario-cuenta");
+if (owner && !owner.key) { owner = null; LS.set("mi-diario-cuenta", null); } // cuenta de la primera versión, sin cifrar: lo del dispositivo se sube de nuevo con la palabra
+let cloud = owner ? "wait" : "none", busy = null, again = false, timer, wait = 15e3, lastPull = 0;
 // cloud: none | wait | sync | ok | offline | expired | full | other
 
 const ERR = {
@@ -211,6 +213,7 @@ $("cin").onsubmit = async ev => {
       if (e.code === "vacio") {
         if (!confirmed(w)) { keep = true; return; }
         const raw = rnd(32), r = await post("create", { auth: p.auth, wp: await wrap(raw, p.kek) }); enter({ uid: r.uid, key: b64(raw), word: w });
+        all.forEach(e => { e.up = 0; e.mup = 0; }); await write(en => all.forEach(e => en.put(e))); // la nube está vacía: se sube todo
       } else if (e.code === "falta-elegir" && w.replace(/[^a-z0-9]/g, "").length === 20) {
         const c = await fromCode(w), r = await post("oldcode", { code: c.auth }); enter({ uid: r.uid, key: b64(await unwrap(r.wc, c.kek)) });
       } else throw e;
