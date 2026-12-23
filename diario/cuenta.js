@@ -1,25 +1,23 @@
 "use strict";
-/* Cuenta y copia en la nube. El dispositivo guarda siempre todo; la nube es una segunda copia.
+/* Copia en la nube, que se abre con una palabra. El dispositivo guarda siempre todo; la nube es una segunda copia.
    Cada entrada lleva: mod (última modificación), del (0 visible, 1 papelera, 2 borrada),
    up (el mod que la nube confirmó) y mup (partes del archivo que la nube confirmó). */
 const PART = 3.5 * 1024 * 1024;
 const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 let owner = LS.get("mi-diario-cuenta"), cloud = owner ? "wait" : "none", busy = null, again = false, timer, wait = 15e3, lastPull = 0;
-/* La primera versión guardaba sin cifrar: esas cuentas se dejan y todo se vuelve a subir cifrado. */
-const old1 = owner && !owner.key; if (old1) { owner = null; cloud = "none"; LS.set("mi-diario-cuenta", null); }
 // cloud: none | wait | sync | ok | offline | expired | full | other
 
 const ERR = {
-  "clave-duenio": "La clave de dueño no es correcta.", "cerrado": "La cuenta de este diario ya está creada. Entrá con ella.", "usuario-invalido": "El usuario tiene que tener al menos 3 letras o números, sin espacios. También podés usar tu mail.",
-  "clave-corta": "La contraseña tiene que tener al menos 10 caracteres.", "datos-incorrectos": "El usuario o la contraseña no coinciden.", "codigo-incorrecto": "El usuario o el código no coinciden.",
-  "muchos-intentos": "Hubo demasiados intentos. Esperá 15 minutos y probá de nuevo.", "sin-sesion": "Se cerró la sesión. Entrá de nuevo.", red: "No hay conexión. Probá de nuevo en un rato.",
+  "no-es": "Esa no es tu palabra. Probá de nuevo.", "ya-hay": "Este diario ya tiene su palabra. Escribila para cargarlo.",
+  "falta-elegir": "Tus recuerdos ya están en la nube, pero falta elegir la palabra. Abrí la app en el celular o navegador donde creaste la cuenta y elegila ahí. Si ya no lo tenés, escribí acá el código de recuperación que te dio.",
+  "muchos-intentos": "Hubo demasiados intentos. Esperá 15 minutos y probá de nuevo.", "sin-sesion": "Escribí tu palabra de nuevo.", red: "No hay conexión. Probá de nuevo en un rato.",
 };
 const say = e => ERR[e.code] || "El servidor no respondió bien. Probá de nuevo en un rato.";
 
 async function api(method, a, { q = "", body, headers = {}, raw } = {}) {
   let r;
   try {
-    r = await fetch(`/api?a=${a}${q}`, { method, body, headers: { "x-diario": "1", ...(owner && !["login", "signup", "reset", "unlock"].includes(a) ? { "x-uid": owner.uid } : {}), ...headers }, signal: AbortSignal.timeout(60e3) });
+    r = await fetch(`/api?a=${a}${q}`, { method, body, headers: { "x-diario": "1", ...(owner && !["load", "create", "oldcode"].includes(a) ? { "x-uid": owner.uid } : {}), ...headers }, signal: AbortSignal.timeout(60e3) });
     if (r.ok) return raw ? { bytes: await r.arrayBuffer(), sha: r.headers.get("x-sha256") } : await r.json();
   } catch (e) { throw Object.assign(Error("red"), { code: "red" }); }
   const o = await r.json().catch(() => ({}));
@@ -29,8 +27,7 @@ const hex = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", 
 const pending = () => all.filter(e => e.up !== e.mod).length;
 
 /* ---------- Cifrado: AES-GCM de 256 bits, en el dispositivo ----------
-   La clave del diario es al azar y no sale nunca sin cifrar. A la nube va envuelta dos veces:
-   con la contraseña y con el código de recuperación. */
+   La clave del diario es al azar y no sale nunca sin cifrar. A la nube va cifrada con la palabra. */
 const enc = new TextEncoder(), b64 = u => btoa(String.fromCharCode(...u)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const toHex = u => [...u].map(x => x.toString(16).padStart(2, "0")).join("");
 const rnd = n => crypto.getRandomValues(new Uint8Array(n));
@@ -38,16 +35,16 @@ const aes = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encry
 async function seal(k, data, tag) { const iv = rnd(12), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode(tag) }, k, data)), o = new Uint8Array(12 + c.length); o.set(iv); o.set(c, 12); return o; }
 const unseal = async (k, data, tag) => { const u = new Uint8Array(data); return crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12), additionalData: enc.encode(tag) }, k, u.subarray(12)); };
 let dk = null; const diaryKey = () => dk ??= aes(unb64(owner.key));
-async function fromPass(user, pass) {
-  const k = await crypto.subtle.importKey("raw", enc.encode(pass.normalize("NFKC")), "PBKDF2", false, ["deriveBits"]);
-  const u = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt: enc.encode("mi-diario|" + user) }, k, 512));
+async function fromWord(word) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(word), "PBKDF2", false, ["deriveBits"]);
+  const u = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt: enc.encode("mi-diario|palabra") }, k, 512));
   return { auth: toHex(u.subarray(0, 32)), kek: await aes(u.subarray(32)) };
 }
+/* Código de la versión anterior, por si hace falta para recuperar lo que ya estaba. */
 async function fromCode(code) {
   const c = code.toUpperCase().replace(/[^A-Z0-9]/g, ""), h = async t => new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(`mi-diario|${t}|${c}`)));
   return { auth: toHex(await h("entrar")), kek: await aes(await h("clave")) };
 }
-const newCode = () => [...rnd(20)].map(b => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("").replace(/(.{5})(?=.)/g, "$1-");
 const wrap = async (raw, kek) => b64(await seal(kek, raw, "clave")), unwrap = async (w, kek) => new Uint8Array(await unseal(kek, unb64(w), "clave"));
 
 /* ---------- Cupo mensual ----------
@@ -162,100 +159,68 @@ function drawKeep() { drawCal(); drawMem(); if (!au && !editing) drawSheet(); }
 function status() {
   const n = pending(), left = `${pl(n, "cosa", "cosas")} sin subir`;
   return {
-    none: [invite ? "Crear cuenta" : "Entrar", "Tu diario está guardado solo en este dispositivo."],
-    wait: ["Conectando…", "Conectando con tu cuenta…"],
-    sync: [n ? `Subiendo ${n}…` : "Comprobando…", "Comparando este dispositivo con tu cuenta…"],
-    ok: n ? [left, `Hay ${left}.`] : ["Todo guardado", "Todo tu diario está en este dispositivo y en tu cuenta."],
+    none: ["Cargar", "Escribí tu palabra o frase y se cargan todos tus recuerdos. Si es la primera vez, la que escribas queda como tu palabra."],
+    wait: ["Cargando…", "Cargando tus recuerdos…"],
+    sync: [n ? `Subiendo ${n}…` : "Cargando…", "Comparando este dispositivo con la nube…"],
+    ok: n ? [left, `Hay ${left}.`] : ["Todo guardado", "Todos tus recuerdos están en este dispositivo y en la nube."],
     offline: [n ? left : "Sin conexión", `No se pudo llegar a la nube. ${n ? `Hay ${left}: está guardado en este dispositivo y se sube solo cuando vuelva la conexión.` : "Se reintenta solo."}`],
-    expired: ["Entrar de nuevo", "Se cerró la sesión. Lo que escribas queda en este dispositivo y se sube cuando entres de nuevo."],
-    other: ["Entrar de nuevo", "La sesión abierta es de otra cuenta. Entrá con la tuya para seguir subiendo."],
+    expired: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
+    other: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
     month: [n ? left : "Todo guardado", `Subiste muchísimo este mes. ${n ? `Hay ${left}: está en este dispositivo y se sigue subiendo solo en los próximos días.` : "La próxima comprobación es en los próximos días."}`],
     full: ["Nube llena", `No queda espacio en la nube. ${n ? `Hay ${left}: está solo en este dispositivo. Descargá una copia.` : ""}`],
   }[cloud];
 }
+const choosing = () => owner && !owner.word && cloud !== "expired" && cloud !== "other"; // viene de la versión con cuenta
 function drawCloud() {
-  const [short, long] = status(), out = !owner || cloud === "expired" || cloud === "other";
-  $("acc").textContent = short; $("acc").className = ["ok", "sync", "wait"].includes(cloud) && !(cloud === "ok" && pending()) ? "" : "warn";
-  $("cst").textContent = long;
-  $("cin").hidden = !out || !$("ccode").hidden; $("cout").hidden = out || !$("ccode").hidden;
-  if (owner) $("who").textContent = `Cuenta: ${owner.user}`;
-  $("who").hidden = !owner;
-  const u = LS.get("mi-diario-uso"); $("use").textContent = owner && u ? `Usás ${Math.max(1, Math.round(u.used / 1048576))} de ${Math.round(u.max / 1048576)} MB en la nube.` : "";
-  $("merge").hidden = !!owner || !all.some(e => !e.del);
+  const [short, long] = status(), out = !owner || cloud === "expired" || cloud === "other", ch = choosing();
+  $("acc").textContent = ch ? "Elegí tu palabra" : short; $("acc").className = !ch && ["ok", "sync", "wait"].includes(cloud) && !(cloud === "ok" && pending()) ? "" : "warn";
+  $("cst").textContent = ch ? "Ya no hay usuario ni contraseña. Elegí una palabra o frase: la escribís en cualquier celular y se cargan todos tus recuerdos." : long;
+  $("cin").hidden = !out && !ch; $("cout").hidden = out || ch;
+  if (!asked) $("cgo").textContent = ch ? "Usar esta palabra" : "Cargar";
+  const u = LS.get("mi-diario-uso"); $("use").textContent = u ? `Usás ${Math.max(1, Math.round(u.used / 1048576))} de ${Math.round(u.max / 1048576)} MB en la nube.` : "";
   const t = all.filter(e => e.del === 1).length; $("trash").textContent = `Papelera (${t})`;
   document.querySelectorAll("[data-up]").forEach(x => { x.textContent = where(all.find(e => e.id === x.dataset.up)); });
 }
-const where = e => !e ? "" : owner && e.up === e.mod ? " · en tu cuenta" : owner ? " · falta subir" : " · solo en este dispositivo";
+const where = e => !e ? "" : owner && e.up === e.mod ? " · en la nube" : owner ? " · falta subir" : " · solo en este dispositivo";
 
-/* ---------- Pantalla de cuenta ---------- */
-let mode = "login";
-const invite = /^#duenio=([\w-]+)$/.exec(location.hash)?.[1];
-if (invite) { $("cowner").value = invite; history.replaceState(null, "", location.pathname); }
-function setMode(m) {
-  mode = m; $("cmsg").textContent = "";
-  $("ch").textContent = { signup: "Crear mi cuenta", login: "Entrar", reset: "Recuperar la cuenta" }[m];
-  $("cgo").textContent = { signup: "Crear mi cuenta", login: "Entrar", reset: "Cambiar contraseña y entrar" }[m];
-  $("fcode").hidden = m !== "reset"; $("fowner").hidden = m !== "signup"; $("cpass").minLength = m === "login" ? 1 : 10; $("lpass").textContent = m === "reset" ? "Contraseña nueva" : "Contraseña";
-  $("cpass").autocomplete = m === "login" ? "current-password" : "new-password";
-  $("tosign").hidden = m === "signup"; $("tolog").hidden = m === "login"; $("toreset").hidden = m === "reset";
+/* ---------- Cargar ---------- */
+let asked = null; // palabra nueva que espera el segundo toque
+const plain = w => norm(w).trim().replace(/\s+/g, " "); // da igual mayúsculas, tildes o espacios de más
+const post = (a, o) => api("POST", a, { body: JSON.stringify(o) });
+function enter(o) { owner = o; dk = null; LS.set("mi-diario-cuenta", owner); cloud = "wait"; lastPull = 0; persist(); }
+/* Pide confirmar antes de fijar una palabra: después hay que escribir la misma. */
+function confirmed(w) {
+  if (asked === w) return true;
+  asked = w; $("cmsg").textContent = `${choosing() ? "" : "Todavía no hay nada en la nube. "}Tu palabra va a ser “${w}”. Acordate bien: sin ella no se puede abrir en otro celular. Tocá otra vez para confirmar.`;
+  $("cgo").textContent = "Sí, usar esta palabra"; return false;
 }
-$("tosign").onclick = () => setMode("signup"); $("tolog").onclick = () => setMode("login"); $("toreset").onclick = () => setMode("reset");
-$("acc").onclick = () => { if (owner && $("cin").hidden === false) { setMode("login"); $("cuser").value = owner.user; } drawCloud(); $("dacc").showModal(); };
-$("see").onchange = e => $("cpass").type = e.target.checked ? "text" : "password";
+$("acc").onclick = () => { drawCloud(); $("dacc").showModal(); };
+$("cword").oninput = () => { asked = null; $("cmsg").textContent = ""; drawCloud(); };
 $("cin").onsubmit = async ev => {
-  ev.preventDefault(); $("cgo").disabled = true; $("cmsg").textContent = "Un momento…";
+  ev.preventDefault(); const w = plain($("cword").value);
+  if (w.length < 4) { $("cmsg").textContent = "Escribí al menos 4 letras."; return; }
+  if (choosing() && !confirmed(w)) return;
+  $("cgo").disabled = true; $("cmsg").textContent = "Un momento…"; let keep = false;
   try {
-    const user = $("cuser").value.trim().toLowerCase();
-    // Este dispositivo tiene el diario de una cuenta: no se mezcla con el de otra.
-    if (owner && user !== owner.user) { $("cmsg").textContent = `En este dispositivo está el diario de ${owner.user}. Entrá con esa cuenta.`; return; }
     if (busy) await busy;
-    const p = await fromPass(user, $("cpass").value), code = mode === "login" ? null : newCode(), c = code && await fromCode(code);
-    let r, raw;
-    if (mode === "login") { r = await api("POST", "login", { body: JSON.stringify({ user, auth: p.auth }) }); raw = await unwrap(r.wp, p.kek); }
-    else {
-      const was = mode === "reset" && await fromCode($("ccodein").value);
-      raw = was ? await unwrap((await api("POST", "unlock", { body: JSON.stringify({ user, code: was.auth }) })).wc, was.kek) : rnd(32);
-      const o = { user, auth: p.auth, wp: await wrap(raw, p.kek), wc: await wrap(raw, c.kek), ...(was ? { code: was.auth, newcode: c.auth } : { code: c.auth, owner: $("cowner").value }) };
-      r = await api("POST", mode, { body: JSON.stringify(o) });
+    const p = await fromWord(w);
+    if (choosing()) { const r = await post("choose", { auth: p.auth, wp: await wrap(unb64(owner.key), p.kek) }); enter({ uid: r.uid, key: owner.key, word: w }); }
+    else try {
+      const r = await post("load", { auth: p.auth }); enter({ uid: r.uid, key: b64(await unwrap(r.wp, p.kek)), word: w });
+    } catch (e) {
+      if (e.code === "vacio") {
+        if (!confirmed(w)) { keep = true; return; }
+        const raw = rnd(32), r = await post("create", { auth: p.auth, wp: await wrap(raw, p.kek) }); enter({ uid: r.uid, key: b64(raw), word: w });
+      } else if (e.code === "falta-elegir" && w.replace(/[^a-z0-9]/g, "").length === 20) {
+        const c = await fromCode(w), r = await post("oldcode", { code: c.auth }); enter({ uid: r.uid, key: b64(await unwrap(r.wc, c.kek)) });
+      } else throw e;
     }
-    owner = { uid: r.uid, user: r.user, key: b64(raw) }; dk = null; LS.set("mi-diario-cuenta", owner); cloud = "wait"; lastPull = 0;
-    $("cpass").value = $("ccodein").value = $("cmsg").textContent = "";
-    if (code) showCode(code);
-    persist(); drawCloud(); drawSheet(); sync(true);
-  } catch (e) { $("cmsg").textContent = say(e); }
-  finally { $("cgo").disabled = false; }
+    $("cword").value = ""; drawSheet(); sync(true);
+  } catch (e) { if (e.code === "ya-hay" && owner) cloud = "expired"; $("cmsg").textContent = say(e); keep = true; asked = null; }
+  finally { $("cgo").disabled = false; if (!keep) { asked = null; $("cmsg").textContent = ""; } drawCloud(); }
 };
-function showCode(c) { $("code").textContent = c; $("ccode").hidden = false; $("cok").checked = false; $("cdone").disabled = true; drawCloud(); }
-$("cok").onchange = e => $("cdone").disabled = !e.target.checked;
-$("cdone").onclick = () => { $("ccode").hidden = true; $("code").textContent = ""; drawCloud(); };
-$("dacc").addEventListener("cancel", e => { if (!$("ccode").hidden) e.preventDefault(); });
-$("ccopy").onclick = async () => { try { await navigator.clipboard.writeText($("code").textContent); toast("Código copiado."); $("ccopy").textContent = "Copiado"; } catch { getSelection().selectAllChildren($("code")); } };
-$("cfile").onclick = () => download(new Blob([`Mi diario (${location.host})\nUsuario: ${owner.user}\nCódigo de recuperación: ${$("code").textContent}\n\nSirve para cambiar la contraseña si te la olvidás. No lo compartas.\n`], { type: "text/plain" }), "mi-diario-codigo.txt");
-$("check").onclick = async () => { await sync(true); if (cloud === "ok" && !pending()) $("cst").textContent = `Comprobado recién: las ${all.filter(e => !e.del).length} entradas están en tu cuenta.`; };
-$("ncode").onclick = async () => { try { const code = newCode(), c = await fromCode(code); await api("POST", "newcode", { body: JSON.stringify({ auth: (await fromPass(owner.user, $("opass").value)).auth, code: c.auth, wc: await wrap(unb64(owner.key), c.kek) }) }); showCode(code); $("opass").value = $("omsg").textContent = ""; } catch (e) { $("omsg").textContent = e.code === "datos-incorrectos" ? "La contraseña no coincide." : say(e); } };
-
-/* Dejar el dispositivo sin datos solo si la nube ya confirmó todo. */
-async function wipe() { await write((en, me) => { en.clear(); me.clear(); }); all = []; ["mi-diario-borradores", "mi-diario-uso", "mi-diario-copia", "mi-diario-visto"].forEach(k => LS.set(k, null)); $("text").value = ""; urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); }
-function forget() { owner = null; dk = null; LS.set("mi-diario-visto", null); LS.set("mi-diario-cuenta", null); cloud = "none"; lastPull = 0; clearTimeout(timer); $("exit").textContent = "Cerrar sesión"; }
-$("exit").onclick = async () => {
-  const sure = $("exit").dataset.sure === "1"; $("omsg").textContent = "";
-  await sync(true);
-  if (!sure && (pending() || cloud !== "ok")) { $("omsg").textContent = `${cloud === "ok" || pending() ? `Hay ${pl(pending(), "cosa que no está", "cosas que no están")} en la nube` : "No se pudo comprobar la nube"}. Si salís ahora se puede perder. Descargá una copia antes.`; $("exit").textContent = "Salir y borrar igual de este dispositivo"; $("exit").dataset.sure = "1"; return; }
-  delete $("exit").dataset.sure;
-  try { await api("POST", "logout"); } catch (e) { if (e.code === "red") return $("omsg").textContent = "Para cerrar sesión hace falta conexión."; }
-  await wipe(); forget(); index(); draw(); drawCloud(); toast("Sesión cerrada. Tu diario sigue en tu cuenta.");
-};
-$("erase").onclick = async () => {
-  if ($("erase").dataset.sure !== "1") { $("erase").dataset.sure = "1"; $("erase").textContent = "Sí, borrar la cuenta de la nube"; $("omsg").textContent = "Se borra todo lo que hay en la nube y no se puede deshacer. Lo de este dispositivo queda. Escribí tu contraseña arriba y confirmá."; return; }
-  try {
-    if (busy) await busy;
-    await fillMedia();
-    await api("POST", "remove", { body: JSON.stringify({ auth: (await fromPass(owner.user, $("opass").value)).auth }) }); forget(); $("opass").value = "";
-    await write(en => all.forEach(e => { delete e.up; delete e.mup; en.put(e); })); draw(); drawCloud(); toast("Cuenta borrada. Tu diario sigue en este dispositivo.");
-    $("omsg").textContent = "";
-  } catch (e) { $("omsg").textContent = e.code === "datos-incorrectos" ? "La contraseña no coincide." : say(e); }
-  delete $("erase").dataset.sure; $("erase").textContent = "Borrar mi cuenta";
-};
+$("see").onclick = () => $("cst").textContent = `Tu palabra es “${owner.word}”.`;
+$("check").onclick = async () => { await sync(true); if (cloud === "ok" && !pending()) $("cst").textContent = `Comprobado recién: tus ${all.filter(e => !e.del).length} recuerdos están en la nube.`; };
 
 /* ---------- Papelera ---------- */
 const NAMES = { text: "Texto", photo: "Foto", voice: "Nota de voz" };
@@ -281,8 +246,7 @@ async function purge(e) {
 
 /* ---------- Inicio (lo llama diario.js cuando ya leyó la base local) ---------- */
 async function startCloud() {
-  if (old1) await write(en => all.forEach(e => { delete e.up; delete e.mup; en.put(e); }));
-  setMode(invite ? "signup" : "login"); drawCloud(); if (invite && !owner) $("dacc").showModal();
+  drawCloud();
   if (!all.length) LS.set("mi-diario-visto", null);
   lastPull = LS.get("mi-diario-visto") || 0; // al reabrir seguido no hace falta comparar todo otra vez
   sync();

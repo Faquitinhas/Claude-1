@@ -1,19 +1,19 @@
-// Cuentas y copia en la nube de Mi diario.
+// Copia en la nube de Mi diario. Hay un solo diario y se abre con una palabra.
 //
-//   b/<hash del usuario>.json             la cuenta (hay una sola)
+//   c/diario.json                         el diario: quién es y su clave, cifrada con la palabra
+//   b/<hash>.json                         cuenta de la versión anterior, hasta que se elija la palabra
 //   f/<uid>/e/<id>/<mod>-<estado>         cada versión de una entrada (nunca se pisa)
 //   f/<uid>/m/<id>/<parte>                foto o audio, en partes
 //
-// Todo lo que hay en f/ llega cifrado desde el dispositivo: el servidor nunca ve la contraseña,
-// el código de recuperación ni la clave del diario, solo valores derivados de ellos.
+// Todo lo que hay en f/ llega cifrado desde el dispositivo: el servidor nunca ve la palabra
+// ni la clave del diario, solo valores derivados de ellas.
 // estado: 0 visible, 1 en la papelera, 2 borrada para siempre (queda solo la marca).
 import { createHash, createHmac, randomBytes, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 
 const scrypt = promisify(scryptCb);
 const MB = 1024 * 1024;
-// "owner" es el SHA-256 de la clave de dueño (100 bits al azar): sin ella no se puede crear la cuenta.
-export const LIMITS = { max: 900 * MB, body: 4 * MB, owner: "672548526853484a67a48ced3ad7e53f1103e348e892cad09528ba64996f7484" };
+export const LIMITS = { max: 900 * MB, body: 4 * MB };
 const YEAR = 365 * 864e5;
 const ID = /^[\w-]{8,64}$/;
 
@@ -22,27 +22,30 @@ const need = (ok, status, code) => { if (!ok) throw new Fail(status, code); };
 const sha = s => createHash("sha256").update(s).digest("hex");
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 const slow = async (v, salt) => (await scrypt(v, salt, 32, { N: 16384, r: 8, p: 1, maxmem: 64 * MB })).toString("hex");
-const plainCode = c => String(c ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const ONE = "*"; // el único diario; no era un nombre de usuario válido en la versión anterior
 const HEX = /^[0-9a-f]{64}$/, WRAP = /^[\w+/=]{60,200}$/;
 
 export function makeHandler(store, secret, limits = LIMITS) {
   const key = createHmac("sha256", secret).update("mi-diario sesiones v1").digest();
   const sign = s => createHmac("sha256", key).update(s).digest("base64url");
-  const userPath = u => `b/${sha(u)}.json`;
+  const userPath = u => u === ONE ? "c/diario.json" : `b/${sha(u)}.json`;
   const cache = new Map();   // cuenta leída hace menos de un minuto
   const tries = new Map();   // intentos por IP y por usuario
   let usage = null;          // espacio usado, se recuenta cada hora
 
-  // Leer una cuenta gasta cupo del almacenamiento: se recuerda un minuto (también si no existe) y hay un tope por hora.
+  // Leer gasta cupo del almacenamiento. El diario encontrado no cambia más, así que se recuerda; lo demás, un minuto y con tope.
   let reads = { n: 0, until: 0 };
   async function loadUser(u, fresh) {
-    const hit = cache.get(u); if (!fresh && hit && hit.t > Date.now() - 60e3) return hit.acc;
+    const hit = cache.get(u); if (!fresh && hit && (hit.t > Date.now() - 60e3 || (hit.acc && u === ONE))) return hit.acc;
     if (reads.until < Date.now()) reads = { n: 0, until: Date.now() + 3600e3 };
-    need(fresh || ++reads.n <= 300, 429, "muchos-intentos");
+    need(fresh || ++reads.n <= 60, 429, "muchos-intentos");
     const b = await store.get(userPath(u)), acc = b && JSON.parse(b.toString());
     if (cache.size > 500) cache.clear();
     cache.set(u, { t: Date.now(), acc }); return acc;
   }
+  // Cuenta de la versión anterior que todavía no eligió su palabra.
+  let before;
+  const legacy = async () => before ??= (await store.list("b/"))[0]?.path;
   const saveUser = async (acc, fresh) => { await store.put(userPath(acc.user), JSON.stringify(acc), "application/json", !fresh); cache.delete(acc.user); };
 
   function throttle(k, max) {
@@ -85,53 +88,43 @@ export function makeHandler(store, secret, limits = LIMITS) {
     return Buffer.concat(parts);
   }
   const json = async req => { try { const o = JSON.parse(await body(req)); need(o && typeof o === "object", 400, "datos"); return o; } catch (e) { throw e instanceof Fail ? e : new Fail(400, "datos"); } };
-  const cleanUser = u => { u = String(u ?? "").trim().toLowerCase(); need(/^[a-z0-9._@+-]{3,60}$/.test(u), 400, "usuario-invalido"); return u; };
   const hexed = v => { need(HEX.test(v), 400, "datos"); return v; };
   const wrapped = v => { need(WRAP.test(v), 400, "datos"); return v; };
-  async function check(acc, field, v) { need(acc && HEX.test(v) && same(await slow(v, acc.salt), acc[field]), 403, field === "code" ? "codigo-incorrecto" : "datos-incorrectos"); }
+  // Además del tope por IP hay uno general: la palabra puede ser corta y no se puede dejar probar sin fin.
+  function guess(req) { throttle("i" + ip(req), 15); need((tries.get("mal")?.until || 0) < Date.now() || tries.get("mal").n < 60, 429, "muchos-intentos"); }
+  async function check(acc, field, v) { if (HEX.test(v) && same(await slow(v, acc.salt), acc[field])) return; throttle("mal", 1e9); throw new Fail(403, "no-es"); }
   const ip = req => String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "?").split(",")[0];
-  const open = acc => ({ uid: acc.uid, user: acc.user });
+  const open = acc => ({ uid: acc.uid });
+
+  async function save(acc, res) {
+    try { await saveUser(acc, true); } catch (e) { throw e.exists ? new Fail(409, "ya-hay") : e; }
+    session(acc, res); return open(acc);
+  }
 
   const routes = {
-    // auth y code son derivados; wp y wc son la clave del diario cifrada con la contraseña y con el código.
-    async "POST signup"(req, res) {
-      const o = await json(req), user = cleanUser(o.user);
-      throttle("s" + ip(req), 10);
-      need(same(sha(plainCode(o.owner)), limits.owner), 403, "clave-duenio");
-      need(!(await store.list("b/")).length, 403, "cerrado");
+    // auth sale de la palabra; wp es la clave del diario cifrada con la palabra.
+    async "POST load"(req, res) {
+      const o = await json(req); guess(req);
+      const acc = await loadUser(ONE);
+      if (!acc) throw new Fail(404, await legacy() ? "falta-elegir" : "vacio");
+      await check(acc, "hash", o.auth); session(acc, res); return { ...open(acc), wp: acc.wp };
+    },
+    async "POST create"(req, res) {
+      const o = await json(req); throttle("s" + ip(req), 10);
+      need(!(await loadUser(ONE, true)), 409, "ya-hay"); need(!(await legacy()), 409, "falta-elegir");
       const salt = randomBytes(16).toString("hex");
-      const acc = { uid: randomBytes(12).toString("hex"), user, salt, hash: await slow(hexed(o.auth), salt), code: await slow(hexed(o.code), salt), wp: wrapped(o.wp), wc: wrapped(o.wc), tv: 1, created: Date.now() };
-      try { await saveUser(acc, true); } catch (e) { throw e.exists ? new Fail(403, "cerrado") : e; }
-      session(acc, res); return open(acc);
+      return save({ uid: randomBytes(12).toString("hex"), user: ONE, salt, hash: await slow(hexed(o.auth), salt), wp: wrapped(o.wp), tv: 1, created: Date.now() }, res);
     },
-    async "POST login"(req, res) {
-      const o = await json(req), user = cleanUser(o.user);
-      throttle("i" + ip(req), 20);
-      const acc = await loadUser(user); await check(acc, "hash", o.auth);
-      session(acc, res); return { ...open(acc), wp: acc.wp };
+    // Paso desde la versión anterior: mismo diario y mismos archivos, ahora con palabra.
+    async "POST choose"(req, res) {
+      const old = await auth(req), o = await json(req); need(old.user !== ONE, 409, "ya-hay");
+      const salt = randomBytes(16).toString("hex");
+      const out = await save({ uid: old.uid, user: ONE, salt, hash: await slow(hexed(o.auth), salt), wp: wrapped(o.wp), tv: 1, created: old.created }, res);
+      await store.del([userPath(old.user)]).catch(console.error); cache.delete(old.user); before = undefined; return out;
     },
-    async "POST unlock"(req) {
-      const o = await json(req); throttle("i" + ip(req), 20);
-      const acc = await loadUser(cleanUser(o.user)); await check(acc, "code", o.code); return { wc: acc.wc };
-    },
-    async "POST reset"(req, res) {
-      const o = await json(req); throttle("i" + ip(req), 20);
-      const old = await loadUser(cleanUser(o.user)); await check(old, "code", o.code);
-      const acc = { ...old, hash: await slow(hexed(o.auth), old.salt), code: await slow(hexed(o.newcode), old.salt), wp: wrapped(o.wp), wc: wrapped(o.wc), tv: old.tv + 1 };
-      await saveUser(acc); session(acc, res); return open(acc);
-    },
-    async "POST newcode"(req) {
-      const acc = { ...await auth(req) }, o = await json(req); throttle("i" + ip(req), 20);
-      await check(acc, "hash", o.auth);
-      acc.code = await slow(hexed(o.code), acc.salt); acc.wc = wrapped(o.wc); await saveUser(acc); return {};
-    },
-    async "POST logout"(req, res) { res.setHeader("set-cookie", "__Host-diario=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"); return {}; },
-    async "POST remove"(req, res) {
-      const acc = await auth(req), o = await json(req);
-      throttle("i" + ip(req), 20); await check(acc, "hash", o.auth);
-      await store.del((await store.list(`f/${acc.uid}/`)).map(b => b.path));
-      await store.del([userPath(acc.user)]); cache.delete(acc.user); usage = null;
-      return routes["POST logout"](req, res);
+    async "POST oldcode"(req, res) {
+      const o = await json(req); guess(req); const path = await legacy(); need(path, 404, "no-es");
+      const acc = JSON.parse((await store.get(path)).toString()); await check(acc, "code", o.code); session(acc, res); return { ...open(acc), wc: acc.wc };
     },
 
     // Qué hay guardado: última versión de cada entrada y tamaño de cada archivo.

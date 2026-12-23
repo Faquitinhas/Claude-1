@@ -20,7 +20,7 @@
 <header>
 <h1>Mi diario</h1>
 <button id="find">Buscar</button>
-<button id="acc">Cuenta</button>
+<button id="acc">Cargar</button>
 </header>
 <main>
 <section class="cal" aria-label="Calendario">
@@ -57,40 +57,16 @@
 
 <dialog id="dfind" aria-label="Buscar"><div class="dh"><input id="q" type="search" placeholder="Buscar en tus notas…" aria-label="Buscar en tus notas" autocomplete="off"><button data-close>Cerrar</button></div><div id="res"></div></dialog>
 
-<dialog id="dacc" aria-label="Cuenta"><div class="dh"><h2>Dónde está tu diario</h2><button data-close>Cerrar</button></div>
+<dialog id="dacc" aria-label="Cargar"><div class="dh"><h2>Tus recuerdos</h2><button data-close>Cerrar</button></div>
 <p id="cst" role="status"></p>
-<p id="who" hidden></p>
 <form id="cin">
-<h3 id="ch"></h3>
-<p>Tu diario queda también en la nube, cifrado: solo se puede leer con tu contraseña o tu código.</p>
-<p id="merge" hidden>Lo que ya guardaste en este dispositivo se suma a la cuenta.</p>
-<div id="fowner" hidden><label for="cowner">Clave de dueño</label><input id="cowner" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-<label for="cuser">Usuario o mail</label><input id="cuser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-<div id="fcode" hidden><label for="ccodein">Código de recuperación</label><input id="ccodein" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-<label for="cpass" id="lpass">Contraseña</label><input id="cpass" name="password" type="password" maxlength="200" required>
-<label class="ck"><input type="checkbox" id="see"> Mostrar contraseña</label>
+<label for="cword">Tu palabra o frase</label><input id="cword" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" required>
 <p id="cmsg" class="msg" role="alert"></p>
-<button class="main" id="cgo"></button>
-<div class="add"><button type="button" id="tolog">Ya tengo cuenta</button><button type="button" id="tosign">Crear mi cuenta</button><button type="button" id="toreset">Olvidé la contraseña</button></div>
+<button class="main" id="cgo">Cargar</button>
 </form>
-<div id="ccode" hidden>
-<h3>Guardá este código</h3>
-<p>Es la única forma de entrar si te olvidás la contraseña. Sin ninguno de los dos, nadie puede abrir la copia de la nube. No se vuelve a mostrar. Guardalo fuera de este celular: en papel, en un mail o en otro dispositivo.</p>
-<p id="code"></p>
-<div class="add"><button id="ccopy">Copiar</button><button id="cfile">Descargar</button></div>
-<label class="ck"><input type="checkbox" id="cok"> Ya lo guardé en un lugar seguro</label>
-<button class="main" id="cdone" disabled>Listo</button>
-</div>
 <div id="cout" hidden>
 <p id="use"></p>
-<button id="check" class="main">Comprobar ahora</button>
-<details><summary>Opciones de la cuenta</summary>
-<label for="opass">Tu contraseña</label><input id="opass" type="password" autocomplete="current-password">
-<div class="add"><button id="ncode">Crear otro código de recuperación</button><button id="erase">Borrar mi cuenta</button></div>
-<p>Para cerrar sesión no hace falta la contraseña. Se quita el diario de este dispositivo y queda en tu cuenta.</p>
-<button id="exit">Cerrar sesión</button>
-<p id="omsg" class="msg" role="alert"></p>
-</details>
+<div class="add"><button id="check" class="main">Comprobar ahora</button><button id="see">Ver mi palabra</button></div>
 </div>
 <div class="add foot"><button id="safe">Copia en un archivo</button><button id="trash">Papelera</button></div>
 </dialog>

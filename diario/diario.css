@@ -76,13 +76,9 @@ dialog::backdrop{background:#000a}
 header .warn{background:var(--sun);color:#211413}
 h3{font:400 1.25rem/1.2 Anton,Impact,sans-serif;margin:14px 0 6px}
 dialog p{margin:0 0 10px}
-dialog form input:not([type=checkbox]),#opass{width:100%;min-height:44px;border:2px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 12px;margin-bottom:12px}
-.ck{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}
-.ck input{width:22px;height:22px;accent-color:var(--red)}
+dialog form input:not([type=checkbox]){width:100%;min-height:44px;border:2px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 12px;margin-bottom:12px}
 .msg{color:var(--red);font-weight:600}.msg:empty{display:none}
-#code{font:600 1.35rem/1.5 ui-monospace,Menlo,monospace;background:var(--line);border-radius:6px;padding:12px;text-align:center;user-select:all}
-#cdone,#cgo{width:100%}
-details{margin-top:14px}summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-weight:600}
+#cgo{width:100%}
 .foot{border-top:2px solid var(--line);margin-top:18px;padding-top:14px}
 .tt{max-height:140px!important;width:auto!important;margin-bottom:8px}
 #copy{margin:10px 0 0}
