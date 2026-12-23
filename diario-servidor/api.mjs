@@ -1,7 +1,7 @@
-// Copia en la nube de Mi diario. Hay un solo diario y, por decisión de su dueño, se abre con cualquier palabra:
-// quien tenga la dirección puede leerlo y agregar cosas. Por eso acá no se borra ni se pisa nada.
+// Copia en la nube de Mi diario. Hay un solo diario y se abre con una palabra, que el servidor nunca ve.
+// Acá no se borra ni se pisa nada.
 //
-//   c/diario.json                         el diario: quién es y su clave
+//   c/diario.json                         el diario: quién es y su clave, cifrada con la palabra
 //   f/<uid>/e/<id>/<mod>-<estado>         cada versión de una entrada
 //   f/<uid>/m/<id>/<parte>                foto o audio, en partes
 //
@@ -96,12 +96,6 @@ export function makeHandler(store, secret, limits = LIMITS) {
       try { await write(d, false); } catch (e) { throw e.exists ? new Fail(409, "ya-hay") : e; }
       session(d, res); return { uid: d.uid };
     },
-    // Un dispositivo que ya lo tenía cargado con una palabra fija lo pasa a "cualquier palabra".
-    async "POST reopen"(req) {
-      const d = await auth(req), o = await json(req); throttle("i" + ip(req), 30);
-      await write({ ...d, hash: await slow(hexed(o.auth), d.salt), wp: wrapped(o.wp) }, true); return {};
-    },
-
     // Qué hay guardado: última versión de cada entrada y tamaño de cada archivo.
     async "GET sync"(req) {
       const acc = await auth(req), e = {}, m = {}; let used = 0;

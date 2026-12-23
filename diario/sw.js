@@ -1,5 +1,5 @@
 // Primero la red (así siempre llega la última versión) y, sin conexión, lo guardado.
-const C = "mi-diario-v6";
+const C = "mi-diario-v7";
 const FILES = ["./", "diario.css", "diario.js", "cuenta.js", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("mi-diario-") && k !== C).map(k => caches.delete(k)))).then(() => clients.claim())));
