@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>Mi diario</title>
 <meta name="description" content="Un calendario para guardar cada día con texto, fotos y notas de voz, y volver a encontrarlo años después.">
 <meta name="theme-color" content="#d42a18" media="(prefers-color-scheme: light)">
@@ -60,18 +61,18 @@
 <dialog id="dacc" aria-label="Cargar"><div class="dh"><h2>Tus recuerdos</h2><button data-close>Cerrar</button></div>
 <p id="cst" role="status"></p>
 <form id="cin">
-<label for="cword">Tu palabra o frase</label><input id="cword" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" required>
+<label for="cword">Cualquier palabra</label><input id="cword" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" required>
 <p id="cmsg" class="msg" role="alert"></p>
 <button class="main" id="cgo">Cargar</button>
 </form>
 <div id="cout" hidden>
 <p id="use"></p>
-<div class="add"><button id="check" class="main">Comprobar ahora</button><button id="see">Ver mi palabra</button></div>
+<div class="add"><button id="check" class="main">Comprobar ahora</button></div>
 </div>
 <div class="add foot"><button id="safe">Copia en un archivo</button><button id="trash">Papelera</button></div>
 </dialog>
 
-<dialog id="dtrash" aria-labelledby="trh"><div class="dh"><h2 id="trh">Papelera</h2><button data-close>Cerrar</button></div><p>Lo que borrás queda acá hasta que lo borres para siempre.</p><div id="tlist"></div></dialog>
+<dialog id="dtrash" aria-labelledby="trh"><div class="dh"><h2 id="trh">Papelera</h2><button data-close>Cerrar</button></div><p>Lo que borrás queda acá y lo podés recuperar cuando quieras.</p><div id="tlist"></div></dialog>
 
 <dialog id="dsafe" aria-labelledby="sfh"><div class="dh"><h2 id="sfh">Copia de seguridad</h2><button data-close>Cerrar</button></div>
 <p>Es un archivo con todo tu diario: textos, fotos y audios. Guardalo fuera de este celular y tenés una copia que no depende de nadie, ni siquiera de esta app. No está cifrado: quien tenga el archivo puede leerlo.</p>

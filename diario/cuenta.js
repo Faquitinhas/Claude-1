@@ -1,6 +1,6 @@
 "use strict";
-/* Copia en la nube, que se abre con una palabra. El dispositivo guarda siempre todo; la nube es una segunda copia.
-   Cada entrada lleva: mod (última modificación), del (0 visible, 1 papelera, 2 borrada),
+/* Copia en la nube, que se abre con cualquier palabra. El dispositivo guarda siempre todo; la nube es una segunda copia.
+   Cada entrada lleva: mod (última modificación), del (0 visible, 1 papelera),
    up (el mod que la nube confirmó) y mup (partes del archivo que la nube confirmó). */
 const PART = 3.5 * 1024 * 1024;
 const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -10,16 +10,15 @@ let cloud = owner ? "wait" : "none", busy = null, again = false, timer, wait = 1
 // cloud: none | wait | sync | ok | offline | expired | full | other
 
 const ERR = {
-  "no-es": "Esa no es tu palabra. Probá de nuevo.", "ya-hay": "Este diario ya tiene su palabra. Escribila para cargarlo.",
-  "falta-elegir": "Tus recuerdos ya están en la nube, pero falta elegir la palabra. Abrí la app en el celular o navegador donde creaste la cuenta y elegila ahí. Si ya no lo tenés, escribí acá el código de recuperación que te dio.",
-  "muchos-intentos": "Hubo demasiados intentos. Esperá 15 minutos y probá de nuevo.", "sin-sesion": "Escribí tu palabra de nuevo.", red: "No hay conexión. Probá de nuevo en un rato.",
+  "no-es": "Este diario todavía está cerrado con la palabra que elegiste antes. Escribila esta única vez, o abrí la app en el celular donde ya está cargado.",
+  "muchos-intentos": "Hubo demasiados intentos. Esperá 15 minutos y probá de nuevo.", "sin-sesion": "Tocá Cargar de nuevo.", red: "No hay conexión. Probá de nuevo en un rato.",
 };
 const say = e => ERR[e.code] || "El servidor no respondió bien. Probá de nuevo en un rato.";
 
 async function api(method, a, { q = "", body, headers = {}, raw } = {}) {
   let r;
   try {
-    r = await fetch(`/api?a=${a}${q}`, { method, body, headers: { "x-diario": "1", ...(owner && !["load", "create", "oldcode"].includes(a) ? { "x-uid": owner.uid } : {}), ...headers }, signal: AbortSignal.timeout(60e3) });
+    r = await fetch(`/api?a=${a}${q}`, { method, body, headers: { "x-diario": "1", ...(owner && !["load", "create"].includes(a) ? { "x-uid": owner.uid } : {}), ...headers }, signal: AbortSignal.timeout(60e3) });
     if (r.ok) return raw ? { bytes: await r.arrayBuffer(), sha: r.headers.get("x-sha256") } : await r.json();
   } catch (e) { throw Object.assign(Error("red"), { code: "red" }); }
   const o = await r.json().catch(() => ({}));
@@ -29,7 +28,9 @@ const hex = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", 
 const pending = () => all.filter(e => e.up !== e.mod).length;
 
 /* ---------- Cifrado: AES-GCM de 256 bits, en el dispositivo ----------
-   La clave del diario es al azar y no sale nunca sin cifrar. A la nube va cifrada con la palabra. */
+   La clave del diario es al azar y no sale nunca sin cifrar. A la nube va cifrada con ANY, que es fija y pública: cualquier palabra abre el diario,
+   así que el cifrado protege los archivos sueltos pero no de quien use la app. */
+const ANY = "cualquier palabra";
 const enc = new TextEncoder(), b64 = u => btoa(String.fromCharCode(...u)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const toHex = u => [...u].map(x => x.toString(16).padStart(2, "0")).join("");
 const rnd = n => crypto.getRandomValues(new Uint8Array(n));
@@ -41,11 +42,6 @@ async function fromWord(word) {
   const k = await crypto.subtle.importKey("raw", enc.encode(word), "PBKDF2", false, ["deriveBits"]);
   const u = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt: enc.encode("mi-diario|palabra") }, k, 512));
   return { auth: toHex(u.subarray(0, 32)), kek: await aes(u.subarray(32)) };
-}
-/* Código de la versión anterior, por si hace falta para recuperar lo que ya estaba. */
-async function fromCode(code) {
-  const c = code.toUpperCase().replace(/[^A-Z0-9]/g, ""), h = async t => new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(`mi-diario|${t}|${c}`)));
-  return { auth: toHex(await h("entrar")), kek: await aes(await h("clave")) };
 }
 const wrap = async (raw, kek) => b64(await seal(kek, raw, "clave")), unwrap = async (w, kek) => new Uint8Array(await unseal(kek, unb64(w), "clave"));
 
@@ -64,6 +60,7 @@ const mark = (id, more) => { const c = all.find(x => x.id === id); if (!c) retur
 
 async function pushOne(e) {
   const mod = e.mod; let n = e.mup || 0;
+  if (e.del === 2) return mark(e.id, { up: mod }); // borrado definitivo de una versión anterior: queda solo acá
   if (e.type !== "text" && e.del !== 2 && !n) {
     const b = await read("media", e.id); if (!b) return;   // sin archivo no se confirma nada
     e.mime = b.type; n = Math.ceil(b.size / PART);
@@ -136,6 +133,7 @@ function sync(full) {
   busy = (async () => {
     let ok = false;
     try {
+      await reopen();
       let bad = await push();
       if (full || Date.now() - lastPull > 10 * 60e3) { bad = await pull() || bad; await fillMedia(); }
       if (bad) throw bad;
@@ -161,24 +159,21 @@ function drawKeep() { drawCal(); drawMem(); if (!au && !editing) drawSheet(); }
 function status() {
   const n = pending(), left = `${pl(n, "cosa", "cosas")} sin subir`;
   return {
-    none: ["Cargar", "Escribí tu palabra o frase y se cargan todos tus recuerdos. Si es la primera vez, la que escribas queda como tu palabra."],
+    none: ["Cargar", "Escribí cualquier palabra y se cargan todos tus recuerdos."],
     wait: ["Cargando…", "Cargando tus recuerdos…"],
     sync: [n ? `Subiendo ${n}…` : "Cargando…", "Comparando este dispositivo con la nube…"],
     ok: n ? [left, `Hay ${left}.`] : ["Todo guardado", "Todos tus recuerdos están en este dispositivo y en la nube."],
     offline: [n ? left : "Sin conexión", `No se pudo llegar a la nube. ${n ? `Hay ${left}: está guardado en este dispositivo y se sube solo cuando vuelva la conexión.` : "Se reintenta solo."}`],
-    expired: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
-    other: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
+    expired: ["Cargar", "Escribí cualquier palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
+    other: ["Cargar", "Escribí cualquier palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
     month: [n ? left : "Todo guardado", `Subiste muchísimo este mes. ${n ? `Hay ${left}: está en este dispositivo y se sigue subiendo solo en los próximos días.` : "La próxima comprobación es en los próximos días."}`],
     full: ["Nube llena", `No queda espacio en la nube. ${n ? `Hay ${left}: está solo en este dispositivo. Descargá una copia.` : ""}`],
   }[cloud];
 }
-const choosing = () => owner && !owner.word && cloud !== "expired" && cloud !== "other"; // viene de la versión con cuenta
 function drawCloud() {
-  const [short, long] = status(), out = !owner || cloud === "expired" || cloud === "other", ch = choosing();
-  $("acc").textContent = ch ? "Elegí tu palabra" : short; $("acc").className = !ch && ["ok", "sync", "wait"].includes(cloud) && !(cloud === "ok" && pending()) ? "" : "warn";
-  $("cst").textContent = ch ? "Ya no hay usuario ni contraseña. Elegí una palabra o frase: la escribís en cualquier celular y se cargan todos tus recuerdos." : long;
-  $("cin").hidden = !out && !ch; $("cout").hidden = out || ch;
-  if (!asked) $("cgo").textContent = ch ? "Usar esta palabra" : "Cargar";
+  const [short, long] = status(), out = !owner || cloud === "expired" || cloud === "other";
+  $("acc").textContent = short; $("acc").className = ["ok", "sync", "wait"].includes(cloud) && !(cloud === "ok" && pending()) ? "" : "warn";
+  $("cst").textContent = long; $("cin").hidden = !out; $("cout").hidden = out;
   const u = LS.get("mi-diario-uso"); $("use").textContent = u ? `Usás ${Math.max(1, Math.round(u.used / 1048576))} de ${Math.round(u.max / 1048576)} MB en la nube.` : "";
   const t = all.filter(e => e.del === 1).length; $("trash").textContent = `Papelera (${t})`;
   document.querySelectorAll("[data-up]").forEach(x => { x.textContent = where(all.find(e => e.id === x.dataset.up)); });
@@ -186,66 +181,50 @@ function drawCloud() {
 const where = e => !e ? "" : owner && e.up === e.mod ? " · en la nube" : owner ? " · falta subir" : " · solo en este dispositivo";
 
 /* ---------- Cargar ---------- */
-let asked = null; // palabra nueva que espera el segundo toque
-const plain = w => norm(w).trim().replace(/\s+/g, " "); // da igual mayúsculas, tildes o espacios de más
+const plain = w => norm(w).trim().replace(/\s+/g, " ");
 const post = (a, o) => api("POST", a, { body: JSON.stringify(o) });
 function enter(o) { owner = o; dk = null; LS.set("mi-diario-cuenta", owner); cloud = "wait"; lastPull = 0; persist(); }
-/* Pide confirmar antes de fijar una palabra: después hay que escribir la misma. */
-function confirmed(w) {
-  if (asked === w) return true;
-  asked = w; $("cmsg").textContent = `${choosing() ? "" : "Todavía no hay nada en la nube. "}Tu palabra va a ser “${w}”. Acordate bien: sin ella no se puede abrir en otro celular. Tocá otra vez para confirmar.`;
-  $("cgo").textContent = "Sí, usar esta palabra"; return false;
+async function load(w) { const p = await fromWord(w), r = await post("load", { auth: p.auth }); return { uid: r.uid, key: b64(await unwrap(r.wp, p.kek)) }; }
+/* Si este dispositivo lo cargó cuando había una palabra fija, lo deja abierto a cualquiera. */
+async function reopen() {
+  if (!owner || owner.any) return;
+  const p = await fromWord(ANY); await post("reopen", { auth: p.auth, wp: await wrap(unb64(owner.key), p.kek) });
+  owner = { uid: owner.uid, key: owner.key, any: true }; LS.set("mi-diario-cuenta", owner);
+}
+async function create() {
+  const p = await fromWord(ANY), raw = rnd(32), r = await post("create", { auth: p.auth, wp: await wrap(raw, p.kek) });
+  all.forEach(e => { e.up = 0; e.mup = 0; }); await write(en => all.forEach(e => en.put(e))); // la nube está vacía: se sube todo
+  return { uid: r.uid, key: b64(raw), any: true };
 }
 $("acc").onclick = () => { drawCloud(); $("dacc").showModal(); };
-$("cword").oninput = () => { asked = null; $("cmsg").textContent = ""; drawCloud(); };
 $("cin").onsubmit = async ev => {
-  ev.preventDefault(); const w = plain($("cword").value);
-  if (w.length < 4) { $("cmsg").textContent = "Escribí al menos 4 letras."; return; }
-  if (choosing() && !confirmed(w)) return;
-  $("cgo").disabled = true; $("cmsg").textContent = "Un momento…"; let keep = false;
+  ev.preventDefault(); $("cgo").disabled = true; $("cmsg").textContent = "Un momento…";
   try {
     if (busy) await busy;
-    const p = await fromWord(w);
-    if (choosing()) { const r = await post("choose", { auth: p.auth, wp: await wrap(unb64(owner.key), p.kek) }); enter({ uid: r.uid, key: owner.key, word: w }); }
-    else try {
-      const r = await post("load", { auth: p.auth }); enter({ uid: r.uid, key: b64(await unwrap(r.wp, p.kek)), word: w });
-    } catch (e) {
-      if (e.code === "vacio") {
-        if (!confirmed(w)) { keep = true; return; }
-        const raw = rnd(32), r = await post("create", { auth: p.auth, wp: await wrap(raw, p.kek) }); enter({ uid: r.uid, key: b64(raw), word: w });
-        all.forEach(e => { e.up = 0; e.mup = 0; }); await write(en => all.forEach(e => en.put(e))); // la nube está vacía: se sube todo
-      } else if (e.code === "falta-elegir" && w.replace(/[^a-z0-9]/g, "").length === 20) {
-        const c = await fromCode(w), r = await post("oldcode", { code: c.auth }); enter({ uid: r.uid, key: b64(await unwrap(r.wc, c.kek)) });
-      } else throw e;
-    }
-    $("cword").value = ""; drawSheet(); sync(true);
-  } catch (e) { if (e.code === "ya-hay" && owner) cloud = "expired"; $("cmsg").textContent = say(e); keep = true; asked = null; }
-  finally { $("cgo").disabled = false; if (!keep) { asked = null; $("cmsg").textContent = ""; } drawCloud(); }
+    const any = async () => ({ ...await load(ANY), any: true });
+    enter(await any().catch(async e => {
+      if (e.code === "vacio") return create().catch(x => { if (x.code === "ya-hay") return any(); throw x; });
+      if (e.code === "no-es") return load(plain($("cword").value));
+      throw e;
+    }));
+    $("cword").value = $("cmsg").textContent = ""; drawSheet(); sync(true);
+  } catch (e) { $("cmsg").textContent = say(e); }
+  finally { $("cgo").disabled = false; drawCloud(); }
 };
-$("see").onclick = () => $("cst").textContent = `Tu palabra es “${owner.word}”.`;
 $("check").onclick = async () => { await sync(true); if (cloud === "ok" && !pending()) $("cst").textContent = `Comprobado recién: tus ${all.filter(e => !e.del).length} recuerdos están en la nube.`; };
 
 /* ---------- Papelera ---------- */
 const NAMES = { text: "Texto", photo: "Foto", voice: "Nota de voz" };
 function drawTrash() {
   const t = all.filter(e => e.del === 1).sort((a, b) => b.mod - a.mod);
-  $("tlist").innerHTML = t.map(e => `<article class="e"><p><b>${NAMES[e.type]} del ${esc(long(e.date))}</b></p>${e.thumb ? `<img class="tt" src="${thumb(e)}" alt="">` : ""}${e.text ? `<p>${esc(e.text)}</p>` : ""}<div class="add"><button data-r="${esc(e.id)}">Recuperar</button><button data-x="${esc(e.id)}">Borrar para siempre</button></div></article>`).join("") || "<p>La papelera está vacía.</p>";
+  $("tlist").innerHTML = t.map(e => `<article class="e"><p><b>${NAMES[e.type]} del ${esc(long(e.date))}</b></p>${e.thumb ? `<img class="tt" src="${thumb(e)}" alt="">` : ""}${e.text ? `<p>${esc(e.text)}</p>` : ""}<div class="add"><button data-r="${esc(e.id)}">Recuperar</button></div></article>`).join("") || "<p>La papelera está vacía.</p>";
 }
 $("trash").onclick = () => { drawTrash(); $("dtrash").showModal(); };
 $("tlist").onclick = async ev => {
   const b = ev.target.closest("button"); if (!b) return;
-  const e = all.find(x => x.id === (b.dataset.r || b.dataset.x)); if (!e) return;
-  try {
-    if (b.dataset.r) await add({ ...e, del: 0 });
-    else if (b.dataset.sure) await purge(e);
-    else { b.dataset.sure = "1"; b.textContent = "Tocá otra vez para confirmar"; return; }
-    drawTrash();
-  } catch (x) { fail("No se pudo completar la acción.", x); }
+  const e = all.find(x => x.id === b.dataset.r); if (!e) return;
+  try { await add({ ...e, del: 0 }); drawTrash(); } catch (x) { fail("No se pudo completar la acción.", x); }
 };
-async function purge(e) {
-  const o = { id: e.id, type: e.type, date: e.date, created: e.created, text: "", mod: Math.max(Date.now(), e.mod + 1), del: 2, up: 0 };
-  all = all.filter(x => x.id !== e.id); all.push(o); await write((en, me) => { en.put(o); me.delete(e.id); }); dropUrls(e.id); index(); draw(); drawCloud(); sync();
-}
 
 /* ---------- Inicio (lo llama diario.js cuando ya leyó la base local) ---------- */
 async function startCloud() {
