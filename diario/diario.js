@@ -64,7 +64,7 @@ const add = async (e, blob) => {
 const entry = (type, date, more) => ({ id: crypto.randomUUID?.() || Date.now() + "-" + Math.random().toString(36).slice(2), type, date, created: Date.now(), text: "", ...more });
 
 const urls = new Map();
-const thumb = e => { if (!urls.has(e.id)) urls.set(e.id, URL.createObjectURL(e.thumb)); return urls.get(e.id); };
+const thumb = e => { if (!urls.has(e.id)) urls.set(e.id, URL.createObjectURL(typeof e.thumb === "string" ? fromData(e.thumb, "image") : e.thumb || new Blob())); return urls.get(e.id); };
 const dropUrls = id => { for (const m of [urls, full]) if (m.has(id)) { URL.revokeObjectURL(m.get(id)); m.delete(id); } };
 const full = new Map();
 async function mediaUrl(id) {
@@ -184,7 +184,7 @@ $("file").onchange = async () => {
   if (files.length) toast("Guardando…");
   for (const f of files) {
     const u = URL.createObjectURL(f);
-    try { const i = new Image(); i.src = u; await i.decode(); await add(entry("photo", date, { thumb: await shrink(i, 320, .75) }), await shrink(i, 1600, .8)); }
+    try { const i = new Image(); i.src = u; await i.decode(); await add(entry("photo", date, { thumb: await toData(await shrink(i, 320, .75)) }), await shrink(i, 1600, .8)); }
     catch (x) { bad++; last = x; } finally { URL.revokeObjectURL(u); }
   }
   if (bad) fail(`No se ${bad === 1 ? "pudo guardar 1 foto" : `pudieron guardar ${bad} fotos`}.`, last);
@@ -294,7 +294,7 @@ function clean(o) {
   if (typeof o.id !== "string" || !/^[\w-]{8,64}$/.test(o.id) || !["text", "photo", "voice"].includes(o.type) || !/^\d{4}-\d\d-\d\d$/.test(o.date) || key(parse(o.date)) !== o.date) throw Error("entrada");
   const e = { id: o.id, type: o.type, date: o.date, created: Number(o.created) || Date.now(), text: String(o.text ?? "") };
   if (o.type === "voice") e.dur = Number(o.dur) || 0;
-  if (o.type === "photo" && o.del !== 2) e.thumb = fromData(o.thumb, "image");
+  if (o.type === "photo" && o.del !== 2) { fromData(o.thumb, "image"); e.thumb = o.thumb; }
   return e;
 }
 $("exp").onclick = async () => {
@@ -304,7 +304,6 @@ $("exp").onclick = async () => {
     for (const e of all.filter(e => !e.del)) {
       const { up, mup, mod, del, mime, ...o } = e;
       if (e.type !== "text") { const b = await read("media", e.id) || await fetchMedia(e.id); o.media = await toData(b); }
-      if (e.thumb) o.thumb = await toData(e.thumb);
       parts.push(new Blob([JSON.stringify(o) + "\n"]));
     }
     const f = new File(parts, `mi-diario-${key(new Date())}.txt`, { type: "text/plain" });
@@ -349,10 +348,26 @@ $("impf").onchange = async () => {
 };
 
 /* ---------- Inicio ---------- */
+/* Safari no puede volver a leer un Blob de una entrada después de guardarla otra vez, y eso trababa la subida.
+   Las miniaturas van como texto; las que quedaron como Blob se pasan al abrir. Si una no se lee, se rehace desde la foto. */
+async function fixThumbs() {
+  const done = [];
+  for (const e of all.filter(e => e.type === "photo" && e.del !== 2 && typeof e.thumb !== "string")) {
+    try {
+      let t = null; try { t = await toData(e.thumb); fromData(t, "image"); } catch { t = null; }
+      if (!t) {
+        const u = URL.createObjectURL(await read("media", e.id));
+        try { const i = new Image(); i.src = u; await i.decode(); t = await toData(await shrink(i, 320, .75)); } finally { URL.revokeObjectURL(u); }
+      }
+      e.thumb = t; done.push(e);
+    } catch (x) { console.error(x); } // esa queda como estaba; las demás siguen
+  }
+  if (done.length) await write(en => done.forEach(e => en.put(e))).catch(console.error);
+}
 function draw() { drawCal(); drawSheet(); drawMem(); drawCopy(); }
 function newDay() { const t = key(new Date()); if (t === today) return; const was = sel === today; today = t; if (was && !$("text").value.trim() && !editing) pick(t, false); else draw(); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) newDay(); });
 setInterval(newDay, 60000);
 loadDraft(); draw();
-new Promise(ok => addEventListener("DOMContentLoaded", ok)).then(() => read("entries")).then(r => { all = r.map(e => ({ ...e, mod: e.mod || e.created, del: e.del || 0 })); index(); draw(); startCloud(); }).catch(x => fail("Este navegador no deja guardar datos. ¿Estás en modo privado?", x));
+new Promise(ok => addEventListener("DOMContentLoaded", ok)).then(() => read("entries")).then(async r => { all = r.map(e => ({ ...e, mod: e.mod || e.created, del: e.del || 0 })); await fixThumbs(); index(); draw(); startCloud(); }).catch(x => fail("Este navegador no deja guardar datos. ¿Estás en modo privado?", x));
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.error);

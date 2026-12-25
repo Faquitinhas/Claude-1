@@ -6,6 +6,7 @@ const PART = 3.5 * 1024 * 1024;
 const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 let owner = LS.get("mi-diario-cuenta");
 if (owner && !owner.key) { owner = null; LS.set("mi-diario-cuenta", null); } // cuenta de la primera versión, sin cifrar: lo del dispositivo se sube de nuevo con la palabra
+let why = ""; // qué falló al subir, si no fue la conexión
 let cloud = owner ? "wait" : "none", busy = null, again = false, timer, wait = 15e3, lastPull = 0;
 // cloud: none | wait | sync | ok | offline | expired | full | other
 
@@ -60,14 +61,14 @@ async function pushOne(e) {
   const mod = e.mod; let n = e.mup || 0;
   if (e.del === 2) return mark(e.id, { up: mod }); // borrado definitivo de una versión anterior: queda solo acá
   if (e.type !== "text" && e.del !== 2 && !n) {
-    const b = await read("media", e.id); if (!b) return;   // sin archivo no se confirma nada
+    const b = await read("media", e.id); if (!b) throw Error("falta el archivo"); // sin archivo no se confirma nada
     e.mime = b.type; n = Math.ceil(b.size / PART);
     for (let i = 0; i < n; i++) { const p = await seal(await diaryKey(), await b.slice(i * PART, (i + 1) * PART).arrayBuffer(), `m|${e.id}|${i}`); spend(); await api("PUT", "media", { q: `&id=${e.id}&p=${i}`, body: p, headers: { "x-sha256": await hex(p) } }); }
     await mark(e.id, { mup: n, mime: b.type });
   }
   const o = { id: e.id, type: e.type, date: e.date, created: e.created, text: e.text, mod, del: e.del || 0 };
   if (e.dur) o.dur = e.dur; if (n) Object.assign(o, { parts: n, mime: e.mime });
-  if (e.thumb) o.thumb = await toData(e.thumb);
+  if (e.thumb) { if (typeof e.thumb !== "string") throw Error("miniatura"); o.thumb = e.thumb; }
   const sealed = await seal(await diaryKey(), enc.encode(JSON.stringify(o)), `e|${o.id}|${mod}-${o.del}`);
   spend(); await api("PUT", "entry", { q: `&id=${o.id}&v=${mod}-${o.del}`, body: sealed });
   await mark(e.id, { up: mod });
@@ -77,7 +78,7 @@ async function push() {
   let bad = null;
   for (const id of all.filter(e => e.up !== e.mod).sort((a, b) => (a.type !== "text") - (b.type !== "text")).map(e => e.id)) { // primero los textos
     const e = all.find(x => x.id === id); if (!e) continue;
-    try { await pushOne(e); } catch (x) { if (![400, 413, 422, 507].includes(x.status)) throw x; bad ??= x; }
+    try { await pushOne(e); } catch (x) { if (x.code && ![400, 413, 422, 507].includes(x.status)) throw x; if (!x.code) console.error(x); bad ??= x; }
     drawCloud();
   }
   return bad;
@@ -137,6 +138,7 @@ function sync(full) {
       ok = true; wait = 15e3; if (owner?.uid === who) cloud = "ok";
     } catch (e) {
       if (owner?.uid !== who) return;
+      why = e.code === "red" ? "" : String(e.code || e.message || e.name).slice(0, 80);
       cloud = e.code === "mes" ? "month" : { 401: "expired", 409: "other", 507: "full" }[e.status] || "offline";
       if (["offline", "full", "month"].includes(cloud)) { if (e.code !== "red") console.error(e); timer = setTimeout(() => sync(), wait); wait = Math.min(wait * 2, 15 * 60e3); }
     } finally {
@@ -160,7 +162,7 @@ function status() {
     wait: ["Cargando…", "Cargando tus recuerdos…"],
     sync: [n ? `Subiendo ${n}…` : "Cargando…", "Comparando este dispositivo con la nube…"],
     ok: n ? [left, `Hay ${left}.`] : ["Todo guardado", "Todos tus recuerdos están en este dispositivo y en la nube."],
-    offline: [n ? left : "Sin conexión", `No se pudo llegar a la nube. ${n ? `Hay ${left}: está guardado en este dispositivo y se sube solo cuando vuelva la conexión.` : "Se reintenta solo."}`],
+    offline: why ? [n ? left : "Reintentando", `Algo falló al subir (${why}). ${n ? `Hay ${left}: está guardado en este dispositivo.` : ""} Se reintenta solo.`] : [n ? left : "Sin conexión", `No se pudo llegar a la nube. ${n ? `Hay ${left}: está guardado en este dispositivo y se sube solo cuando vuelva la conexión.` : "Se reintenta solo."}`],
     expired: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
     other: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
     month: [n ? left : "Todo guardado", `Subiste muchísimo este mes. ${n ? `Hay ${left}: está en este dispositivo y se sigue subiendo solo en los próximos días.` : "La próxima comprobación es en los próximos días."}`],
@@ -170,7 +172,7 @@ function status() {
 function drawCloud() {
   const [short, long] = status(), out = !owner || cloud === "expired" || cloud === "other";
   $("acc").textContent = short; $("acc").className = ["ok", "sync", "wait"].includes(cloud) && !(cloud === "ok" && pending()) ? "" : "warn";
-  $("cst").textContent = long; $("cin").hidden = !out; $("cout").hidden = out;
+  $("cst").textContent = long; $("cin").hidden = !out; $("cout").hidden = out; $("check").textContent = pending() ? "Subir ahora" : "Comprobar ahora";
   const u = LS.get("mi-diario-uso"); $("use").textContent = u ? `Usás ${Math.max(1, Math.round(u.used / 1048576))} de ${Math.round(u.max / 1048576)} MB en la nube.` : "";
   const t = all.filter(e => e.del === 1).length; $("trash").textContent = `Papelera (${t})`;
   document.querySelectorAll("[data-up]").forEach(x => { x.textContent = where(all.find(e => e.id === x.dataset.up)); });
