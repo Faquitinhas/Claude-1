@@ -55,7 +55,7 @@ const index = () => { all.sort((a, b) => a.created - b.created); byDay = all.fil
 /* Toda modificación pasa por acá: primero al dispositivo y después, si hay cuenta, a la nube. */
 const add = async (e, blob) => {
   const old = all.find(x => x.id === e.id);
-  e = { ...e, up: old?.up, mup: blob ? 0 : old?.mup, mime: old?.mime, del: e.del || 0, mod: Math.max(Date.now(), (old?.mod || 0) + 1) };
+  e = { ...e, up: old?.up, mup: blob ? 0 : old?.mup, mnext: blob ? 0 : old?.mnext, mime: old?.mime, del: e.del || 0, mod: Math.max(Date.now(), (old?.mod || 0) + 1) };
   // La memoria cambia antes de esperar a la base: así una subida en curso nunca escribe encima la versión vieja.
   all = all.filter(x => x.id !== e.id); all.push(e);
   try { await store(e, blob); } catch (x) { all = all.filter(y => y !== e); if (old) all.push(old); throw x; }
@@ -93,9 +93,9 @@ function drawCal() {
   const pre = key(new Date(y, m, 1)).slice(0, 8), n = lastDay(y, m);
   let h = "", used = 0;
   for (let d = 1; d <= n; d++) {
-    const k = pre + String(d).padStart(2, "0"), es = byDay.get(k) || [], ph = es.find(e => e.type === "photo");
+    const k = pre + String(d).padStart(2, "0"), es = byDay.get(k) || [], ph = es.find(e => e.type === "photo") || es.find(e => e.type === "video");
     if (es.length) used++;
-    const types = [es.some(e => e.text) && "texto", ph && "foto", es.some(e => e.type === "voice") && "voz"].filter(Boolean);
+    const types = [es.some(e => e.text) && "texto", es.some(e => e.type === "photo") && "foto", es.some(e => e.type === "video") && "video", es.some(e => e.type === "voice") && "voz"].filter(Boolean);
     h += `<button data-k="${k}" class="${es.length ? "has" : ""}${ph ? " ph" : ""}${k === today ? " now" : ""}" aria-pressed="${k === sel}"${k > today ? " disabled" : ""} aria-label="${long(k)}${types.length ? ": " + types.join(", ") : ""}" style="${d === 1 ? `grid-column:${(new Date(y, m, 1).getDay() + 6) % 7 + 1};` : ""}${ph ? `background-image:url(${thumb(ph)})` : ""}">${d}<span class="marks">${types.includes("texto") ? "<i></i>" : ""}${types.includes("voz") ? '<i class="v"></i>' : ""}</span></button>`;
   }
   $("days").innerHTML = h;
@@ -127,6 +127,7 @@ function drawSheet() {
   $("list").innerHTML = (byDay.get(sel) || []).map(e => {
     const c = new Date(e.created), t = c.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
     const body = e.type === "photo" ? `<button class="im" data-a="big" aria-label="Ver foto completa"><img data-full="${esc(e.id)}" src="${thumb(e)}" alt="${esc(e.text || "Foto del día")}"></button>`
+      : e.type === "video" ? `<button class="im vi" data-a="video" aria-label="Ver video"><img src="${thumb(e)}" alt="${esc(e.text || "Video del día")}"><span>▶ ${e.dur ? clock(e.dur) : "Video"}</span></button>`
       : e.type === "voice" ? `<div class="au"><button data-a="play">Escuchar</button><input type="range" min="0" max="${Number(e.dur) || 1}" step="0.1" value="0" aria-label="Posición del audio"><span>${clock(e.dur || 0)}</span></div>` : "";
     const txt = editing?.id === e.id
       ? `<textarea id="edit" rows="3" aria-label="Editar texto">${esc(editing.text)}</textarea><div class="add"><button class="main" data-a="ok">Guardar cambios</button><button data-a="no">Cancelar</button></div>`
@@ -141,6 +142,7 @@ $("list").onclick = async ev => {
   const id = b.closest(".e").dataset.id, e = all.find(x => x.id === id), a = b.dataset.a;
   try {
     if (a === "big") { $("big").src = await mediaUrl(id); $("big").alt = e.text || "Foto del día"; $("dpic").showModal(); }
+    if (a === "video") await showVideo(e);
     if (a === "play") await play(e, b);
     if (a === "edit") { editing = { id, text: e.text }; drawSheet(); $("edit").focus(); }
     if (a === "no") { editing = null; drawSheet(); }
@@ -154,7 +156,7 @@ $("list").onclick = async ev => {
       await add({ ...e, del: 1 });
       toast("Pasó a la papelera.", () => add({ ...all.find(x => x.id === id), del: 0 }).catch(x => fail("No se pudo recuperar.", x)));
     }
-  } catch (x) { fail(a === "play" ? "No se pudo reproducir el audio." : "No se pudo completar la acción.", x); }
+  } catch (x) { fail(a === "play" ? "No se pudo reproducir el audio." : a === "video" ? "No se pudo abrir el video. Revisá la conexión y probá de nuevo." : "No se pudo completar la acción.", x); }
 };
 
 /* Texto, con borrador por día */
@@ -171,24 +173,50 @@ $("save").onclick = async () => {
   $("save").disabled = false;
 };
 
-/* Fotos: se achican para que entren muchos años */
+/* Fotos: se achican para que entren muchos años. Videos: van como están, con un tope de tamaño. */
+const VMAX = 100 * 1048576;
 $("pic").onclick = () => $("file").click();
 const shrink = (img, max, q) => new Promise((ok, no) => {
-  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
-  c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+  const s = Math.min(1, max / Math.max(img.naturalWidth || img.videoWidth, img.naturalHeight || img.videoHeight)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round((img.naturalWidth || img.videoWidth) * s)); c.height = Math.max(1, Math.round((img.naturalHeight || img.videoHeight) * s));
   const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
   c.toBlob(b => b ? ok(b) : no(Error("foto")), "image/jpeg", q);
 });
+const isVideo = f => f.type.startsWith("video/") || (!f.type && /\.(mp4|mov|m4v|webm|3gp)$/i.test(f.name));
+/* Miniatura y duración. Si el navegador no puede mostrar el video, se guarda igual con una imagen neutra. */
+async function peek(f) {
+  const v = document.createElement("video"), u = URL.createObjectURL(f); let dur = 0, thumb;
+  const on = n => new Promise((ok, no) => { v.addEventListener(n, ok, { once: true }); v.addEventListener("error", () => no(Error("video")), { once: true }); setTimeout(() => no(Error("tarda")), 8000); });
+  try {
+    v.muted = v.playsInline = true; v.preload = "auto"; const meta = on("loadedmetadata"); v.src = u; v.load(); await meta;
+    dur = Number.isFinite(v.duration) ? v.duration : 0;
+    const seek = on("seeked"); v.currentTime = Math.min(.5, dur / 2 || .1); await seek;
+    if (v.readyState < 2) { const data = on("loadeddata"); v.play().catch(() => {}); await data; v.pause(); }
+    thumb = await shrink(v, 320, .75);
+  } catch (x) {
+    console.warn(x); const c = document.createElement("canvas"); c.width = 320; c.height = 180;
+    const g = c.getContext("2d"); g.fillStyle = "#211413"; g.fillRect(0, 0, 320, 180); thumb = await new Promise(ok => c.toBlob(ok, "image/jpeg", .75));
+  } finally { v.removeAttribute("src"); v.load(); URL.revokeObjectURL(u); }
+  return { dur, thumb: await toData(thumb) };
+}
+async function showVideo(e) {
+  const v = $("vid"); if (!full.has(e.id) && !await read("media", e.id)) toast("Bajando el video…");
+  const day = sel, u = await mediaUrl(e.id); if (day !== sel) return;
+  $("toast").hidden = true; stopAudio(); v.src = u; $("dvid").showModal(); v.play().catch(() => {});
+}
+$("dvid").onclose = () => { $("vid").pause(); $("vid").removeAttribute("src"); $("vid").load(); };
 $("file").onchange = async () => {
-  const files = [...$("file").files], date = sel; $("file").value = ""; let bad = 0, last;
+  const picked = [...$("file").files], date = sel, files = picked.filter(f => !isVideo(f) || f.size <= VMAX), big = picked.length - files.length; $("file").value = ""; let bad = 0, last;
   if (files.length) toast("Guardando…");
   for (const f of files) {
+    if (isVideo(f)) { try { await add(entry("video", date, await peek(f)), f.type ? f : new Blob([f], { type: "video/mp4" })); } catch (x) { bad++; last = x; } continue; }
     const u = URL.createObjectURL(f);
     try { const i = new Image(); i.src = u; await i.decode(); await add(entry("photo", date, { thumb: await toData(await shrink(i, 320, .75)) }), await shrink(i, 1600, .8)); }
     catch (x) { bad++; last = x; } finally { URL.revokeObjectURL(u); }
   }
-  if (bad) fail(`No se ${bad === 1 ? "pudo guardar 1 foto" : `pudieron guardar ${bad} fotos`}.`, last);
-  else if (files.length) toast(files.length === 1 ? "Foto guardada." : "Fotos guardadas.");
+  if (bad) fail(`No se ${bad === 1 ? "pudo guardar 1 archivo" : `pudieron guardar ${bad} archivos`}.`, last);
+  else if (big) toast(`${big === 1 ? "Un video pesa" : `${big} videos pesan`} más de 100 MB. Recortalo en la galería y probá de nuevo.`);
+  else if (files.length) toast(files.length > 1 ? "Todo guardado en este dispositivo." : isVideo(files[0]) ? "Video guardado. Dejá la app abierta mientras se sube." : "Foto guardada.");
   persist();
 };
 
@@ -242,9 +270,9 @@ async function play(e, b) {
 
 /* ---------- Recuerdos ---------- */
 const card = (k, title) => {
-  const es = byDay.get(k), ph = es.find(e => e.type === "photo"), v = es.filter(e => e.type === "voice").length, n = es.filter(e => e.type === "photo").length;
+  const es = byDay.get(k), ph = es.find(e => e.type === "photo") || es.find(e => e.type === "video"), vd = es.filter(e => e.type === "video").length, v = es.filter(e => e.type === "voice").length, n = es.filter(e => e.type === "photo").length;
   const text = es.map(e => e.text).filter(Boolean).join(" · ");
-  return `<button class="m" data-k="${esc(k)}"><strong>${esc(title)}</strong><small>${cap(long(k))}</small>${text ? `<p>${esc(text)}</p>` : ""}${v || n ? `<small>${[n && pl(n, "foto", "fotos"), v && pl(v, "nota de voz", "notas de voz")].filter(Boolean).join(", ")}</small>` : ""}${ph ? `<img src="${thumb(ph)}" alt="">` : ""}</button>`;
+  return `<button class="m" data-k="${esc(k)}"><strong>${esc(title)}</strong><small>${cap(long(k))}</small>${text ? `<p>${esc(text)}</p>` : ""}${v || n || vd ? `<small>${[n && pl(n, "foto", "fotos"), vd && pl(vd, "video", "videos"), v && pl(v, "nota de voz", "notas de voz")].filter(Boolean).join(", ")}</small>` : ""}${ph ? `<img src="${thumb(ph)}" alt="">` : ""}</button>`;
 };
 function drawMem() {
   const now = sel === today, d = parse(sel), days = [...byDay.keys()];
@@ -276,7 +304,7 @@ document.querySelectorAll("dialog").forEach(d => d.onclick = e => { if (e.target
 const persist = () => navigator.storage?.persist?.().catch(() => {});
 const toData = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(b); });
 function fromData(s, kind) {
-  const m = /^data:((image|audio)\/[^,]*);base64,/.exec(String(s).slice(0, 200)); if (!m || m[2] !== kind) throw Error("archivo");
+  const m = /^data:((image|audio|video)\/[^,]*);base64,/.exec(String(s).slice(0, 200)); if (!m || m[2] !== kind) throw Error("archivo");
   const b = atob(s.slice(m[0].length)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return new Blob([u], { type: m[1] });
 }
@@ -291,20 +319,24 @@ $("safe").onclick = () => { $("send").hidden = true; let t; try { t = +localStor
 const download = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4); };
 /* Valida una entrada que viene de un archivo o de la nube y deja solo los campos conocidos. */
 function clean(o) {
-  if (typeof o.id !== "string" || !/^[\w-]{8,64}$/.test(o.id) || !["text", "photo", "voice"].includes(o.type) || !/^\d{4}-\d\d-\d\d$/.test(o.date) || key(parse(o.date)) !== o.date) throw Error("entrada");
+  if (typeof o.id !== "string" || !/^[\w-]{8,64}$/.test(o.id) || !["text", "photo", "voice", "video"].includes(o.type) || !/^\d{4}-\d\d-\d\d$/.test(o.date) || key(parse(o.date)) !== o.date) throw Error("entrada");
   const e = { id: o.id, type: o.type, date: o.date, created: Number(o.created) || Date.now(), text: String(o.text ?? "") };
-  if (o.type === "voice") e.dur = Number(o.dur) || 0;
-  if (o.type === "photo" && o.del !== 2) { fromData(o.thumb, "image"); e.thumb = o.thumb; }
+  if (o.type === "voice" || o.type === "video") e.dur = Number(o.dur) || 0;
+  if ((o.type === "photo" || o.type === "video") && o.del !== 2) { fromData(o.thumb, "image"); e.thumb = o.thumb; }
   return e;
 }
+const CHUNK = 3 * 1048576;
 $("exp").onclick = async () => {
   $("exp").disabled = true;
   try {
     const parts = [JSON.stringify({ app: "mi-diario", v: 1 }) + "\n"];
     for (const e of all.filter(e => !e.del)) {
-      const { up, mup, mod, del, mime, ...o } = e;
-      if (e.type !== "text") { const b = await read("media", e.id) || await fetchMedia(e.id); o.media = await toData(b); }
-      parts.push(new Blob([JSON.stringify(o) + "\n"]));
+      const { up, mup, mnext, mod, del, mime, ...o } = e, more = [];
+      if (e.type !== "text") { const b = await read("media", e.id) || await fetchMedia(e.id); 
+        // Los videos van en varias líneas, para no armar en memoria un texto enorme.
+        if (e.type === "video") { o.chunks = Math.ceil(b.size / CHUNK); for (let i = 0; i < o.chunks; i++) more.push(new Blob([JSON.stringify({ of: e.id, i, data: await toData(b.slice(i * CHUNK, (i + 1) * CHUNK, b.type || "video/mp4")) }) + "\n"])); }
+        else o.media = await toData(b); }
+      parts.push(new Blob([JSON.stringify(o) + "\n"]), ...more);
     }
     const f = new File(parts, `mi-diario-${key(new Date())}.txt`, { type: "text/plain" });
     const done = () => { try { localStorage.setItem("mi-diario-copia", Date.now()); } catch {} drawCopy(); };
@@ -328,20 +360,31 @@ async function* lines(file) {
 }
 $("impf").onchange = async () => {
   const f = $("impf").files[0]; $("impf").value = ""; if (!f) return;
-  $("imp").disabled = true; $("last").textContent = "Restaurando…"; let n = 0, head = false;
+  $("imp").disabled = true; $("last").textContent = "Restaurando…"; let n = 0, head = false, vid = null;
   const have = new Set(all.filter(e => !e.del).map(e => e.id));
   try {
     for await (const l of lines(f)) {
       if (!l.trim()) continue;
-      const o = JSON.parse(l);
+      let o = JSON.parse(l);
       if (!head) { if (o.app !== "mi-diario") throw Error("formato"); head = true; continue; }
-      if (have.has(o.id)) continue;
+      let blob = null;
+      if (o.of) {
+        if (vid?.o.id !== o.of) continue; // de un video que ya estaba
+        if (o.i !== vid.parts.length) throw Error("falta una parte");
+        vid.parts.push(fromData(o.data, "video")); if (vid.parts.length < vid.o.chunks) continue;
+        o = vid.o; blob = new Blob(vid.parts, { type: vid.parts[0].type }); vid = null;
+      } else {
+        if (vid) throw Error("video cortado");
+        if (have.has(o.id)) continue;
+        if (o.type === "video") { vid = { o, parts: [] }; continue; }
+        if (o.type !== "text") blob = fromData(o.media, o.type === "photo" ? "image" : "audio");
+      }
       const e = clean({ ...o, del: 0 }), old = all.find(x => x.id === e.id);
       Object.assign(e, { del: 0, up: old?.up, mup: 0, mod: Math.max(Date.now(), (old?.mod || 0) + 1) });
-      await store(e, o.type === "text" ? null : fromData(o.media, o.type === "photo" ? "image" : "audio"));
+      await store(e, blob);
       have.add(e.id); all = all.filter(x => x.id !== e.id); all.push(e); n++;
     }
-    if (!head) throw Error("vacío");
+    if (!head) throw Error("vacío"); if (vid) throw Error("video cortado");
     $("last").textContent = n ? `Listo: se ${n === 1 ? "agregó 1 entrada" : `agregaron ${n} entradas`}. Lo que ya tenías sigue igual.` : "Ya tenías todo lo que había en esa copia.";
   } catch (x) { console.error(x); $("last").textContent = !head ? "Ese archivo no es una copia de Mi diario." : `La copia tiene un problema y se cortó. Entradas recuperadas: ${n}.`; }
   index(); draw(); drawCloud(); sync(); persist(); $("imp").disabled = false;

@@ -68,7 +68,9 @@ dialog::backdrop{background:#000a}
 .dh{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 #res .m{border-top:2px solid var(--line);border-radius:0;background:none;padding:14px 0}
 #dpic{width:fit-content;max-width:96vw;max-height:96dvh;padding:10px;text-align:center}
-#big{display:block;max-width:100%;max-height:calc(96dvh - 84px);margin:0 auto 10px}
+#vid{width:100%;background:#000}
+.vi{position:relative}.vi span{position:absolute;left:10px;bottom:14px;background:#211413d9;color:#fff;border-radius:4px;padding:4px 10px;font-variant-numeric:tabular-nums}
+#big,#vid{display:block;max-width:100%;max-height:calc(96dvh - 84px);margin:0 auto 10px}
 #toast{position:fixed;z-index:5;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:12px;background:#211413;color:#fff;border:1px solid #fff5;border-radius:6px;padding:10px 16px}
 #toast button{background:var(--sun);color:#211413}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px 36px}.sheet{grid-column:2;grid-row:1/3}.sheet{padding-inline:28px}}

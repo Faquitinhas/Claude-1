@@ -7,6 +7,7 @@ const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } cat
 let owner = LS.get("mi-diario-cuenta");
 if (owner && !owner.key) { owner = null; LS.set("mi-diario-cuenta", null); } // cuenta de la primera versión, sin cifrar: lo del dispositivo se sube de nuevo con la palabra
 let why = ""; // qué falló al subir, si no fue la conexión
+let prog = ""; // avance del video que se está subiendo
 let cloud = owner ? "wait" : "none", busy = null, again = false, timer, wait = 15e3, lastPull = 0;
 // cloud: none | wait | sync | ok | offline | expired | full | other
 
@@ -19,7 +20,7 @@ const say = e => ERR[e.code] || "El servidor no respondió bien. Probá de nuevo
 async function api(method, a, { q = "", body, headers = {}, raw } = {}) {
   let r;
   try {
-    r = await fetch(`/api?a=${a}${q}`, { method, body, headers: { "x-diario": "1", ...(owner && !["load", "create"].includes(a) ? { "x-uid": owner.uid } : {}), ...headers }, signal: AbortSignal.timeout(60e3) });
+    r = await fetch(`/api?a=${a}${q}`, { method, body, headers: { "x-diario": "1", ...(owner && !["load", "create"].includes(a) ? { "x-uid": owner.uid } : {}), ...headers }, signal: AbortSignal.timeout(a === "media" ? 240e3 : 60e3) });
     if (r.ok) return raw ? { bytes: await r.arrayBuffer(), sha: r.headers.get("x-sha256") } : await r.json();
   } catch (e) { throw Object.assign(Error("red"), { code: "red" }); }
   const o = await r.json().catch(() => ({}));
@@ -62,8 +63,10 @@ async function pushOne(e) {
   if (e.del === 2) return mark(e.id, { up: mod }); // borrado definitivo de una versión anterior: queda solo acá
   if (e.type !== "text" && e.del !== 2 && !n) {
     const b = await read("media", e.id); if (!b) throw Error("falta el archivo"); // sin archivo no se confirma nada
+    const u = LS.get("mi-diario-uso"); if (u && u.used + b.size > u.max) throw Object.assign(Error("sin-espacio"), { status: 507, code: "sin-espacio" });
     e.mime = b.type; n = Math.ceil(b.size / PART);
-    for (let i = 0; i < n; i++) { const p = await seal(await diaryKey(), await b.slice(i * PART, (i + 1) * PART).arrayBuffer(), `m|${e.id}|${i}`); spend(); await api("PUT", "media", { q: `&id=${e.id}&p=${i}`, body: p, headers: { "x-sha256": await hex(p) } }); }
+    // Un archivo grande sigue desde la última parte confirmada.
+    try { for (let i = Math.min(e.mnext || 0, n); i < n; i++) { if (n > 1) { prog = ` ${Math.round(i / n * 100)}%`; drawCloud(); } const p = await seal(await diaryKey(), await b.slice(i * PART, (i + 1) * PART).arrayBuffer(), `m|${e.id}|${i}`); spend(); await api("PUT", "media", { q: `&id=${e.id}&p=${i}`, body: p, headers: { "x-sha256": await hex(p) } }); if (n > 1) await mark(e.id, { mnext: i + 1 }); } } finally { prog = ""; }
     await mark(e.id, { mup: n, mime: b.type });
   }
   const o = { id: e.id, type: e.type, date: e.date, created: e.created, text: e.text, mod, del: e.del || 0 };
@@ -74,9 +77,10 @@ async function pushOne(e) {
   await mark(e.id, { up: mod });
 }
 /* Sube todo lo pendiente. Si una entrada es rechazada sigue con las demás y devuelve el primer rechazo. */
+const RANK = { text: 0, voice: 1, photo: 1, video: 2 };
 async function push() {
   let bad = null;
-  for (const id of all.filter(e => e.up !== e.mod).sort((a, b) => (a.type !== "text") - (b.type !== "text")).map(e => e.id)) { // primero los textos
+  for (const id of all.filter(e => e.up !== e.mod).sort((a, b) => RANK[a.type] - RANK[b.type]).map(e => e.id)) { // primero lo liviano
     const e = all.find(x => x.id === id); if (!e) continue;
     try { await pushOne(e); } catch (x) { if (x.code && ![400, 413, 422, 507].includes(x.status)) throw x; if (!x.code) console.error(x); bad ??= x; }
     drawCloud();
@@ -90,7 +94,7 @@ async function pull() {
   // Lo que este dispositivo cree subido pero la nube no tiene se vuelve a subir.
   for (const e of all) {
     const c = s.e[e.id], lost = e.up && (!c || c[0] < e.up), noFile = e.mup && e.del !== 2 && !(c && c[1] === 2) && (s.m[e.id] || 0) < e.mup;
-    if (lost || noFile) { await mark(e.id, { up: 0, ...(noFile ? { mup: 0 } : {}) }); heal = true; }
+    if (lost || noFile) { await mark(e.id, { up: 0, ...(noFile ? { mup: 0, mnext: 0 } : {}) }); heal = true; }
   }
   for (const [id, [mod, st]] of Object.entries(s.e)) {
     const mine = all.find(x => x.id === id);
@@ -114,14 +118,14 @@ function fetchMedia(id) {
     const e = all.find(x => x.id === id); if (!e?.mup || !owner) throw Error("sin archivo");
     const parts = [];
     for (let i = 0; i < e.mup; i++) { const r = await api("GET", "media", { q: `&id=${id}&p=${i}`, raw: true }); if (await hex(r.bytes) !== r.sha) throw Error("llegó dañado"); parts.push(await unseal(await diaryKey(), r.bytes, `m|${id}|${i}`)); }
-    const b = new Blob(parts, { type: /^(image|audio)\//.test(e.mime) ? e.mime : e.type === "photo" ? "image/jpeg" : "audio/mp4" });
+    const b = new Blob(parts, { type: /^(image|audio|video)\//.test(e.mime) ? e.mime : { photo: "image/jpeg", video: "video/mp4" }[e.type] || "audio/mp4" });
     await write((_, me) => me.put(b, id)); return b;
   })().finally(() => getting.delete(id)));
   return getting.get(id);
 }
-async function fillMedia() {
+async function fillMedia() { // los videos se bajan recién al abrirlos
   const db = await open(), have = new Set(await new Promise((ok, no) => { const r = db.transaction("media").objectStore("media").getAllKeys(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
-  for (const e of all.filter(e => e.type !== "text" && !e.del && e.mup && !have.has(e.id))) await fetchMedia(e.id);
+  for (const e of all.filter(e => e.type !== "text" && e.type !== "video" && !e.del && e.mup && !have.has(e.id))) await fetchMedia(e.id);
 }
 
 function sync(full) {
@@ -160,8 +164,8 @@ function status() {
   return {
     none: ["Cargar", "Escribí tu palabra y se cargan todos tus recuerdos."],
     wait: ["Cargando…", "Cargando tus recuerdos…"],
-    sync: [n ? `Subiendo ${n}…` : "Cargando…", "Comparando este dispositivo con la nube…"],
-    ok: n ? [left, `Hay ${left}.`] : ["Todo guardado", "Todos tus recuerdos están en este dispositivo y en la nube."],
+    sync: [n ? `Subiendo ${n}…${prog}` : "Cargando…", "Comparando este dispositivo con la nube…"],
+    ok: n ? [left, `Hay ${left}.`] : ["Todo guardado", "Todos tus recuerdos están guardados en la nube."],
     offline: why ? [n ? left : "Reintentando", `Algo falló al subir (${why}). ${n ? `Hay ${left}: está guardado en este dispositivo.` : ""} Se reintenta solo.`] : [n ? left : "Sin conexión", `No se pudo llegar a la nube. ${n ? `Hay ${left}: está guardado en este dispositivo y se sube solo cuando vuelva la conexión.` : "Se reintenta solo."}`],
     expired: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
     other: ["Cargar", "Escribí tu palabra para seguir guardando en la nube. Mientras tanto todo queda en este dispositivo."],
@@ -186,7 +190,7 @@ function enter(o) { owner = o; dk = null; LS.set("mi-diario-cuenta", owner); clo
 async function load(w) { const p = await fromWord(w), r = await post("load", { auth: p.auth }); return { uid: r.uid, key: b64(await unwrap(r.wp, p.kek)) }; }
 async function create(w) { // solo si en la nube no hay nada
   const p = await fromWord(w), raw = rnd(32), r = await post("create", { auth: p.auth, wp: await wrap(raw, p.kek) });
-  all.forEach(e => { e.up = 0; e.mup = 0; }); await write(en => all.forEach(e => en.put(e))); // se sube todo
+  all.forEach(e => { e.up = 0; e.mup = 0; e.mnext = 0; }); await write(en => all.forEach(e => en.put(e))); // se sube todo
   return { uid: r.uid, key: b64(raw) };
 }
 $("acc").onclick = () => { drawCloud(); $("dacc").showModal(); };
@@ -203,7 +207,7 @@ $("cin").onsubmit = async ev => {
 $("check").onclick = async () => { await sync(true); if (cloud === "ok" && !pending()) $("cst").textContent = `Comprobado recién: tus ${all.filter(e => !e.del).length} recuerdos están en la nube.`; };
 
 /* ---------- Papelera ---------- */
-const NAMES = { text: "Texto", photo: "Foto", voice: "Nota de voz" };
+const NAMES = { text: "Texto", photo: "Foto", video: "Video", voice: "Nota de voz" };
 function drawTrash() {
   const t = all.filter(e => e.del === 1).sort((a, b) => b.mod - a.mod);
   $("tlist").innerHTML = t.map(e => `<article class="e"><p><b>${NAMES[e.type]} del ${esc(long(e.date))}</b></p>${e.thumb ? `<img class="tt" src="${thumb(e)}" alt="">` : ""}${e.text ? `<p>${esc(e.text)}</p>` : ""}<div class="add"><button data-r="${esc(e.id)}">Recuperar</button></div></article>`).join("") || "<p>La papelera está vacía.</p>";
