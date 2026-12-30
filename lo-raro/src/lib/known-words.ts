@@ -6,8 +6,10 @@
  * pregunta de barrios, eso no es un "Cerro" mal escrito, es otra cosa y no cuenta.
  *
  * Una palabra es "conocida" si aparece en cualquier respuesta, alias o señuelo
- * del banco (son ~15.000 respuestas: países, nombres, animales, objetos…) o en
- * la lista de abajo (palabras comunes, muletillas y nombres de pila).
+ * de la lista principal del banco (países, nombres, animales, objetos…) o en
+ * la lista de abajo (palabras comunes, muletillas y nombres de pila). Las
+ * respuestas «del fondo» no cuentan: son decenas de miles de nombres raros
+ * (pueblitos, especies) y trabarían la corrección de tipeos comunes.
  * Las palabras conocidas solo valen si coinciden exacto, en plural/singular o con
  * una letra doble de más o de menos ("pero" → Perro).
  */
@@ -54,7 +56,7 @@ export const COMMON_WORDS: ReadonlySet<string> = new Set(
 
 /** Arma el diccionario: palabras de todas las respuestas, alias y señuelos + las comunes. */
 export function buildKnownWords(
-  questions: { answers: { text: string; aliases?: string[] }[]; decoys?: string[] }[],
+  questions: { answers: { text: string; aliases?: string[]; fondo?: boolean }[]; decoys?: string[] }[],
 ): Set<string> {
   const known = new Set<string>(COMMON_WORDS);
   const add = (text: string) => {
@@ -63,6 +65,7 @@ export function buildKnownWords(
   };
   for (const q of questions) {
     for (const a of q.answers) {
+      if (a.fondo) continue;
       add(a.text);
       for (const al of a.aliases ?? []) add(al);
     }

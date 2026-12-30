@@ -1,0 +1,1433 @@
+# Ríos, arroyos, cañadas, lagunas y embalses de Uruguay, de GeoNames (https://www.geonames.org), licencia CC BY 4.0.
+# Nombres oficiales: valen aunque se parezcan a uno de la lista principal.
+% nombres-oficiales
+
+@ rios-uruguay
+Río Arapey Grande
+Río Olimar Grande
+Río Queguay Chico
+Río Queguay Grande
+Río Viejo
+Laguna Bonita
+Laguna Capón Alto
+Laguna Guacha
+Laguna Mazangano
+Laguna Santa Teresa
+Laguna Seca
+Laguna de Anastacio
+Laguna de Monzón
+Laguna de Paulina
+Laguna del Barro
+Laguna del Bicho
+Laguna del Campamento
+Laguna del Potrero
+Laguna del Yacaré
+Lago Artificial de Rincón del Bonete
+Embalse de Paso del Palmar
+Embalse de Rincón de Baygorria
+Embalse de la India Muerta
+Embalse del Canelón Grande
+Arroyo A. Muño
+Arroyo Abrojal
+Arroyo Achar
+Arroyo Agraciada Chico
+Arroyo Agua Dulce
+Arroyo Aguas Blancas
+Arroyo Aguas Buenas
+Arroyo Albornoz
+Arroyo Algarrobos
+Arroyo Amarillo
+Arroyo Anastacio
+Arroyo Antonio Herrera
+Arroyo Aparicio
+Arroyo Arazá
+Arroyo Araújo
+Arroyo Arenal Chico
+Arroyo Arenal Grande
+Arroyo Arias Primero
+Arroyo Arias Segundo
+Arroyo Arrayán
+Arroyo Artilleros del Plata
+Arroyo Ascencio Chico
+Arroyo Asencio Grande
+Arroyo Asperezas
+Arroyo Astorga
+Arroyo Ataque
+Arroyo Ataques
+Arroyo Aurora
+Arroyo Averías
+Arroyo Averías Chico
+Arroyo Averías Grande
+Arroyo Avestruz Chico
+Arroyo Avestruz Grande
+Arroyo Bacacuá Chico
+Arroyo Bacacuá Grande
+Arroyo Barrancas Chico
+Arroyo Barrancas Coloradas
+Arroyo Barrancas Grande
+Arroyo Batoví
+Arroyo Batoví Dorado
+Arroyo Bayucuá Chico
+Arroyo Bayucuá Grande
+Arroyo Bañado de Medina
+Arroyo Bañado de Rocha
+Arroyo Berachi
+Arroyo Blanca
+Arroyo Blanco
+Arroyo Blanqueada
+Arroyo Blanquillo
+Arroyo Blanquillo Chico
+Arroyo Blanquillo Grande
+Arroyo Bola
+Arroyo Bolas Chico
+Arroyo Bolas Grande
+Arroyo Boycuá
+Arroyo Buen Orden
+Arroyo Buen Retiro
+Arroyo Buricayupi
+Arroyo Caballero Chico
+Arroyo Cabelludo
+Arroyo Cagancha Chico
+Arroyo Caladeras
+Arroyo Calaguala
+Arroyo Calengo
+Arroyo Calera
+Arroyo California
+Arroyo Calleros
+Arroyo Calzón de Cuero
+Arroyo Cambara
+Arroyo Camborá
+Arroyo Campamento
+Arroyo Campanero Chico
+Arroyo Campanero Grande
+Arroyo Candel
+Arroyo Cangallero
+Arroyo Cangue
+Arroyo Capilla Vieja
+Arroyo Capón de León
+Arroyo Caracoles Chico
+Arroyo Caracoles Grande
+Arroyo Carapé
+Arroyo Cardoso
+Arroyo Cardozo
+Arroyo Carpincho
+Arroyo Carpinchuri
+Arroyo Carpintería
+Arroyo Carreta
+Arroyo Carreta Quemada
+Arroyo Carumbé
+Arroyo Caró
+Arroyo Castellanos
+Arroyo Casupá Chico
+Arroyo Catalancito
+Arroyo Catalán Chico
+Arroyo Catalán Grande
+Arroyo Catalán Seco
+Arroyo Cañitas
+Arroyo Ceballitos
+Arroyo Ceballos Chico
+Arroyo Ceballos Grande
+Arroyo Ceibal
+Arroyo Ceibal Chico
+Arroyo Ceibal Grande
+Arroyo Celestino
+Arroyo Chacra Vieja
+Arroyo Chamamé
+Arroyo Chamizo
+Arroyo Chamizo Chico
+Arroyo Chamizo Grande
+Arroyo Chanchos
+Arroyo Chapicuy Chico
+Arroyo Chapicuy Grande
+Arroyo Charata
+Arroyo Chico
+Arroyo Chiflero
+Arroyo Chileno
+Arroyo Chileno Chico
+Arroyo Chileno Grande
+Arroyo Chingolo
+Arroyo Chuv
+Arroyo Cimarrón
+Arroyo Cimbra
+Arroyo Claudino
+Arroyo Cochengo
+Arroyo Coladeras
+Arroyo Cololó
+Arroyo Colorado Chico
+Arroyo Colorado Grande
+Arroyo Conchillas
+Arroyo Coquimbo
+Arroyo Coronilla
+Arroyo Corral de Piedra
+Arroyo Correntino
+Arroyo Correntoso
+Arroyo Corto
+Arroyo Cuaró
+Arroyo Cuaró Chico
+Arroyo Cuaró Grande
+Arroyo Cueva del Tigre
+Arroyo Curticeras
+Arroyo Curtume
+Arroyo Curupí
+Arroyo Daca
+Arroyo Divisa
+Arroyo Don Carlos
+Arroyo Don Carlos Chico
+Arroyo Don Esteban Chico
+Arroyo Don Esteban Grande
+Arroyo Doña Jacinta
+Arroyo Duraznito
+Arroyo Durazno
+Arroyo Durán
+Arroyo Escudero
+Arroyo Espinillar
+Arroyo Espinosa
+Arroyo Espuelitas
+Arroyo Fajina
+Arroyo Falso Mandiyú
+Arroyo Farrapos
+Arroyo Feliciano
+Arroyo Ferreira
+Arroyo Flores
+Arroyo Frasquito
+Arroyo Fray Bentos
+Arroyo Gaetán
+Arroyo Gamarra
+Arroyo Garao
+Arroyo Garrote
+Arroyo Godoy
+Arroyo González
+Arroyo Gregorio
+Arroyo Gualeguay
+Arroyo Guarapirú
+Arroyo Guayabos
+Arroyo Guayabos Chico
+Arroyo Guayabos Grande
+Arroyo Guaycurú
+Arroyo Guayreño
+Arroyo Guazunambí
+Arroyo Gutiérrez
+Arroyo Gutiérrez Chico
+Arroyo Gutiérrez Grande
+Arroyo Hernández
+Arroyo Hervidero Chico
+Arroyo Hervidero Grande
+Arroyo Higueritas
+Arroyo Horqueta del Queguay Chico
+Arroyo Hospital
+Arroyo Illescas
+Arroyo Isla Mala
+Arroyo Isla Seca
+Arroyo Isla de Toros
+Arroyo Islas
+Arroyo Islas de Argüelles
+Arroyo Itacabó
+Arroyo Itapebí Chico
+Arroyo Itapebí Grande
+Arroyo Jesús María
+Arroyo José Ignacio
+Arroyo José Juan
+Arroyo Juan Antonio
+Arroyo Juan Duro
+Arroyo Juan Esteban
+Arroyo Juan Fernández
+Arroyo Juan González Chico
+Arroyo Juan González Grande
+Arroyo Juan Isidro
+Arroyo Juan José
+Arroyo Juan Pérez
+Arroyo Juan Santos
+Arroyo Juan Tomás
+Arroyo Juanín
+Arroyo Jucal
+Arroyo Juncal
+Arroyo Juncal de Sarandí
+Arroyo La Lancha
+Arroyo La Pachina
+Arroyo La Pedrera
+Arroyo La Plata
+Arroyo Ladrillos
+Arroyo Lagarto
+Arroyo Laguna del Negro
+Arroyo Lambaré
+Arroyo Lanares
+Arroyo Larriera
+Arroyo Las Piedritas
+Arroyo Latorre
+Arroyo Laurel
+Arroyo Laurel Chico
+Arroyo Laureles Chico
+Arroyo Laureles Grande
+Arroyo Lavadero
+Arroyo Lechiguana
+Arroyo Lechiguana Chico
+Arroyo Lencina
+Arroyo Lenguazo
+Arroyo Lenguazo Chico
+Arroyo Lenguazo Grande
+Arroyo Leoncho
+Arroyo Lindero
+Arroyo Llano
+Arroyo Lorencita
+Arroyo Los Quebrachos
+Arroyo Luis Pereira
+Arroyo Luján
+Arroyo Lunarejo
+Arroyo Lunarejo Chico
+Arroyo Maestre Campo
+Arroyo Maestro Gregorio
+Arroyo Magdalena
+Arroyo Mahoma
+Arroyo Mahoma Chico
+Arroyo Malbajar
+Arroyo Maletas
+Arroyo Maletas Chico
+Arroyo Malo
+Arroyo Malvenir
+Arroyo Manantiales
+Arroyo Mandiyú
+Arroyo Maneco
+Arroyo Mangacha
+Arroyo Mangrullo
+Arroyo Mangueras
+Arroyo Mansavillagra
+Arroyo Mata Siete
+Arroyo Matachinas
+Arroyo Mataojito
+Arroyo Mataojo Chico
+Arroyo Mataojo Grande
+Arroyo Mataperros
+Arroyo Mataperros Chico
+Arroyo Mataperros Grande
+Arroyo Mateo Fernández
+Arroyo Matrero
+Arroyo Mauricio
+Arroyo Melo
+Arroyo Mendoza
+Arroyo Minas Viejas
+Arroyo Minas de Callorda
+Arroyo Minuano
+Arroyo Moleras
+Arroyo Molles
+Arroyo Molles Chico
+Arroyo Molles Grande
+Arroyo Molles de Porrúa
+Arroyo Molles de Quinteros
+Arroyo Molles del Pescado
+Arroyo Molles del Timote
+Arroyo Monzón
+Arroyo Mosquitos
+Arroyo Navarro
+Arroyo Nañez
+Arroyo Nico Pérez
+Arroyo Ojo de Agua
+Arroyo Olivera
+Arroyo Oriental
+Arroyo Pablo Páez
+Arroyo Pajas Blancas
+Arroyo Palleros
+Arroyo Palma Sola Chico
+Arroyo Palma Sola Grande
+Arroyo Palomas Chico
+Arroyo Palomas Grande
+Arroyo Palos Blancos
+Arroyo Pampillón
+Arroyo Pan de Azúcar
+Arroyo Paraguay
+Arroyo Paraná
+Arroyo Paredón
+Arroyo Patitas
+Arroyo Paurú
+Arroyo Pavas
+Arroyo Pavón
+Arroyo Pedregal
+Arroyo Pedrera
+Arroyo Pelado
+Arroyo Pelotas
+Arroyo Perdido Chico
+Arroyo Perico Flaco
+Arroyo Perico Pérez
+Arroyo Pichinango
+Arroyo Piedra del Toro
+Arroyo Piedras Blancas
+Arroyo Piedras Coloradas
+Arroyo Piedras de Espinosa
+Arroyo Piedras de Fierro
+Arroyo Pilatos
+Arroyo Pimienta
+Arroyo Pingüino
+Arroyo Pintadito
+Arroyo Pintado Grande
+Arroyo Pirarajá
+Arroyo Polanco Chico
+Arroyo Polanco Grande
+Arroyo Polancos
+Arroyo Polonia
+Arroyo Pororó
+Arroyo Pérez
+Arroyo Píriz
+Arroyo Quebracho
+Arroyo Quebracho Chico
+Arroyo Quebracho Grande
+Arroyo Quebrada Chica
+Arroyo Quicho
+Arroyo Quiebra Yugo
+Arroyo Quiebra Yugos
+Arroyo Quillay
+Arroyo Quintón
+Arroyo Quiroga
+Arroyo Quirquincho
+Arroyo Rabón
+Arroyo Ramírez Grande
+Arroyo Reina
+Arroyo Retamosa
+Arroyo Retobadas
+Arroyo Rodriguez
+Arroyo Rolón
+Arroyo Rolón Chico
+Arroyo Román Chico
+Arroyo Román Grande
+Arroyo Rosario
+Arroyo Rosario Chico
+Arroyo Rubio Chico
+Arroyo Saca Calzones
+Arroyo Sacra
+Arroyo Saladero
+Arroyo Salado
+Arroyo Saldaña
+Arroyo Salinas
+Arroyo Salsipuedes Chico
+Arroyo Salsipuedes Grande
+Arroyo San Antonio Chico
+Arroyo San Antonio Grande
+Arroyo San Francisco Chico
+Arroyo San Francisco Grande
+Arroyo San Gabriel
+Arroyo San Gerónimo
+Arroyo San Gregorio
+Arroyo San Javier
+Arroyo San José
+Arroyo San Juan
+Arroyo San Martín
+Arroyo San Pablo
+Arroyo San Pedro
+Arroyo San Pedro Grande
+Arroyo San Ramón
+Arroyo Sanguinet
+Arroyo Santa Ana
+Arroyo Santa Cruz
+Arroyo Santa Fe
+Arroyo Santa Fe Chico
+Arroyo Santa Fé Grande
+Arroyo Santa María
+Arroyo Santa Rosa
+Arroyo Santiago
+Arroyo Santo Domingo
+Arroyo Sarandizal
+Arroyo Sarandí Chico
+Arroyo Sarandí Grande
+Arroyo Sarandí Guacho
+Arroyo Sarandí de Barceló
+Arroyo Sarandí de Tejera
+Arroyo Sarandí de Zapallar
+Arroyo Sarandí de la China
+Arroyo Sarandí de la Horqueta
+Arroyo Sarandí de la India Muerta
+Arroyo Sarandí de la Paloma
+Arroyo Sarandí de las Casas
+Arroyo Sarandí de los Amarales
+Arroyo Sarandí de los Perros
+Arroyo Sarandí del Abra
+Arroyo Sarandí del Arapey
+Arroyo Sarandí del Chileno
+Arroyo Sarandí del Medio
+Arroyo Sarandí del Yi
+Arroyo Sauce Caviloso
+Arroyo Sauce Chico
+Arroyo Sauce Grande
+Arroyo Sauce Solo
+Arroyo Sauce de Abajo
+Arroyo Sauce de Agua
+Arroyo Sauce de Batoví
+Arroyo Sauce de Berdias
+Arroyo Sauce de Casupá
+Arroyo Sauce de Conventos
+Arroyo Sauce de Herrera
+Arroyo Sauce de Macedo
+Arroyo Sauce de Mansavillagra
+Arroyo Sauce de Olimar
+Arroyo Sauce de Oroño
+Arroyo Sauce de Solís
+Arroyo Sauce de Veras
+Arroyo Sauce de Villanueva
+Arroyo Sauce de los Méndez
+Arroyo Sauce del Cufré
+Arroyo Sauce del Medio
+Arroyo Sauce del Peñón
+Arroyo Sauce del Timote
+Arroyo Sauce del Uruguay
+Arroyo Sauce del Yi
+Arroyo Saucecito
+Arroyo Sauzal
+Arroyo Seco
+Arroyo Sepulturas
+Arroyo Sequeira
+Arroyo Sopas
+Arroyo Sánchez
+Arroyo Sánchez Chico
+Arroyo Sánchez Grande
+Arroyo Tacuarembó Chico
+Arroyo Tala
+Arroyo Tala Chico
+Arroyo Tala Grande
+Arroyo Tala de Castro
+Arroyo Tala de las Víboras
+Arroyo Talas Grande
+Arroyo Talita
+Arroyo Tamanduá
+Arroyo Tambores
+Arroyo Tangarupá
+Arroyo Tapes Chico
+Arroyo Tapes Grande
+Arroyo Tarariras
+Arroyo Tembetarí
+Arroyo Tiatucura
+Arroyo Tierras Coloradas
+Arroyo Tigre Chico
+Arroyo Tigre Grande
+Arroyo Tigrecito
+Arroyo Timboa
+Arroyo Tomás Cuadra
+Arroyo Tomás Paz
+Arroyo Toribio de la Llana
+Arroyo Tornero Chico
+Arroyo Tornero Grande
+Arroyo Totora
+Arroyo Totoral
+Arroyo Tranquera
+Arroyo Tranqueras
+Arroyo Tres Cruces Chico
+Arroyo Tres Cruces Grande
+Arroyo Tres Cruces Grandes
+Arroyo Tres Hermanos
+Arroyo Troche
+Arroyo Tropa Vieja
+Arroyo Tucurú
+Arroyo Tupambay
+Arroyo Tupambaé
+Arroyo Tío Diego
+Arroyo Uvas
+Arroyo Valdivia
+Arroyo Valdéz
+Arroyo Valdéz Chico
+Arroyo Valentín Chico
+Arroyo Valentín Grande
+Arroyo Valiente
+Arroyo Valioso
+Arroyo Valle Chico
+Arroyo Valle Grande
+Arroyo Vejigas
+Arroyo Vejigas Chico
+Arroyo Ventura
+Arroyo Veras
+Arroyo Verdún
+Arroyo Vichadero
+Arroyo Violina
+Arroyo Viraró
+Arroyo Vázquez
+Arroyo Yacaré
+Arroyo Yacaré Chico
+Arroyo Yacaré Grande
+Arroyo Yacot
+Arroyo Yacuy
+Arroyo Yaguareté Chico
+Arroyo Yaguareté Grande
+Arroyo Yaguarí
+Arroyo Yapeyú
+Arroyo Yaras
+Arroyo Yatay
+Arroyo Yerbal Chico
+Arroyo Yerbal Grande
+Arroyo Yerbalito
+Arroyo Yucutujá Mini
+Arroyo Zanja Honda
+Arroyo Zapata
+Arroyo Zapatero
+Arroyo Zapucay
+Arroyo de Arias
+Arroyo de Arriola
+Arroyo de Aréchaga
+Arroyo de Ayala
+Arroyo de Bartolo
+Arroyo de Batoví
+Arroyo de Caballero
+Arroyo de Cabrera
+Arroyo de Carrasco
+Arroyo de Castillos
+Arroyo de Castro
+Arroyo de Cauallero
+Arroyo de Chafalote
+Arroyo de Chamanga
+Arroyo de Clara
+Arroyo de Clemencio
+Arroyo de Escobar
+Arroyo de Gaete
+Arroyo de Gamarra
+Arroyo de Gaspar
+Arroyo de Godoy
+Arroyo de Juan Macedo
+Arroyo de La Plata
+Arroyo de Lemos
+Arroyo de Martín Soroa
+Arroyo de Medina
+Arroyo de Melilla
+Arroyo de Mendoza
+Arroyo de Milán
+Arroyo de Molles
+Arroyo de Monzón
+Arroyo de Morán
+Arroyo de Muga
+Arroyo de Muñoz
+Arroyo de Nogués
+Arroyo de Otazo
+Arroyo de Palacios
+Arroyo de Pelotas
+Arroyo de Pintado
+Arroyo de Pintos
+Arroyo de Rocha
+Arroyo de Rolón
+Arroyo de Sauce
+Arroyo de Saucedo
+Arroyo de Silvano
+Arroyo de Sosa
+Arroyo de Soto
+Arroyo de Soto Chico
+Arroyo de Tala
+Arroyo de Tejera
+Arroyo de Toledo
+Arroyo de Vera
+Arroyo de Villasboas
+Arroyo de la Agraciada
+Arroyo de la Aldea
+Arroyo de la Arena
+Arroyo de la Aruera
+Arroyo de la Azotea
+Arroyo de la Barra Falsa
+Arroyo de la Boyada
+Arroyo de la Caballada
+Arroyo de la Calera
+Arroyo de la Canoa
+Arroyo de la Cantera
+Arroyo de la Casa de Piedra
+Arroyo de la Chacra
+Arroyo de la Charqueada
+Arroyo de la China
+Arroyo de la Cordobesa
+Arroyo de la Coronilla
+Arroyo de la Cruz
+Arroyo de la Enramada
+Arroyo de la Escobilla
+Arroyo de la Feliciana
+Arroyo de la Guardia
+Arroyo de la Guardia Vieja
+Arroyo de la Horqueta
+Arroyo de la India Muerta
+Arroyo de la Invernada
+Arroyo de la Isla
+Arroyo de la Isla Negra
+Arroyo de la Isla Sola
+Arroyo de la Isla del Puma
+Arroyo de la Isla del Tío Tabares
+Arroyo de la Isleta
+Arroyo de la Jabonería
+Arroyo de la Laguna del Chaná
+Arroyo de la Lana
+Arroyo de la Lista
+Arroyo de la Línea
+Arroyo de la Macana
+Arroyo de la Manguera
+Arroyo de la Mariscala
+Arroyo de la Mina
+Arroyo de la Palma
+Arroyo de la Palma Dulce
+Arroyo de la Palmita
+Arroyo de la Paloma
+Arroyo de la Pedrera
+Arroyo de la Piedra Sola
+Arroyo de la Puente
+Arroyo de la Quebrada Grande
+Arroyo de la Quinta
+Arroyo de la Raposa
+Arroyo de la Sierra
+Arroyo de la Ternera
+Arroyo de la Tortuga
+Arroyo de la Trinidad
+Arroyo de la Tuna
+Arroyo de la Victoria
+Arroyo de la Yeguada
+Arroyo de las Averías
+Arroyo de las Barrancas
+Arroyo de las Bolas
+Arroyo de las Brujas Chico
+Arroyo de las Brujas Grande
+Arroyo de las Cañas
+Arroyo de las Cañitas
+Arroyo de las Conchas
+Arroyo de las Dos Islas
+Arroyo de las Flores
+Arroyo de las Gallinas
+Arroyo de las Grutas
+Arroyo de las Higueras
+Arroyo de las Isletas
+Arroyo de las Lagunas
+Arroyo de las Limetas
+Arroyo de las Maulas
+Arroyo de las Ovejas
+Arroyo de las Palmas
+Arroyo de las Palmitas
+Arroyo de las Pavas
+Arroyo de las Piedras
+Arroyo de las Piedras Blancas
+Arroyo de las Piedritas
+Arroyo de las Tamberas
+Arroyo de las Tarariras
+Arroyo de las Toscas
+Arroyo de las Tunas
+Arroyo de las Ánimas
+Arroyo de los Ahogados
+Arroyo de los Algarrobos
+Arroyo de los Arrayanes
+Arroyo de los Blanquillos
+Arroyo de los Canelones
+Arroyo de los Caracoles
+Arroyo de los Caraguatás
+Arroyo de los Ceibos
+Arroyo de los Cerros Negros
+Arroyo de los Cerros de Ojosmín
+Arroyo de los Chanchos
+Arroyo de los Conventos
+Arroyo de los Corrales
+Arroyo de los Difuntos
+Arroyo de los Dos Hermanos
+Arroyo de los Dragones
+Arroyo de los Indios
+Arroyo de los Juncos
+Arroyo de los Laureles
+Arroyo de los Lavaderos
+Arroyo de los Molles
+Arroyo de los Molles Grande
+Arroyo de los Molles del Sauce
+Arroyo de los Mongoles
+Arroyo de los Médanos
+Arroyo de los Negros
+Arroyo de los Noques
+Arroyo de los Novillos
+Arroyo de los Padres
+Arroyo de los Paraguayos
+Arroyo de los Patos
+Arroyo de los Perros
+Arroyo de los Porongos
+Arroyo de los Píriz
+Arroyo de los Rocha
+Arroyo de los Talas
+Arroyo de los Tapes
+Arroyo de los Tapes de Godoy
+Arroyo de los Vargas
+Arroyo de los Viraroes
+Arroyo de los Álamos
+Arroyo del Abra
+Arroyo del Abra del Sauce
+Arroyo del Abrojal
+Arroyo del Agua Fría
+Arroyo del Aiguá
+Arroyo del Alférez
+Arroyo del Apretado
+Arroyo del Arbolito
+Arroyo del Arenal Chico
+Arroyo del Arenal Grande
+Arroyo del Arrayán
+Arroyo del Avance
+Arroyo del Avestruz
+Arroyo del Bagre
+Arroyo del Baqueano
+Arroyo del Bañado
+Arroyo del Blanquillo
+Arroyo del Bramante
+Arroyo del Campamento
+Arroyo del Campanero
+Arroyo del Cardal
+Arroyo del Carmen
+Arroyo del Catalán
+Arroyo del Ceibal
+Arroyo del Ceibo
+Arroyo del Cerro
+Arroyo del Cerro Chato
+Arroyo del Chancho
+Arroyo del Colorado
+Arroyo del Consejo
+Arroyo del Convoy
+Arroyo del Cordobés
+Arroyo del Coronilla
+Arroyo del Corral Viejo
+Arroyo del Corral de Piedras
+Arroyo del Corralito
+Arroyo del Cortado
+Arroyo del Cuadro
+Arroyo del Cuico
+Arroyo del Curupí
+Arroyo del Descarnado
+Arroyo del Duraznito
+Arroyo del Durazno
+Arroyo del Espinillo
+Arroyo del Estado
+Arroyo del Estaqueadero
+Arroyo del Gateado
+Arroyo del Gato
+Arroyo del Gato Chico
+Arroyo del Gato Grande
+Arroyo del General
+Arroyo del Gigante
+Arroyo del Guaviyú
+Arroyo del Horno
+Arroyo del Hospital
+Arroyo del Juncal
+Arroyo del León
+Arroyo del Maestrillo
+Arroyo del Manantial
+Arroyo del Medio
+Arroyo del Mellado
+Arroyo del Metal
+Arroyo del Miguelete
+Arroyo del Minero
+Arroyo del Monzón
+Arroyo del Oeste
+Arroyo del Ombú
+Arroyo del Oro
+Arroyo del Pajar
+Arroyo del Pantanoso
+Arroyo del Paraguayo
+Arroyo del Parao
+Arroyo del Paso Ancho
+Arroyo del Pedernal Chico
+Arroyo del Pedernal Grande
+Arroyo del Pedregal
+Arroyo del Penitente
+Arroyo del Perdido
+Arroyo del Pescadero
+Arroyo del Pescado
+Arroyo del Pescado Chico
+Arroyo del Pescador
+Arroyo del Peñón
+Arroyo del Pintado
+Arroyo del Portillo
+Arroyo del Portugués
+Arroyo del Potrero
+Arroyo del Puesto
+Arroyo del Quebracho
+Arroyo del Renegado
+Arroyo del Rincón Chico
+Arroyo del Rodeo
+Arroyo del Salado
+Arroyo del Sangradero
+Arroyo del Sarandí
+Arroyo del Sauce
+Arroyo del Sauce Caído
+Arroyo del Sauce Chico
+Arroyo del Sauce Plantado
+Arroyo del Sauce Seco
+Arroyo del Sauce Solo
+Arroyo del Soldado
+Arroyo del Tala
+Arroyo del Talar
+Arroyo del Tapado
+Arroyo del Tarumán
+Arroyo del Tigre
+Arroyo del Tigre Chico
+Arroyo del Toro de Jesús
+Arroyo del Totoral
+Arroyo del Vizcaíno
+Arroyo del Yerbal
+Arroyo del Zorro
+Arroyo del Águila
+Arroyo las Vacas
+Arroyo Ñacurutú Chico
+Arroyo Ñacurutú Grande
+Arroyo Ñaquiñá
+Arroyito del Carmen
+Arroyito del Ceibal
+Arroyito del Rabón
+Arroyito del Sauce
+Cañada Abejas
+Cañada Agesta
+Cañada Aguas Blancas
+Cañada Aguilar
+Cañada Albornoz
+Cañada Algarrobos
+Cañada Algarín
+Cañada Apretada
+Cañada Arbolito
+Cañada Arrayanes
+Cañada Arévalo
+Cañada Atoladora
+Cañada Atolladora
+Cañada Azará
+Cañada Barboza
+Cañada Barrancas Coloradas
+Cañada Barrosa
+Cañada Bartolín
+Cañada Baya
+Cañada Bañado Grande
+Cañada Bellaca
+Cañada Bellaco
+Cañada Berrondo
+Cañada Blanquillo
+Cañada Blanquillo de la Bocaina
+Cañada Bonilla
+Cañada Boquerón
+Cañada Brava
+Cañada Burgos
+Cañada Cabral
+Cañada Campo Feo
+Cañada Canelera
+Cañada Capivara
+Cañada Capón del León
+Cañada Caraballo
+Cañada Cardozo
+Cañada Carpinchos
+Cañada Castillos Chico
+Cañada Cañadón
+Cañada Ceibo
+Cañada Cerrillada
+Cañada Cerros Potros
+Cañada Chacarita
+Cañada Chacra
+Cañada Chica
+Cañada Cigales
+Cañada Cimarrona
+Cañada Clara
+Cañada Colorada
+Cañada Concordia
+Cañada Contrera
+Cañada Coronilla
+Cañada Corral de las Palmas
+Cañada Cortinas
+Cañada Cortita
+Cañada Cuatro Sauces
+Cañada Cueva del Tigre
+Cañada Curupán
+Cañada Curupí
+Cañada Curvo
+Cañada Divisa
+Cañada Divisoria
+Cañada Doña Isabel
+Cañada Eduviges
+Cañada El Talita
+Cañada Espinas de la Cruz
+Cañada Espinilla
+Cañada Espinillo
+Cañada Espinillos
+Cañada Estancia
+Cañada Estancia Nueva
+Cañada Estanque de los Mimbres
+Cañada Facundo
+Cañada Fangosa
+Cañada Fea
+Cañada Feliciano
+Cañada Fiera
+Cañada Fortela
+Cañada Gadea
+Cañada Gallineras
+Cañada Garrapacho
+Cañada Garrido de Tala
+Cañada Gran Divisoria
+Cañada Grande
+Cañada Guaviyú
+Cañada Honda
+Cañada Horqueta
+Cañada Icasuriaga
+Cañada Infiernillo
+Cañada Isla Cabello
+Cañada Isla Cabellos
+Cañada Isla Muerta
+Cañada Isla Zapata
+Cañada Isla de la Cañas
+Cañada Ita
+Cañada Janucio
+Cañada Jorobilla
+Cañada Juan Manuel
+Cañada Juan María
+Cañada Juncal
+Cañada Junco
+Cañada Junquito
+Cañada La Barra
+Cañada La Lana
+Cañada La Lorenza
+Cañada La Totora
+Cañada Lagunitas
+Cañada Larga
+Cañada Las Nutrias
+Cañada Lavadero
+Cañada Lisboa
+Cañada Luzardo
+Cañada Macana
+Cañada Machín de Tala
+Cañada Magallanes
+Cañada Mala
+Cañada Malacara
+Cañada Mallorquina
+Cañada Manantiales
+Cañada Mangrullo
+Cañada Manguera
+Cañada Manguera de Piedra
+Cañada Mantero
+Cañada Martínez
+Cañada María Piquet
+Cañada Matadero
+Cañada Matador
+Cañada Mataojo
+Cañada Mataperros
+Cañada Matutina
+Cañada Mazangano
+Cañada Miranda
+Cañada Molles
+Cañada Molles de Tejera
+Cañada Montecito
+Cañada Moreira
+Cañada Nemesio
+Cañada Nieto
+Cañada Nutrias
+Cañada Ojo Ombú
+Cañada Ojos de Agua
+Cañada Olivera
+Cañada Pajas Blancas
+Cañada Pajas Blancas Chica
+Cañada Pantanosa
+Cañada Paraná
+Cañada Paredón
+Cañada Paso Hondo
+Cañada Pelada
+Cañada Percovich
+Cañada Petra Furtada
+Cañada Piedra Sola
+Cañada Piedra de Cal
+Cañada Piedras
+Cañada Piedras Blancas
+Cañada Piedras de Afilar
+Cañada Potrero
+Cañada Prudencio
+Cañada Quebrachal
+Cañada Ramblón
+Cañada Rancho
+Cañada Rocha
+Cañada Salobre
+Cañada Salteño
+Cañada San Gabriel
+Cañada San Ricardo
+Cañada Santa María
+Cañada Sarandí
+Cañada Sauce
+Cañada Sauce Chico
+Cañada Sauce Solo
+Cañada Sauce del Cerro
+Cañada Sauzal de la Divisa
+Cañada Sauzal de los Cerros
+Cañada Seca
+Cañada Sierra
+Cañada Silva
+Cañada Sina-Sina
+Cañada Sotelo
+Cañada Tabárez
+Cañada Tajamar
+Cañada Tala
+Cañada Talaver
+Cañada Talita
+Cañada Tapera
+Cañada Telégrafo
+Cañada Tembetarí
+Cañada Tierras Coloradas
+Cañada Tigre
+Cañada Toledo
+Cañada Totoral
+Cañada Tres Islas
+Cañada Tres Zanjas
+Cañada Tupambaé
+Cañada Tía Jacinta
+Cañada Uña de Gato
+Cañada Veloz
+Cañada Velázquez
+Cañada Venado
+Cañada Veneciana
+Cañada Vera
+Cañada Vidal
+Cañada Villegas
+Cañada Vira Vira
+Cañada Viraró
+Cañada Vázquez
+Cañada Yacaré
+Cañada Zabala
+Cañada Zanja Chica
+Cañada Zanja Honda
+Cañada Zanja Negra
+Cañada Zarca
+Cañada Zárate
+Cañada de Albín
+Cañada de Anselmo
+Cañada de Aquino
+Cañada de Araújo
+Cañada de Arbelo
+Cañada de Añasco
+Cañada de Baldoino
+Cañada de Barrancas Negras
+Cañada de Barreto
+Cañada de Bella Vista
+Cañada de Belén
+Cañada de Bermúdez
+Cañada de Blanco
+Cañada de Bolívar
+Cañada de Cabrera
+Cañada de Cardozo
+Cañada de Chávez
+Cañada de Claro
+Cañada de Colina
+Cañada de Corbo y López
+Cañada de Echevarría
+Cañada de Fagúndez
+Cañada de Fidencio
+Cañada de Garcete
+Cañada de Garrido
+Cañada de Gemino
+Cañada de Graviyu
+Cañada de Guardia
+Cañada de Guaviyú
+Cañada de Ibáñez
+Cañada de Juan Manuel
+Cañada de La Divisa
+Cañada de La Tortuga
+Cañada de Las Rosas
+Cañada de Leocadio
+Cañada de Los Buñuelos
+Cañada de Los Manantiales
+Cañada de Lucio
+Cañada de Marichal
+Cañada de Montaño
+Cañada de Mudador
+Cañada de Nieto
+Cañada de Palomas
+Cañada de Pedro Souza
+Cañada de Pereira
+Cañada de Peña
+Cañada de Pin
+Cañada de Pozzolo
+Cañada de Quintana
+Cañada de Ramos
+Cañada de Ribas
+Cañada de Rivas
+Cañada de Rocha
+Cañada de Santos
+Cañada de Soria
+Cañada de Soto
+Cañada de Taboa
+Cañada de Tadeo
+Cañada de Tala
+Cañada de Valdenegro
+Cañada de Valdéz
+Cañada de Valega
+Cañada de Valenzuela
+Cañada de Viana
+Cañada de Vúñez
+Cañada de la Aguada
+Cañada de la Arena
+Cañada de la Atahona
+Cañada de la Azotea
+Cañada de la Barrancas
+Cañada de la Barrera
+Cañada de la Barrita
+Cañada de la Buena Vista
+Cañada de la Caballada
+Cañada de la Calera
+Cañada de la Campanilla
+Cañada de la Cancela
+Cañada de la Canelera
+Cañada de la Cantera
+Cañada de la Ceniza
+Cañada de la Chacra
+Cañada de la Concha
+Cañada de la Coronilla
+Cañada de la Cruz
+Cañada de la Encierra
+Cañada de la Enramada
+Cañada de la Estancia
+Cañada de la Fuente
+Cañada de la Gruta
+Cañada de la Horqueta
+Cañada de la Iglesia
+Cañada de la India Muerta
+Cañada de la Invernada
+Cañada de la Isla
+Cañada de la Isla Larga
+Cañada de la Isla Mala
+Cañada de la Isla de Alejandro
+Cañada de la Isla de los Maderos
+Cañada de la Isleta
+Cañada de la Laguna
+Cañada de la Lana
+Cañada de la Manga
+Cañada de la Manguera
+Cañada de la Manguera de Piedra
+Cañada de la Muerta
+Cañada de la Orqueta
+Cañada de la Paja
+Cañada de la Palma
+Cañada de la Palma Torcida
+Cañada de la Palmita
+Cañada de la Paloma
+Cañada de la Paraguaya
+Cañada de la Pava
+Cañada de la Pedrera
+Cañada de la Peste
+Cañada de la Picada
+Cañada de la Piedra Grande
+Cañada de la Piedra de Fuego
+Cañada de la Quinta
+Cañada de la Quisilla
+Cañada de la Ramada
+Cañada de la Rata
+Cañada de la Ronca
+Cañada de la Ronda
+Cañada de la Sociedad
+Cañada de la Sorpresa
+Cañada de la Tapera
+Cañada de la Teja
+Cañada de la Torre
+Cañada de la Totora
+Cañada de la Zorro
+Cañada de las Achiras
+Cañada de las Arenas
+Cañada de las Baledas
+Cañada de las Bobas
+Cañada de las Burras
+Cañada de las Cachimbas
+Cañada de las Canteras
+Cañada de las Cañas
+Cañada de las Ceibas
+Cañada de las Ceivas
+Cañada de las Chacras
+Cañada de las Conchas
+Cañada de las Conchillas
+Cañada de las Cuatro Palmas
+Cañada de las Espinas
+Cañada de las Flores
+Cañada de las Habas
+Cañada de las Horquetas
+Cañada de las Islas
+Cañada de las Isletas
+Cañada de las Lagunas
+Cañada de las Llovedoras
+Cañada de las Mansas
+Cañada de las Marías
+Cañada de las Mercedes
+Cañada de las Mulas
+Cañada de las Mulitas
+Cañada de las Nutrias
+Cañada de las Pajas
+Cañada de las Pajas Blancas
+Cañada de las Palmas
+Cañada de las Palomas
+Cañada de las Piedras
+Cañada de las Piedras Blancas
+Cañada de las Piedritas
+Cañada de las Tacuaras
+Cañada de las Tierras Blancas
+Cañada de las Toscas
+Cañada de las Totoras
+Cañada de las Tres Cruces
+Cañada de las Tunas
+Cañada de las Tunitas
+Cañada de las Violetas
+Cañada de las Ánimas
+Cañada de los Ajos
+Cañada de los Alegres
+Cañada de los Alfileres
+Cañada de los Algorrobos
+Cañada de los Alves
+Cañada de los Apretados
+Cañada de los Bichos
+Cañada de los Brum
+Cañada de los Burros
+Cañada de los Caillava
+Cañada de los Caranchos
+Cañada de los Carros
+Cañada de los Ceibos
+Cañada de los Cerros
+Cañada de los Chanchos
+Cañada de los Consejos
+Cañada de los Corrales
+Cañada de los Cuarzos
+Cañada de los Cuervos
+Cañada de los Curupíes
+Cañada de los Fajas
+Cañada de los Gansos
+Cañada de los Huesos
+Cañada de los Hurones
+Cañada de los Indios
+Cañada de los Juncos
+Cañada de los Leones
+Cañada de los Lobunos
+Cañada de los Membrillos
+Cañada de los Mimbres
+Cañada de los Minuanos
+Cañada de los Molles
+Cañada de los Negros
+Cañada de los Noques
+Cañada de los Perros
+Cañada de los Ratones
+Cañada de los Rivero
+Cañada de los Rodríguez
+Cañada de los Santos
+Cañada de los Sauces
+Cañada de los Supos
+Cañada de los Talas
+Cañada de los Toros
+Cañada de los Viera
+Cañada de los Yegros
+Cañada de los Álamos
+Cañada de los Ñames
+Cañada de Ñandubay
+Cañada del Abra
+Cañada del Alcain
+Cañada del Algarrobo
+Cañada del Avestruz
+Cañada del Bagual
+Cañada del Barrero
+Cañada del Basualdo
+Cañada del Bañado
+Cañada del Baño
+Cañada del Blanquillo
+Cañada del Bolocuá
+Cañada del Bosque
+Cañada del Boticario
+Cañada del Brasil
+Cañada del Burro Muerto
+Cañada del Caibal
+Cañada del Campamento
+Cañada del Canario
+Cañada del Canelón
+Cañada del Cangrejo
+Cañada del Capón
+Cañada del Caracú
+Cañada del Carancho
+Cañada del Cardal
+Cañada del Carduz
+Cañada del Catalán
+Cañada del Ceibal
+Cañada del Cementerio
+Cañada del Centro
+Cañada del Cerrillo
+Cañada del Cerrito
+Cañada del Cerro
+Cañada del Cerro Agudo
+Cañada del Cerro Chato
+Cañada del Cerro Grande
+Cañada del Cerro Montuoso
+Cañada del Cerro Pelado
+Cañada del Cerro de la Divisa
+Cañada del Cerro del Toro
+Cañada del Changuero
+Cañada del Chaná
+Cañada del Charreco
+Cañada del Charrúa
+Cañada del Chico Machado
+Cañada del Chileno
+Cañada del Chircal
+Cañada del Ciego
+Cañada del Cisne
+Cañada del Cobre
+Cañada del Cololó
+Cañada del Convoy
+Cañada del Convoy Grande
+Cañada del Cuervo
+Cañada del Curupí
+Cañada del Dragón
+Cañada del Durazno
+Cañada del Ejido
+Cañada del Encierro
+Cañada del Espadañal
+Cañada del Estaqueadero
+Cañada del Estero
+Cañada del Eucaliptus
+Cañada del Francés
+Cañada del Gato
+Cañada del Guaviyú
+Cañada del Horno
+Cañada del Indio Muerto
+Cañada del Inglés
+Cañada del Juncal
+Cañada del Juncal del Chaná
+Cañada del Junco
+Cañada del Laurel
+Cañada del Lenguazo
+Cañada del Manantial
+Cañada del Mangrullo
+Cañada del Mataojo
+Cañada del Medio
+Cañada del Molino
+Cañada del Mostardero
+Cañada del Negro
+Cañada del Nicho
+Cañada del Nido de Caranchos
+Cañada del Ombú
+Cañada del Oro
+Cañada del Palomar
+Cañada del Pantano
+Cañada del Paraíso
+Cañada del Paso
+Cañada del Paso Ancho
+Cañada del Paso Hondo
+Cañada del Paso del Bañado
+Cañada del Pedregal
+Cañada del Penado
+Cañada del Peral
+Cañada del Perdido
+Cañada del Perro
+Cañada del Pesquero
+Cañada del Potrero
+Cañada del Pozo
+Cañada del Pozo Hondo
+Cañada del Pueblo
+Cañada del Puente
+Cañada del Puesto
+Cañada del Realito
+Cañada del Refugador
+Cañada del Rodeo
+Cañada del Rodeo Viejo
+Cañada del Sangrador
+Cañada del Sarandí
+Cañada del Sauce
+Cañada del Sauce Chico
+Cañada del Sauce Solo
+Cañada del Sauzal
+Cañada del Sordo
+Cañada del Tajamar
+Cañada del Tala
+Cañada del Tala Grande
+Cañada del Tarumán
+Cañada del Telégrafo
+Cañada del Tigre
+Cañada del Toro Blanco
+Cañada del Toro Bravo
+Cañada del Totoral
+Cañada del Turumán
+Cañada del Tío López
+Cañada del Vasco
+Cañada del Viejo Sebastián
+Cañada del Viraró
+Cañada del Vizcaíno
+Cañada del Yacaré
+Cañada del Zorro
+Cañada del Álamo
+Cañada del Árbol
+Cañada del Ñandubay
+Cañada del Ñandubay Seco
+Cañada la Serrana
+Cañada las Achiras
+Cañada Ñandubay

@@ -134,6 +134,7 @@ export function sanitizeSet(input: unknown, day: DayKey): DaySet {
             text: String(a?.text ?? '').trim(),
             aliases: Array.isArray(a?.aliases) ? a.aliases.map(String).map((s) => s.trim()).filter(Boolean) : [],
             pop: Math.min(100, Math.max(0, Number(a?.pop) || 0)),
+            ...(a?.fondo === true ? { fondo: true } : {}),
           };
         }),
       };

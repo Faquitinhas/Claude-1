@@ -1362,7 +1362,6 @@ Diamantina
 São João del-Rei
 Poços de Caldas
 Lençóis
-Chapada Diamantina?
 Novo Hamburgo
 São Leopoldo
 Gravataí
@@ -2789,7 +2788,7 @@ Snowdon
 Cerro Champaquí | Champaquí
 Cerro Rico | Cerro Rico de Potosí
 Altái
-Alpes Dinálicos?
+Alpes Dináricos
 Cuchilla Grande
 Cuchilla de Haedo
 Sierra Maestra
@@ -3134,7 +3133,6 @@ Laguna Blanca
 Laguna del Desierto
 Laguna de los Pozuelos
 Laguna Iberá | Esteros del Iberá
-Lago Valdés?
 Embalse del Río Negro
 Embalse de Palmar
 Lago de Rincón de Baygorria

@@ -132,6 +132,13 @@ export default function HowToPage() {
       <H2>¿Qué respuestas valen?</H2>
       <ul className="list-disc space-y-2 pl-5 text-dust marker:text-lamp">
         <li>Cada pregunta tiene una lista cerrada de respuestas válidas (con sinónimos y nombres alternativos).</li>
+        <li>
+          Además de la lista principal, muchas preguntas tienen un <b className="text-bone">fondo</b>: miles de
+          respuestas correctas pero muy poco conocidas (un pueblo de Mendoza, un ave de Borneo, un jugador de la NBA de
+          los años 60). Valen siempre, arrancan en <b className="text-bone">{LEVELS[LEVELS.length - 1].name}</b> y se
+          corrigen con menos manga ancha: hasta 9 letras tienen que estar bien escritas, y desde 10 se perdona un solo
+          error.
+        </li>
         <li>No importan las mayúsculas, los tildes ni los espacios de más: «sudafrica» es «Sudáfrica».</li>
         <li>
           Los errores de tipeo chicos (una letra en palabras medianas, dos en las largas) se reconocen, siempre que no
@@ -189,6 +196,19 @@ export default function HowToPage() {
         mismas reglas. La rareza es la estimada y no cuenta para la racha. Se prueba gratis{' '}
         {UNLIMITED.trialHours / 24} días, sin tarjeta, y después se desbloquea para siempre con un pago único de US${' '}
         {UNLIMITED.priceUsd.replace(/\.00$/, '')} por PayPal.
+      </p>
+
+      <H2>De dónde salen las respuestas</H2>
+      <p className="text-dust leading-relaxed">
+        La lista principal la armamos a mano. El fondo sale de datos abiertos:{' '}
+        <a className="underline decoration-lamp/60 hover:text-bone" href="https://www.geonames.org/">
+          GeoNames
+        </a>{' '}
+        (ciudades, pueblos, ríos y arroyos; licencia CC BY 4.0),{' '}
+        <a className="underline decoration-lamp/60 hover:text-bone" href="https://www.wikidata.org/">
+          Wikidata
+        </a>{' '}
+        (personas, especies, obras y cosas; CC0).
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">

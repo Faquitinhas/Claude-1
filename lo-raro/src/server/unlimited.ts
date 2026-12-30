@@ -12,7 +12,7 @@ import type {
 import type { BankQuestion } from '@/lib/bank-types';
 import { todayKey } from '@/lib/time';
 import { answersById, getDaySet } from './days';
-import { decide, evaluate, LIMIT_MS, missingResult, missPenalty, NO_OUTCOME, type AttemptOpts, type Decision } from './game';
+import { decide, evaluate, LIMIT_MS, missingResult, missPenalty, NO_OUTCOME, rareUnfound, type AttemptOpts, type Decision } from './game';
 import { HttpError } from './http';
 import type { RoundRow, Store } from './store/types';
 
@@ -108,11 +108,7 @@ function unlimitedItem(q: BankQuestion, base: AnswerResult): ResultItem {
     shareNow: null,
     mostGiven: top && top.text !== base.answerText ? { text: top.text, count: 0, share: top.pop / 100 } : null,
     rarestGiven: [],
-    unfound: q.answers
-      .filter((a) => a.text !== base.answerText)
-      .sort((a, b) => a.pop - b.pop)
-      .slice(0, 3)
-      .map((a) => a.text),
+    unfound: rareUnfound(q, (a) => a.text !== base.answerText),
     validCount: q.answers.length,
   };
 }

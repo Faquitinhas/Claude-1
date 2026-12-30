@@ -38,10 +38,17 @@ interface DraftQuestion {
   decoys: string;
 }
 
-/** Una respuesta por línea: `Texto | alias, alias | popularidad o nivel` (lo último es opcional). */
+/**
+ * Una respuesta por línea: `Texto | alias, alias | popularidad o nivel | fondo`
+ * (lo último es opcional; «fondo» marca las rarezas de las listas grandes).
+ */
 function answersToText(q: BankQuestion): string {
   return q.answers
-    .map((a) => [a.text, (a.aliases ?? []).join(', '), String(Math.round(a.pop * 100) / 100)].join(' | '))
+    .map((a) => {
+      const cols = [a.text, (a.aliases ?? []).join(', '), String(Math.round(a.pop * 100) / 100)];
+      if (a.fondo) cols.push('fondo');
+      return cols.join(' | ');
+    })
     .join('\n');
 }
 
@@ -61,6 +68,7 @@ interface DraftRow {
   pin: number | null;
   /** Lo que se escribió y no se entendió. */
   bad?: string;
+  fondo: boolean;
 }
 
 function parseRows(answers: string): DraftRow[] {
@@ -69,13 +77,14 @@ function parseRows(answers: string): DraftRow[] {
     .map((l) => l.trim())
     .filter(Boolean)
     .map((line) => {
-      const [text = '', aliases = '', pop = ''] = line.split('|').map((p) => p.trim());
+      const [text = '', aliases = '', pop = '', mark = ''] = line.split('|').map((p) => p.trim());
       const pin = pop ? parsePin(pop) : null;
       return {
         text,
         aliases: aliases ? aliases.split(',').map((a) => a.trim()).filter(Boolean) : [],
         pin,
         bad: pop && pin === null ? pop : undefined,
+        fondo: mark.toLowerCase() === 'fondo',
       };
     });
 }
@@ -95,7 +104,13 @@ function fromDraft(drafts: DraftQuestion[]): DaySet {
         prompt: d.prompt.trim(),
         category: d.category.trim() || 'General',
         decoys: d.decoys.split(',').map((s) => s.trim()).filter(Boolean),
-        answers: rows.map((r, i) => ({ id: '', text: r.text, aliases: r.aliases, pop: pops[i] })),
+        answers: rows.map((r, i) => ({
+          id: '',
+          text: r.text,
+          aliases: r.aliases,
+          pop: pops[i],
+          ...(r.fondo ? { fondo: true } : {}),
+        })),
       };
     }),
   };

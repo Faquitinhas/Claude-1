@@ -25,12 +25,19 @@ import { compact, normalize } from './normalize';
  * - `aliases`: otras formas aceptadas (sinónimos, siglas, nombres en otro idioma).
  * - `decoys` (opcional): respuestas incorrectas parecidas a una válida, para que el
  *   corrector de tipeo no las acepte por error.
+ * - `fondo` (opcional): ver BankAnswer.
  */
 export interface BankAnswer {
   id: string;
   text: string;
   aliases?: string[];
   pop: number;
+  /**
+   * Respuesta «del fondo»: una rareza de las miles que salen de listas grandes
+   * (GeoNames, Wikidata…). Vale igual, arranca en ¡Lo Raro! y se le perdona
+   * menos el tipeo (ver src/lib/match.ts).
+   */
+  fondo?: boolean;
 }
 
 export interface BankQuestion {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileQuestion, matchAnswer, osaDistance, toleranceFor } from '@/lib/match';
+import { buildKnownWords } from '@/lib/known-words';
 
 const africa = compileQuestion(
   [
@@ -282,5 +283,78 @@ describe('palabras reales no se "corrigen" a otra respuesta', () => {
     expect(m('LA')).toBeNull();
     expect(m('uno')).toBe('uno');
     expect(m('Los Angeles')).toBe('la');
+  });
+});
+
+describe('respuestas del fondo', () => {
+  const espana = compileQuestion([
+    { id: 'barcelona', text: 'Barcelona' },
+    { id: 'madrid', text: 'Madrid' },
+    { id: 'torremolinos', text: 'Torremolinos' },
+    { id: 'villanueva-de-la-serena', text: 'Villanueva de la Serena', fondo: true },
+    { id: 'barcena', text: 'Bárcena', fondo: true },
+    { id: 'pinto', text: 'Pinto', fondo: true },
+    { id: 'torrelodones', text: 'Torrelodones', fondo: true },
+    { id: 'torremolinas', text: 'Torremolinas', fondo: true },
+    { id: 'castellanos', text: 'Castellanos', fondo: true },
+    { id: 'castellanas', text: 'Castellanas', fondo: true },
+  ]);
+  const m = (s: string) => {
+    const r = matchAnswer(espana, s);
+    return r.ok ? `${r.answerId}:${r.kind}` : r.reason;
+  };
+
+  it('valen escritas tal cual (sin tildes ni mayúsculas también)', () => {
+    expect(m('Pinto')).toBe('pinto:exact');
+    expect(m('barcena')).toBe('barcena:exact');
+    expect(m('villanueva de la serena')).toBe('villanueva-de-la-serena:exact');
+    expect(m('Torremolinas')).toBe('torremolinas:exact');
+  });
+
+  it('hasta 9 letras no se corrigen; desde 10, con un solo error', () => {
+    expect(m('Pintoo')).toBe('nomatch');
+    expect(m('Barcenna')).toBe('nomatch');
+    expect(m('Villanueva de la Serna')).toBe('villanueva-de-la-serena:fuzzy');
+    expect(m('Torrelodnes')).toBe('torrelodones:fuzzy');
+    expect(m('Torrlodnes')).toBe('nomatch');
+  });
+
+  it('en un empate le gana la de la lista principal', () => {
+    // "torremolinus" queda a un error de Torremolinos (principal) y de Torremolinas (fondo).
+    expect(m('Torremolinus')).toBe('torremolinos:fuzzy');
+    expect(m('Barcelna')).toBe('barcelona:fuzzy');
+  });
+
+  it('dos del fondo igual de cerca: no se elige ninguna', () => {
+    expect(m('Castellanus')).toBe('ambiguous');
+  });
+
+  it('sin el artículo no valen si queda una palabra común sola', () => {
+    const known = buildKnownWords([{ answers: [{ text: 'Cruz del Sur' }, { text: 'Bosque' }] }]);
+    const q = compileQuestion(
+      [
+        { id: 'la-cruz', text: 'La Cruz', fondo: true },
+        { id: 'el-bosque', text: 'El Bosque', fondo: true },
+        { id: 'la-paloma', text: 'La Paloma', fondo: true },
+      ],
+      [],
+      known,
+    );
+    const r = (s: string) => {
+      const x = matchAnswer(q, s);
+      return x.ok ? x.answerId : x.reason;
+    };
+    expect(r('cruz')).toBe('nomatch');
+    expect(r('bosque')).toBe('nomatch');
+    expect(r('La Cruz')).toBe('la-cruz');
+    expect(r('el bosque')).toBe('el-bosque');
+    // "paloma" no es una palabra de la lista principal: ahí el artículo sí puede faltar
+    expect(r('Paloma')).toBe('la-paloma');
+  });
+
+  it('no cuentan como palabras conocidas', () => {
+    const known = buildKnownWords([{ answers: [{ text: 'Barcelona' }, { text: 'Torrelodones', fondo: true }] }]);
+    expect(known.has('barcelona')).toBe(true);
+    expect(known.has('torrelodones')).toBe(false);
   });
 });

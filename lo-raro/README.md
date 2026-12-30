@@ -276,12 +276,28 @@ nombres en otro idioma). Lo que escribe el jugador se compara así (ver [`src/li
    cambiar de palabra (ver [`src/lib/known-words.ts`](src/lib/known-words.ts)):
    - una **palabra real distinta** no se «corrige» hacia una respuesta: «perro» no es «Cerro» mal escrito, «tierra»
      no es «Sierra», «nada» no es «Nadal». Cuenta como palabra real cualquiera que aparezca en las ~39.700 respuestas
-     del banco o en una lista de palabras comunes, muletillas y nombres. Sí se aceptan el plural o singular
+     de la lista principal o en una lista de palabras comunes, muletillas y nombres. Sí se aceptan el plural o singular
      («tijeras» → Tijera) y la letra doble («pero» → Perro);
    - si una palabra de la respuesta coincide tal cual, el error en la otra se perdona («puerro vallarta» → Puerto
      Vallarta);
    - partir en más palabras no es un error de tipeo («me rindo» no es «Merino»);
    - los alias que son pura palabra de relleno («la», «un») no valen solos.
+6. **Las respuestas del fondo** (ver abajo) son más estrictas: hasta 9 letras tienen que estar bien escritas y desde
+   10 se perdona un solo error; si empatan con una de la lista principal, gana la principal; y sin su artículo no
+   valen si lo que queda es una palabra común sola («cruz» no es el pueblo La Cruz).
+
+### Las respuestas del fondo
+
+Además de la lista principal, armada a mano, muchas preguntas tienen un **fondo**: respuestas correctas pero muy poco
+conocidas, sacadas en bloque de datos abiertos (pueblos y arroyos, especies, personas, obras). Sirven para que lo
+raro de verdad no quede afuera: si alguien escribe un pueblo de 1.200 habitantes del interior de Chile o un ave de
+Nueva Guinea, vale.
+
+- Arrancan todas en **¡Lo Raro!** (popularidad estimada de 0,08 % a 0,02 %, de la más a la menos conocida) y nunca
+  pasan delante de las de la lista principal.
+- No cuentan como «palabras reales» para el filtro de cualquier cosa, y al final de la pregunta, en «lo que nadie
+  dijo», se muestran primero las de la lista principal.
+- En el JSON llevan `"fondo": true`; en el editor del admin, una cuarta columna `| fondo`.
 
 ### Qué pasa con cada intento
 
@@ -309,7 +325,8 @@ de los errores de tipeo comunes se siguen aceptando.
 
 ## 7. El banco de preguntas
 
-- **30 días × 7 preguntas = 210 preguntas** y unas 39.700 respuestas válidas (mínimo 30 por pregunta).
+- **30 días × 7 preguntas = 210 preguntas** y unas 144.500 respuestas válidas: unas 39.700 de la lista principal
+  (mínimo 30 por pregunta) y unas 104.800 del fondo (ver la sección 6).
 - 11 categorías: Geografía, Uruguay, Deportes, Música, Cine y TV, Comida, Naturaleza, Ciencia, Historia, Cultura y
   Cosas. Nunca se repite categoría en un mismo día.
 - **El banco se repite en ciclo**: el día 31 vuelve el set 1. Los días cargados desde el admin tienen prioridad.
@@ -335,6 +352,45 @@ escalera de arranque: `normal`, `plana` o `dispersa`; ver la sección 5), `day=`
 
 Después de editar, corré `npm run bank:build`. El generador avisa si dos respuestas chocan, si falta alguna o si una
 pregunta tiene menos de 30 respuestas, y reparte las preguntas en los 30 días.
+
+### El fondo: `scripts/bank-src/fondo/*.txt`
+
+Las respuestas del fondo van en archivos aparte, con el mismo formato de respuesta por línea:
+
+```text
+% nombres-oficiales                             ← (opcional) nombres oficiales: ver abajo
+@ ciudades-francia                              ← a qué pregunta se suman
+Fécamp                                          ← de la más conocida a la más rara
+Saint-Jean-de-Luz | San Juan de Luz             ← alias, como siempre
+= Ratisbona | Regensburg                        ← "=": alias nuevos para una de la lista principal
+```
+
+El generador las agrega al final de cada pregunta y descarta solo las que:
+
+- chocan con una forma de la lista principal o con un señuelo;
+- quedan a un error de tipeo de una de la lista principal (si no, «Billie Eillish», mal escrito en algún dato
+  abierto, le ganaría a Billie Eilish mal tipeado). Los archivos con `% nombres-oficiales` (los de GeoNames y
+  el de la NBA) se salvan de esta regla: ahí «Tustin» es un pueblo de verdad y no «Austin» mal escrito. Tampoco cuenta como parecido
+  un número distinto: «Ramsés I» no es «Ramsés II» mal escrito;
+- son una palabra común sola o el nombre de un lugar conocido, en las que no vienen de nombres oficiales (una banda
+  llamada «Buenos Aires» no tiene que dar ¡Lo Raro! al que escribe eso);
+- son lo que escribe el que tantea, vengan de donde vengan: un artículo solo («El», el dios semítico), un número
+  solo, una letra repetida («XXXX») o una sigla de tres letras o menos sin vocales («RM»).
+
+Los archivos del fondo se generaron con scripts que consultan las fuentes de abajo, eligen qué entra (por población,
+por tipo de cosa, por ocupación) y ordenan de lo más conocido a lo menos conocido (por población o por en cuántas
+Wikipedias hay un artículo). Esos scripts no son parte del juego: para agregar o sacar algo, se edita el `.txt` a
+mano y se vuelve a correr `npm run bank:build`.
+
+### Fuentes y licencias del fondo
+
+| Fuente | Qué aporta | Licencia |
+| --- | --- | --- |
+| [GeoNames](https://www.geonames.org/) | Ciudades, pueblos y localidades; ríos, arroyos y lagunas de Uruguay | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Wikidata](https://www.wikidata.org/) | Personas (jugadores de la NBA, pilotos de F1, artistas…), especies, cosas, obras y personajes; nombres en español | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+Los datos de GeoNames se usan bajo CC BY 4.0, con la atribución que pide la licencia. Esa atribución está acá y en la
+página «Cómo se juega».
 
 Formato del JSON, por si querés armar días a mano e importarlos en el admin:
 

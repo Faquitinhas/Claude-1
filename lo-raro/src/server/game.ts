@@ -12,7 +12,7 @@ import type {
   RevealItem,
   TodayPayload,
 } from '@/lib/api-types';
-import type { BankQuestion, DaySet } from '@/lib/bank-types';
+import type { BankAnswer, BankQuestion, DaySet } from '@/lib/bank-types';
 import { blendedShare, levelForShare, pointsToMeters } from '@/lib/levels';
 import { matchAnswer, type MatchResult } from '@/lib/match';
 import { normalize } from '@/lib/normalize';
@@ -136,11 +136,7 @@ function reveal(
     .sort((x, y) => x.count - y.count || x.a.pop - y.a.pop)
     .slice(0, 4)
     .map(toItem);
-  const unfound = q.answers
-    .filter((a) => !counts.get(a.id) && a.id !== yourAnswerId)
-    .sort((x, y) => x.pop - y.pop)
-    .slice(0, 3)
-    .map((a) => a.text);
+  const unfound = rareUnfound(q, (a) => !counts.get(a.id) && a.id !== yourAnswerId);
 
   return {
     players: denom,
@@ -151,6 +147,21 @@ function reveal(
     unfound,
     validCount: q.answers.length,
   };
+}
+
+/**
+ * Tres de las más raras que nadie dio, para mostrar al final. Salen de la lista
+ * principal (las del fondo son demasiado oscuras para decir «mirá lo que había»).
+ */
+export function rareUnfound(q: BankQuestion, keep: (a: BankAnswer) => boolean): string[] {
+  const pick = (list: BankAnswer[]) =>
+    list
+      .filter(keep)
+      .sort((x, y) => x.pop - y.pop)
+      .slice(0, 3)
+      .map((a) => a.text);
+  const main = pick(q.answers.filter((a) => !a.fondo));
+  return main.length ? main : pick(q.answers);
 }
 
 export function missingResult(q: BankQuestion, index: number): AnswerResult {

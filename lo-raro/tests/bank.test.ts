@@ -68,9 +68,16 @@ describe('banco de preguntas', () => {
         // La primera respuesta es la más común y la lista nunca sube.
         expect(q.answers[0].pop, q.id).toBe(Math.max(...q.answers.map((a) => a.pop)));
         for (let i = 1; i < q.answers.length; i++) expect(q.answers[i].pop, q.id).toBeLessThanOrEqual(q.answers[i - 1].pop);
-        // «¡Lo Raro!» es solo la punta más escondida: no cualquier respuesta.
-        const raras = q.answers.filter((a) => startLevel(a.pop).key === 'raro').length;
-        expect(raras / q.answers.length, q.id).toBeLessThan(0.2);
+        // «¡Lo Raro!» es solo la punta más escondida de la lista principal: no cualquier respuesta.
+        const main = q.answers.filter((a) => !a.fondo);
+        const raras = main.filter((a) => startLevel(a.pop).key === 'raro').length;
+        expect(raras / main.length, q.id).toBeLessThan(0.2);
+        // Las del fondo van todas al final y arrancan en ¡Lo Raro!.
+        const firstDeep = q.answers.findIndex((a) => a.fondo);
+        if (firstDeep >= 0) {
+          expect(firstDeep, q.id).toBe(main.length);
+          for (const a of q.answers.slice(firstDeep)) expect(startLevel(a.pop).key, `${q.id}: ${a.text}`).toBe('raro');
+        }
       }
     }
   });
@@ -106,7 +113,7 @@ describe('banco de preguntas', () => {
     expect(fuzzy).toEqual([]);
   });
 
-  it('los errores de tipeo comunes se siguen aceptando (≥ 98,5 %)', () => {
+  it('los errores de tipeo comunes se siguen aceptando en la lista principal (≥ 98,5 %), aun con el fondo', () => {
     // Un error por respuesta, determinístico: falta una letra, sobra una, dos cambiadas o tecla vecina.
     let seed = 7;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -125,6 +132,7 @@ describe('banco de preguntas', () => {
     for (const q of QUESTIONS) {
       const c = COMPILED.get(q.id)!;
       for (const a of q.answers) {
+        if (a.fondo) continue;
         const n = normalize(a.text);
         if (n.replace(/ /g, '').length < 5 || /\d/.test(n)) continue;
         const t = typo(n);

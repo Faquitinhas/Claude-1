@@ -28,13 +28,33 @@
  * respuesta salen del puesto en la lista, por proporción (START_LADDERS en
  * config.ts): el 1.º arranca en Puro barro, el 2.º en Piedra nomás… y solo el
  * 14 % del final de cada lista arranca en ¡Lo Raro!. Ver src/lib/estimate.ts.
+ *
+ * RESPUESTAS DEL FONDO (`scripts/bank-src/fondo/*.txt`)
+ *
+ * Además de la lista principal, cada pregunta puede tener miles de rarezas que
+ * también valen (pueblos chicos, especies, jugadores olvidados…), sacadas de
+ * fuentes grandes como GeoNames o Wikidata. Van en archivos aparte:
+ *
+ *   @ ciudades-francia                   ← a qué pregunta se suman
+ *   Fécamp                               ← de la más conocida a la más oscura
+ *   Saint-Jean-de-Luz | San Juan de Luz  ← alias, igual que arriba
+ *   = Ratisbona | Regensburg             ← "=": alias nuevos para una de la lista principal
+ *
+ * Se agregan al final de la lista con `fondo: true`: arrancan en ¡Lo Raro!,
+ * nunca le pisan una forma a la lista principal (si chocan, se descartan solas)
+ * y se les perdona menos el tipeo (ver src/lib/match.ts). Tampoco entran si
+ * quedan a un error de tipeo de una de la lista principal, salvo que el archivo
+ * diga `% nombres-oficiales` (GeoNames, NBA: ahí "Tustin" es un pueblo de verdad y
+ * no «Austin» mal escrito).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { RULES } from '../src/config';
 import { START_LADDERS, type StartLadder } from '../src/config';
-import { validateDaySet, type BankQuestion, type DaySet } from '../src/lib/bank-types';
+import { validateDaySet, type BankAnswer, type BankQuestion, type DaySet } from '../src/lib/bank-types';
 import { estimatePops, parsePin } from '../src/lib/estimate';
+import { buildKnownWords, COMMON_WORDS, STOPWORDS } from '../src/lib/known-words';
+import { osaDistance, toleranceFor } from '../src/lib/match';
 import { compact, normalize, slugify } from '../src/lib/normalize';
 
 const ROOT = process.cwd();
@@ -44,11 +64,16 @@ const DAYS = 30;
 const PER_DAY = RULES.questionsPerDay;
 const MIN_ANSWERS = 30;
 const SEED = 20261218;
+const FONDO_DIR = path.join(SRC_DIR, 'fondo');
+/** Popularidad de arranque de las del fondo: de 0,08 % (la primera) a 0,02 % (la última). */
+const FONDO_POP = [0.08, 0.02] as const;
 
 interface SrcAnswer {
   text: string;
   aliases: string[];
   pin?: number;
+  /** Del fondo, de una fuente con nombres oficiales ("% nombres-oficiales"): ver nearMain. */
+  official?: boolean;
 }
 interface SrcQuestion {
   id: string;
@@ -58,9 +83,26 @@ interface SrcQuestion {
   answers: SrcAnswer[];
   decoys: string[];
   where: string;
+  fondo: SrcAnswer[];
+  /** Alias que el fondo le suma a respuestas de la lista principal ("= Texto | alias"). */
+  moreAliases: { target: string; aliases: string[] }[];
 }
 
 const errors: string[] = [];
+let fondoDropped = 0;
+/** Del fondo, descartadas por quedar a un error de tipeo de una de la lista principal (ver nearMain). */
+let fondoNear = 0;
+const nearSamples: string[] = [];
+/** Palabras reales de la lista principal (como en el juego): un alias del fondo no puede ser una de ellas sola. */
+let knownMain: ReadonlySet<string> = new Set();
+/** Los nombres de lugares de la lista principal (países, capitales, ciudades, barrios…), normalizados. */
+let placeForms: ReadonlySet<string> = new Set();
+const PLACE_QUESTION =
+  /^(paises|sin-salida|capitales|estados|ciudades|oceanos|montanas|lagos|rios|barrios|balnearios|lugares)-?/;
+/** Del fondo (no oficiales), descartadas por ser una palabra común o una respuesta de otra pregunta. */
+let fondoCommon = 0;
+let aliasAdded = 0;
+let aliasMissing = 0;
 
 /* ───────────── parseo ───────────── */
 
@@ -85,7 +127,7 @@ function parseFile(file: string): SrcQuestion[] {
         const eq = r.indexOf('=');
         if (eq > 0) opts[r.slice(0, eq).trim()] = r.slice(eq + 1);
       }
-      current = { id, prompt, category, opts, answers: [], decoys: [], where };
+      current = { id, prompt, category, opts, answers: [], decoys: [], where, fondo: [], moreAliases: [] };
       out.push(current);
       return;
     }
@@ -111,6 +153,54 @@ function parseFile(file: string): SrcQuestion[] {
     const aliases = bar >= 0 ? splitList(body.slice(bar + 1)) : [];
     current.answers.push({ text, aliases, pin });
   });
+  return out;
+}
+
+/** Lee las respuestas del fondo: `@ id-de-pregunta` y debajo una respuesta por línea. */
+interface FondoEntry {
+  answers: SrcAnswer[];
+  moreAliases: { target: string; aliases: string[] }[];
+  where: string;
+}
+
+function parseFondo(dir: string): Map<string, FondoEntry> {
+  const out = new Map<string, FondoEntry>();
+  if (!fs.existsSync(dir)) return out;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.txt')).sort()) {
+    let current: FondoEntry | null = null;
+    let official = false;
+    fs.readFileSync(path.join(dir, f), 'utf8')
+      .split(/\r?\n/)
+      .forEach((rawLine, i) => {
+        const where = `fondo/${f}:${i + 1}`;
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#')) return;
+        if (line.startsWith('%')) {
+          if (line.slice(1).trim() === 'nombres-oficiales') official = true;
+          else errors.push(`${where}: opción desconocida «${line}» (la única es «% nombres-oficiales»)`);
+          return;
+        }
+        if (line.startsWith('@')) {
+          const id = line.slice(1).trim();
+          const entry = out.get(id) ?? { answers: [], moreAliases: [], where };
+          out.set(id, entry);
+          current = entry;
+          return;
+        }
+        if (!current) {
+          errors.push(`${where}: respuesta fuera de un «@ pregunta»`);
+          return;
+        }
+        const isMore = line.startsWith('=');
+        const body = isMore ? line.slice(1) : line;
+        const bar = body.indexOf('|');
+        const text = (bar >= 0 ? body.slice(0, bar) : body).trim();
+        const aliases = bar >= 0 ? splitList(body.slice(bar + 1)) : [];
+        if (!text) return;
+        if (isMore) current.moreAliases.push({ target: text, aliases });
+        else current.answers.push(official ? { text, aliases, official } : { text, aliases });
+      });
+  }
   return out;
 }
 
@@ -187,8 +277,7 @@ function buildQuestion(q: SrcQuestion): BankQuestion {
   });
 
   // Alias generados (se descartan si chocan).
-  const extra: string[][] = q.answers.map(() => []);
-  q.answers.forEach((a, idx) => {
+  const generated = (a: SrcAnswer): string[] => {
     const candidates: string[] = [];
     const roman = romanAlias(a.text);
     if (roman) candidates.push(roman);
@@ -205,10 +294,106 @@ function buildQuestion(q: SrcQuestion): BankQuestion {
     if (!alreadyPrefixed) {
       for (const p of prefix) candidates.push(`${p} ${bare}`.replace(/\s+/g, ' '));
     }
-    for (const c of candidates) {
-      if (normalize(c).length < 3) continue;
-      if (claim(c, idx, false)) extra[idx].push(c);
+    return candidates.filter((c) => normalize(c).length >= 3);
+  };
+  const extra: string[][] = q.answers.map(() => []);
+  q.answers.forEach((a, idx) => {
+    for (const c of generated(a)) if (claim(c, idx, false)) extra[idx].push(c);
+  });
+
+  // Decoys: nada de lo que viene del fondo puede ser un señuelo de la pregunta.
+  const decoyKeys = new Set(q.decoys.flatMap((d) => [normalize(d), compact(normalize(d))]));
+  const isDecoy = (form: string) => decoyKeys.has(normalize(form)) || decoyKeys.has(compact(normalize(form)));
+
+  // Alias que el fondo le suma a la lista principal (si no chocan con nada).
+  for (const m of q.moreAliases) {
+    const idx = owner.get(normalize(m.target));
+    if (idx === undefined || idx >= q.answers.length) {
+      aliasMissing++;
+      continue;
     }
+    for (const al of m.aliases) {
+      if (normalize(al).length >= 3 && !isDecoy(al) && claim(al, idx, false)) {
+        extra[idx].push(al);
+        aliasAdded++;
+      }
+    }
+  }
+
+  // Una del fondo tampoco puede quedar a un error de tipeo de una forma de la lista principal (o de
+  // un señuelo): si no, "Billie Eillish" (así, mal escrito, en algún dato abierto) le ganaría por
+  // coincidencia exacta a Billie Eilish mal tipeado y se llevaría ¡Lo Raro!. Las palabras reales
+  // sueltas se salvan, porque esas el juego nunca las corrige hacia otra respuesta.
+  const mainByLen = new Map<number, string[]>();
+  const addMain = (key: string) => {
+    const list = mainByLen.get(key.length);
+    if (list) list.push(key);
+    else mainByLen.set(key.length, [key]);
+  };
+  for (const [key, idx] of owner) if (idx < q.answers.length) addMain(key);
+  for (const key of decoyKeys) addMain(key);
+  // "Ramsés I" no es "Ramsés II" mal escrito: si los números (romanos o no) difieren, son otra cosa.
+  const numerals = (x: string) =>
+    x
+      .split(' ')
+      .filter((w) => /^\d+$/.test(w) || /^[ivxlc]+$/.test(w))
+      .join(' ');
+  const nearMain = (form: string): string | null => {
+    const n = normalize(form);
+    if (!n.includes(' ') && knownMain.has(n)) return null;
+    const num = numerals(n);
+    for (let len = n.length - 2; len <= n.length + 2; len++) {
+      for (const key of mainByLen.get(len) ?? []) {
+        const tol = toleranceFor(key.length);
+        if (tol === 0 || Math.abs(len - n.length) > tol) continue;
+        if (!key.includes(' ') && /\d|[ivxlc]$/.test(key) && num) continue; // "ramsesii": la compacta
+        if (numerals(key) !== num) continue;
+        const d = osaDistance(n, key, tol);
+        if (d > 0 && d <= tol) return key;
+      }
+    }
+    return null;
+  };
+
+  // Las del fondo: solo entran si no pisan nada (ni respuesta, ni alias, ni señuelo).
+  const deep: { text: string; aliases: string[] }[] = [];
+  q.fondo.forEach((a, j) => {
+    const idx = q.answers.length + j;
+    const n = normalize(a.text);
+    // Nunca lo que escribe el que tantea: un artículo solo («El», el dios semítico), un número solo,
+    // una letra repetida («XXXX») o una sigla de tres letras o menos sin vocales («RM», «XS»).
+    const c = compact(n);
+    const tanteo = STOPWORDS.has(n) || /^[\d ]+$/.test(n) || /^(.)\1+$/.test(c) || (!/[aeiouyı]/.test(n) && c.length <= 3);
+    if (!n || isDecoy(a.text) || owner.has(n) || owner.has(c) || tanteo) {
+      fondoDropped++;
+      return;
+    }
+    // Lo que no viene de una fuente de nombres oficiales tampoco puede ser una palabra común sola
+    // ni el nombre de un lugar conocido (en otra pregunta): una banda llamada «Buenos Aires» o un
+    // artista llamado «Árbol» no tienen que dar ¡Lo Raro! al que escribe eso.
+    if (!a.official && ((!n.includes(' ') && COMMON_WORDS.has(n)) || (placeForms.has(n) && !PLACE_QUESTION.test(q.id)))) {
+      fondoCommon++;
+      if (nearSamples.length < 2000) nearSamples.push(`${q.id}: ${a.text} (palabra común o lugar)`);
+      return;
+    }
+    const near = a.official ? null : nearMain(a.text);
+    if (near) {
+      fondoNear++;
+      if (nearSamples.length < 400) nearSamples.push(`${q.id}: ${a.text} ≈ ${near}`);
+      return;
+    }
+    claim(a.text, idx, false);
+    // Sin prefijo, "Arroyo del Zorro" quedaría "del Zorro": eso no es un nombre. Y "Arroyo Chico"
+    // tampoco se vuelve "Chico": un alias del fondo no puede ser una palabra común sola.
+    const auto = generated(a).filter((al) => !/^(de|del|do|da|dos|das|des|di|du) /.test(normalize(al)));
+    const commonWord = (al: string) => {
+      const n = normalize(al);
+      return !n.includes(' ') && knownMain.has(n);
+    };
+    const aliases = [...a.aliases, ...auto].filter(
+      (al) => !isDecoy(al) && !commonWord(al) && (a.official || !nearMain(al)) && claim(al, idx, false),
+    );
+    deep.push({ text: a.text, aliases });
   });
 
   // Popularidad estimada → nivel de arranque.
@@ -218,7 +403,7 @@ function buildQuestion(q: SrcQuestion): BankQuestion {
   );
 
   const ids = new Set<string>();
-  const answers = q.answers.map((a, i) => {
+  const answers: BankAnswer[] = q.answers.map((a, i) => {
     let id = slugify(a.text).slice(0, 48);
     while (ids.has(id)) id = `${id}-b`;
     ids.add(id);
@@ -227,6 +412,19 @@ function buildQuestion(q: SrcQuestion): BankQuestion {
     );
     const pop = pops[i];
     return aliases.length ? { id, text: a.text, aliases, pop } : { id, text: a.text, pop };
+  });
+
+  const start = Math.min(FONDO_POP[0], ...pops);
+  deep.forEach((a, j) => {
+    const t = deep.length > 1 ? j / (deep.length - 1) : 0;
+    const pop = Math.max(FONDO_POP[1], Math.round(start * (FONDO_POP[1] / start) ** t * 100) / 100);
+    let id = slugify(a.text).slice(0, 48) || 'r';
+    for (let n = 2; ids.has(id); n++) id = `${slugify(a.text).slice(0, 44) || 'r'}-${n}`;
+    ids.add(id);
+    const aliases = [...new Set(a.aliases)].filter((al) => normalize(al) !== normalize(a.text));
+    answers.push(
+      aliases.length ? { id, text: a.text, aliases, pop, fondo: true } : { id, text: a.text, pop, fondo: true },
+    );
   });
 
   const out: BankQuestion = { id: q.id, prompt: q.prompt, category: q.category, answers };
@@ -319,6 +517,20 @@ function main() {
     .filter((f) => f.endsWith('.txt'))
     .sort();
   const src = files.flatMap((f) => parseFile(path.join(SRC_DIR, f)));
+  knownMain = buildKnownWords(src.map((q) => ({ answers: q.answers, decoys: q.decoys })));
+  placeForms = new Set(
+    src
+      .filter((q) => PLACE_QUESTION.test(q.id))
+      .flatMap((q) => q.answers.flatMap((a) => [a.text, ...a.aliases].map(normalize))),
+  );
+  const fondo = parseFondo(FONDO_DIR);
+  for (const [id, entry] of fondo) {
+    const q = src.find((x) => x.id === id);
+    if (q) {
+      q.fondo = entry.answers;
+      q.moreAliases = entry.moreAliases;
+    } else errors.push(`${entry.where}: no hay ninguna pregunta «${id}»`);
+  }
 
   const seenIds = new Map<string, string>();
   const seenPrompts = new Map<string, string>();
@@ -343,7 +555,19 @@ function main() {
 
   const stats = [...byCat.entries()].map(([c, n]) => `${c}: ${n}`).join(' · ');
   const totalAnswers = built.reduce((n, b) => n + b.built.answers.length, 0);
-  console.log(`Preguntas: ${built.length} · Respuestas: ${totalAnswers}`);
+  const deepAnswers = built.reduce((n, b) => n + b.built.answers.filter((a) => a.fondo).length, 0);
+  console.log(
+    `Preguntas: ${built.length} · Respuestas: ${totalAnswers} ` +
+      `(lista principal: ${totalAnswers - deepAnswers} · del fondo: ${deepAnswers}, descartadas por repetidas: ${fondoDropped})`,
+  );
+  if (aliasAdded || aliasMissing) {
+    console.log(`Alias sumados desde el fondo: ${aliasAdded} (sin respuesta a la que pegarse: ${aliasMissing})`);
+    console.log(
+      `Del fondo, descartadas por quedar a un error de tipeo de la lista principal: ${fondoNear}` +
+        ` · por ser una palabra común o un lugar conocido: ${fondoCommon}`,
+    );
+    if (process.env.BANK_NEAR_LOG) fs.writeFileSync(process.env.BANK_NEAR_LOG, nearSamples.join('\n') + '\n');
+  }
   console.log(stats);
 
   if (errors.length === 0) {

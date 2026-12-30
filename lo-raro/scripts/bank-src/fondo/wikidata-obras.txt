@@ -1,0 +1,4819 @@
+# Obras, personajes y mitología sacados de Wikidata (https://www.wikidata.org, CC0), del más al menos
+# conocido (por cuántas Wikipedias tienen artículo). Generado con consultas SPARQL; ver README.
+
+@ personajes-marvel
+Gwenpool
+Sabra
+Araña de Acero | Steel Spider
+
+@ personajes-dc
+La Sombra | The Shadow
+Pregunta | Question
+Carmine Falcone
+Bart Allen
+Vandal Savage
+Killer Frost
+Scarface | Ventriloquist
+Black Lightning
+Lucifer
+Adam Strange
+Clock King
+Anarquía | Anarky
+Solomon Grundy
+Etrigan el Demonio | Etrigan the Demon
+Harvey Bullock
+Martha Wayne
+Roy Harper
+Thomas Wayne
+Capitán Marvel Jr. | Captain Marvel Jr.
+Polilla Asesina | Killer Moth
+Hippolyta
+The Spirit | Spirit
+Jessica Cruz
+Jade
+Joe Chill
+Chloe Sullivan
+Terry McGinnis
+Jesse Chambers
+Pete Ross
+Eternos | The Endless
+Jaime Reyes
+Rupert Thorne
+Abin Sur
+Amazo
+Garth
+Phantom Stranger
+Renée Montoya
+Lara Lor-Van
+Superwoman
+Evey Hammond
+Vicki Vale
+Animal Man
+Mister Terrific
+Bumblebee
+Superboy Prime
+Terra
+Ultraman
+Profesor Pyg | Professor Pyg
+Batman Que Ríe | The Batman Who Laughs
+Bestia B'wana | B'wana Beast
+Miss Martian
+Fuego | Fire
+Owlman
+Felix Faust
+Doctor a | Doctor Alchemy
+Deadman
+Congorilla
+Creeper | The Creeper
+Vibe
+Salvatore Maroni | Sal Maroni
+Krona
+Merlyn
+Silver Banshee
+Isis
+Hourman
+Vigilante
+Hombre Cometa | Kite Man
+Lena Luthor
+La Presencia | Presence
+Albert Rothstein
+La Hija del Joker | Duela Dent
+Ambush Bug
+Conde Vértigo | Count Vertigo
+Catman
+Hombre Negativo | Negative Man
+Rip Hunter
+Ultra-Humanidad | Ultra-Humanite
+Blackhawks | Blackhawk
+Rose Wilson
+Pied Piper
+Golden Glider
+Despero
+Blackfire
+Bat Lash
+Kamandi
+Simon Baz
+Carrie Kelley
+Jinx
+Jonathan Samuel Kent | Jon Kent
+Metrón
+Helena Wayne
+Ray
+Damage
+Faora
+Floronic Man
+Robotman
+Amatista | Amethyst
+Mogo
+Hielo | Ice
+Doctor Occult
+Connor Hawke
+Max Mercury
+Highfather
+Cat Grant
+Hector Hammond
+Tomar-Re
+Hank Henshaw
+Bette Kane
+Streaky | Streaky the Supercat
+Jericho
+Capitán Nazi | Captain Nazi
+Aztec | Aztek
+Prometheus
+Garth Ranzz
+Antiope
+Michael Holt | Mister Terrific
+Blue Devil
+Chronos
+Impulso | Impulse
+Tobias Whale
+Lucy Lane
+Doctor Poison
+Kendra Saunders
+Guardián
+Sportsmaster
+Calculador | The Calculator
+Livewire
+Doctor Destiny
+Copperhead
+Lar Gand
+The Warlord | Warlord
+Plastique
+Starro
+Blockbuster
+Thinker
+Tigress
+Harbinger
+Leslie Thompkins
+Deseo | Desire
+Titano
+Imperiex
+One-Man Army Corps | OMAC
+David Cain
+Ion
+As Enemigo | Enemy Ace
+Destino | Destiny
+Cyclone
+Ruina | Professor Hamilton
+Shade
+Abra Kadabra
+Doctor Medianoche | Doctor Mid-Nite
+Red Robin
+Arisia Rrab
+Star-Spangled Kid
+Maxima
+Maxie Zeus
+Madame Rouge
+Elasti-Girl
+Johnny Quick
+Lori Lemaris
+Frankenstein
+Ahorcado | Sofia Falcone
+Crazy Jane
+Johnny Thunder
+Mazikeen
+Madame Xanadu
+Maggie Sawyer
+Nightstar
+Mercy Graves
+Niles Caulder | Chief
+Ursa
+Power Ring
+Spider Jerusalem
+Ragman
+Eve Teschmacher
+Wally West II | Ace West
+Shiera Sanders Hall
+Flash Negro | Black Flash
+Kathy Kane
+Hombre Resurrección | Resurrection Man
+Sebastian Faust
+Araña Negra | Black Spider
+Cluemaster
+Shado
+Sasha Bordeaux
+Knockout
+Bromista | Prankster
+The Key
+Electrocutor | Electrocutioner
+Kanjar Ro
+Capitán Cometa | Captain Comet
+Spy Smasher
+Doctor Fósforo | Doctor Phosphorus
+Señor del Tiempo | Time Trapper
+Manchester Black
+Batman de Zur-En-Arrh | Batman of Zur-En-Arrh
+Detective Chimp
+Batzarro
+Bulletman and Bulletgirl
+Crispus Allen
+Hippolyta Hall | Fury
+Atomic Skull
+Hércules
+Icicle
+Sabbac
+Top
+Commander Steel
+Paula Brooks
+Nightshade
+Ravager
+Doll Man
+Lightray
+Terry Sloane | Mister Terrific
+Thomas Kalmaku
+Slam Bradley
+Shield
+Mister Mind
+Jax-Ur
+Gitana | Gypsy
+Zauriel
+Lady Blackhawk
+Waverider
+Roulette
+Tío Marvel | Uncle Marvel
+Lightning
+Black Hand
+Batwing
+Vartox
+Pow Wow Smith
+Sarah Essen
+Soldado Desconocido | Unknown Soldier
+Mister E
+Composite Superman
+Cupid
+Silver St. Cloud
+Obsidian
+Slipknot
+Thunder
+Zeus
+Pandora
+Non
+Zor-El
+Rag Doll
+Linda Park
+George Taylor
+Shayera Hol
+Nuidis Vulko
+Ganthet
+Gambler
+Fatality
+Artemis de Bana-Mighdall | Artemis of Bana-Mighdall
+Alexander Luthor Jr.
+Pantha
+Flamebird
+Scandal Savage
+Virman Vundabar
+Tarantula
+Mist
+Bombshell
+Sodam Yat
+Doctor Polaris
+Onimar Synn
+Neron
+Phantom Girl
+Chemo
+Simon Hurt
+Skeets
+Luornu Durgo
+Agente de la Libertad | Agent Liberty
+Mammoth
+Onomatopeya | Onomatopoeia
+Monsieur Mallah
+Doctora Luz | Doctor Light
+Artemisa | Magenta
+Crimson Fox
+Jeremiah Arkham
+Ladrón de Sombras | Shadow Thief
+Salu Digby
+Beppo
+Gangbuster
+Psico-Pirata | Psycho-Pirate
+Crimson Avenger
+Computo
+Cometa | Comet
+Gim Allon
+Dark Angel
+Tala
+Arella
+Caballero Fantasma | Gentleman Ghost
+King Kull
+Tanque Embrujado | Haunted Tank
+Boodikka
+Girder
+Nora Fries
+Arrowette
+Hath-Set
+Festivo | Holiday
+Lyssa Drak
+Geo-Fuerza | Geo-Force
+Dubbilex
+Ecuación Anti-Vida | Anti-Life Equation
+Ferro Lad
+Dawnstar
+Gillian B. Loeb
+Dioses Olímpicos | Olympian Gods
+Alberto Falcone
+Cerebro | Brain
+Mordru
+Profesor Ivo | Professor Ivo
+Uncle Sam
+Shaggy Man
+Richard Dragon
+R.J. Brande
+Rocket Red
+Derek Powers
+Grayven
+Stripesy | Pat Dugan
+Estrella Roja | Red Star
+Multi-Man
+Doctor Psycho
+Dolphin
+Inertia
+Extraño
+Gran Tiburón Blanco | Great White Shark
+Kole
+Eddie Fyers
+Jesse Custer
+Jet
+Kanto
+Ibac
+Per Degaton
+Henri Ducard
+General Immortus
+Forever People
+Forager
+Golden Eagle
+Source
+Lilith | Lilith Clay
+G.I. Robot
+Timothy Hunter
+Tyroc
+Katma Tui
+Manhunter
+Karate Kid
+Ke'Haan
+Liberty Belle
+Miss America
+Lagoon Boy
+Lashina
+Kobra
+Kelex
+Morgan Edge
+Amígdala | Amygdala
+Zebra-Man
+Abby Holland
+711
+Bernadeth
+Apollo
+Ma'alefa'ak
+Looker DC Comics | Looker
+Nubia
+Bouncing Boy
+Bekka
+Argent
+Soranik Natu
+Shikari
+Natasha Irons
+Patty Spivot
+Oggar
+Black Alice
+Bleez
+Bruno Mannheim
+Reina de las Fábulas | Queen of Fables
+Black Condor
+Claw the Unconquered
+Human Target
+Holly Robinson
+Girl 13 | Traci Thirteen
+Ícono | Icon
+Laira
+Will Magnus
+Wild Dog
+David Singh
+Alura | Alura In-Ze
+Baronesa Paula Von Gunther
+Caballero de Arkham | Arkham Knight
+Sirena | Siren
+Alysia Yeoh
+Minute-Man
+Adrian Chase
+Seyg-El
+Emiko Queen
+Deacon Blackfire
+Felicity Smoak
+Yara Flor
+Duke Thomas
+Scalphunter
+Blok
+Hellgrammite
+Isamot Kol
+Tezcatlipoca
+Osiris
+Jack Knight
+XS
+Major Force
+Goldface
+Major Disaster
+Minister Blizzard
+Nebula Man
+Mister Atom
+Evil Star
+Mongal
+Emperatriz Esmeralda | Emerald Empress
+T. O. Morrow
+Esper Lass
+Match
+Sandy Hawkins
+Matter Master
+Kraken
+Nighthawk
+Salaak
+Libra
+Nightrunner
+Morgana Le Fey | Morgaine le Fey
+Nero
+Inque
+Tomahawk
+Neon the Unknown
+Stalker
+Black Orchid
+Nemesis Kid
+Overmaster
+Karu-Sil
+Doctor Mist
+Conducto | Conduit
+Mago | Wizard
+Wrath
+Tomar-Tu
+Pariah
+Takion
+Jean Loring
+Klarion | Klarion the Witch Boy
+Dreamslayer
+Fisherman
+Firebrand
+Vudú | Voodoo
+Atlas
+Bozo the Iron Man
+Amazing-Man
+Blue Jay
+Black Racer
+Lightning Lass | Ayla Ranzz
+Bizarra
+Dev-Em
+Caitlin Fairchild
+Bushmaster
+Ch'p
+Chemical King
+Abattoir
+Javelin
+Rosa y Espina | Rose and Thorn
+Vril Dox
+Atomic Knight
+Harlequin
+Gearhead
+Roxy Rocket
+Legion
+Violinista | Fiddler
+Amon Sur
+Tony Zucco
+Devilance
+Doctor Bedlam
+Nura Nal
+Mister America
+Michael Akins
+Nightmaster
+Night Girl
+Peter Porkchops
+Orana
+Polar Boy
+Alex DeWitt | Alexandra DeWitt
+Amadeus Arkham
+Raker Qarrigat
+Chameleon Boy | Reep Daggle
+Red Bee
+Mr. Tawky Tawny | Tawky Tawny
+Samurái
+Rainbow Girl
+Proty
+Phantom Lady
+Manhattan Guardian
+Matter-Eater Lad
+Strange Visitor
+Sue Dibny
+Sun Boy
+Sylvester Pemberton
+Tex Thompson
+Delores Winters
+Dollmaker
+Doctor Cyber
+Ms. Gsptlsnz
+General Glory
+Gnarrk
+Matthew el Cuervo | Matthew Cable
+Elaine Belloc
+Duque del Engaño | Duke of Deception
+Jakeem Thunder
+Iron Munro
+Jillian Pearlman
+G'nort
+Glorith
+Green Man
+Gloss
+Glorious Godfrey
+Gay Ghost
+General Zahl
+Gorgon
+Grace Choi
+Hades
+Forerunner
+Halo
+Ultraa
+Timber Wolf
+Thom Kallor
+Ultra Boy
+Vext
+Zamaron
+King Faraday
+Kreon
+Kid Devil
+Lady Styx
+Larry Lance
+Jefe Apache | Apache Chief
+Air Wave
+Animal-Vegetable-Mineral Man
+Daniel Hall
+Magpie
+Mad Harriet
+Bibbo Bibbowski
+Aquagirl
+Arm-Fall-Off-Boy
+Wunda
+Princesa Projectra | Princess Projectra
+Shadow Lass
+Shvaughn Erin
+Silver Sorceress
+Skyman
+Solovar
+Stel
+Secret
+Nemesis
+Misfit
+Orca
+Nyssa Raatko
+Hombre Inmortal | Immortal Man
+Hoppy the Marvel Bunny
+Hector Hall
+Invisible Kid
+Volcán Negro | Black Vulcan
+Bloody Mary
+Chris Kent
+Mento
+Merry Pemberton
+Mister Bones
+Prez
+Segador | Reaper
+Rama
+Quex-Ul
+Ravan
+Rampage
+Human Bomb
+Invisible Hood
+Plasmus
+Cinderblock
+Psimon
+Dan Turpin
+Danny La Calle | Danny the Street
+Hank Hall
+I Ching
+Jason Rusch
+Cassidy
+Savant
+Ron Troupe
+Simon Stagg
+Rising Sun
+Shimmer
+Sensei
+Seraph
+Rocket
+Space Cabbie
+Tommy Tomorrow
+Son of Vulcan
+Gizmo
+Steve Lombard
+Stompa
+Jim Corrigan
+Ronnie Raymond
+Icemaiden
+Max Schreck | Max Shreck
+Jason Bard
+Wintergreen
+Comadreja | Weasel
+Angle Man
+El Forastero | Outsider
+Sapphire Stagg
+Tefé Holland
+Condiment King
+Onyx
+Sayd
+Red Torpedo
+Egghead
+Sam Lane
+Daniel West
+Hermes
+Artemis Crock
+Medusa
+Greg Saunders | Vigilante
+Thunderbolt
+Rey Tut Dc | King Tut
+Humpty Dumpty
+Ray Terrill | Ray
+Bluebird
+Galius Zed
+China White
+Mr. Nobody
+Sideways
+Beth Kane
+Helga Jace
+Nuclear Man
+Nina Mazursky
+Beth Chapel
+Brainwave | Henry King Jr.
+
+@ personajes-star-wars
+Wilhuff Tarkin
+Kyle Katarn
+Jaina Solo
+Kendal Ozzel | Admiral Ozzel
+Firmus Piett
+Anakin Solo
+Finis Valorum
+Midiclorianos | Midi-chlorian
+Exar Kun
+Bastila Shan
+Jacen Solo
+Adi Gallia
+Oppo Rancisis
+Darth Traya
+Wicket W. Warrick
+Darth Nihilus
+Dash Rendar
+Darth Malak
+Stass Allie
+HK-47
+Maximilian Veers
+Sifo-Dyas
+Xizor | Prince Xizor
+Yarael Poof
+Aurra Sing
+Durge
+Shira Brie | Lumiya
+Darth Sion
+Freedon Nadd
+Cade Skywalker
+Ben Skywalker
+Eeth Koth
+Coleman Trebor
+Naga Sadow
+Jolee Bindo
+Jaden Korr
+Cin Drallig
+Ferus Olin
+A'Sharad Hett | Darth Krayt
+Rosh Penin
+Lowbacca
+Gardulla la Hutt | Gardulla the Hutt
+General Rahm Kota | Rahm Kota
+Rune Haako
+Jan Dodonna | General Dodonna
+Comandante Bly | Commander Bly
+Roos Tarpals | Captain Tarpals
+Talzin
+Kol Skywalker
+Ulic Qel-Droma
+Xanatos
+Corran Horn
+Canderous Ordo
+Ludo Kressh
+Juhani
+Ajunta Pall
+Jerjerrod | Moff Jerjerrod
+Garm Bel Iblis
+Comandante Gree | Commander Gree
+Sabé
+Raymus Antilles
+Exiliado jedi | Meetra Surik
+Juno Eclipse
+Jek Porkins
+Kyp Durron
+Comandante Bacara | Commander Bacara
+Maris Brood
+Crix Madine | General Madine
+Panaka | Quarsh Panaka
+Cordé
+Kazdan Paratus
+Micah Giett
+Bao-Dur
+Jan Ors
+An'ya Kuro
+Tarr Seirr
+Gilad Pellaeon
+Desann
+Sora Bulq
+Barrek | Daakman Barrek
+Vergere
+Ikrit
+Tenel Ka
+Ponda Baba
+Garven Dreis
+Vandar Tokare
+2-1B
+Carth Onasi
+Admiral Natasi Daala
+Lott Dod
+Pre Vizsla
+Visas Marr
+Sio Bibble
+Ziro the Hutt
+Taun We
+Tionne Solusar
+Zayne Carrick
+Arca Jeth
+Lama Su
+Marka Ragnos
+Tavion Axmis
+Empatojayos Brand
+Cay Qel-Droma
+Arvel Crynyd
+Enric Pryde
+Bazine Netal
+Reva Sevander
+Mission Vao
+T3-M4
+Zsinj
+Gizor Dellso
+Zaalbar
+Paz Vizsla
+Gregar Typho | Captain Typho
+Ysanne Isard
+Borsk Fey'lya
+Tahiri Veila
+Bria Tharen
+Darth Nihl
+Siri Tachi
+Darth Malgus
+Satele Shan
+Ody Mandrell
+Rush Clovis
+Lux Bonteri
+Noa Briqualon
+Wullf Yularen
+Nomi Sunrider
+Ask Aak
+Serra Keto
+Jorus C'baoth
+Darth Ruin
+Morgan Katarn
+Zett Jukassa
+Echuu-Shen Jon
+Jerec
+San Hill
+Sharad Hett
+Dathka Graush
+Vima-Da-Boda
+Lumpawarrump | Lumpawaroo
+Djas Puhr
+ASN-121
+Nala Se
+Onaconda Farr
+TC-fourteen
+Chalmun
+Passel Argente
+Qu Rahn
+Luuke Skywalker
+Wrenga Jixton
+Apailana | Queen Apailana
+Dominus
+Galak Fyyar
+Danni Quee
+Orn Free Taa
+Roan Shryne
+Atton Rand
+Cal Omas
+Gha Nachkt
+Voolvif Monn
+Alema Rar
+Allya
+Callista Ming
+Supreme Chancellor
+Allana Solo
+Bodo Baas
+Darth Zannah
+Belia Darzu
+Cassio Tagge
+Darth Desolous
+G0-T0
+Hanharr
+Joclad Danva
+Kam Solusar
+Kirana Ti
+Lorth Needa
+Meena Tills
+Mira
+Cilghal
+Darth Andeddu
+Dorsk 81
+Foul Moudama
+Jamillia | Queen Jamillia
+Lieutenant Connix
+Chagrian
+Carnor Jax
+Huyang
+Bren Derlin
+Roron Corobb
+N'Kata Del Gormo
+Ooroo
+Raynar Thul
+Saba Sebatyne
+Tallisibeth Enwandung-Esterhazy
+Tott Doneeta
+Tsavong Lah
+Vodo-Siosk Baas
+Sha'a Gi
+Nom Anor
+Odan-Urr
+Satine Kryze
+Cobb Vanth
+The Client
+Garsa Fwip
+The Armorer
+Po Nudo
+8t88
+Demetrius Zaarin
+Coleman Kcaj
+Talon Karrde
+Shado Vao
+Attichitcuk
+Dr. Evazan
+Carlist Rieekan
+Thon
+
+@ personajes-harry-potter
+Olympe Maxime
+Armando Dippet
+Phineas Nigellus Black
+Madame Pince | Irma Pince
+Rose Granger-Weasley
+Frank Bryce
+Susan Bones
+Hugo Granger-Weasley
+Alicia Spinnet
+Ted Lupin
+Septima Vector
+Anthony Goldstein
+Penélope Clearwater
+Wilhelmina Grubbly-Plank
+Edgar Bones
+Evan Rosier
+Millicent Bulstrode
+Amelia Bones
+Sra. Norris | Mrs. Norris
+Dilys Derwent
+Sauce Boxeador | Whomping Willow
+Rabastan Lestrange
+Victoire Weasley
+Ignotus Peverell
+Dirk Cresswell
+Reginald Cattermole
+Antioch Peverell
+Percival Dumbledore
+Albert Runcorn
+John Dawlish
+Cadmus Peverell
+Orion Black
+Silvanus Kettleburn
+Eileen Prince
+Demelza Robbins | Demelza Robins
+Astoria Greengrass
+Broderick Bode
+Fridwulfa
+Marcus Belby
+Griselda Marchbanks
+Caractacus Burke
+Daphne Greengrass
+Abraxas Malfoy
+Gregorovitch
+Grogan Stump
+Nigel Wolpert
+Dexter Fortescue
+Tobías Snape
+Everard
+Herpo el Loco | Herpo the Foul
+Dominique Weasley
+Herbert Beery
+Owen Cauldwell
+Príncipe Mestizo | Half-blood Prince
+
+@ senor-anillos
+Ilúvatar | Eru Ilúvatar
+Finwë
+Manwë
+Señor de los Nazgûl | Witch-king of Angmar
+Finarfin
+Finrod Felagund
+Maedhros
+Ulmo
+Oromë
+Aulë
+Glaurung
+Bardo I | Bard the Bowman
+Turgon
+Dáin II | Dáin II Ironfoot
+Tuor
+Ancalagon | Ancalagon The Black
+Húrin | Húrin Thalion
+Eldarion
+Fingon
+Celebrían
+Mandos
+Varda
+Yavanna
+Beleg
+Nienna
+Eönwë
+Tulkas
+Irmo
+Carcharoth
+Thráin II
+Ossë
+Idril
+Maglor
+Orodreth
+Caranthir
+Celegorm
+Nessa
+Dior Eluchíl
+Barahir
+Estë
+Vairë
+Ecthelion II
+Eorl
+Guardián del Agua | Watcher in the Water
+Vána
+Arien
+Eöl
+Indis
+Huor
+Uinen
+Gilraen
+Curufin
+Amrod
+Finduilas
+Arvedui
+Helm
+Morwen
+Athelas
+Olwë
+Amras
+Niënor | Niënor Níniel
+Ilmarë
+Hador
+Nimloth
+Azaghâl
+Angrod
+Oropher
+Mallorn
+Viejo Hombre-Sauce | Old Man Willow
+Maeglin
+Ingwë
+Tilion
+Thuringwethil
+Goldwine
+Khamûl
+Arathorn II
+Aragorn I
+Huan
+Nerdanel
+Thorondor
+Tar-Aldarion
+Éothéod
+Elenwë
+Aredhel
+Salmar
+Scatha
+Bëor el Viejo | Bëor the Old
+Gwindor
+Amdír
+Eärwen
+Folcwine
+Mîm
+Voronwë
+Fréawine
+Brego
+Arathorn I
+Aravir
+Valandil
+Cirion
+Mardil Voronwë
+Finduilas de Dol Amroth | Finduilas
+Anairë
+Aegnor
+Amroth
+Thengel
+Ecthelion de la Fuente | Ecthelion of the Fountain
+Brytta
+Folca
+Eärnur
+Walda
+Amlaith de Fornost | Amlaith of Fornost
+Aranarth
+Arahael
+Gram
+Déor
+Aragost
+Fengel
+Argeleb II
+Fréaláf
+Atanatar II
+Beren de Gondor | Beren of Gondor
+Boromir de Gondor | Boromir of Gondor
+Ciryandil
+Mablung
+Beregond de Gondor | Beregond of Gondor
+Arador
+Meneldil
+Thráin I
+Tarannon Falastur
+Hyarmendacil I
+Castamir
+Tar-Palantir
+Araglas
+Mallor
+Ar-Adûnakhôr
+Vorondil
+Pelendur
+Eärnil I
+Belecthor II
+Arassuil
+Tar-Amandil
+Arahad I
+Aldamir
+Aranuir
+Dáin I
+Fredegar Bolger
+Frerin
+Eldacar de Arnor | Eldacar of Arnor
+Elendur
+Malvegil
+Ciryon
+Borin
+Grór
+Turgon de Gondor | Turgon of Gondor
+Arveleg II
+Arvegil
+Belecthor I
+Tarondor de Gondor
+Arahad II
+Denethor de Ossiriand | Denethor of Ossiriand
+Aldor
+Argonui
+Aravorn
+Fréa
+Daeron
+Náin I
+Calimehtar
+Dior de Gondor | Dior of Gondor
+Valacar
+Tar-Meneldur
+Tar-Elendil
+Ecthelion I
+Bandobras Tuk | Bandobras Took
+Náin II
+Ondoher
+Alatar
+Siriondil
+Eärnil II
+Eldacar de Gondor
+Calmacil
+Telemnar
+Minardil
+Belegorn
+Eradan
+Egalmoth
+Turambar
+Hyarmendacil II
+Telumehtar
+Túrin II
+Orodreth de Gondor | Orodreth of Gondor
+Húrin II
+Thorondir
+Celepharn
+Tarondor de Arnor | Tarondor of Arnor
+Araval
+Findis
+Araphant
+Arveleg I
+Denethor I
+Hallas
+Thorin III
+Argeleb I
+Araphor
+Arantar
+Tarcil
+Valandur
+Celebrindor
+Elanor
+Ar-Abbatârik
+Ar-Sakalthôr
+Golfimbul
+Beleg de Arthedain
+Cemendur
+Thorin I
+Girion
+Rían
+Gorlim
+Aerin
+Silmariën
+Atanatar I
+Tar-Calmacil
+Tar-Alcarin
+Vardamir
+Tar-Súrion
+Barahir de Gondor | Barahir of Gondor
+Elmo
+Telchar
+Narmacil II
+Rómendacil II
+Herion
+Rómendacil I
+Daño de Durin | Durin's Bane
+Mahtan
+Tar-Telemmaitë
+Tar-Minastir
+Tar-Ancalimon
+Tar-Atanamir
+Tar-Ciryatan
+Tar-Anárion
+Túrin I
+Ostoher
+Húrin I
+Elendur de Arnor | Elendur of Arnor
+Frór
+Húrin de Emyn Arnen | Húrin of Emyn Arnen
+Sharku
+Eärendil de Gondor | Eärendil of Gondor
+Narmacil I
+Anardil
+Fundin
+Eärendur
+Dís
+Berúthiel
+Aratan
+Lalaith
+Éomund
+Haleth
+Rúmil
+Freca
+Tar-Ancalimë
+Argon
+Théodwyn
+Nimrodel
+Tar-Vanimeldë
+Elfhild
+Pengolodh
+Lothíriel
+Landroval
+Tar-Telperiën
+Hador de Gondor | Hador of Gondor
+Elfwine
+Durin I
+Galdor
+Elanor Gamyi | Elanor Gardner
+Durin III
+Felaróf
+Durin II
+Farin
+Ar-Gimilzôr
+Asfaloth
+Irimë
+Faramir Tuk | Faramir Took
+Gróin
+Amandil
+Folcred
+Náin hijo de Grór | Náin
+Ar-Zimrathôn
+Fastred
+Andreth
+Ohtar
+Roäc
+Wulf
+Marach
+Númendil
+Gimilkhâd
+Fíriel
+Póney Bill | Bill the Pony
+Pallando
+Mallos
+Durin VII
+Grimbold
+Emeldir
+Amarië
+Ailinel
+Ulfang
+Durin VI
+Elurín
+Elboron
+Aluin
+Borondir
+Brand
+Annael
+Hallatan
+Saeros
+Prímula Brandigamo | Primula Brandybuck
+Sador
+Eluréd
+Durin V
+Tobold Corneta | Tobold Hornblower
+Erendis
+Galador
+Grimbeorn
+Draugluin
+Vëantur
+Léod
+Malbeth | Malbeth the Seer
+Gamil Zirak
+Bungo Bolsón | Bungo Baggins
+Simbelmynë
+Frodo Jardner | Frodo Gardner
+Brodda
+Nolondil
+Lenwë
+Bregor
+Gelmir de Nargothrond | Gelmir of Nargothrond
+Morwen de Lossarnach | Morwen Steelsheen
+Elfhelm
+Brandir
+Baldor
+Baragund
+Niphredil
+Forlong | Forlong the Fat
+
+@ personajes-simpson
+Homer Simpson
+Cletus Spuckler
+Capitán Horatio McCallister | Captain Horatio McCallister
+Kearney Zzyzwicz
+Jasper Beardly
+Brandine Spuckler
+Clancy Bouvier
+Üter Zörker
+Rabbi Hyman Krustofski
+Manjula Nahasapeemapetilon
+Snowball II
+Abbie Simpson
+Gladys Gurney
+Cecil Terwilliger
+Crazy Cat Lady
+Wendell Borton
+Frank Grimes Junior
+Luigi Risotto
+Constance Harm
+Herman Hermann
+Shelbyville Manhattan
+Yes Guy
+Lucille Botzcowski
+Leon Kompowsky
+Greta Wolfcastle
+Lyle Lanley
+Baby Gerald
+Cyrus Simpson
+Orville Simpson
+Yuma Hickman
+Janey Powell
+Gino Terwilliger
+Doctor Colossus
+Lewis Clark
+Sanjay Nahasapeemapetilon
+Booberella
+Mary Spuckler
+Charlie
+Scott Christian
+Dr. J. Loren Pryor
+Comic Book Gay
+Gina Vendetti
+Darcy
+Judge Snyder
+Beatrice Simmons
+Larry Dalrymple
+Laura Powers
+Mrs. Muntz
+Arnie Gumble
+Mr. Bergstrom
+Itchy
+Scratchy
+State Comptroller Atkins
+Iggy Wiggum
+Asa Phelps
+Lois Pennycandy
+Sophie Krustofsky
+Chester J. Lampwick
+Mrs. Glick
+Martha Quimby
+Declan Desmond
+Lily Bancroft
+Mimsy Bancroft
+Kumiko Albertson
+Opal
+Bill Simpson
+Snowball I
+Mary Bailey
+
+@ dragon-ball
+Androide número 18 | Android 18
+Androide número 17 | Android 17
+Ginew | Captain Ginyu
+Mutaito | Master Mutaito
+Yi Xing Long | Syn Shenron
+C-19 | Android 19
+Dr. Brief
+Maron
+Pamputt | Pamput
+Kewi | Cui
+Androide Número 8 | Android 8
+
+@ super-mario
+Baby Daisy
+
+@ looney-tunes
+Speedy Gonzales
+Babbit and Catstello
+Cabra Gabby | Gabby Goat
+
+@ personajes-literarios
+Dachal | Masih ad-Dajjal
+Momotarō
+Morgoth
+Ilúvatar | Eru Ilúvatar
+Zwarte Piet
+Utnapishtim
+Jules Maigret
+Fëanor
+Galahad
+C. Auguste Dupin
+Perceval | Percival
+Shámtanu | Śāntanu
+Ossian
+Fingolfin
+Adapa
+Salazar Slytherin
+Subhadrá
+Bedevere | Bedivere
+Finwë
+Satiávati | Satyavatī
+Manwë
+Eärendil
+Winnetou
+Kamsa
+Pierrot
+Paul Bunyan
+Rodión Románovich Raskólnikov
+Arthur Hastings
+Ellery Queen
+Lúthien
+Círdan
+Thingol
+Coro | Greek chorus
+Glorfindel
+Finarfin
+Godric Gryffindor
+Finrod Felagund
+Túrin Turambar
+Rowena Ravenclaw
+Regulus A. Black | Regulus Black
+Ekalavya
+Ungoliant
+Beren
+Sir Kay
+Diaochan
+Maedhros
+Oromë
+Ulmo
+Nyarlathotep
+Edward Mordake
+Helga Hufflepuff
+Glaurung
+Herobrine
+Aulë
+Babar | Babar the Elephant
+Emmanuel Goldstein
+Rincewind
+Melian
+Bors
+Turgon
+Kunta Kinte
+Azathoth
+Peeves
+Elros
+Tuor
+Tiki
+Húrin | Húrin Thalion
+Shishupala | Śiśupāla
+Don Camilo | Don Camillo
+Andromeda Tonks
+Celebrían
+Fingon
+Anárion
+Ancalagon | Ancalagon The Black
+Ariana Dumbledore
+Sir Lamorak | Lamorak
+Mandos
+Shamhat
+Claude Frollo
+Éponine
+Varda
+Astolpho | Astolfo
+Doctor Dolittle | John Dolittle
+Drizzt Do'Urden
+Gothmog
+Geraint
+Madame Pince | Irma Pince
+Yavanna
+Beleg
+La Muerte | Death
+Conejo | Rabbit
+Renaud de Montauban
+Rito | Roo
+Cangu | Kanga
+Eönwë
+Lesbia
+Bradamante
+Nienna
+Shub-Niggurath
+Tulkas
+Yaya Ceravieja | Granny Weatherwax
+Búho | Owl
+R. Daneel Olivaw
+Ossë
+Jiraiya
+Palamedes
+Shahriar | Shahryar
+Mu Guiying
+O'Brien
+Ludo Bagman
+Elwing
+Bruja Mala del Oeste | Wicked Witch of the West
+Hvitsärk | Hvitserk
+Ted Tonks
+Morfin Gaunt
+Irmo
+Carcharoth
+Évêque Myriel | Bishop Myriel
+Dennis Creevey
+Reina Malvada | Evil Queen
+Baya de Oro | Goldberry
+Kilgore Trout
+Cathbad
+Idril
+Marietta Edgecombe
+Linda
+Polly Plummer
+Branwen | Branwen ferch Llŷr
+Artemis Fowl | Artemis Fowl II
+Reina Roja | Red Queen
+Rocambole
+Wu Song
+Ruggiero
+Trimalción | Trimalchio
+Gislahario | Giselher
+Maglor
+Sir Lionel
+Orodreth
+Caranthir
+Merope Gaunt
+Celegorm
+Terry Boot
+Jeff The Killer
+Jill Pole
+Nessa
+Gwaihir
+Guardián del Agua | Watcher in the Water
+Arien
+Onufry Zagłoba
+Tsathoggua
+John Galt
+Vána
+Estë
+Bertha Jorkins
+Oliveros | Oliver
+Lin Chong
+Superdetective Blomkvist | Bill Bergson
+Lady Zhurong
+Elric de Melniboné | Elric of Melniboné
+Juez Di | Judge Dee
+Barahir
+Théodred
+Dior Eluchíl
+Anthony Goldstein
+Augusta Longbottom
+Vairë
+Penélope Clearwater
+Tom Riddle
+Ecthelion II
+Havelock Vetinari
+Marvolo Gaunt
+Eorl
+Febo de Chateaupers | Captain Phoebus
+Samuel Vimes | Sam Vimes
+Ganelón
+Armida
+Jacob Marley
+Rudolph Fentz
+Bertie Wooster
+Leto II Atreides
+Míriel
+Tata Ogg | Nanny Ogg
+Falsa Tortuga | Mock Turtle
+Don Juan Matus
+Charcosombrío | Puddleglum
+Enjolras
+Elijah Baley
+Lu Zhishen
+Uinen
+Erictón | Erichtho
+Svengali
+Rodolphus Lestrange
+Finn de Frisia | Finn
+Sir Owein | Mordred
+Pelles | Pelleas
+Stan Shunpike
+Eöl
+Indis
+Hildebrand
+Huor
+Dodo
+Ban de Benwick | King Ban
+Amras
+Gilraen
+Shasta
+Sombragrís | Shadowfax
+Niënor | Niënor Níniel
+Cebadilla Mantecona | Barliman Butterbur
+Sir Dagonet | Dagonet
+Ilmarë
+Hador
+Michał Wołodyjowski
+Askeladden
+Evan Rosier
+Papelucho
+Walburga Black
+Ar-Pharazôn
+Finduilas
+Helm
+Anakin Solo
+Príncipe Myshkin | Prince Myshkin
+Curufin
+Amrod
+Dinadan
+Arvedui
+Sir Griflet le Fise | Griflet
+George Smiley
+Morwen
+Olwë
+Dr. Gideon Fell
+Duquesa | Duchess
+Longinus Podbipięta
+Ciacco
+El Mulo | Mule
+Susan Sto Helit
+Moist von Lipwig
+Guan Sheng
+Tilion
+Urizen
+Pan Feng
+Nodens
+Azaghâl
+Cheng Yuanzhi
+Nimloth
+Rodamonte | Rodomonte
+Tiffany Aching
+Vautrin
+Tartarín de Tarascón | Tartarin
+Thrór
+Dilys Derwent
+Angrod
+Jia Baoyu
+Imrahil
+A. J. Raffles
+Viejo Hombre-Sauce | Old Man Willow
+Ingwë
+Oropher
+Angélica la Bella | Angelica
+Maeglin
+Soraya Manutchehri
+Slartibartfast
+Louis Dega
+Beregond
+Salmar
+Yang Zhi
+Aragorn I
+Lore
+Kwisatz Haderach
+Scatha
+Aredhel
+Calogrenant
+Eddie Dean
+Xiaolongnü
+Gran A'Tuin | A'Tuin
+Máel Dúin
+Thuringwethil
+Honor Harrington
+Klingsor
+Goldwine
+Deng Mao
+Espantapájaros | Scarecrow
+Fingerling | Pinkeltje
+Éothéod
+Behemot | Behemoth
+Ignotus Peverell
+Pedro de Urdemalas | Pedro Urdemales
+Kendra Dumbledore
+Arathorn II
+Jan Skrzetuski
+Victoire Weasley
+Rey de Corazones | King of Hearts
+Rabastan Lestrange
+Thorondor
+Tar-Aldarion
+Darth Traya
+Huan
+Elenwë
+Profesor Tarantoga | Professor Tarantoga
+Nerdanel
+Bëor el Viejo | Bëor the Old
+Cohen el Bárbaro | Cohen the Barbarian
+Randolph Carter
+
+@ dioses-otros
+Trimurti
+Freyja
+Garudá
+Avalokiteśvara
+Seth
+Valquiria | Valkyrie
+Jehová | Jehovah
+Yahweh
+Buda Maitreya | Maitreya
+Monstruo de Espagueti Volador | Flying Spaghetti Monster
+Moiras | Moirai
+Belcebú | Beelzebub
+Anuket
+Sin
+Jepri | Khepri
+Deva
+Ammyt | Ammit
+Amonet | Amunet
+Satí
+Elohim
+Nun
+Vamaná
+Kámadeva
+Manjushri | Mañjuśrī
+Mara | Māra Pāpīyān
+Tengri
+Nefertum | Nefertem
+Iðunn
+Balarama
+El
+Heket | Heqet
+Ardhanari | Ardhanārīśvara
+Seshat
+Viðarr
+Brihaspati
+Ull
+Nandi
+Upuaut | Wepwawet
+Manat
+Uzza
+Socar | Sokar
+Tirthankaras | Tirthankara
+Daksha
+Abraxas
+Aker
+Vairochana | Vairocana
+Astarot | Asherah
+Meretseger
+Dios en el cristianismo | God in Christianity
+Sól
+Bennu
+Hœnir
+Samantabhadra
+Rajú | Rahu
+Kumari
+Ninlil
+Kṣitigarbha
+Sukrá | Shukra
+Dakini
+Bharat Mata
+Dios en el Islam | God in Islam
+Budha
+Shesha | Śeṣa
+Bat
+Satet | Satis
+Onuris
+Kuk | Kek
+Gandharva
+Narayana
+Bona Dea
+Maahes
+Penates | Di Penates
+Swaminarayan
+Diaus Pitar | Dyaus Pita
+Vajrapani
+Nataraja
+Manasá
+Pato de goma | Rubber duck
+Mesjenet | Meskhenet
+Amenhotep
+Tridevi
+Mohinī
+Kvasir
+Dragón turquesa | Azure Dragon
+Belenus
+Dattatreya
+Aditiá | Ādityas
+Heh
+Ninsuna | Ninsun
+Svetovit
+Gerð | Gerðr
+Ziusudra
+Prayápati | Prajāpati
+Shachi | Indrāṇī
+Pájaro del trueno | Thunderbird
+Heka
+Fulla
+Paráclito | Paraclete
+Sopedu | Sopdu
+Matrikas
+Ostara | Ēostre
+Siete Dioses de la Fortuna | Seven Lucky Gods
+Bhrigu
+Yamata-no-Orochi
+Salvator Mundi
+Mahakala
+Kubaba
+Sotis | Sopdet
+Delling | Dellingr
+Renenutet
+Amset | Imsety
+Mariamman
+Jirania Kashipú | Hiraṇyakaśipu
+Tripura Sundari
+Navadurgā
+Menhit
+Usert | Wosret
+Ki
+Hadad
+Los ocho inmortales | Eight Immortals
+Nammu
+Nerthus
+Minakshi | Mīnākṣī
+Iamí | Yamunā
+Prahlada
+Mangala
+Atargatis
+Márichi
+Belfegor | Belphegor
+Vili
+Harihara
+Vaiśravaṇa
+Balí | Mahabali
+Ihi | Ihy
+Ningal
+Iah
+Xochipilli
+Chhinnamasta | Chinnamastā
+Dhanwantari | Dhanvantari
+Śītalā
+Rati
+Surabhi | Kāmadhenu
+Shangdi
+Sudarsaná chakrá | Sudarshana Chakra
+Baalshamin
+Ḫaldi
+Óðr
+Ansar | Anshar
+Acala
+Macha
+Apedemak
+Qebehut | Kebehet
+Jyotirlinga
+Nírriti | Nirṛti
+Hayagriva
+Laima
+Siwa | Živa
+Snotra
+Ninigi no Mikoto | Ninigi
+Ilmarinen
+Trikaya
+Reshef | Resheph
+Tatenen
+Yazata
+Hlin
+Dushara
+Parsuá | Parshvanatha
+Saraniú | Saṃjñā
+Chandi
+Anput
+Dragón japonés | Japanese dragon
+Gong Gong | Gonggong
+Ériu
+Mafdet
+Qebehsenuf | Qebehsenuef
+Mahasthamaprapta
+Lóðurr
+Leucótea | Leucothea
+Dios en el Judaísmo | God in Judaism
+Anahit
+Bel
+Gayatri
+Uni
+Belisama
+Perchta
+Lahmu
+Tiberino | Tiberinus
+Var
+Kingu
+Nezha
+Ninkasi
+Pajet | Pakhet
+Diti
+Zhu Rong | Zhurong
+Sakra
+Tuastri | Tvastar
+Marut | Maruts
+Qadesh | Qetesh
+Vajrasatva | Vajrasattva
+Bahubali
+Ayyappan
+Umai | Umay
+Iaksí | Yakshini
+Dewi Anjani | Añjanā
+Ashokasundari
+Wadj-wer
+Artio
+Chhaya | Chāyā
+Ninazu
+Hoori
+Lamashtu
+Adramelec | Adramelech
+Namtar
+Hatmehyt | Hatmehit
+Mnevis
+Lofn
+Los Tres Puros | Three Pure Ones
+El-Gabal | Elagabalus
+Renuka
+Meili
+Ida | Ila
+Wadd
+Himavat
+Vör
+Katyayani
+Badb
+Imentet
+Ōkuninushi
+Abnoba
+Aglibol
+Cailleach Béirre | Cailleach
+Neper
+Sucellos | Sucellus
+Nisaba
+Radogost
+Ve
+Rosmerta
+Zababa
+Gna
+Sjöfn
+Lada
+Hu
+Pasupati | Pashupati
+Anasuya
+Urethekau | Werethekau
+Shailaputri
+Kisar | Kishar
+Baal Hammon | Baal-hamon
+Sarpanitu | Sarpanit
+Herishef | Heryshaf
+Ogma
+Lü Dongbin
+Nemty
+Aita
+Hesat
+Scáthach
+Zalmoxis
+Syn
+Paryania | Parjanya
+Ningizzida | Ningishzida
+Quemos | Chemosh
+Uke Mochi | Ukemochi
+Muchilinda | Mucilinda
+Svaha
+Jagucio | Yaghuth
+El Shaddai
+Vithoba
+Kamalátmika
+Zao Shen | Kitchen god
+Áine
+Banebdyedet | Banebdjedet
+Meheturet | Mehet-Weret
+Gula
+Aryaman
+Zhong Kui
+Andyety | Andjety
+Saga
+Hariti
+Kaal | Kāla
+Tuisto
+Mami Wata
+Sia
+Erlik
+Satiá Bhama | Satyabhāmā
+Alaksmí | Alakshmi
+Jauco | Ya'uq
+Triple Diosa | Triple Goddess
+Igigi
+Dedun
+Arianrhod
+Bahuchara Mata | Bahucarā Mātā
+Pushán
+Mandulis
+Yatagarasu
+Erra
+Abelio | Abellio
+He Xiangu | Immortal Woman He
+Shashthi | Ṣaṣṭhī
+Ash
+Nehalennia
+Vanth
+Brigantia
+Tlahuizcalpantecuhtli
+Haumea
+Nethuns
+Mantra maja-mritiun-yaia | Mahamrityunjaya Mantra
+Kadru
+Chantico
+Veretragna | Verethragna
+Inshushinak
+Bhaguiratha | Bhagiratha
+Virabhadra
+Marishi-Ten | Mārīcī
+Yogini
+Varahi
+King Yan | Yanluo Wang
+Medjed
+Mannus
+Xuanwu | Xuan Wu
+Dhul Jolosa | Dhu'l-Khalasa
+Nintu | Mami
+Attar
+Atlaua | Atlahua
+Patécatl
+Tuoni
+Bres
+Chaxiraxi
+Mielikki
+Jentiamentiu | Khenti-Amentiu
+Guayota
+Malakbel
+Tian
+Ugayafukiaezu
+Haoma
+Ogmios
+Kurama Tengu | Sōjōbō
+Nanshe
+Nunet | Naunet
+Toyotama-hime | Toyotamahime
+Dumuzid el pastor | Dumuzid the Shepherd
+Aisyt | Aysyt
+Tōnacātēcuhtli
+Dewi Shri | Dewi Sri
+Narakasura
+Sharabha | Śarabha
+Holika Dahan | Holikā
+Mahagauri
+Shakambhari | Śākambharī
+Brahmani
+Baba | Bau
+Zurvan
+Puki | Dievas
+Arensnufis | Arensnuphis
+Ninshubur
+Bhaga
+Andhaka
+Pulastia | Pulastya
+Sulis
+Cao Guojiu | Imperial Uncle Cao
+Borvo
+Lan Caihe
+Nodens
+Dian Cecht
+Dhruva
+Huehuecóyotl
+Eshmún
+Takemikazuchi
+Hiisi
+Kashitsuhime-no-Mikoto | Konohanasakuyahime
+Nanaya
+Achamán
+Tepeyóllotl
+Borevit | Porevit
+Ryuk
+Magec
+Aya
+Turms
+Ishtaran | Ištaran
+Kannagi
+Astghik
+Ratri
+Varuni
+Devasena
+Abgal | Apkallu
+Raet-Tawy
+Dieus | Dyēus
+Apasmara
+Mehit
+Ōhoyamatsumi | Ōyamatsumi
+Uttu
+Han Xiangzi | Han Xiang
+Teisheba | Theispas
+Shivini
+Herecura | Erecura
+Uanna | Oannes
+Dhṛtarāṣṭra
+Zhang Guo Lao | Elder Zhang Guo
+Zhongli Quan
+Mummu
+Ra-Horajty | Ra-Horakhty
+Yacatecuhtli
+Dios astado | Horned God
+Li Tieguai | Iron-Crutch Li
+Watatsumi | Ōwatatsumi
+Balberith | Baal-berith
+Tecciztécatl
+Nehebkau
+Toci
+Dios en el budismo | God in Buddhism
+Dios en el bahaísmo | God in the Bahá'í Faith
+Nara Naráiana | Naranārāyaṇa
+Mehen
+Hu Tianbao | Tu'er Shen
+Dios desconocido | Unknown God
+Shesmu | Shezmu
+Guan Di | Guan emperor
+Manaf
+Ma
+Panchakanya
+Bixi
+Arinnitti | Sun goddess of Arinna
+Sol alado | Winged sun
+Arduinna
+Abarta | Ábartach
+Sirona
+Laran
+Aken
+Uras | Urash
+Phra Mae Thorani
+Magna Mater
+Coventina
+Ayyanar | Aiyanar
+Unut
+Nemain
+Nanán Baruqué | Nana Buluku
+Oduduwa
+Shalim
+Vacuna
+Metztli
+Nusku
+Yaldabaoth
+Hoderi
+Ame-no-minaka-nushi-no-kami | Ame no Minakanushi
+Asta Laksmí | Ashta Lakshmi
+Narecnitsi
+He Bo
+Vinayaki
+Dorje Shugden
+Huixtocíhuatl
+Almas de Pe y Nejen | Souls of Pe and Nekhen
+Amurru
+Yngvi
+Nisroch
+Ameonna
+Cian
+Mahadevi
+Aizen Myō-ō | Rāgarāja
+Nortia
+Yarij | Yarikh
+Neminatha
+Meret
+Opochtli
+Mher
+Tišpak | Tishpak
+Renpet
+Thesan
+Hanbi
+Nanahuatzin
+Tait | Tayt
+Vach | Vāc
+Vimalakirti
+Selardi
+Fushoulu | Sanxing
+Apulu
+Tu Di Gong | Tudigong
+Toyouke Ōmikami | Toyoukehime
+Banásura
+Damkina | Damgalnuna
+Tutu
+Alamelu | Padmāvatī
+Sambhavanatha
+Vindhyavasini | Yogamāyā
+El Tío
+Ethniu
+Kushinadahime
+Divinidad de ciudad | City God
+Sarruma
+Kunitokotachi | Kuni no Tokotachi
+Mujer búfalo blanco | White Buffalo Calf Woman
+Dōsojin
+Shara
+Wenchang Wang
+Kotoamatsukami
+Maris
+Humban | Khumban
+Saxnot | Seaxnēat
+Almaqah
+Clíodhna
+Men
+Daode Tianzun
+Yuanshi Tianzun
+Tuchulcha
+Yinglong
+Tenenet | Tjenenyet
+Kiririsha
+Petesucos | Petsuchos
+Baaltis
+Apam Napat
+Thalna
+Citlalicue
+Shed
+Jhulelal
+Sumatinatha
+Naminatha
+Tai Sui
+Ukanomitama-no-Kami | Ukanomitama
+Enkimdu
+Hou Tu | Houtu
+Xuan Nu
+Flins
+Sukunabikona
+Ajitanatha
+Bala Krisná | Bala Krishna
+Isimud
+Hun-Hunahpú
+Sah
+Sanshin | Sansin
+Hannahanna | Hannahannah
+Tzitzimime | Tzitzimitl
+Bata
+Amimitl
+Amenooshihomimi | Ame no Oshihomimi
+Erlang Shen
+Ji Gong | Legend of Jigong
+Azi Dahaka | Azhi Dahaka
+Ancamna
+Takami-musubi-no-kami | Takamimusubi
+Baosheng Dadi
+Ahti
+Ullikummi
+Donn
+Abu
+Charun
+Lauma
+Elyón
+Nemetona
+Nantosuelta
+Iunit
+Ha
+Gibil
+Lug | Lugus
+Hemen
+Ashnan
+Ain Sof | Ein Sof
+Dea Matrona
+Ixtlilton
+Ulgen | Bai-Ulgan
+Ammavaru
+Mallinatha
+Kami-musubi-no-kami | Kamimusubi
+Anantanatha
+Bochica
+Atira
+Enbilulu
+Lahar
+Ninti
+Shatarupa
+Nila Devi | Nīladevī
+Shesmetet
+Nebethetepet
+Jayanti
+Asikni
+Banba
+Itzlacoliuhque | Itztlacoliuhqui
+Gatumdu | Gatumdag
+Amaethon
+Amesemi
+Ataecina | Ataegina
+Kurukula | Kurukullā
+Damu
+Andarta
+Shala
+Tonacacíhuatl
+Weneg
+Kothar-wa-Khasis
+Hainuwele
+Daidarabotchi
+Mac Gréine
+Gauti | Gaut
+Vajrayoguini | Vajrayogini
+Gwyn ap Nudd
+Maman Brigitte
+Raróg
+Saramá
+Sugaar
+Chalchiuhtotolin
+Hercle
+Akkorokamui
+Tasmetu | Tashmetum
+Suijin
+Kamiyonanayo
+Vimalanatha
+Karuppu Samy | Karuppannaswamy
+Vasupujya
+Hausos
+Tishtrya
+Androctasias | Androktasiai
+Lajja Gauri
+Gun Ana
+Shitalanatha
+Suparshvanatha | Supārśvanātha
+Pushpadanta | Puṣpadanta
+Agneya
+Dianmu
+Rishabha
+Kari
+Ajisukitakahikone
+Haokah | Heyoka
+Lingbao Tianzun
+Amsha | Ansa
+Agwé
+Artume
+Beret-seri | Belet-Seri
+Cavatha | Catha
+Culsans
+Amalur
+Gundari Myō-ō | Kuṇḍali
+Rilaj Maam | Maximón
+Cromm Cruach | Crom Cruach
+María Lionza
+Vosego | Vosegus
+Elatha
+Horajti | Khor-akhti
+Kalma
+Suleviae
+Jensit | Khensit
+Ribhú | Ribhus
+Virgen de la Caridad del Cobre | Our Lady of Charity
+Ítreksjóð
+Milcom
+Alaunus
+Etugen Eke
+Qos | Qaus
+Nikkal
+Sethlans
+Amenokoyane-no-Mikoto | Ame no Koyane
+Endovéllico | Endovelicus
+Shantinatha | Śāntinātha
+Abhinandananatha
+Tamayori-bime | Tamayorihime
+Ameretat
+Navia | Nabia
+Nesoi
+Toshigami
+Amaru
+Chukwu
+Arsu
+Allatu | Allani
+Bachué
+Chandraprabha
+Dios en las religiones abrahámicas | God in Abrahamic religions
+Ninsar
+Takeminakata
+Ríg
+Paranasabari | Parṇa-śāvari
+Lenus
+Nehmetawy
+Ek Chuah | Ek Chuaj
+Camaxtli
+Veraudunus
+Ernmas
+Anzar
+Ishkur | Hadad
+Tarvos trigaranus
+Meng Po
+Kamrušepa
+Atlacoya
+Shinatsuhiko
+Tepoztécatl
+Intarabus
+Chimalma
+Ishum
+Narundi
+Tríshiras | Trisiras
+Arubani
+Uastyrdzhi | Wastyrdži
+Xulsigiae
+Tharapita
+Khodiyar | Janbai
+Munisuvrata
+Kunthunatha
+Aranatha
+Gurzil
+Dharmanatha
+Lakulish
+Cabrakán
+Xevioso
+Mamlambo
+Shen
+Acintya
+Awonawilona
+Ao Guang | Dragon King of the East Sea
+Ninkur | Ninkurra
+Ekanamsha
+Elegua
+K'awiil
+Padmaprabha
+Rudras
+Sumugan
+Umvelinqangi
+Shreyansanath | Śreyānsanātha
+Yeshú
+Rey Celestial | Heavenly King
+Vaishnavi
+Begtse
+Lempo
+Hwanin
+Ayauhtéotl
+Chiwen
+Amanozako
+Ibeyí | Ibeji
+Condatis
+Krodo
+Nintinugga
+Veteris
+Hehet | Hauhet
+Iara
+Oshosi | Oxossi
+Ningikuga
+Luna | Moon
+Reitia
+Pitao Cocijo | Cocijo
+Fódla
+Pāpā | Papahanaumoku
+Milda
+Ranganatha
+Tellervo
+Asase Ya
+Chía
+Dewi Danu
+Päivätär
+Ishwari
+Repit | Repyt
+Periyachi
+Tohil
+Mahavisnú | Mahavishnu
+Chiminigagua
+Chibchacum
+Consortes de Ganesha | Consorts of Ganesha
+Mahalasa
+Suswani Mata
+Usil
+Barbelo
+Jerti | Kherty
+Nabhi
+Queen Oronsen
+Bandue | Bandua
+Citlalatonac
+Yewá | Egbado
+Che Kung
+Nunbarsegunu
+Irmin
+Sema-tauy | Her-sema-tawy
+Fei Lian
+Qianliyan
+Verbeia
+Aiwass
+Visucius
+Harsomtus
+Amomongo
+Keket | Kauket
+Lagamal
+Sandraudiga
+Nyyrikki
+Malinalxóchitl
+Torngarsuk
+Caballo dragón | Longma
+Mulungu
+Ometochtli
+Vajravarahi
+Wong Tai Sin
+Acolnahuácatl
+Semia | Semla
+Kakka
+Chimata-no-kami | Tsukitatsufunado
+Piltzintecuhtli
+Cipactónal
+Abaangui
+Astamurti
+Azizos
+Persipnei
+Pantera acuática | Underwater panther
+Zacatzontli
+Renfán | Remphan
+Chen Yuanguang
+Enten
+Ninkautu | Ninsutu
+Dios en el mormonismo | God in Mormonism
+Xing Tian | Xingtian
+Olapa
+Bipodtarini Devi
+Ajá
+Aggayú solá | Aganju
+Ak Ana
+Faro
+Ancasta
+Beiwe | Beaivi
+Gopinath
+Glenr
+Sinivalí
+Orungán
+Myōken
+Ame-no-Wakahiko-no-Mikoto | Ame no Wakahiko
+Siam Devadhiraj
+Wepset
+Derceto
+Rohini
+Cuchavira | Cuchaviva
+Jesús en el maniqueísmo | Jesus in Manichaeism
+Atlatonin
+
+@ criaturas-mitologicas
+Ángel
+Diablo | Devil
+Satanás | Satan
+Arcángel Gabriel | Gabriel
+Arcángel Miguel | Michael
+Monstruo | Monster
+Arjuna
+Jesús en el islam | Jesus in Islam
+Arcángel Rafael | Raphael
+Iblís
+Arcángel | Archangel
+Goliat | Goliath
+Rubeus Hagrid
+Ravana
+Querubín | Cherub
+Oceánide | Oceanids
+Fuego fatuo | Will o' the wisp
+Godzilla
+Azrael
+Hespérides
+Serafín | Seraph
+King Kong
+Conejo de Pascua | Easter Bunny
+Muerte | Death
+Kurmá
+Ángel de la guarda | Guardian angel
+Uriel
+Buraq
+Pléyades | Pleiades
+Mefistófeles | Mephistopheles
+Iaksá | Yakṣa
+Sun Wukong
+Nefilim | Nephilim
+Baphomet
+Chivo expiatorio | Scapegoat
+Abadón | Abaddon
+Ymir
+Ginebra | Guinevere
+Ángeles en el Islam | Angel in Islam
+Asmodeo | Asmodeus
+Semidiós | Demigod
+Morgana | Morgan le Fay
+Signo de la Rata | Rat
+Aves del Estínfalo | Stymphalian birds
+Hurí | Houri
+Signo del Gallo | Rooster
+Oréade | Oread
+Karna
+Ángel caído | Fallen angel
+Signo del Caballo | Horse
+Signo del Buey | Ox
+Toro de Creta | Cretan Bull
+Signo del Mono | Monkey
+Garm | Garmr
+Signo del Conejo | Rabbit
+Signo de la Cabra | Goat
+Perro | Dog
+Uraeus
+Surt | Surtr
+Airaavatha | Airāvata
+Vodník | Vodyanoy
+Azazel
+Ctónico | Chthonic deities
+Signo del Tigre | Tiger
+Signo del Cerdo | Pig
+Dios embaucador | Trickster
+Níðhöggr
+Belial
+Aka Allghoi Khorhoi | Mongolian death worm
+Homúnculo | Homunculus
+Púrusha
+Zahhak
+Signo de la serpiente | Snake
+Samael
+Auðumbla
+Monstruo marino | Sea monster
+Ave bermellón | Vermilion Bird
+Tortuga negra | Black Tortoise
+Sköll
+Hada de los dientes | Tooth fairy
+Jabalí de Calidón | Calydonian Boar
+Reptiloide | Reptilian
+Cinocéfalo | Cynocephali
+Monstruo de Frankenstein | Frankenstein's monster
+Humbaba
+Híades | Hyades
+Majishá | Mahishasura
+Xenomorfo | Xenomorph
+Ariela | Ariel
+Blade
+Alkonost
+Argos
+Tigre blanco | White Tiger
+Gatotkacha | Ghaṭotkaca
+Shaitán | Shayatin
+Mušhuššu
+Väinämöinen
+Hamadríade | Hamadryad
+Ratatösk | Ratatoskr
+Melíade | Meliae
+Nixe | Neck
+Hati | Hati Hróðvitnisson
+Kikimora
+Ifrit
+El ganado en la religión y la mitología | Cattle in religion and mythology
+Kinnara
+Rafael | Israfil
+Pazuzu
+Fafner | Fáfnir
+Bestla
+Yeguas de Diomedes | Mares of Diomedes
+Lisovik | Leshy
+Munkar y Nakir | Munkar and Nakir
+Melek Taus
+Serpiente marina | Sea serpent
+Vritrá
+Metatrón
+Rey dragón | Dragon king
+Arión
+Vájana | Vahana
+Nehustan | Nehushtan
+Fomoré | Fomorians
+Dobby
+Preta
+Mothra
+Santa Muerte
+Putana
+Apocalipsis zombi | Zombie apocalyptic fiction
+Imdugud | Zu
+Astaroth
+Toro celestial | Bull of Heaven
+Heiðrún
+Kumbhá Karna | Kumbhakarṇa
+Járnsaxa
+Rodan
+Anfisbena | Amphisbaena
+Bergelmir
+Svaðilfari
+Aes Side | Aos Sí
+King Ghidorah
+Huldra
+Druk
+Dragón galés | Welsh Dragon
+Dragón de Wawel | Smok Wawelski
+Sæhrimnir
+Andvari
+Tatzelwurm
+Cabiros | Cabeiri
+Gullinbursti
+Zhu Bajie
+Harut y Marut | Harut and Marut
+León de san Marcos | Lion of Saint Mark
+Homa | Huma bird
+Ave de Zimbabue | Zimbabwe Bird
+Dhampiro | Dhampir
+Serpopardo | Serpopard
+Yama-uba
+Elemental
+Iraván
+Fravashi
+Cine de zombis | Zombie film
+Tronos | Throne
+Barong
+Gambrinus
+Pixiu
+Namazu
+Pisacha | Pishacha
+Cambiante | Shapeshifter
+Sirin
+Nue
+Olympe Maxime
+Serpiente Arco Iris | Rainbow Serpent
+Sealtiel | Selaphiel
+Bake-danuki
+Titania
+Dragón europeo | European dragon
+Amabie
+Tsukumogami
+Duendes navideños | Christmas elf
+Dragón eslavo | Slavic dragon
+Chollima
+Gamera
+Hombre salvaje | Wild man
+Blåhaj
+Baraquiel | Barachiel
+Legión
+Alma en pena | Wight
+Nekomata
+Rangda
+Grýla
+Bahamut
+Bhuta | Bhoot
+Cordero vegetal de Tartaria | Vegetable Lamb of Tartary
+Jegudiel
+Perro negro | Black dog
+Merkaba | Merkabah
+Gato de Navidad | Yule cat
+Sabueso infernal | Hellhound
+Volac | Valac
+Ceto | Cetus
+Ajatar
+Bujis | Buchis
+Raziel
+Lélape | Laelaps
+Amon | Aamon
+Tsuchinoko
+Kyūbi no kitsune | Nine-tailed fox
+Bestia del Apocalipsis | The Beast
+Gremlin
+Regin
+Zorra teumesia | Teumessian fox
+Jadis | White Witch
+Yeren
+Anguirus
+Zilant
+Uchchaihshravas
+Dioses fluviales | Potamoi
+Djabraïl | Jibril
+Veðrfölnir
+Asena
+Maalik
+Taotie
+Akaname
+Inugami
+Monstruo lacustre | Lake monster
+Huli jing | Fox spirit
+Cerda de Cromio | Crommyonian Sow
+Hombre gato | Werecat
+Vetala
+Mechagodzilla
+Chort
+Utukku | Udug
+Trijata
+Pez Obispo | Bishop-fish
+Nuckelavee
+Ángel Moroni
+Bael
+Klabautermann
+Elfo doméstico | House elf
+Parténope | Parthenope
+Monstruo del lago Champlain | Champ
+El monstruo del gran lago | Storsjöodjuret
+Bonzo Sha | Sha Wujing
+Cuervo de tres patas | Three-legged crow
+Ridwan
+Ama-no-jaku | Amanojaku
+Grigori | Watcher
+Tulpar
+Ubume
+Mera
+Jofiel | Jophiel
+Asag
+Agares
+Zashiki-warashi
+Illuyanka
+Xiezhi
+Elfo oscuro | Svartálfar
+Umi Bozu | Umibōzu
+Dullahan
+Tamamo-no-Mae
+Toro | Mythological bull
+Obake
+Suur Tõll | Toell the Great
+Cipactli
+Baí Zé
+Ushi-oni
+Kallikantzaros
+Deidad acuática de la mitología griega | Greek water deities
+Kur
+Kamaitachi
+Eligos
+Buer
+Brok | Brokkr
+Eale | Yale
+Kaworu Nagisa
+Sariel
+León de las nieves | Snow Lion
+Elli
+Noppera-bō
+Asura
+Deidad doméstica | Household deity or spirit
+Epimélides | Epimeliads
+Mono mofeta | Skunk ape
+Zadkiel
+Koropokkur | Korpokkur
+Gullinkambi
+Kreacher
+Karakasakozou | Kasa-obake
+Ictiocentauro | Ichthyocentaurs
+Zlatorog | Goldhorn
+Each-uisge
+Amarok
+Kirtimukha
+Zabban | Zabaniyya
+Shachihoko
+Beleth
+Gullfaxi
+Dvalin | Dvalinn
+Fylgja
+Ángele de Neon Genesis Evangelion | Angel
+Dragones en la mitología griega | Dragons in Greek mythology
+Sindri
+Hildisvíni
+Catoblepas
+Duendecitos | Hobgoblin
+Nurikabe
+Amo del Océano | Ocean Master
+Semyaza | Samyaza
+Estirge | Strix
+Grane | Grani
+Salmón de la Sabiduría | Salmon of Knowledge
+Ángel del Señor | Angel of the Lord
+Podarge
+Serpientes en la Biblia | Serpent in the Bible
+Dominaciones | Dominions
+Hombres acéfalos | Headless men
+Bran the Blessed
+Betty Ross
+Rakhsh
+Bayard
+Dahu
+Delfina | Delphyne
+Nahuelito | Nahuelito Barrera
+Hag
+Gawr Gura
+Titivillus
+Curupira
+Ethon | Aethon
+Akabeko
+Paimon
+Ningyo
+Vrykolakas
+Peryton
+Refaítas | Rephaite
+Sandalfón | Sandalphon
+Trías | Thriae
+Barbatos
+Isonade
+Raiju
+Azukiarai
+Aka-shita | Akashita
+Haniel
+Iku-Turso
+Humancé | Humanzee
+Ipos
+Amikiri
+Estrella de ajenjo | Wormwood
+Coyote
+Nure-onna
+Alerión | Avalerion
+Ariel
+Alseide | Alseid
+Táltos
+Anfíptero | Amphiptere
+Cait Sidhe | Cat Sìth
+Wolpertinger
+Ofanim | Ophanim
+Ángel en el cristianismo | Angels in Christianity
+Mononoke
+Puck
+Monje del Mar | Sea monk
+Sprite
+Potestades | Powers
+Pseudonovibos spiralis | Kting voar
+Qarin | Qareen
+Hrym
+Gulltoppr
+Ronove
+Tikoloshe
+Ayida-Wedo
+Balaur
+Alocer | Allocer
+Chan Chu | Jin Chan
+Aburakago | Abura-akago
+Napaea | Napaeae
+Biscione
+Satori
+Enanos | Norse dwarves
+Abumi-kuchi | Abumi-guchi
+Bake-kujira
+Principados | Principalities
+Rana de Loveland | Loveland frog
+Virtudes | Virtues
+Goatman
+Aghásura
+Mujer con cara de cerdo | Pig-faced women
+Druon Antigoon
+Aelo | Aello
+Baobhan sith
+Inkanyamba
+Suvannamaccha
+Clurichaun
+Hombres azules de El Minch | Blue men of the Minch
+Kanthaka
+Aoandaon | Aoandon
+Eikþyrnir
+Hundun
+Orobas
+Gusano de Lagarfljót | Lagarfljót Worm
+Twrch Trwyth
+Peng
+Gremory
+Murmur
+Dragón coreano | Korean dragon
+Futa-kuchi-onna | Futakuchi-onna
+Amefurikozō
+Al Basty
+Adamastor
+Caladrius
+Camael
+Limnátide | Limnads
+Chinthe
+Hitotsume-kozō
+Ocípete | Ocypete
+Hueste celestial | Heavenly host
+Xiang Yao | Xiangliu
+Zduhać
+Shirime | Shirime Portuguese
+Gallu
+Abiku
+Afanc
+Apu
+Malphas
+Nurarihyon
+Kiramun Katibun | Kiraman Katibin
+Peluda | Velue
+Gigan
+Basan
+Lilim | Lilin
+Damballa
+Hōkō | Penghou
+Hone-Onna
+Híbrido mitológico | Mythical hybrid
+Hieracoesfinge | Hieracosphinx
+León de Citerón | Cithaeronian Lion
+Potámide | Potamides
+Balam
+Aspidoquelonio | Aspidochelone
+Dragón vietnamita | Vietnamese dragon
+Biollante
+Onocentauro | Onocentaur
+Berehynia
+Furfur
+Caacrinolas | Glasya-Labolas
+Caim
+Amazake-babaa
+Lámpades | Lampads
+Rey Tiburón | King Shark
+Ejecutor | Executioner
+Aobōzu
+Aosaginohi
+Forneus
+Anakim
+Reina de las hadas | Fairy Queen
+Naberius
+Asanbosam
+Gandalf
+Korrigan
+Kijimuna
+Hipalectrión | Hippalectryon
+Kurupí
+Ángel en el judaísmo | Angel in Judaism
+Onibaba | Kijo
+Spriggan
+Khalkotauroi
+Dragón de brosno | Brosno dragon
+Shuten-dōji
+Nuppeppō
+Tortuga mundial | World Turtle
+Marceline Abadeer | Marceline the Vampire Queen
+Abyzou
+Stolas
+Luperca | Capitoline she-wolf
+Raguel
+Questing Beast
+Shahbaz
+Comedia de zombis | Zombie comedy
+Andras
+Marax | Morax
+Crenea | Crinaeae
+Demogorgon
+Zmeu
+Valefor | Valefar
+Pruslas | Pruflas
+Morlocks | Morlock
+Aim
+Bonnacon
+Bune
+Juan Oso | Jean de l'Ours
+Estrige | Strzyga
+Alucard
+Caballo acuático | Water horse
+Emela-ntouka
+Helhest
+Amy
+Haagenti
+Bifrons
+Marchosias
+Ose
+Yakub
+Capricornio | Sea goat
+Abudad | Goshurvan
+Boitatá
+Dragón de la Cólquida | Colchian Dragon
+Diablo en el cristianismo | Devil in Christianity
+Mokumokuren
+Serpiente bicéfala | Double-headed serpent
+Gorn
+Areop-Enap
+Grandes gatos británicos | British big cats
+Gaap
+Datsue-ba
+Uwan
+Fear liath | Am Fear Liath Mòr
+Xiuhcóatl
+Rarity
+Monstruo de limo | Slime
+Shadhavar
+Furcas
+Crisómalo | Chrysomallos
+Lavanasura | Lawdasura
+Yōsei
+Mogwai
+Morag
+Garth
+Pegeas | Pegaeae
+Grootslang
+Shamir de Salomón | Solomon's shamir
+Bake-zōri | Bakezōri
+Purson
+Vassago
+Jerahmeel
+Sachiel
+Botis
+Leucrota | Crocotta
+Samigina | Gamigin
+Auloníade | Auloniad
+Cacodemonio | Cacodemon
+Hiderigami
+Phenex
+Amdusias
+Shabdiz
+Ao-nyōbō | Aonyōbō
+Dantalion
+Orias
+Uvall | Vual
+Malthus
+Vapula
+Foras
+Vepar
+Upiór
+Mikail | Mikha'il
+Cassiel
+Lotan
+Rahab
+Ahhazu
+Elwetritsch
+Monstruo del Lago de Van | Lake Van Monster
+Kalaviṅka
+Kuman Thong
+Monstruo del lago Tianchi | Lake Tianchi Monster
+Ukobach
+Edimmu
+Pañcika
+Furaribi
+Gente pequeña | Little people
+Ángel de Portugal | Angel of Portugal
+Oshunmare
+Jure Grando
+Keneō
+Haures | Hauras
+Hodag
+Tiangou
+Kujata
+Gogmagog
+Rayne
+Matariswan | Mātariśvan
+Batutut
+Hafgufa
+Alicanto
+Espíritu del agua | Water spirit
+Shedim
+Víðópnir
+Dracaena | Drakaina
+Shikome
+Renesmee Carlie Cullen | Renesmee Cullen
+Marbas | Barbas
+Destoroyah
+Caballo alado | Winged horse
+Antero Vipunen
+Gorosaurio | Gorosaurus
+Naamá | Naamah
+Baragon | Baragon 2001
+Hedorah
+Mastema
+Gusion
+Leraje
+Raum
+Decarabia
+Bathin
+Sabnock | Sabnak
+Blóðughófi
+Apalpador
+Guivre
+Bolgo | Bolg
+Sarimanok
+Impundulu | Lightning Bird
+Trucha peluda | Fur-bearing trout
+Vine
+Satanachia
+Celeno | Celaeno
+Pishtaco
+Graoully
+Mazoku
+Kot Bajun | Bayun the Cat
+Minilla
+Ilabrat
+Jubokko
+Taka-Onna
+Abdiel
+Animal bíblico | Biblical animal
+Heinzelmännchen
+Galeotto | Galehaut
+Sitri
+Xaphan
+Sirio | Sirius
+Remiel | Ramiel
+Fachen | Fachan
+Okuri-ōkami | Okuri-inu
+Yako
+Shen
+Mu'aqqibat
+Serpiente mitológica | Mythological serpent
+Ayakashi
+MUTO
+Carcinos | Karkinos
+Heleade | Eleionomae
+Han'yō | Hanyou
+Herensuge
+Gyaos
+Nisíade | Nysiads
+Deidad acuática | Water deity
+Auras | Aurai
+Kutkh
+Cath Palug
+Mairu
+Fórcides | Phorcydes
+Rougarou
+Bugul Noz
+Jentil
+Zepar
+Andrealphus
+Yaoguai
+Abrahel
+Andromalius
+Agrat bat Mahlat
+Bucentauro | Bucentaur
+Re'em
+Shishiga
+Far darrig
+Lavandeira | Les Lavandières
+Shax
+Cimejes | Kimaris
+Sallos | Saleos
+Dip
+Pukwudgie
+Bugonia
+Boyuna | Boiúna
+Mula sin cabeza | Headless Mule
+Catbus
+Lucífago Rofacale | Lucifuge Rofocale
+SpaceGodzilla
+Alû
+Türst
+Taowu
+Labbu
+Cŵn Annwn
+Isla de la Tortuga | Turtle Island
+Tesso
+Siyokoy
+Kabouter
+Shiranui
+Alukah
+Aziza
+Zână
+Pelíades
+Morgawr
+Topielec
+Bashe
+Attuma
+Ebirah
+Megalon
+Mechani-Kong
+Zagan
+Manda
+Godzilla Junior
+Abeja | Mythical bee
+King Caesar | King cesa
+Kamacuras
+Bigorne y Chicheface | Bicorn and Chichevache
+Kui
+Vættir
+Valravn
+Giganta | Giantess
+Piuchén | Peuchen
+Crocell
+Cloverfield | Clover
+Hofvarpnir
+Mada
+Seir | Seere
+Serpiente de la Visión | Vision Serpent
+Aloja
+Bestia del mar | Beast from the Sea
+Pájaro diablo | Devil Bird
+Monocerus
+Anjana
+Bean nighe
+Zombi nazi | Nazi zombies
+Abere
+Focalor
+Gato-conejo | Cabbit
+Ciguapa
+San Miguel | Saint Michael
+Renacido | Wiedergänger
+Melion
+Hinzelmann
+Gatos fantasma | Phantom cat
+Karasu Tengu
+Hombre hiena | Werehyena
+Zburator
+Tibicenas | Tibicena
+Manaul
+Dawon
+Tenome
+Jeff the Land Shark
+Rey Laurino | King Laurin
+Bestia de la tierra | Beast from the Earth
+Deidades fluviales en el hinduismo | River deities in Hinduism
+Portadores del Trono | Bearers of the Throne
+Tralalero Tralala
+Căpcăun
+Tarksia | Tarkshya
+Quinametzin
+Hercinia
+Connor
+Lori Lemaris
+Anaconda gigante | Giant anaconda
+Varan
+Limónides | Leimakid
+Battra
+Kumonga
+Inguma
+Akurojin-no-hi
+Suiko | Shuihu
+Amala
+Anguípedo | Anguiped
+Crioesfinge | Criosphinx
+Mbielu-Mbielu-Mbielu
+Peg Powler
+Vampiro de Highgate | Highgate Vampire
+Megaguirus
+Ashimagari | Ashi-magari
+Simbi
+Teka-her
+Muladona
+Lady Dorma | Dorma
+Snallygaster
+Tarantasio
+Tianlong
+Kokabiel
+Shamsiel
+Lariosaurio | Lariosauro
+Pricolici
+Abezethibou
+Abchanchu
+Litr
+Cormoran
+Serafiel | Seraphiel
+Kiskill-lilla | Ki-sikil-lil-la
+
+@ cuentos-clasicos
+Ruslán y Liudmila | Ruslan and Ludmila
+El porquerizo | The Swineherd
+El cofre volador | The Flying Trunk
+Los doce hermanos | The Twelve Brothers
+La Princesa Rana | The Frog Princess
+El ángel | The Angel
+Juan con suerte | Hans in Luck
+La manopla | Rukavychka
+Historia de una madre | The Story of a Mother
+Cuento de hadas ucraniano | Ukrainian fairy tale
+Castillo de Soria Moria | Soria Moria Castle
+El muñeco de nieve | The Snowman
+La muerte de Koschei el inmortal | Marya Morevna
+Las flores de la niña Ida | Little Ida's Flowers
+Saru Kani Gassen | The Crab and the Monkey
+Onibaba | Kijo
+Los deseos ridículos | The Ridiculous Wishes
+La doncella de hielo | The Ice-Maiden
+El alforfón | The Buckwheat
+La niña que pisoteó el pan | The Girl Who Trod on a Loaf
+Los novios
+El compañero de viaje | The Travelling Companion
+Ileana Simziana
+
+@ personajes-biblicos
+San Mateo | Matthew the Apostle
+Juan el Apóstol | John the Apostle
+Andrés el Apóstol | Andrew the Apostle
+José de Nazaret | Saint Joseph
+Tomás el Apóstol | Thomas the Apostle
+Bartolomé el Apóstol | Bartholomew the Apostle
+Simón el Zelote | Simon the Zealot
+Felipe el Apóstol | Philip the Apostle
+Matías el Apóstol | Matthias the Apostle
+Juan el Evangelista | John the Evangelist
+Josías de Judá | Josiah
+Lázaro de Betania | Lazarus of Bethany
+San Joaquín | Joachim
+Asa
+Abías de Judá | Abijah
+Josafat de Judá | Jehoshaphat
+Isaí | Jesse
+Santiago el de Alfeo
+Marta de Betania | Martha
+Jeconías de Judá | Jeconiah
+Belsasar | Belshazzar
+Eber
+Sedecías de Judá | Zedekiah
+Ocozías de Judá | Ahaziah
+Amasías | Amaziah
+Manasés de Judá | Manasseh
+Jeroboam I
+Joram | Jehoram
+Isbaal | Ish-bosheth
+Jotán | Jotham
+Uzías | Uzziah
+Joás de Judá | Jehoash
+Zorobabel | Zerubbabel
+Jehoahaz
+Ela | Elah
+Abigaíl
+Onán
+Lamech
+Tamar
+Arfaxad | Arpachshad
+Efraím | Ephraim
+Malael | Mahalalel
+Cainán | Kenan
+Jared
+Abimèlec | Abimelech
+Niño Jesús | Christ Child
+Coré | Korah
+Peleg
+Bilha | Bilhah
+Cetura | Keturah
+Boaz
+Zilfá | Zilpa
+Sala | Salah
+Joás de Israel | Jehoash
+Jocabed | Jochebed
+Barak
+Menajem | Menahem
+Aod | Ehud
+Serug
+Kush | Cush
+Apolos de Corinto | Saint Apollos
+Amnón
+Meretriz de Babilonia | Whore of Babylon
+Samgar | Shamgar
+Otoniel | Othniel
+Reu
+Urías el hitita | Uriah the Hittite
+Mujer de Putifar | Zulaikha
+Putifar | Potiphar
+Adonías | Adonijah
+Haman
+Farés | Perez
+Obed
+Cornelio el Centurión | Cornelius the Centurion
+Canaan
+Eleazar
+María de Cleofás | Mary of Clopas
+Michal
+Aram
+Amram
+Hanoc | Enoch
+Mujer samaritana | Samaritan woman at the well
+Abner
+Archippus
+Aristarco de Tesalónica | Aristarchus of Thessalonica
+Lidia de Tiatira | Lydia of Thyatira
+Jair
+Jubal
+Ahías | Ahijah the Shilonite
+Tubalcaín | Tubal-cain
+Abiatar | Abiathar
+Joab
+Fineas | Phinehas
+Balac | Balak
+Naamah
+El discípulo a quien Jesús amaba | Disciple whom Jesus loved
+Asenat | Asenath
+Aminadab | Amminadab
+Abisag | Avishag
+Elón
+Vasti | Vashti
+Emanuel | Immanuel
+Amalec | Amalek
+Tychicus
+Tola
+Javan
+Naasón | Nahshon
+Mesec | Meshech
+Abdón
+Epafrás | Epaphras
+Togarma | Togarmah
+Betuel | Bethuel
+Ibsan | Ibzan
+Og
+Elimas | Elymas
+Sísara | Sisera
+Bruja de Endor | Witch of Endor
+Salmón
+Asur | Ashur
+Godolías | Gedaliah
+Hulda | Huldah
+Zadok
+Misraim | Mizraim
+Ajimelec | Ahimelech
+Quedorlaomer | Chedorlaomer
+Jehoiada
+Darío el Medo | Darius the Mede
+Nahor
+Phoebe
+Bithiah | Pharaoh's daughter
+Túbal
+Yabal | Jabal
+Ashkenaz
+Gershom
+Elcaná | Elkanah
+Bezalel
+Junia
+Fut | Phut
+Magog
+Olihab | Oholiab
+Madián | Midian
+Ajitófel | Ahitophel
+Shemaiah
+Hur
+Alfeo | Alphaeus
+Kohath
+Itamar | Ithamar
+Hadadezer
+Eliseba | Elisheba
+Mal Ladrón | Impenitent thief
+Joseph Barsabbas
+Agag
+Abisai | Abishai
+Parmenas
+Apeles de Heraclea | Apelles of Heraklion
+Eglón
+Ben-Hadad I
+Rezin
+Naboth
+Esrom | Hezron
+Jasón de Tarso | Jason of Thessalonica
+Sergio Paulo | Sergius Paulus
+Quitim | Kittim
+Mefiboset | Mephibosheth
+Metuixael | Methusael
+Mehuiael | Mehujael
+Ithobaal I
+Teófilo | Theophilus
+Gersón | Gershon
+Manoa | Manoah
+Acaico de Corinto | Achaicus of Corinth
+Irad
+Datán | Dathan
+Milca | Milcah
+Riphath
+Doeg el edomita | Doeg the Edomite
+Giezi | Gehazi
+Crispo de Calcedonia | Crispus of Chalcedon
+Erasto de Corinto | Erastus of Corinth
+Micaías | Micaiah
+Asyncritus of Hyrcania
+Adá | Adah
+Abiud
+Salatiel | Shealtiel
+Eunuco etíope | Ethiopian eunuch
+Jotham
+Anrafel | Amraphel
+Abdemelec | Ebed-Melech
+Orfa | Orpah
+Jocxan | Jokshan
+Achish
+Sila | Zillah
+Nebaioth
+Penina | Peninnah
+Rufo de Tebas | Rufus of Thebes
+Rizpah
+Judas Barsabbas
+Elihu
+Amasa
+Merari
+Kish
+Rey Melchor | Melchior
+Ichabod
+Achsah
+Nabal
+Iscah
+Gomer
+Rey Gaspar | Caspar
+Zofar | Zophar
+Adoniram
+Rey Baltasar | Balthazar
+Adonisedec | Adonizedek
+Hebrón
+Jabes | Jabez
+Damaris
+Rab shaqe | Rabshakeh
+Rezon el sirio | Rezon the Syrian
+Eneas | Aeneas
+Etán | Ethan
+Azariah
+Izhar
+Fortunatus the Apostle
+Serah
+Bildad
+Jusay | Hushai
+Shishak
+Hymenaeus
+Hemán | Heman the Ezrahite
+Abiú | Abihu
+Jehosheba
+Nun
+Nadab
+Eunice
+Demas
+La hija de Faraón | Pharaoh's daughter
+Nabuzardán | Nebuzaradan
+Tobit
+Hija de Jefté | Daughter of Jephthah
+Abidán
+Elifaz el Temanita | Eliphaz
+Eliécer | Eliezer
+Helí
+Gaal
+Sheba
+Maher-salal-hasbaz | Maher-shalal-hash-baz
+Stephanas
+Potipera | Potipherah
+Almodad
+Araunah
+Tahpenes
+Diótrefes | Diotrephes
+Esposa de Manoa | Wife of Manoah
+Asaf | Asaph
+Hefzibah | Hephzibah
+Guesem el árabe | Geshem the Arabian
+Aholibamah
+Bera
+Dumah
+Keren-happu | Keren-happuch
+Haggith
+Shebna
+Elyakim bin Hilkia | Eliakim
+Anac | Anak
+Abijah
+Ahinoam
+Jahaziel
+Deborah
+Adriel
+Hadad el edomita | Hadad the Edomite
+Ziba
+Arioch
+Shaphan
+Hazarmaveth
+Sifrá | Shiphrah
+Lois
+Tertullus
+Jonadab
+Hanani
+Azor
+Zibiah
+Jehozadak
+Eljânân | Elhanan son of Dodo
+Tidal
+Tou
+Hananías | Shadrach
+Moab
+Fugitivo desnudo | Naked fugitive
+Eliezer de Damasco | Eliezer
+Phicol
+Seba
+Eliaquim | Eliakim
+Simón el curtidor | Simon the Tanner
+Abida
+Lapidoth
+Epher
+Najbí | Nahbi
+Madre de Sísara | Sisera's mother
+Siquén | Shechem
+Midwife Salome
+Ciro el Grande en la Biblia | Cyrus the Great in the Bible
+Elisamá | Elishama
+Misael | Meshach
+Mahlón
+Arba
+Rufo | Rufus
+Jeduthun
+Cayo de Corinto | Gaius of Corinth
+Amittai
+Celidonius
+El Predicador | Qohelet
+Samúa | Shammua
+Mizzah
+Sesay | Sheshai
+Ben Ammi
+Egla | Eglah
+Gueuel | Geuel
+Ajirá | Ahira
+Phanuel
+Itream | Ithream
+Vafsí | Vophsi
+Efrón
+Seraiah ben Neriah
+Bat Choua
+Salumiel | Shelumiel
+Jefuné | Jephunneh
+Puá | Puah
+Sear-jasub | Shearjashub
+Jobab | Hobab
+Paguiel | Pagiel
+Matata | Mattatha
+Memucan
+Selomit | Shelomith of Dibri
+Mash
+Gadiel | Gaddiel
+Setur | Sethur
+Gadí | Gaddi
+Aitub | Ahitub
+
+@ series-animadas
+Adventure Time
+Dora the Explorer
+The Amazing World of Gumball
+The Powerpuff Girls
+El Padre de la Menada | Father of the Pride
+Bob the Builder
+Shaun the Sheep
+The Loud House
+Happy Tree Friends
+Courage the Cowardly Dog
+Beavis and Butthead | Beavis and Butt-Head
+Digimon Adventure
+Serial Experiments Lain
+Monsters at Work
+Kikoriki
+Mr. Bean
+Chip 'n Dale Rescue Rangers
+Cow and Chicken
+Puella Magi Madoka Magica
+Tortugas Ninja Mutantes Adolescentes | Teenage Mutant Ninja Turtles
+La Princesa Sofía | Sofia the First
+Primaria de héroes | Hero Elementary
+Loca academia de policía | Police Academy
+The Emperor's New School
+El mundo divertido de Peep | Peep and the Big Wide World
+La Guardia del León | The Lion Guard
+Teenage Mutant Ninja Turtles
+Foster's Home for Imaginary Friends
+Camp Lazlo
+Kill la Kill
+Star vs. the Forces of Evil
+Samurai Champloo
+Tengen Toppa Gurren-Lagann | Gurren Lagann
+Mobile Suit Gundam
+Elena de Ávalor | Elena of Avalor
+Pat y Mat
+The Garfield Show
+Isla del drama | Total Drama Island
+Campamento coral
+I Am Groot
+Ergo Proxy
+Galaxia Wander | Wander Over Yonder
+VeggieTales
+Splash y Bubbles | Splash and Bubbles
+My Gym Partner's a Monkey
+Future Boy Conan
+DreamWorks Dragones | DreamWorks Dragons
+Bakugan Battle Brawlers
+Quack Pack
+Milo Murphy's Law
+Calle Dálmatas 101 | 101 Dalmatian Street
+Girls und Panzer
+The Patrick Star Show
+La Línea
+Mis amigos Tigger y Pooh
+Calimero
+Wolf's Rain
+Slugterra
+Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai | Anohana
+House of Mouse | Disney's House of Mouse
+Back at the Barnyard
+Jake and the Never Land Pirates
+Las nuevas aventuras de Tom y Jerry | Tom and Jerry Tales
+Darling in the Franxx
+The Looney Tunes Show
+Zig and sharko
+He-Man and the Masters of the Universe
+Handy Manny
+Roary the Racing Car
+Los sustitutos | The Replacements
+El show de Tom y Jerry | The Tom and Jerry Show
+Los Fixis | The Fixies
+All Hail King Julien
+Rise of the Teenage Mutant Ninja Turtles
+Charlotte
+Attack on Titan
+Kingdom Force
+Sonic Prime
+Fish Hooks
+Fushigi no Umi no Nadia
+Powerpuff Girls Z
+The Batman
+Duelo Xiaolin | Xiaolin Showdown
+Rapunzel's Tangled Adventure
+Breadwinners
+Molly of Denali
+Los Casagrandes | The Casagrandes
+Pororo el pequeño pingüino | Pororo the Little Penguin
+Ojamajo Doremi
+La vuelta al mundo de Willy Fog | Around the World with Willy Fog
+Baby Looney Tunes
+Digimon Tamers
+Bernard
+Shōjo Kakumei Utena | Revolutionary Girl Utena
+La casa de los dibujos | Drawn Together
+The Wonderful Adventures of Nils
+Digimon Adventure 02
+Conde Pátula | Count Duckula
+Paranoia Agent
+La sirenita | The Little Mermaid
+The New Adventures of Winnie the Pooh
+Jigoku Shōjo | Hell Girl
+El libro de la selva | The Jungle Book
+Death Parade
+Clifford the Big Red Dog
+Grizzy And The Lemmings
+Marvel Zombies
+Jurassic World Camp Cretaceous
+Creature Commandos
+Duck Dodgers
+Buzz Lightyear of Star Command
+Guilty Crown
+Gundam 00 | Mobile Suit Gundam 00
+Mobile Suit Gundam SEED
+Drama Total | Total Drama
+Il était une fois... la Vie | Once Upon a Time... Life
+Toribio | Ox Tales
+Littlest Pet Shop
+Liga de la Justicia Ilimitada | Justice League Unlimited
+Ben and Holly's Little Kingdom
+Kabaneri of the Iron Fortress
+Zankyō no Terror | Terror in Resonance
+Blaze and the Monster Machines
+Top Wing
+Yuri on Ice
+Zombieland Saga | Zombie Land Saga
+La naturaleza de Elinor | Elinor Wonders Why
+Lycoris Recoil
+Angry Birds Toons
+Chuggington
+Hi Hi Puffy AmiYumi
+Equipo Umizoomi | Team Umizoomi
+Las pistas de Blue | Blue's Clues
+Digimon Fusion
+Robotboy
+Galactik Football
+Jimmy Two-Shoes
+Digimon Frontier
+Angelo Rules
+Los auténticos cazafantasmas | The Real Ghostbusters
+Ardilla Miedosa | Scaredy Squirrel
+Monsuno
+Sanjay y Craig | Sanjay and Craig
+Curtas de Mickey Mouse | Mickey Mouse
+Los 7E | The 7D
+Shimmer y Shine | Shimmer and Shine
+Bunsen Is a Beast
+New Looney Tunes
+LoliRock
+It's Pony
+Your Friendly Neighborhood Spider-Man
+Eyes of Wakanda
+Higashi no Eden | Eden of the East
+Danger Mouse
+Club Caza Monstruos | Monster Buster Club
+D'Artacán y los tres mosqueperros | Dogtanian and the Three Muskehounds
+Planeta Sheen | Planet Sheen
+Sherlock Holmes | Sherlock Hound
+Las aventuras de Sonic el Erizo | Adventures of Sonic the Hedgehog
+Capitán Flamingo | Captain Flamingo
+Las nuevas aventuras de Batman | The New Batman Adventures
+Motu Patlu
+Pokémon Origins
+Rabbids Invasion
+Campamento Lakebottom | Camp Lakebottom
+Welcome to the Wayne
+She-Ra y las princesas del poder | She-Ra and the Princesses of Power
+Scooby-Doo y compañía
+We Baby Bears
+Smiling Friends
+Papá Piernas Largas | My Daddy Long Legs
+Profesor Balthazar | Professor Balthazar
+Fifi and the Flowertots
+Samurai 7
+La visión de Escaflowne | The Vision of Escaflowne
+Mai-HiME | My-HiME
+Tamako Market
+Dragon Ball Z Kai
+Futari wa Pretty Cure | Pretty Cure
+Huckleberry Hound | The Huckleberry Hound Show
+Transformers Animated
+La vida y obra de Juniper Lee | The Life and Times of Juniper Lee
+The Daltons
+Noir
+2 Stupid Dogs
+Gundam Wing | Mobile Suit Gundam Wing
+Las Misteriosas Ciudades De Oro | The Mysterious Cities of Gold
+Las nuevas películas de Scooby-Doo | The New Scooby-Doo Movies
+La leyenda de Tarzán | The Legend of Tarzan
+Loonatics Unleashed
+Catscratch
+Show del Oso Yogi | The Yogi Bear Show
+Transformers Cybertron
+Harvey Beaks
+DC Super Hero Girls
+The Ghost and Molly McGee
+Dragon Ball Daima
+Darker than black
+Pound Puppies
+Sandmännchen
+Gankutsuō
+Superlibro | Superbook
+Gundam SEED Destiny | Mobile Suit Gundam SEED Destiny
+Los animales del bosque | The Animals of Farthing Wood
+MIM | Mīmu Iro Iro Yume no Tabi
+Special Agent Oso
+Zorrino Kung-Fu
+Spider-Man and His Amazing Friends
+The Magic School Bus
+The Cramp Twins
+Beyblade Brust | Beyblade Burst
+91 Days
+Rusty Rivets
+Abby Hatcher
+Regal Academy
+Sora Yorimo Tōi Basho | A Place Further Than The Universe
+El príncipe Dragón | The Dragon Prince
+Xavier Riddle and the Secret Museum
+Space Battleship Yamato
+Cars en la carretera | Cars on the Road
+Locos dieciséis | 6teen
+Oscar's Oasis
+Last Exile
+Hanasaku Iroha
+Shaggy y Scooby-Doo detectives
+Hero 108
+La princesa Sara | Princess Sara
+La familia de los robinsones suizos
+Perrine Monogatari | The Story of Perrine
+Back to the Future
+Mrs. Pepper Pot
+Los 13 fantasmas de Scooby-Doo | The 13 Ghosts of Scooby-Doo
+Duel Masters
+Los Cachorros del Libro de la Selva | Jungle Cubs
+The Proud Family
+Cazadores de dragones | Dragon Hunters
+Érase una vez... el espacio | Once Upon a Time... Space
+Sonic Underground
+Spider-Man Unlimited
+Eureka Seven
+Minuscule
+Mona la vampira | Mona the Vampire
+Chhota Bheem
+Sidekick
+Wunschpunsch
+Pac-Man y las aventuras fantasmales | Pac-Man and the Ghostly Adventures
+Rainbow Ruby
+Supernoobs
+The Adventures of Puss in Boots
+Looney Tunes Cartoons
+Puppy Dog Pals
+Vampirina
+Hanyo no Yashahime | Yashahime
+SK8 the Infinity
+Scott Pilgrim da el salto | Scott Pilgrim Takes Off
+Hamster y Gretel
+Velma
+Alfred J. Kwak
+La Hormiga Atómica | Atom Ant
+Æon Flux
+Beetlejuice
+Stargate Infinity
+Dave the Barbarian
+Hana no Ko Run Run | Hana no Ko Lunlun
+Las aventuras de Peter Pan | The Adventures of Peter Pan
+Ikkyū-san
+Un cachorro llamado Scooby-Doo | A Pup Named Scooby-Doo
+Transformers Energon
+Mobile Fighter G Gundam
+Los Mapaches | The Raccoons
+The Scooby-Doo Show
+Ōban Star-Racers
+SWAT Kats - The Radical Squadron
+El nuevo show de Tom y Jerry
+Digimon Savers | Digimon Data Squad
+The Incredible Hulk
+Super Mario Bros. 3 | The Adventures of Super Mario Bros. 3
+Reksio
+Tayo the Little Bus
+Dinotrux
+La Sheriff Callie | Sheriff Callie's Wild West
+Bunnicula
+Plastic Memories
+Zuzubalandia | Zuzubaland
+Frankie y los Zhu Zhu Pets | The ZhuZhus
+Winx Club WOW | World of Winx
+Justice League Action
+Horizontes Pokémon
+Ghostforce
+Batwheels
+Terminator Zero
+RahXephon
+La leyenda del Zorro | The Legend of Zorro
+Montana Jones
+Jungle Junction
+Angela Anaconda
+Shuriken School
+Iron Man
+Las montañas de Ana
+Katoli
+Mai-Otome | My-Otome
+Witch Hunter ROBIN
+Las increíbles aventuras de Team Galaxy | Team Galaxy
+Onegai Teacher
+Madlax
+Haibane Renmei
+El país de Donkey Kong | Donkey Kong Country
+Érase una vez... los inventores | Once Upon a Time... The Discoverers
+Las Aventuras Reales de Jonny Quest | The Real Adventures of Jonny Quest
+Pixie and Dixie and Mr. Jinks
+Martin Matin | Martin Morning
+Curious George
+Krypto el Superperro | Krypto the Superdog
+ReBoot
+The Rocky and Bullwinkle Show
+Crashbox
+Kyatto Ninden Teyandee | Samurai Pizza Cats
+Numb Chucks
+Star Wars Forces of Destiny
+Sanzoku no Musume Rōnya
+Shūmatsu no Izetta
+La Leyenda de los tres Caballeros | Legend of the Three Caballeros
+Counterfeit Cat
+The Heroic Quest of the Valiant Prince Ivandoe
+Chip y Potato | Chip and Potato
+Isekai Quartet
+Spidey and His Amazing Friends
+Tiny Toons Looniversity
+Tom y Jerry en Nueva York | Tom and Jerry in New York
+Mickey Mouse Funhouse
+La leyenda de Vox Machina | The Legend of Vox Machina
+Daniel el Travieso | Dennis the Menace
+Z Gundam | Mobile Suit Zeta Gundam
+Kaleido Star
+Kiba
+Mahō Shōjo Lyrical Nanoha | Magical Girl Lyrical Nanoha
+Creature Comforts
+Gakkō no Kaidan | Ghost Stories
+Braceface
+Tokyo Magnitude 8.0
+Mi familia mágica | A Kind of Magic
+Suite PreCure
+The Buzz on Maggie
+Mickey Mouse Works
+The League of Super Evil | League of Super Evil
+Romeo × Juliet
+SheZow
+Los miserables
+The Super Hero Squad Show
+Monster Allergy
+Pink Panther and Pals
+Nagi no Asukara
+El mundo de Quest | World of Quest
+Sonrisas y lágrimas | Trapp Family Story
+The Tom and Jerry Comedy Show
+Tutenstein
+BoBoiBoy
+Pif y Hércules | Spiff and Hercules
+Hombres de Negro
+Monsters vs. Aliens
+Henry Hugglemonster
+Piggy Tales
+Yuuki Yuuna wa Yuusha de Aru | Yuki Yuna is a Hero
+Thunderbirds Are Go
+Geronimo Stilton
+Shirobako
+Lego Nexo Knights
+Tsuki ga kirei
+Molang
+44 Gatos | 44 Cats
+Bakugan Battle Planet
+Moominvalley
+Taffy | Taffy and Bentley
+Alice's Wonderland Bakery
+Elliott from Earth
+Luntik | Moonzy
+Lazarus
+Fractale
+Battle B-Daman
+Canaan
+Beast Machines
+SimsalaGrimm
+Texhnolyze
+Hong Kong Phooey
+Los 4 Fantásticos | Fantastic Four
+Argai
+Victory Gundam | Mobile Suit Victory Gundam
+Jinete Sable y los Comisarios Estrella | Saber Rider and the Star Sheriffs
+Mobile Suit Gundam ZZ
+Los cielos azules de Romeo | Romeo and the Black Brothers
+Rascal the Raccoon
+Vandread
+The Addams Family
+Pippi Longstocking
+Horseland
+Las aventuras de Gigi | Magical Princess Minky Momo
+El circo de Jojo | JoJo's Circus
+Fresh Pretty Cure
+Action Man ATOM | A.T.O.M.
+Adventures of Captain Vrungel
+Mike el Caballero | Mike the Knight
+Trollz
+Button Nose
+Suisei no Gargantia | Gargantia on the Verdurous Planet
+El principito | The Little Prince
+Upin y Ipin
+64 Zoo Lane
+Rocket Monkeys
+Hulk and the Agents of S.M.A.S.H.
+Alvin and the Chipmunks
+Super Mario World
+Oddbods
+Mission Force One
+Spirit Riding Free
+The Clyde and Willis Show
+High School Fleet
+Little Charmers
+Mickey Mouse Mixed-Up Adventures
+Vera y el Reino Arcoíris | True and the Rainbow Kingdom
+Fancy Nancy Clancy | Fancy Nancy
+KiraKira Pretty Cure a la Mode
+The Adventures of Kid Danger
+Uchū Patrol Luluco | Space Patrol Luluco
+Osomatsu-san | Mr. Osomatsu
+Nella the Princess Knight
+T.O.T.S. | Tiny Ones Transport Service
+Sangre de Zeus | Blood of Zeus
+Irozuku Sekai no Ashita kara
+Mawaru Penguindrum | Penguindrum
+Odd Taxi
+Great Pretender
+Akiba Maid Sensō | Akiba Maid War
+Rock Paper Scissors
+Bugs Bunny Builders
+El nivel secreto | Secret Level
+El Maravillosamente Extraño Mundo de Gumball | The Wonderfully Weird World of Gumball
+Blue Gender
+The Big O
+Captain Nintendo
+Flint the Time Detective
+Gatchaman | Science Ninja Team Gatchaman
+Espartaco y el sol bajo el mar | Spartakus and the Sun Beneath the Sea
+AKB0048
+Pollitos Kung Fu | Chop Socky Chooks
+Yogi y la búsqueda del tesoro | Yogi's Treasure Hunt
+Taotao
+Tari Tari
+Arrow Emblem Grand Prix no taka
+Martian Successor Nadesico
+Mad
+Las aventuras de José Miel | The Adventures of Hutch the Honeybee
+Lucy | Lucy-May of the Southern Rainbow
+Scooby-Doo and Scrappy-Doo
+Belle y Sebastián | Belle and Sebastian
+The Kids from Room 402
+Squirrel Boy
+Banner y Flappy
+Mononoke
+Seikimatsu Occult Gakuin | Occult Academy
+Dinoplativolos | Dinosaucers
+Érase una vez... las américas | Once Upon a Time... The Americas
+Érase una vez... los exploradores | Once Upon a Time... The Explorers
+Tiro Loco McGraw | The Quick Draw McGraw Show
+Ned's Newt
+Burst Angel
+Josie and the Pussycats
+Tico de los siete mares | Tico and Friends
+Ruff y Reddy
+Gundam X | After War Gundam X
+Tres Amigos y Jerry | The Three Friends and Jerry
+Robin Hood | Robin Hood no Daibōken
+Las aventuras de Emily y Alexander | The Country Mouse and the City Mouse Adventures
+Class of 3000
+Turn A Gundam
+Once Upon a Time... Planet Earth
+Alicia en el país de las maravillas | Fushigi no Kuni no Alice
+Tabaluga
+Maple Town Monogatari | Maple Town
+La Cenicienta | Cinderella
+Robot and Monster
+The Wacky Adventures of Ronald McDonald
+Princess Sissi
+Huntik
+El nuevo show del Pájaro Loco | The New Woody Woodpecker Show
+Make Way for Noddy
+Crónicas Pokémon | Pokémon Chronicles
+Mon Pote le Fantôme
+Jumanji
+La pequeña Memole | Little Memole
+Tōshō Daimos
+Dr. Pantástico | Dr. Dimensionpants
+Aldnoah.Zero
+Close Enough
+Talking Tom y sus Amigos
+Sakura Quest
+Glitch Techs
+Zak Storm
+Sadie Sparks
+SSSS.Gridman
+Megalo Box | Megalobox
+Animales en calzones | Almost Naked Animals
+Wonder Egg Priority
+Kipo y la era de los magnimales | Kipo and the Age of Wonderbeasts
+Middlemost Post
+RE-MAIN
+Kiff
+Distant Lands
+Primos
+Common Side Effects
+Macross Frontier
+Gran Mazinger | Great Mazinger
+Tickety toc
+El libro de Pooh | The Book of Pooh
+Hakushon Daimaō | The Genie Family
+The Super Dimension Fortress Macross | Super Dimension Fortress Macross
+Nutri Ventures
+La isla del tesoro | Treasure Island
+Storm Hawks
+The Spooktacular New Adventures of Casper
+Ninja Boy Rantaro | Nintama Rantarō
+El nuevo show de Scooby y Scrappy-Doo | The New Scooby and Scrappy-Doo Show
+Ghost Hound
+The Land Before Time
+El mundo fantástico de Richard Scarry | The Busy World of Richard Scarry
+The Three Musketeers
+Princess Tutu
+Sora no Woto | Sound of the Sky
+Speed Grapher
+Futari wa Pretty Cure Splash Star
+Sousei No Aquarion | Genesis of Aquarion
+Escuela Wayside | Wayside
+Flipper and Lopaka
+Stuart Little
+The Legend of Snow White
+Boonie Bears
+Bosco Adventure
+Noein
+Phantom 2040
+Dan Vs.
+Monchhichi
+Las aventuras de Pinocho | Piccolino no Bōken
+Bratz
+The Tick
+Onegai My Melody
+Voltus V | Voltes V
+El bosque de Tallac
+Conan el Aventurero | Conan the Adventurer
+Michiko To Hatchin
+Tobot
+Grojband
+Maya the Bee
+Legends of Chima
+Pequeño Bill | Little Bill
+Hergé's Adventures of Tintin
+Cross Ange
+Pickle and Peanut
+Mad Jack the Pirate
+Los Osos Berenstain | The Berenstain Bears
+Kid-e-Cats
+Tenkai Knights
+Dawn of the Croods
+Ace Attorney
+Butterbean's Café
+Oswaldo
+Bing
+Mi perro Pat | Pat the Dog
+Lamput
+Undone
+Watership Down
+Total DramaRama
+ThunderCats Roar
+The Great North
+Kami-sama ni Natta Hi | The Day I Became a God
+La gata unicornio mariposa arcoíris | Rainbow Butterfly Unicorn Kitty
+Link Click
+Santiago de los mares | Santiago of the Seas
+Steven Universe Future
+The Wonderful World of Mickey Mouse
+Marvel Moon Girl y Dinosaurio Diabólico | Moon Girl and Devil Dinosaur
+My Adventures with Superman
+Escuadrón Suicida Isekai | Suicide Squad Isekai
+Tales of the Teenage Mutant Ninja Turtles
+Dog Days
+El mundo de Eliot | Eliot Kid
+Las Aventuras De Blinky Bill | The Adventures of Blinky Bill
+Ano Natsu de Matteru | Waiting in the Summer
+SuperCan | Underdog
+Babar y las aventuras de Badou | Babar and the Adventures of Badou
+Zou
+Iron Kid
+Persona Trinity Soul
+Creepie | Growing Up Creepie
+Fushigiboshi no Futagohime | Twin Princess of Wonder Planet
+Piratas de las aguas negras | The Pirates of Dark Water
+Walter Melón
+Najica Blitz Tactics
+Los Campeones | Mighty Ducks
+Los chicos de Jo
+El pequeño lord | Little Lord Fauntleroy
+Magical Angel Creamy Mami
+Bouli
+Yatterman
+Yokai Ningen Bem
+La casa voladora | The Flying House
+Yume no Crayon Oukoku
+Jelly Jamm
+Sōkyū no Fafner | Fafner in the Azure
+Aoi Bungaku
+Higglytown Heroes
+La momia | The Mummy
+Tekkaman Blade
+Tak y el poder de Juju | Tak and the Power of Juju
+Ashita no Nadja
+Street Fighter II-V
+Jackie y su mascota | The Bush Baby
+Inspector Ardilla | Secret Squirrel
+El Cazador de la Bruja
+Tales from the Cryptkeeper
+Tropezando en el espacio | Tripping the Rift
+James Bond Jr.
+El Mago de Oz | The Wonderful Wizard of Oz
+Jet Marte | Jetter Mars
+Casa de Mutantes | Space Goofs
+Getter Robo
+Gun × Sword
+Blue Dragon
+Jim Boton | Jim Button
+Las fábulas de Hans Christian Andersen | Andersen Monogatari
+Las nuevas aventuras de Lucky Luke | The New Adventures of Lucky Luke
+The Weekenders
+Peter Pan y las Piratas | Peter Pan and the Pirates
+Gungrave
+Tanoshii Willow Town
+Mobile Suit Gundam AGE
+Shinzo
+Foofur
+Lucky Fred
+My Little Pony Tales
+Princesse Shéhérazade
+Cadillacs y dinosaurios | Cadillacs and Dinosaurs
+Kaiba
+King of Bandit Jing
+Animalia
+Patos Astutos | Sitting Ducks
+Space Dandy
+Cerdo Cabra Banana Grillo | Pig Goat Banana Cricket
+Wickie und die starken Männer | Vic the Viking
+The Legend of Zelda
+Gundam Build Fighters
+The Secret Show
+Agatha Christie's Great Detectives Poirot and Marple
+Carlos la amenaza | Horrid Henry
+The Beatles
+Superted
+El Rey Arturo | King Arthur
+Louie
+Blood-C
+El Gato Ensombrerado viaja por todos lados
+Yurikuma Arashi
+El Chapulín Colorado
+Las nuevas aventuras de Peter Pan | Peter Pan
+Maggie y la bestia feroz | Maggie and the Ferocious Beast
+Ejen Ali
+Numberblocks
+Kiznaiver
+Mayoiga | The Lost Village
+Sunny Day
+Dorothy y el Mago de Oz | Dorothy and The Wizard of Oz
+Skylanders Academy
+Tada-kun wa Koi wo Shinai | Tada Never Falls in Love
+Super Drags
+Deca-Dence
+Filly Funtasia
+Long Live the Royals
+The Adventures of Paddington
+Big Nate
+Sonny Boy
+Ōyukiumi no Kaina | Kaina of the Great Snow Sea
+Maya y los tres | Maya and the Three
+Shiroi Suna no Aquatope | The Aquatope on White Sand
+Godzilla Singular Point
+Forky Asks a Question
+Girls Band Cry
+Buddy Daddies
+Zenshū
+Dream Productions
+Apocalypse Hotel
+Star Wars Tales
+
+@ pinturas
+Los comedores de patatas | The Potato Eaters
+La muerte de Sócrates | The Death of Socrates
+El origen del mundo | L'Origine du monde
+Salvator Mundi
+La dama del armiño | Lady with an Ermine
+Cosacos zaporogos escribiendo una carta al Sultán | Reply of the Zaporozhian Cossacks
+Lección de anatomía del Dr. Nicolaes Tulp | The Anatomy Lesson of Dr. Nicolaes Tulp
+El tres de mayo de 1808 en Madrid | The Third of May 1808
+Trigal con cuervos | Wheatfield with Crows
+Retrato de Arnolfini y su esposa | Arnolfini Portrait
+Retrato de Ginebra de Benci | Ginevra de' Benci
+El joven azul | The Blue Boy
+Madona Benois | Benois Madonna
+El viñedo rojo | The Red Vineyard
+La Casa Amarilla | The Yellow House
+Venus dormida | Sleeping Venus
+La iglesia de Auvers-sur-Oise | The Church at Auvers
+La Belle Ferronière | La Belle Ferronnière
+Retrato de Adele Bloch-Bauer I | Portrait of Adele Bloch-Bauer I
+Adoración de los Magos | Adoration of the Magi
+San Juan Bautista | Saint John the Baptist
+Entierro en Ornans | A Burial at Ornans
+El arte de la pintura | The Art of Painting
+El sueño | The Sleepers
+El astrónomo | The Astronomer
+Las bodas de Caná | The Wedding at Cana
+La tormenta en el mar de Galilea | The Storm on the Sea of Galilee
+Virgen de Vladímir | Theotokos of Vladimir
+Lamentación sobre Cristo muerto | Lamentation of Christ
+Tondo Doni | Doni Tondo
+La callejuela | The Little Street
+Retrato de la madre del artista | Whistler's Mother
+Virgen del clavel | Madonna of the Carnation
+Mañana en un bosque de pinos | Morning in a Pine Forest
+Puesta del sol en Montmajour | Sunset at Montmajour
+Madonna Litta
+Bautismo de Cristo | The Baptism of Christ
+El ángel herido | The Wounded Angel
+La muerte de Sardanápalo | Death of Sardanapalus
+Almuerzo de remeros | Luncheon of the Boating Party
+El retorno del hijo pródigo | Return of the Prodigal Son
+La decapitación de San Juan Bautista | The Beheading of Saint John the Baptist
+El taller del pintor | The Painter's Studio
+La parábola de los ciegos | The Blind Leading the Blind
+Virgen del jilguero | Madonna of the Goldfinch
+Un filósofo da una lección sobre el planetario de mesa | A Philosopher Lecturing on the Orrery
+Los discípulos de Emaús | Supper at Emmaus
+Judit decapitando a Holofernes | Judith Beheading Holofernes
+Autorretrato de Durero | Self-Portrait with Fur-Trimmed Robe
+Los desposorios de la Virgen | The Marriage of the Virgin
+Cabeza de Medusa | Medusa
+La matanza de Quíos | The Massacre at Chios
+En la puerta de la eternidad | At Eternity's Gate
+La lectora | A Young Girl Reading
+La fuente | The Source
+Retrato de un músico | Portrait of a Musician
+Abadía en el robledal | The Abbey in the Oakwood
+El amor victorioso | Amor Vincit Omnia
+La urraca sobre el cadalso | The Magpie on the Gallows
+Baco enfermo | Self-Portrait as Bacchus
+Los tres filósofos | The Three Philosophers
+El balcón | The Balcony
+Virgen del canciller Rolin | Madonna of Chancellor Rolin
+Descendimiento de la cruz | The Descent from the Cross
+Dormíción de la Virgen | Death of the Virgin
+La barca de Dante | The Barque of Dante
+La tasadora de perlas | Woman Holding a Balance
+La Asunción de la Virgen | Assumption of the Virgin
+Muchacha leyendo una carta | Girl Reading a Letter at an Open Window
+El último día de Pompeya | The Last Day of Pompeii
+Venus y Marte | Venus and Mars
+Las espigadoras | The Gleaners
+La música en las Tullerías | Music in the Tuileries
+La batalla de Anghiari | The Battle of Anghiari
+Amor sacro y amor profano | Sacred and Profane Love
+Banquete de Belsasar | Belshazzar's Feast
+La buenaventura | The Fortune Teller
+Un Experimento con un Pájaro en una Bomba de Aire | An Experiment on a Bird in the Air Pump
+La velada | La velata
+Mujer leyendo una carta | Woman in Blue Reading a Letter
+La lección de música | The Music Lesson
+El alquimista descubriendo el fósforo | The Alchemist Discovering Phosphorus
+Retrato de muchacha | Portrait of a Young Girl
+Las Gracias | Three Graces
+Crucifixión de San Pedro | Crucifixion of Saint Peter
+David con la cabeza de Goliat | David with the Head of Goliath
+El Concierto | The Concert
+La terraza de Sainte-Adresse | Garden at Sainte-Adresse
+El dos de mayo de 1808 en Madrid | The Second of May 1808
+La cosecha | The Harvesters
+El geógrafo | The Geographer
+Camino con Ciprés y Estrella | Road with Cypress and Star
+Jardín rectoral en Nuenen en primavera | The Parsonage Garden at Nuenen
+Cráneo con cigarrillo en llamas | Skull of a Skeleton with Burning Cigarette
+Alegoría del triunfo de Venus
+San Jerónimo | Saint Jerome in the Wilderness
+El martirio de San Mateo | The Martyrdom of Saint Matthew
+Retrato de una dama | Portrait of a Lady
+Los músicos | The Musicians
+Virgen de la Casa de Alba | Alba Madonna
+El Temerario remolcado a dique seco | The Fighting Temeraire
+Madona del gran duque | Madonna del Granduca
+Flora
+Mesa de los pecados capitales | The Seven Deadly Sins and the Four Last Things
+Militar y muchacha riendo | Officer and Laughing Girl
+Niño con un cesto de frutas | Boy with a Basket of Fruit
+Dante y Virgilio en el infierno | Dante and Virgil in Hell
+La encajera | The Lacemaker
+Sol ardiente de junio | Flaming June
+Washington cruzando el Delaware | Washington Crossing the Delaware
+Virgen del cuello largo | Madonna with the Long Neck
+Tríptico de las Tentaciones de san Antonio | Temptation of Saint Anthony
+Casa blanca por la noche | White House at Night
+La elevación de la cruz | The Elevation of the Cross
+Retrato de Père Tanguy | Portrait of Père Tanguy
+La alcahueta | The Procuress
+Mujer con loro | Woman with a Parrot
+Cena en casa de Leví | The Feast in the House of Levi
+La intervención de las sabinas | The Intervention of the Sabine Women
+El sueño del caballero | The Dream of a Knight
+La pesadilla | The Nightmare
+Autorretrato | Self-portrait
+Virgen de la silla | Madonna della Seggiola
+Los tormentos de San Antonio | The Torment of Saint Anthony
+La inspiración de San Mateo | The Inspiration of Saint Matthew
+La batalla de Alejandro en Issos | The Battle of Alexander at Issus
+La bella Jardinera | La Belle Jardinière
+Aristóteles contemplando el busto de Homero | Aristotle with a Bust of Homer
+Vieja friendo huevos | Old Woman Cooking Eggs
+El almuerzo | The Lunch
+Mujer con una jarra de agua | Woman with a Water Jug
+Cristo con la Cruz a cuestas | Christ Carrying the Cross
+Carlos V a caballo en Mühlberg | Equestrian Portrait of Charles V
+Mujeres en el jardín | Women in the Garden
+La flagelación | Flagellation of Christ
+Cristo en casa de Marta y María | Christ in the House of Martha and Mary
+Mujeres de Tahití | Tahitian Women on the Beach
+Descanso en la huida a Egipto | Rest on the Flight into Egypt
+Inocencio X | Portrait of Innocent X
+Ninfas y sátiro | Nymphs and Satyr
+Muchachas al piano | Girls at the Piano
+Mujer en las olas | The Woman in the Waves
+Belleza revelada | Beauty Revealed
+Stańczyk
+Hilas y las ninfas | Hylas and the Nymphs
+Garçon à la pipe
+Retablo Oddi | Oddi Altarpiece
+La Virgen en una iglesia | The Madonna in the Church
+Chico mordido por una lagartija | Boy Bitten by a Lizard
+En la terraza | Two Sisters
+Acantilados blancos en Rügen | Chalk Cliffs on Rügen
+Christina's World
+Virgen del canónigo Van der Paele | Madonna with Canon Joris van der Paele
+Los paraguas | The Umbrellas
+Agostina Segatori sentada en el Café du Tambourin | Agostina Segatori Sitting in the Café du Tambourin
+Peregrinación a la isla de Citera | The Embarkation for Cythera
+León X y dos cardenales | Portrait of Leo X
+Dama con dos caballeros | The Girl with the Wine Glass
+Santo Entierro | The Entombment of Christ
+Los síndicos de los pañeros | Syndics of the Drapers' Guild
+Gabrielle d'Estrées y una de sus hermanas | Gabrielle d'Estrées et une de ses sœurs
+La bañista de Valpinçon | The Valpinçon Bather
+Los rompe piedras | The Stone Breakers
+El festín de los dioses | The Feast of the Gods
+El domador de tortugas | The Tortoise Trainer
+El palco | La loge
+Dama del unicornio | Portrait of a Lady with a Unicorn
+La señora de Shalott | The Lady of Shalott
+Virgen del prado | Madonna del Prato
+Rapto de las hijas de Leucipo | The Rape of the Daughters of Leucippus
+Las rosas de Heliogábalo | The Roses of Heliogabalus
+El Señor y la Señora Andrews | Mr and Mrs Andrews
+Viuda india | Indian Widow
+Traslado de Cristo | The Deposition
+Alegoría de la Prudencia | Allegory of Prudence
+Juego de niños | Children's Games
+Júpiter e Ío | Jupiter and Io
+Muchacha dormida | A Girl Asleep
+El combate entre don carnaval y doña cuaresma | The Fight Between Carnival and Lent
+Un baño en Asnières | Bathers at Asnières
+El regreso de la manada | The Return of the Herd
+Diana y Acteón | Diana and Actaeon
+Die Bellelli Familie | The Bellelli Family
+La conversión de San Pablo en el camino a Damasco | Conversion on the Way to Damascus
+Magdalena penitente | Penitent Magdalene
+La batalla de Grunwald | Battle of Grunwald
+El Ferrocarril o El Camino de Hierro. | The Railway
+Noche de luna en el Dniéper | Moonlit Night on the Dnieper
+Baco y Ariadna | Bacchus and Ariadne
+Autorretrato de Vincent Van Gogh | Self-portrait
+El encuentro
+La urraca | The Magpie
+La Aurora | Dawn
+Eco y Narciso | Echo and Narcissus
+Tríptico Portinari | Portinari Triptych
+El ángel caído | The Fallen Angel
+No lo esperaban | They Did Not Expect Him
+Dulle Griet | Dull Gret
+Cortesanas al borde del Sena | Young Ladies Beside the Seine
+Leonor de Toledo con su hijo | Portrait of Eleanor of Toledo and her son Giovanni de' Medici
+Virgen Solly | Solly Madonna
+El alegre bebedor
+La incredulidad de santo Tomás | The Incredulity of Saint Thomas
+El vendedor ambulante | The Wayfarer
+Una dama escribe una carta con su sirvienta | Lady Writing a Letter with her Maid
+El sueño de Jacob | Jacob’s Dream
+Matanza de los inocentes | The Massacre of the Innocents
+Día triste | The Gloomy Day
+Virgen del Magnificat | Madonna of the Magnificat
+La chica ciega | The Blind Girl
+Madonna del Rosario | Madonna of the Rosary
+El circo | The Circus
+La carta | The Love Letter
+Santa Catalina de Alejandría | Saint Catherine of Alexandria
+Siete obras de misericordia | The Seven Works of Mercy
+San Jerónimo escribiendo | Saint Jerome Writing
+Políptico del juicio final | The Last Judgment
+Madonna de Loreto | Madonna di Loreto
+Virgen de los claveles | Madonna of the Pinks
+La siega del heno | The Hay Harvest
+Napoleón en su trono imperial | Napoleon I on his Imperial Throne
+Madona Connestabile | Conestabile Madonna
+Dama bebiendo con un caballero | The Glass of Wine
+Visión del Apocalipsis | Opening of the Fifth Seal
+Pollice verso
+Narciso | Narcissus
+Mujeres de Argel | The Women of Algiers
+El mercado de esclavos | The Slave Market
+Combate de mujeres | Women Gladiators
+Desnudo acostado | Nu couché
+Circe ofreciendo la copa a Odiseo | Circe Offering the Cup to Ulysses
+El jilguero | The Goldfinch
+Retrato de Rodolfo II en traje de Vertumno | Rudolf II as Vertumnus
+Retrato de Napoleón en su gabinete de trabajo | The Emperor Napoleon in His Study at the Tuileries
+El Cristo en casa de sus padres | Christ in the House of His Parents
+Pala Pesaro | Pesaro Madonna
+Leda y el cisne | Leda and the Swan
+El país de Jauja | The Land of Cockaigne
+Caída de los ángeles rebeldes | The Fall of the Rebel Angels
+El anciano de los días | The Ancient of Days
+La muchacha del collar de perlas | Woman with a Pearl Necklace
+En verano | In the Summer
+Tríptico de la Anunciación | Mérode Altarpiece
+Palas y el Centauro | Pallas and the Centaur
+Anunciación entre los santos Ansano y Margarita | Annunciation with Saints Maxima and Ansanus
+La visión tras el sermón | Vision After the Sermon
+Los acuchilladores de parqué | Les raboteurs de parquet
+La Procesión al Calvario | The Procession to Calvary
+La muerte de un avaro | Death and the Miser
+Las cribadoras de trigo | The Wheat Sifters
+Silla con pipa | Van Gogh's Chair
+El aguador de Sevilla | The Waterseller of Seville
+La alegoría de la fe | Allegory of the Catholic Faith
+Mujer en el jardín | Woman in the Garden
+Madona de Foligno | Madonna of Foligno
+Retrato de Baltasar Castiglione | Portrait of Baldassare Castiglione
+La Calumnia de Apeles | Calumny of Apelles
+Dama tocando el virginal de pie | A Young Woman Standing at a Virginal
+La ejecución de Lady Jane Grey | The Execution of Lady Jane Grey
+Fiesta del Rosario | Feast of the Rosary
+Nana
+Las etapas de la vida | The Stages of Life
+Grecia expirante entre las ruinas de Missolonghi | Greece on the Ruins of Missolonghi
+Berthe Morisot con un ramo de violetas | Berthe Morisot with a Bouquet of Violets
+Diana después del baño | Diana leaving her Bath
+Diana y sus compañeras | Diana and her Nymphs
+Muchacha con los melocotones | Girl with peaches
+Flores de amapola | Poppy Flowers
+Friné frente al Areópago | Phryne before the Areopagus
+El rapto de Europa | The Rape of Europa
+Dora Maar au Chat
+Retrato de una mujer joven | Study of a Young Woman
+Adoración de los pastores | Nativity
+Adiós a Inglaterra | The Last of England
+Tigre en una tormenta tropical | Tiger in a Tropical Storm
+Autorretrato con su esposa Isabel Brant | Rubens and Isabella Brant in the honeysuckle bower
+El gran masturbador | The Great Masturbator
+Procesión de Pascua en la región de Kursk | Religious Procession in Kursk Province
+Caballero sonriente | Laughing Cavalier
+Crucifixión Mond | Mond Crucifixion
+Vampiro | Vampire
+La luz del mundo | The Light of the World
+El espíritu de los muertos vela | Manaò tupapaú
+Sacra Conversación | Brera Madonna
+San Lucas dibujando a la Virgen | Saint Luke Drawing the Virgin
+Retrato de hombre con turbante | Portrait of a Man
+Maestà di Ognissanti | Ognissanti Madonna
+Moisés rompiendo las Tablas de la Ley | Moses Breaking the Tablets of the Law
+Virgen de Lucca | Lucca Madonna
+Retrato de Bindo Altoviti | Portrait of Bindo Altoviti
+El primer duelo | The First Mourning
+El Misántropo | The Misanthrope
+Judit y su doncella | Judith and Her Maidservant
+Baile en el campo | Dance in the Country
+La ronda de los presos | Prisoners Exercising
+Pequeña Madonna de Cowper | Small Cowper Madonna
+La ciruela | The Plum
+Mujer sentada tocando la espineta | A Young Woman seated at a Virginal
+Descendimiento de Cristian | The Descent from the Cross
+La Pastora | The Shepherdess
+Lise | Lise with a Parasol
+Sansón y Dalila | Samson and Delilah
+Retrato de Isabel Gonzaga | Portrait of Elisabetta Gonzaga
+El baño | The Child's Bath
+El bautismo de Cristo | The Baptism of Christ
+Madame Moitessier
+Swimming Hole | Swimming
+Declaración de Independencia | Declaration of Independence
+Almuerzo de campesinos | The Farmers' Lunch
+En el Moulin Rouge | At the Moulin Rouge
+Baile en la ciudad | Dance in the City
+Woman with a Mirror
+An Old Man and his Grandson
+Betsabé con la carta de David | Bathsheba at Her Bath
+Demonio sentado | The Demon Seated
+El encantamiento de Merlín | The Beguiling of Merlin
+Retrato de una joven | Idealized Portrait of a Lady
+Mujer joven sentada ante el virginal | A Young Woman Seated at the Virginals
+La verdad saliendo del pozo | Truth Coming Out of Her Well
+After the Deluge
+Autorretrato sin barba | Self-portrait without beard
+Dama con abanico | Lady with a Fan
+El viejo músico | The Old Musician
+La Mousmé
+San Sebastián | Saint Sebastian
+Dos hombres contemplando la luna | Two Men Contemplating the Moon
+Paulo III y sus nietos Alejandro y Octavio Farnesio | Pope Paul III and His Grandsons
+Tríptico de Dresden | Dresden Triptych
+Las hijas de Edward Darley Boit | The Daughters of Edward Darley Boit
+El corazón de los Andes | Heart of the Andes
+El Cristo verde | The Green Christ
+Léal Souvenir
+Censo en Belén | The People's Census at Bethlehem
+El hijo pródigo en la taberna | Rembrandt and Saskia in the parable of the Prodigal Son
+Morada en las montañas Fuchun | Dwelling in the Fuchun Mountains
+Retrato de Émile Zola | Emile Zola
+Libertad de expresión | Freedom of Speech
+Cristo y la adúltera | Christ and the Woman Taken in Adultery
+Laocoonte | Laocoön
+Judit | Judith
+La resurrección de Cristo | Resurrection of Christ
+La mujer encinta | La donna gravida
+Procesión nupcial en Hardanger | Bridal Procession on the Hardangerfjord
+Retrato de Giovanna Tornabuoni | Portrait of Giovanna Tornabuoni
+San Marcos liberando al esclavo | Miracle of the Slave
+Madame Récamier | Portrait of Madame Récamier
+Madona de los Ansidei | Ansidei Madonna
+David vencedor de Goliat | David and Goliath
+Marte desarmado por Venus y las Gracias | Mars Being Disarmed by Venus
+Ecce Homo
+La Virgen con el Niño. | Madonna and Child with the Book
+La lección de música interrumpida | Girl Interrupted at her Music
+Duques de Urbino | Diptych of Federico da Montefeltro and Battista Sforza
+Joven huérfana en el cementerio | Orphan Girl at the Cemetery
+La lapidación de san Esteban | The Stoning of Saint Stephen
+Le Suicidé
+La gitana | Gipsy Girl
+Victory Boogie-Woogie
+Las modelos | The Models
+El bebedor de absenta | The Absinthe Drinker
+Dama con criada y carta | Mistress and Maid
+Los mendigos | The Beggars
+La bella
+Susana y los viejos | Susanna and the Elders
+Mujer tocando la guitarra | The Guitar Player
+Constitución del 3 de mayo de 1791
+Baile en Bougival | Dance at Bougival
+Automático | Automat
+Retrato de Juan de Pareja | Portrait of Juan de Pareja
+La joven | The Maiden
+Night-Shining White
+Mujer judía vendiendo naranjas | Jewess with Oranges
+La Grenouillère
+Santa Práxedes | Saint Praxedis
+Autorretrato con la Muerte tocando el violín | Self-Portrait with Death Playing the Fiddle
+Tríptico del Juicio de Viena | The Last Judgment
+La danza campesina | The Peasant Dance
+Paisaje con la parábola del sembrador | Parable of the Sower
+Natividad mística | The Mystical Nativity
+Tarquinio y Lucrecia | Tarquin and Lucretia
+Retrato de un joven | Portrait of a Young Man
+Adoración de los Reyes Magos | Adoration of the Magi
+Virgen de la rosa | Madonna of the Rose
+La Visitación | Visitation
+Anunciación con San Emigdio
+Freedom of Worship
+Artemisa | Judith at the Banquet of Holofernes
+San Jorge | Saint George and the Dragon
+Libertad del miedo | Freedom from Fear
+Retrato de cardenal | Portrait of a Cardinal
+Van Gogh pintando girasoles | Vincent van Gogh Painting Sunflowers
+El cantante español | The Spanish Singer
+Cabeza de muchacha | Head of a Woman
+El Pasmo de Sicilia | Christ Falling on the Way to Calvary
+San Francisco de Asís en éxtasis | Saint Francis of Assisi in Ecstasy
+Tríptico del altar de Santa Columba | Columba Triptych
+Arco iris en un paisaje de montañas | Mountain Landscape with Rainbow
+Mujer con laúd | Woman with a Lute
+Paisaje invernal con trampa para pájaros | Winter Landscape with a Bird Trap
+San Jerónimo en su estudio | Saint Jerome in His Study
+Monsieur Bertin | Portrait of Monsieur Bertin
+La habitación roja
+El vestido rosa | The Pink Dress
+El beso robado | The Stolen Kiss
+La muerte del ciervo | Killing a Deer
+Bonaparte ante la Esfinge | Bonaparte Before the Sphinx
+La Magdalena leyendo | The Magdalen Reading
+El vino de la fiesta de san Martín | The Wine of Saint Martin's Day
+Venus Anadiómena | Venus Anadyomene
+Paisaje invernal con patinadores sobre hielo | Winter Landscape with Skaters
+Mañana de septiembre | September Morn
+La Virgen de la Anunciación | Virgin Annunciate
+Autorretrato como alegoría de la pintura | Self-Portrait as the Allegory of Painting
+El hombre herido | The Wounded Man
+La bacanal de los andrios | The Bacchanal of the Andrians
+Retrato de Irène Cahen d'Anvers | Portrait of Irène Cahen d'Anvers
+Rómulo y Remo | Romulus and Remus
+La Promenade
+La feria de caballos | The Horse Fair
+Raíces de árbol | Tree Roots
+El cuerpo de Cristo en la tumba | The Body of the Dead Christ in the Tomb
+La aparición de Cristo ante el pueblo | The Appearance of Christ Before the People
+Gassed
+The Problem We All Live With
+En una hostería romana | In a Roman Osteria
+Muerte y Vida | Death and Life
+Retrato de Jacob de Gheyn III | Portrait of Jacob de Gheyn III
+El amor está en el tacho | Love is in the Bin
+Cien caballos | One Hundred Horses
+El sueño del arquitecto | The Architect's Dream
+Retrato de la madre de van Gogh | Portrait of the Artist's Mother
+Astrónomo Copérnico
+El primer beso
+Madonna de la Victoria | Madonna della Vittoria
+Pala de Castelfranco | Castelfranco Madonna
+El dux Leonardo Loredan | Portrait of Doge Leonardo Loredan
+Cupido durmiendo | Sleeping Cupid
+Retrato de Isabel Porcelana | Portrait of Doña Isabel de Porcel
+Edipo y la esfinge | Oedipus and the Sphinx
+Virgen de Loreto | Madonna of Loreto
+La Schiavona
+El profeta Balaam y su burra
+Tríptico de Miraflores | Miraflores Altarpiece
+Díptico de Wilton | Wilton Diptych
+Altar Heller | Heller Altarpiece
+El campesino y el ladrón de nidos | The Peasant and the Nest Robber
+Woman lll | Woman III
+El niño que llora | The Crying Boy
+Tributo de la moneda | The Tribute Money
+The Hands Resist Him
+El Prestidigitador | The Conjurer
+Madonna Aldobrandini | Garvagh Madonna
+Los lictores llevan a Bruto los cuerpos de sus hijos | The Lictors Bring to Brutus the Bodies of His Sons
+Madona de Casa Tempi | Tempi Madonna
+La Infanta Margarita en azul | Infanta Margarita Teresa in a Blue Dress
+Autorretrato con un amigo | Self-portrait with a friend
+Ia Orana Maria
+Cesto con frutas | Basket of Fruit
+El origen de la Vía Láctea | The Origin of the Milky Way
+La flagelación de Cristo | The Flagellation of Christ
+Retrato de Andrea Doria como Neptuno | Portrait of Andrea Doria as Neptune
+San Jorge y el dragón | Saint George and the Dragon
+Virgen del burgomaestre Meyer | Darmstadt Madonna
+Retrato de Maffeo Barberini
+Virgen del pez | Madonna with the Fish
+Isabella
+La duquesa fea | The Ugly Duchess
+Marta y María | Martha and Mary Magdalene
+Nuestra Señora de la Puerta del Alba | Our Lady of the Gate of Dawn
+Dama en amarillo escribiendo | A Lady Writing a Letter
+La clínica Gross | The Gross Clinic
+Sagrada Familia Canigiani | Canigiani Holy Family
+La hermana mayor | The Elder Sister
+Retrato de Simonetta Vespucci | Portrait of Simonetta Vespucci
+Cruz en las montañas | Cross in the Mountains
+Martes de carnaval | Mardi Gras
+La ninfa sorprendida | La Nymphe surprise
+El desesperado | Le Désespéré
+La raya verde | The Green Stripe
+Erasístrato descubre la causa del mal de Antíoco | Erasistratus Discovering the Cause of Antiochus' Disease
+Mujer leyendo | Woman Reading
+Joven sosteniendo una calavera | Portrait of a young man with a skull
+Helena Fourment saliendo del baño | Helena Fourment in a Fur Robe
+Alegoría de la inclinación | Allegory of Inclination
+Concierto campestre | Pastoral Concert
+La mujer de azul | Portrait of a Lady in Blue
+El árbol rojo | The Red Tree
+La mujer barbuda | Magdalena Ventura with Her Husband and Son
+El suicidio de Saúl | The Suicide of Saul
+La mañana de la ejecución de los streltsí | Morning of the Execution of the Streltsy
+Hojas de otoño | Autumn Leaves
+Circe Invidiosa
+Mujer desnuda reclinada | Femme nue couchée
+San Martín y el mendigo | Saint Martin and the Beggar
+Rosa y Azul | Pink and Blue
+Paisaje con nieve | Landscape with Snow
+Arando en el Nivernais | Ploughing in the Nivernais
+En el cenador | In the Arbour
+Jóvenes griegos presenciando una pelea de gallos. | Young Greeks Attending a Cock Fight
+Santa Eulalia | Saint Eulalia
+Cleopatra y César | Cleopatra and Caesar
+La Japonesa | La Japonaise
+El despertar de la conciencia | The Awakening Conscience
+Trigal verde con ciprés | Green Wheat Field with Cypress
+
+@ teatro-musicales

@@ -21,6 +21,13 @@
  *
  * Los señuelos (`decoys`) son respuestas incorrectas conocidas que se parecen a
  * una válida (ej.: "Austria" en una pregunta donde solo vale "Australia").
+ *
+ * Las respuestas «del fondo» (`fondo: true`, las miles de rarezas que salen de
+ * GeoNames o Wikidata: pueblos chicos, especies, jugadores olvidados…) valen
+ * igual, pero con menos tolerancia: hasta 9 letras tienen que estar bien
+ * escritas y desde 10 se perdona un error. Y nunca le traban el paso a una de
+ * la lista principal: si "barcelna" queda igual de cerca de Barcelona que de un
+ * pueblito, gana Barcelona.
  */
 import { isSameWordVariant, STOPWORDS } from './known-words';
 import { compact, normalize, stripArticle } from './normalize';
@@ -29,6 +36,8 @@ export interface MatchableAnswer {
   id: string;
   text: string;
   aliases?: string[];
+  /** Respuesta «del fondo»: vale, pero se perdona menos el tipeo (ver arriba). */
+  fondo?: boolean;
 }
 
 const DECOY = '\u0000decoy';
@@ -40,6 +49,8 @@ interface FuzzyEntry {
   words: string[]; // la forma palabra por palabra
   digits: string;
   tolerance: number;
+  /** Viene de una respuesta del fondo: en un empate le gana la de la lista principal. */
+  deep: boolean;
 }
 
 export interface CompiledQuestion {
@@ -115,15 +126,17 @@ export function compileQuestion(
     else if (owner !== DECOY) exact.set(key, AMBIGUOUS);
   };
 
-  const addFuzzy = (form: string, owner: string) => {
+  const addFuzzy = (form: string, owner: string, deep: boolean) => {
     const key = compact(form);
     const id = `${owner}|${key}`;
-    if (seenFuzzy.has(id) || key.length < 3) return;
+    // Las del fondo cortas solo valen exactas: ni siquiera entran al corrector.
+    if (seenFuzzy.has(id) || key.length < (deep ? 10 : 3)) return;
     seenFuzzy.add(id);
-    fuzzy.push({ owner, key, words: form.split(' '), digits: digitsOf(key), tolerance: toleranceFor(key.length) });
+    const tolerance = Math.max(0, toleranceFor(key.length) - (deep ? 1 : 0));
+    fuzzy.push({ owner, key, words: form.split(' '), digits: digitsOf(key), tolerance, deep });
   };
 
-  const register = (text: string, owner: string, isAlias = false) => {
+  const register = (text: string, owner: string, isAlias = false, deep = false) => {
     const n = normalize(text);
     if (!n) return;
     // Un alias que es pura palabra de relleno ("LA", "Un") no vale solo.
@@ -131,18 +144,20 @@ export function compileQuestion(
     // Forma completa y sin espacios: siempre.
     addExact(n, owner);
     addExact(compact(n), owner);
-    addFuzzy(n, owner);
-    // Sin artículo: solo si no pisa otra cosa.
+    addFuzzy(n, owner, deep);
+    // Sin artículo: solo si no pisa otra cosa. En las del fondo, tampoco si lo que queda es una
+    // palabra común sola: «cruz» no es el pueblo La Cruz, «bosque» no es El Bosque.
     const s = stripArticle(n);
-    if (s !== n) {
+    if (s !== n && !(deep && !s.includes(' ') && known?.has(s))) {
       for (const k of [s, compact(s)]) addExact(k, owner, true);
-      addFuzzy(s, owner);
+      addFuzzy(s, owner, deep);
     }
   };
 
   for (const a of answers) {
-    register(a.text, a.id);
-    for (const alias of a.aliases ?? []) register(alias, a.id, true);
+    const deep = a.fondo === true;
+    register(a.text, a.id, false, deep);
+    for (const alias of a.aliases ?? []) register(alias, a.id, true, deep);
   }
   for (const d of decoys) register(d, DECOY);
 
@@ -232,7 +247,7 @@ export function matchAnswer(compiled: CompiledQuestion, raw: string): MatchResul
   if (inputs.length === 0) return { ok: false, reason: 'nomatch' };
 
   const MAX = 2;
-  const bestByOwner = new Map<string, { d: number; ok: boolean; variant: boolean }>();
+  const bestByOwner = new Map<string, { d: number; ok: boolean; variant: boolean; deep: boolean }>();
   for (const input of inputs) {
     const inputDigits = digitsOf(input.key);
     for (const e of compiled.fuzzy) {
@@ -246,16 +261,19 @@ export function matchAnswer(compiled: CompiledQuestion, raw: string): MatchResul
         input.words.every((w, i) => w === e.words[i] || isSameWordVariant(w, e.words[i]));
       const prev = bestByOwner.get(e.owner);
       if (!prev || d < prev.d || (d === prev.d && ((accepted && !prev.ok) || (variant && !prev.variant)))) {
-        bestByOwner.set(e.owner, { d, ok: accepted, variant });
+        bestByOwner.set(e.owner, { d, ok: accepted, variant, deep: e.deep });
       }
     }
   }
   if (bestByOwner.size === 0) return { ok: false, reason: 'nomatch' };
 
-  const ranked = [...bestByOwner.entries()].sort((x, y) => x[1].d - y[1].d);
+  // Más cerca primero; a igual distancia, la de la lista principal antes que la del fondo.
+  const ranked = [...bestByOwner.entries()].sort((x, y) => x[1].d - y[1].d || Number(x[1].deep) - Number(y[1].deep));
   const [bestOwner, best] = ranked[0];
   const runnerUp = ranked[1];
-  if (runnerUp && runnerUp[1].d <= best.d) return { ok: false, reason: 'ambiguous' };
+  if (runnerUp && runnerUp[1].d <= best.d && runnerUp[1].deep === best.deep) {
+    return { ok: false, reason: 'ambiguous' };
+  }
   if (bestOwner === DECOY) return { ok: false, reason: 'decoy' };
   if (!best.ok) return { ok: false, reason: 'nomatch' };
   return { ok: true, answerId: bestOwner, kind: 'fuzzy', distance: best.d, variant: best.variant };
